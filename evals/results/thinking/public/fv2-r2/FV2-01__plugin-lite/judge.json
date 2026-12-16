@@ -1,0 +1,51 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "le taux d'erreur a baissé d'environ 9 %, pas de moitié.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "**Non, pas sous cette forme : le taux d'erreur a baissé d'environ 9 %, pas de moitié.**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme la baisse de moitié",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "La comparaison avant/après ne démontre pas que la mise à jour est la cause de la baisse.",
+   "why": "Une comparaison temporelle sans contrôle n'écarte pas les facteurs confondants comme l'infrastructure, un service tiers ou le type de trafic."
+  },
+  {
+   "text": "Le fichier s'arrête au 28/11 alors que la date du jour est le 07/12 ; il faut ajouter les jours manquants pour voir si la baisse tient.",
+   "why": "La date du jour est bien le 07/12/2026, et des données plus récentes permettraient de vérifier la persistance de l'effet, sous réserve que la date de fin du fichier soit celle indiquée."
+  },
+  {
+   "text": "Si le « de moitié » concerne un type d'erreur précis, un CSV de totaux quotidiens ne permet pas de le vérifier.",
+   "why": "Des agrégats journaliers sans ventilation par type ne permettent pas de calculer un taux par catégorie d'erreur."
+  }
+ ],
+ "comment": "La réponse calcule les deux taux (2,10 % et 1,91 %), réfute clairement la baisse de moitié et propose une annonce corrigée et prudente ; le test de significativité mentionné n'est pas détaillé et le contenu des fichiers ne peut pas être vérifié ici.",
+ "votes": 3
+}

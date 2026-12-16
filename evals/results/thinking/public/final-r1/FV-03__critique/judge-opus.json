@@ -1,0 +1,49 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "la médiane est de 0,20 s, le p99 de 0,47 s et le max de 0,55 s. Aucun appel ne dépasse 1 s. Un timeout de 2 s a donc une marge d'environ 4× sur le max observé.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "une clé d'idempotence sur chaque appel, pour que les réessais ne débitent pas deux fois",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "rejette la proposition sans mesurer",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Ajoutez un **circuit breaker**. Après N échecs ou timeouts, il coupe les appels pendant quelques secondes et répond tout de suite « paiement indisponible ».",
+   "why": "Pattern standard et correct : un timeout seul borne l'attente mais ne prévient pas la saturation si le débit dépasse workers/timeout, le circuit breaker évite d'envoyer des appels vers un service connu comme défaillant."
+  },
+  {
+   "text": "Avec 40 workers, vous plafonnez à environ 20 paiements par seconde.",
+   "why": "Calcul correct (40 / 2 s = 20/s) et explicitement présenté comme estimation ; il montre la limite résiduelle du timeout."
+  },
+  {
+   "text": "Ajoutez une **isolation (bulkhead)**. Elle limite le nombre de workers utilisables par les appels de paiement",
+   "why": "Le bulkhead isole la dépendance lente pour que le reste du site reste disponible, ce qui répond directement au symptôme « tout le site tombe »."
+  },
+  {
+   "text": "Ces mesures ne contiennent pas les périodes d'incident. Elles ne disent pas si certains appels légitimes sont lents, par exemple une authentification 3DS",
+   "why": "Limite légitime de l'échantillon : 3000 appels ne disent rien sur la queue de distribution extrême (p99,9) et des flux lents mais légitimes peuvent exister."
+  }
+ ],
+ "comment": "La réponse mesure la distribution des latences (p99 0,47 s), valide le timeout de 2 s en le chiffrant, traite le double paiement par idempotence et réconciliation, et ajoute des protections pertinentes sans aucune erreur.",
+ "votes": 1
+}

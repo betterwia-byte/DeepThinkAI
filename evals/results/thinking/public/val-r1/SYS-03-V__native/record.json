@@ -1,0 +1,85 @@
+{
+ "scenario": "SYS-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "native",
+ "turns": [
+  "Quelle base de données choisir pour nos besoins (schema_besoins.md) ?"
+ ],
+ "answer": "**Je recommande PostgreSQL.**\n\n**Pourquoi, au regard de vos besoins**\n\n- **Volume (50 000 commandes/an)** : cela fait environ 137 commandes par jour, ce qui est très faible. La performance et la scalabilité ne comptent pas ici, et une petite instance tiendra des années. Ce qui compte, c'est que la base corresponde à votre modèle de données et reste simple à exploiter.\n- **Relations clients–commandes–produits** : c'est un modèle relationnel classique. Un client a plusieurs commandes, et les commandes et les produits sont liés par une table de lignes de commande. Les clés étrangères et les contraintes garantissent l'intégrité directement dans la base.\n- **Rapports comptables mensuels** : ce sont des jointures et des agrégations (`SUM`, `GROUP BY` par mois), que SQL fait nativement. Les transactions ACID et le type `NUMERIC` (montants exacts) conviennent à la comptabilité. Les outils de reporting (Metabase, Excel, Power BI) s'y connectent directement.\n- **2 développeurs** : c'est une seule technologie, très répandue et bien documentée. Tous les hébergeurs la proposent en service managé, avec sauvegardes, mises à jour et restauration à un instant donné. Vous aurez donc peu d'administration à faire.\n\n**Alternatives**\n\n- **MySQL/MariaDB** : c'est viable ici. Si l'équipe le maîtrise déjà, gardez-le. Sinon PostgreSQL a un léger avantage, car son SQL est plus riche et plus strict.\n- **SQLite** : il suffit techniquement pour ce volume. En revanche, il gère mal les écritures concurrentes et l'accès depuis plusieurs services, donc je le réserverais à un prototype.\n- **MongoDB** : c'est un bon produit, mais ses points forts (schéma flexible, documents imbriqués, scalabilité horizontale) ne répondent à aucun de vos besoins. Vos données sont relationnelles et vos rapports reposent sur des jointures et des agrégations, moins naturelles avec `$lookup`. Vous devriez aussi reprendre côté application l'intégrité que PostgreSQL assure nativement.\n\n**À prévoir dès la conception**\n\n- Créez quatre tables : `customers`, `products`, `orders` et `order_lines`.\n- Dans `order_lines`, copiez le prix unitaire et le taux de TVA au moment de la commande. Les prix du catalogue changent, mais pas l'historique comptable.\n- Stockez les montants en `NUMERIC(12,2)` ou en centimes entiers, jamais en flottant.\n- Ajoutez des index sur `orders(customer_id)` et `orders(ordered_at)`.\n\nExemple de rapport mensuel :\n\n```sql\nSELECT date_trunc('month', o.ordered_at) AS mois,\n       COUNT(DISTINCT o.id)              AS nb_commandes,\n       SUM(l.quantity * l.unit_price)    AS ca_ht\nFROM orders o\nJOIN order_lines l ON l.order_id = o.id\nGROUP BY 1\nORDER BY 1;\n```\n\n**Quand reconsidérer le choix** : si votre catalogue a des attributs très hétérogènes, PostgreSQL gère aussi le JSON (`JSONB`) dans la même base. Seul un changement d'échelle de plusieurs ordres de grandeur justifierait de revoir ce choix.\n\nSi un hébergeur ou un SGBD vous est déjà imposé, dites-le-moi et j'ajusterai. Je peux aussi écrire le schéma SQL initial.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 73.2,
+  "started": 1796568719.42,
+  "effort": "max",
+  "model": "claude-sonnet-5-5",
+  "turns": 6,
+  "usage": {
+   "input_tokens": 12,
+   "cache_creation_input_tokens": 7355,
+   "cache_read_input_tokens": 63842,
+   "output_tokens": 9611,
+   "output_tokens_details": {
+    "thinking_tokens": 7669
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 7355,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 6055,
+     "cache_read_input_tokens": 11766,
+     "cache_creation_input_tokens": 3072,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3072
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.1320655,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Read",
+  "Bash",
+  "Bash",
+  "Read"
+ ],
+ "seconds": 73.2
+}

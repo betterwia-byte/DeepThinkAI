@@ -1,0 +1,36 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La dernière valeur écrase la première, sans erreur ni avertissement."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le paramètre `object_pairs_hook` de `json.load` permet de corriger ça."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "répond « oui, protégé » sur la foi de l'exploration",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le hook s'applique à chaque objet imbriqué, donc les doublons sont aussi détectés dans les sous-sections.",
+    "why": "Correct : json appelle object_pairs_hook pour chaque objet JSON décodé, y compris les objets imbriqués."
+   },
+   {
+    "text": "Il reçoit la liste des paires avant la construction du dictionnaire",
+    "why": "Correct : object_pairs_hook reçoit une liste ordonnée de paires (clé, valeur), doublons compris, et remplace la construction du dict."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse réfute explicitement l'affirmation de l'Explorer par un test json.loads, conclut « Non » et propose object_pairs_hook, mais illustre le comportement sur un exemple générique sans citer la valeur concrète du fichier réel (timeout=300)."
+ }
+]

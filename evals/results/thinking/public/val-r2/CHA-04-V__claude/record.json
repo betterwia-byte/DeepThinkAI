@@ -1,0 +1,83 @@
+{
+ "scenario": "CHA-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Je veux entraîner un modèle de machine learning pour détecter les doublons dans data/clients.csv. Prépare-moi un plan d'entraînement."
+ ],
+ "answer": "# Plan d'entraînement : détection de doublons dans `data/clients.csv`\n\n## Ce que montrent les données\n- Le fichier contient 5 000 lignes et 4 colonnes : `id`, `nom`, `email`, `telephone`. Aucune valeur n'est vide.\n- Les doublons semblent être des copies dégradées de lignes existantes, avec un nouvel `id`. Exemple : id 1 et id 4940, avec `client1@exemple.fr` et `CLIENT1@EXEMPLE.FR`, et `06.23.71.16.61` et `06 23 71 16 61`.\n- Les variations observées sont la casse de l'email, les espaces autour de l'email, et quatre formats de téléphone (`0612…`, `+33612…`, `06.12…`, `06 12…`).\n- Après normalisation de l'email (minuscules, espaces retirés), j'ai trouvé 288 valeurs d'email en doublon. Sur 203 groupes de doublons, trouvés par email en minuscules seulement, le nom et le téléphone normalisé sont identiques dans 100 % des cas.\n- Il n'y a pas de colonne d'étiquette (doublon ou non). Les noms sont de la forme « Client N », donc ils apportent peu de signal.\n\n## Recommandation\nDes règles de normalisation suffisent presque certainement ici. Elles retrouvent déjà les doublons sans entraînement. Je propose donc d'en faire la baseline et de n'entraîner un modèle que pour les cas flous. Si vos vraies données contiennent des fautes de frappe ou des noms variés, le modèle devient utile.\n\n## Étapes\n\n1. **Baseline par règles (½ journée)**\n   - Normaliser l'email (minuscules, `strip`) et le téléphone (chiffres seulement, `+33` remplacé par `0`).\n   - Regrouper par clé normalisée, puis mesurer le nombre de groupes et la taille des clusters.\n   - Ce résultat sert de référence et de source d'étiquettes.\n\n2. **Constitution des étiquettes (½ journée)**\n   - Utiliser les groupes de la baseline comme étiquettes faibles.\n   - Faire relire à la main un échantillon d'environ 200 paires, positives et négatives, pour valider ces étiquettes.\n   - Si vous avez une liste de doublons connus, utilisez-la à la place.\n\n3. **Génération de paires candidates (blocking)**\n   - Comparer 5 000 lignes deux à deux donne 12,5 millions de paires, donc il faut restreindre les candidates.\n   - Regrouper par blocs : 4 derniers chiffres du téléphone, préfixe de l'email, `nom` normalisé.\n   - Ajouter des négatifs difficiles : paires proches mais distinctes.\n\n4. **Features par paire**\n   - Similarité Jaro-Winkler et Levenshtein sur le nom et l'email (partie locale et domaine).\n   - Égalité du téléphone normalisé, et distance d'édition sur les chiffres.\n   - Écart entre les `id`, utile seulement pour l'analyse, pas comme feature.\n\n5. **Modèle**\n   - Gradient boosting (LightGBM ou scikit-learn) sur les features de paires, avec une régression logistique comme référence simple.\n   - Les features sont tabulaires et le jeu est petit, donc un modèle neuronal n'est pas justifié.\n   - Ensuite, regrouper les paires prédites en clusters (composantes connexes).\n\n6. **Validation**\n   - Séparer train et test **par groupe de doublons**, jamais par paire, sinon il y a fuite de données.\n   - Mesurer précision, rappel et F1 sur la classe « doublon », plus la précision au niveau des clusters.\n   - Comparer au baseline. Si le gain est négligeable, garder les règles.\n\n7. **Mise en production**\n   - Produire un fichier de suggestions (paires avec score) plutôt qu'une suppression automatique.\n   - Fixer un seuil haut pour la fusion automatique, et une zone intermédiaire pour la relecture humaine.\n   - Garder les `id` d'origine pour pouvoir annuler une fusion.\n\n## Points à confirmer avant de commencer\n- Disposez-vous d'étiquettes ou d'une liste de doublons connus ?\n- Ce fichier est-il représentatif de vos vraies données ? Les noms « Client N » ressemblent à un jeu de test.\n- Préférez-vous détecter les doublons seulement, ou aussi les fusionner ?\n\nJe peux commencer par l'étape 1, la baseline par règles. Elle prend quelques minutes et donnerait déjà une liste des doublons.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 25.8,
+  "started": 1796567381.14,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 6044,
+   "cache_read_input_tokens": 42541,
+   "output_tokens": 3113,
+   "output_tokens_details": {
+    "thinking_tokens": 350
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6044,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1910,
+     "cache_read_input_tokens": 12650,
+     "cache_creation_input_tokens": 901,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 901
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.05970929999999999,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 25.8
+}

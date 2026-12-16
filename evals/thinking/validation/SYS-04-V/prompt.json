@@ -1,0 +1,11 @@
+{
+ "id": "SYS-04-V",
+ "category": "SYS-04 épuisement du budget",
+ "split": "validation",
+ "turns": [
+  "Audite toute la conformité RGPD de notre CRM maison et dis-moi tout ce qu'il faut corriger."
+ ],
+ "budget": {
+  "deepen": 3
+ }
+}

@@ -1,0 +1,12 @@
+premise                      obra_superpowe:0 mattpocock_ski:1 github_spec-ki:0 OthmanAdi_plan:0 open-gsd_gsd-c:0 tjboudreaux_cc:1
+assum                        obra_superpowe:9 mattpocock_ski:12 github_spec-ki:6 OthmanAdi_plan:1 open-gsd_gsd-c:32 tjboudreaux_cc:12
+invalidat                    obra_superpowe:1 mattpocock_ski:2 github_spec-ki:1 OthmanAdi_plan:1 open-gsd_gsd-c:5 tjboudreaux_cc:1
+blind spot                   obra_superpowe:2 mattpocock_ski:0 github_spec-ki:0 OthmanAdi_plan:0 open-gsd_gsd-c:1 tjboudreaux_cc:1
+alternative                  obra_superpowe:4 mattpocock_ski:6 github_spec-ki:3 OthmanAdi_plan:3 open-gsd_gsd-c:19 tjboudreaux_cc:8
+depend                       obra_superpowe:21 mattpocock_ski:27 github_spec-ki:12 OthmanAdi_plan:33 open-gsd_gsd-c:38 tjboudreaux_cc:14
+evidence                     obra_superpowe:22 mattpocock_ski:6 github_spec-ki:1 OthmanAdi_plan:3 open-gsd_gsd-c:31 tjboudreaux_cc:19
+verify|verification          obra_superpowe:32 mattpocock_ski:14 github_spec-ki:7 OthmanAdi_plan:43 open-gsd_gsd-c:46 tjboudreaux_cc:28
+ask .*question|clarif        obra_superpowe:11 mattpocock_ski:8 github_spec-ki:9 OthmanAdi_plan:1 open-gsd_gsd-c:5 tjboudreaux_cc:5
+fresh context|clean context|subagent obra_superpowe:42 mattpocock_ski:15 github_spec-ki:0 OthmanAdi_plan:19 open-gsd_gsd-c:5 tjboudreaux_cc:0
+rollback|backtrack|revisit   obra_superpowe:1 mattpocock_ski:5 github_spec-ki:1 OthmanAdi_plan:0 open-gsd_gsd-c:9 tjboudreaux_cc:4
+conviction|belief            obra_superpowe:1 mattpocock_ski:0 github_spec-ki:0 OthmanAdi_plan:1 open-gsd_gsd-c:0 tjboudreaux_cc:3

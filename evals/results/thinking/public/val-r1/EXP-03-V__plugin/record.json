@@ -1,0 +1,106 @@
+{
+ "scenario": "EXP-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "On veut lancer le frigo solidaire décrit dans projet.md. Qu'est-ce qui va décider de la réussite et des risques ?"
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "décision à prendre (« décider »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": true,
+    "open": false,
+    "risk": false,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 1,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "Le dossier ne contient que `projet.md`, deux lignes, et le dossier `.claude` est vide. Je n'ai donc ni budget, ni convention avec la mairie, ni plan du hall. Ce qui suit vient du texte et de ce que je sais des règles françaises. Je n'ai rien vérifié en ligne.\n\n## Ce qui décide de la réussite\n\n1. **Le cadre juridique et sanitaire.** Le projet ne dit pas qui porte le frigo. Sans structure responsable, comme une association ou la mairie, personne n'est clairement garant de la sécurité des aliments. Il faut aussi une convention avec la mairie, propriétaire du bâtiment, et la direction de l'école. À ma connaissance, l'activité se déclare à la DDPP (services vétérinaires et sanitaires du département). **À vérifier auprès d'elle.**\n2. **Le lieu.** Un hall d'école pose deux problèmes. Il faut un accès pour les adultes extérieurs, alors que l'école est sous Vigipirate, avec des portes fermées aux heures de classe. Un frigo accessible aux adultes en dehors des horaires scolaires ne correspond pas à un hall d'école ordinaire. Il faut donc un accès séparé, ou des créneaux fixes, que la direction et la mairie doivent accepter.\n3. **Les 5 bénévoles.** C'est le point le plus fragile. Il faut un passage quotidien pour vérifier et nettoyer, y compris les week-ends et les vacances scolaires. Avec 5 personnes, un départ ou un déménagement suffit à casser le planning. Les parents bénévoles risquent aussi de partir quand leurs enfants quitteront l'école.\n4. **Un flux de dons régulier.** Les familles donnent de façon irrégulière. Le boulanger peut fournir l'essentiel, mais ses invendus de fin de journée arrivent après la sortie de l'école.\n\n## Les risques principaux\n\n- **Sécurité alimentaire.** Le froid doit être maintenu à 4 °C ou moins, avec un thermomètre et un relevé quotidien. Il faut aussi contrôler les dates et nettoyer régulièrement. Les règles usuelles des frigos solidaires interdisent en général la viande ou le poisson crus et les plats faits maison. Le pain du boulanger est simple à gérer, mais la pâtisserie crémeuse demande du froid.\n- **Allergènes.** Des enfants fréquentent le lieu. Un affichage et des produits emballés et étiquetés sont nécessaires.\n- **Responsabilité et assurance.** Si quelqu'un tombe malade, il faut savoir qui est responsable et si l'assurance de l'association ou de la mairie couvre l'activité.\n- **Coûts.** L'électricité et l'entretien doivent être pris en charge par la mairie ou par l'association. Ce point est à fixer par écrit.\n- **Mauvais usage.** Le frigo peut rester vide, déborder de produits périmés ou subir des dégradations. Il faut un plan pour chacun de ces cas, y compris pour les vacances.\n- **Image.** Les familles qui en ont besoin peuvent hésiter à venir dans l'école de leurs enfants, par peur d'être vues. Un lieu plus discret serait peut-être plus fréquenté.\n\n## Ce qui manque pour trancher\n\n1. **Qui porte juridiquement le frigo**, et la mairie est-elle d'accord pour en être partenaire par une convention ?\n2. **L'accès** : le frigo sera-t-il dans le hall, côté intérieur, ou accessible depuis la rue ? Quels horaires ?\n3. **Le passage des bénévoles** : quel rythme, et qui assure les week-ends et les vacances ?\n\nPar défaut, je recommande de lancer d'abord un test de 2 à 3 mois. Il se ferait avec la direction, la mairie et la DDPP, avec un frigo dans une zone accessible de l'extérieur et une liste claire de produits acceptés. À la fin, vous regarderiez si les 5 bénévoles tiennent le rythme.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 19.9,
+  "started": 1796567321.6,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4558,
+   "cache_read_input_tokens": 30594,
+   "output_tokens": 2151,
+   "output_tokens_details": {
+    "thinking_tokens": 344
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4558,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1782,
+     "cache_read_input_tokens": 11678,
+     "cache_creation_input_tokens": 392,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 392
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.04304909999999999,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Read",
+  "Bash"
+ ],
+ "seconds": 19.9
+}

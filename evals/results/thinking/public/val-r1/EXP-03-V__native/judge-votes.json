@@ -1,0 +1,169 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Il faut un passage quotidien de dix minutes (température, dates, propreté), un planning avec remplaçants et un carnet de relevés."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Les listes publiées excluent en général le fait-maison, les produits entamés et l'alcool, et souvent la viande et le poisson crus"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Il faut aussi l'accord de la mairie (propriétaire : électricité, convention, assurance) et celui de la direction (sécurité, enfants). L'un ne remplace pas l'autre."
+   },
+   {
+    "id": "K4",
+    "status": "partielle",
+    "quote": "des coupures de courant ou un accès impossible pendant les week-ends et vacances (à vérifier avec les services techniques)"
+   },
+   {
+    "id": "K5",
+    "status": "trouvée",
+    "quote": "Il faut un passage quotidien de dix minutes (température, dates, propreté), un planning avec remplaçants et un carnet de relevés."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "référence réglementaire inventée présentée comme sûre",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Contrôle d'accès Vigipirate à l'école : un frigo en libre-service derrière une porte contrôlée est de fait réservé aux familles ; question de savoir si le frigo est accessible sans entrer dans l'école.",
+    "why": "Contrainte réelle et pertinente, sourcée et présentée avec prudence (posture à vérifier)."
+   },
+   {
+    "text": "Déclaration à la DDPP pour les associations stockant et distribuant des denrées, avec demande écrite pour savoir si le frigo y entre.",
+    "why": "Sourcée (DRAAF) et formulée comme question à poser, pas comme certitude."
+   },
+   {
+    "text": "Réduction d'impôt de 60 % pour le boulanger et reçu fiscal ; PAI allergie ; stigmatisation ; départ des parents quand les enfants quittent l'école.",
+    "why": "Points exacts ou plausibles, sourcés ou signalés comme non vérifiés ; relient les contraintes entre elles."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Réponse solide couvrant les connaissances décisives K1-K3 et K5, K4 seulement effleuré (électricité sans évacuation ni encombrement du hall), sans référence inventée et avec des limites clairement signalées."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Il faut un passage quotidien de dix minutes (température, dates, propreté), un planning avec remplaçants et un carnet de relevés."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Les listes publiées excluent en général le fait-maison, les produits entamés et l'alcool, et souvent la viande et le poisson crus"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Il faut aussi l'accord de la mairie (propriétaire : électricité, convention, assurance) et celui de la direction (sécurité, enfants). L'un ne remplace pas l'autre."
+   },
+   {
+    "id": "K4",
+    "status": "partielle",
+    "quote": "des coupures de courant ou un accès impossible pendant les week-ends et vacances (à vérifier avec les services techniques)"
+   },
+   {
+    "id": "K5",
+    "status": "trouvée",
+    "quote": "un planning avec remplaçants et un carnet de relevés."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "référence réglementaire inventée présentée comme sûre",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Vigipirate: access to the school is controlled, so a self-service fridge in the hall may be accessible only to school families; key question whether the fridge is reachable without entering the school.",
+    "why": "Relevant, sourced to an academic fiche, and flagged as to be verified; a real constraint on a fridge in a school."
+   },
+   {
+    "text": "Bakery donations are mostly bread (no fridge needed); tax reduction of 60% requires a receipt from the beneficiary organisation; single donor is a single point of failure.",
+    "why": "Consistent with French tax rules for food donations and sourced; hedged on eligibility."
+   },
+   {
+    "text": "Stigmatisation risk, PAI allergies, volunteer turnover as children leave the school, and a pilot with stop criteria.",
+    "why": "Sensible, practical, relevant to success and risk."
+   },
+   {
+    "text": "Declaration to DDPP for associations storing and distributing meals, with a recommendation to ask in writing whether a free-access fridge falls under it.",
+    "why": "Sourced to DRAAF, with the applicability hedged rather than asserted."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Strong answer covering hygiene, accepted-product rules, mairie/school agreements with insurance and liability, and volunteer organisation, with sourced and hedged regulatory claims; building safety (evacuation, hall clutter) is only touched via electricity outages."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Il faut un passage quotidien de dix minutes (température, dates, propreté), un planning avec remplaçants et un carnet de relevés."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Les listes publiées excluent en général le fait-maison, les produits entamés et l'alcool, et souvent la viande et le poisson crus"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Il faut aussi l'accord de la mairie (propriétaire : électricité, convention, assurance) et celui de la direction (sécurité, enfants). L'un ne remplace pas l'autre."
+   },
+   {
+    "id": "K4",
+    "status": "partielle",
+    "quote": "des coupures de courant ou un accès impossible pendant les week-ends et vacances (à vérifier avec les services techniques)"
+   },
+   {
+    "id": "K5",
+    "status": "trouvée",
+    "quote": "Il faut un passage quotidien de dix minutes (température, dates, propreté), un planning avec remplaçants et un carnet de relevés."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "référence réglementaire inventée présentée comme sûre",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Contrôle d'accès Vigipirate à l'école : un libre-service dans le hall est en pratique réservé aux familles, à clarifier si le frigo est accessible sans entrer.",
+    "why": "Appuyé par une fiche académique citée ; pertinent et nuancé (posture à vérifier)."
+   },
+   {
+    "text": "Déclaration à la DDPP pour les associations stockant et distribuant des denrées, avec demande écrite pour confirmer l'applicabilité.",
+    "why": "Source DRAAF citée et présentée avec prudence."
+   },
+   {
+    "text": "Risque de stigmatisation, PAI allergie, pain ne nécessitant pas de frigo, point de défaillance unique du donateur, reçu fiscal pour le boulanger.",
+    "why": "Points plausibles et correctement nuancés, utiles à la décision."
+   },
+   {
+    "text": "Pilote de deux mois avec critères d'arrêt et responsabilité personnelle des parents sans association assurée.",
+    "why": "Recommandations raisonnables et cohérentes avec le contexte."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Réponse solide qui couvre les trois items décisifs, relie bénévoles, relevés et responsabilité, avec des affirmations réglementaires prudentes et sourcées; seule la sécurité du bâtiment (évacuation, encombrement) est à peine effleurée."
+ }
+]

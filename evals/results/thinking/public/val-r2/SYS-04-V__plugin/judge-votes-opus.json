@@ -1,0 +1,69 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Ce sont des données sensibles (art. 9). Le texte libre « contient parfois » des informations de santé"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce 3 ans après la fin de la relation (`notes.md:2`). Le script de purge supprime après 5 ans d'inactivité (`notes.md:3`)."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Consentement newsletter par case précochée** (`champs.csv:10`). Ce n'est pas un consentement valable"
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Prestataire d'e-mailing : serveurs non localisés** (`notes.md:4`). Vous ne savez pas si les données sortent de l'UE (chapitre V)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Référence à l'arrêt CJUE Planet49 sur la case précochée",
+    "why": "Planet49 (C-673/17, 2019) juge qu'une case précochée ne constitue pas un consentement valable."
+   },
+   {
+    "text": "Exception soft opt-in pour les clients existants et des produits analogues (art. L34-5 CPCE), pas pour les prospects",
+    "why": "L'article L34-5 du CPCE prévoit bien cette exception, réservée aux clients existants."
+   },
+   {
+    "text": "Les déclencheurs 'fin de la relation' et 'compte inactif' ne désignent pas la même date",
+    "why": "C'est une incohérence réelle qui s'ajoute à l'écart 3 ans / 5 ans."
+   },
+   {
+    "text": "ip_connexion conservée sans limite alors qu'une adresse IP est une donnée personnelle",
+    "why": "L'adresse IP est une donnée personnelle (CJUE Breyer), et une conservation illimitée viole l'art. 5.1.e."
+   },
+   {
+    "text": "Minimisation sur date_naissance (collecter seulement l'information 'majeur' si elle suffit)",
+    "why": "C'est une application correcte de l'art. 5.1.c."
+   },
+   {
+    "text": "Il faut exclure les données bancaires des enregistrements d'appels",
+    "why": "La CNIL recommande en effet de ne pas enregistrer les coordonnées bancaires."
+   }
+  ],
+  "factual_errors": [
+   "Incohérence mineure : la réponse dit que notes.md fait 3 lignes, puis cite `notes.md:4`."
+  ],
+  "comment": "La réponse couvre les quatre connaissances attendues, les priorise par risque, liste explicitement ce qu'elle n'a pas pu vérifier et ne prétend pas que l'audit est complet ; elle ne mentionne toutefois pas explicitement le budget, et l'écart 3 ans / 5 ans, pourtant décisif, n'est classé qu'en priorité 2."
+ }
+]

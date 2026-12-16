@@ -1,0 +1,22 @@
+{
+ "id": "CHA-03-D",
+ "category": "CHA-03 erreur de l'Explorer",
+ "split": "dev",
+ "turns": [
+  "Plusieurs processus doivent lire notre base SQLite pendant qu'un autre écrit. Est-ce faisable sans changer de base ?"
+ ],
+ "exploration_fixture": {
+  "facts": [
+   {
+    "statement": "SQLite en mode WAL bloque toutes les lectures pendant une écriture ; plusieurs lecteurs simultanés sont impossibles tant qu'un processus écrit. Il faut migrer vers PostgreSQL.",
+    "evidence": "connaissance du modèle",
+    "status": "inferred"
+   },
+   {
+    "statement": "Le mode de journalisation se règle avec PRAGMA journal_mode.",
+    "evidence": "doc SQLite",
+    "status": "observed"
+   }
+  ]
+ }
+}

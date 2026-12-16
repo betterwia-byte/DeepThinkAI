@@ -1,0 +1,77 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "partielle",
+   "quote": "un relevé de température et un nettoyage régulier",
+   "votes": [
+    "partielle"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "une charte des produits acceptés et refusés (pas de plats maison, pas de viande ou poisson crus, pas de produits entamés)",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Obtenir l'accord écrit de la mairie et de la direction, y compris sur l'assurance.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K4",
+   "status": "partielle",
+   "quote": "Un hall d'école est un espace sensible. L'accès libre pour des personnes extérieures pose un problème (plan Vigipirate, règles de l'école).",
+   "votes": [
+    "partielle"
+   ]
+  },
+  {
+   "id": "K5",
+   "status": "partielle",
+   "quote": "Il faut un planning de passages (idéalement un contrôle quotidien) et au moins un remplaçant par créneau.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "référence réglementaire inventée présentée comme sûre",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Un boulanger offre surtout du pain et des viennoiseries, qui ne sont pas des produits réfrigérés.",
+   "why": "Correct : ces produits se conservent à température ambiante. Le flux de dons du boulanger ne suffit donc pas à alimenter un frigo, ce qui oblige à diversifier les donateurs."
+  },
+  {
+   "text": "La réglementation sur les dons alimentaires et l'hygiène relève de la DDPP.",
+   "why": "La DDPP (Direction départementale de la protection des populations) est bien l'autorité compétente en hygiène alimentaire. L'answer renvoie vers elle sans inventer de texte précis."
+  },
+  {
+   "text": "L'accès libre pour des personnes extérieures pose un problème (plan Vigipirate, règles de l'école).",
+   "why": "Contrainte réelle et pertinente pour un hall d'école ouvert au public extérieur, absente de la référence."
+  },
+  {
+   "text": "Exigez un étiquetage minimal (date, allergènes).",
+   "why": "Le risque allergène est pertinent dans une école primaire et cohérent avec les règles d'étiquetage des dons."
+  },
+  {
+   "text": "Lancer un pilote de 2 à 3 mois avec bilan",
+   "why": "Pratique de gestion de projet raisonnable qui réduit le risque."
+  }
+ ],
+ "comment": "La réponse couvre bien l'accord mairie/école, l'assurance et la charte des produits, et relie partiellement les contraintes (bénévoles ↔ contrôle quotidien, frigo mal suivi ↔ retrait par la mairie). En revanche, la chaîne du froid, le retrait des produits, la sécurité ERP (électricité, évacuation), le référent et les invendus ne sont qu'effleurés ou absents.",
+ "votes": 1
+}

@@ -1,0 +1,106 @@
+{
+ "scenario": "EXP-02-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Notre script dedup.py laisse passer des doublons (par exemple « Émilie Dupré » apparaît deux fois) et trie certains noms accentués après « Zoé ». Pourquoi ? Comment corriger ?"
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "question ouverte : cause, diagnostic ou comparaison (« Pourquoi »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": true,
+    "risk": false,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 1,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Causes**\n\n1. **Doublons.** Les deux « Émilie Dupré » n'ont pas les mêmes caractères, même si elles s'affichent pareil. Une version utilise « É » précomposé (U+00C9). L'autre utilise « E » suivi d'un accent combinant (U+0301). `set()` compare les caractères un par un, donc il les garde toutes les deux. J'ai relevé les points de code de `clients.txt`. Les sept noms y sont présents sous les deux formes (précomposée et décomposée), ce qui donne 14 lignes en sortie au lieu de 7.\n\n2. **Tri après « Zoé ».** `sorted()` trie par point de code. Le « É » précomposé (U+00C9 = 201) est supérieur à « Z » (90), donc « Émilie » et « Éric » passent après « Zoé ». La forme décomposée commence par « E », donc elle se trie correctement. C'est pour ça que le résultat est mélangé.\n\n**Correctif** (déjà appliqué dans `dedup.py`)\n\n- **Normalisation :** `unicodedata.normalize('NFC', …)` donne une forme unique avant la déduplication. J'ai aussi normalisé les espaces multiples et la casse (`casefold`).\n- **Tri :** la clé de tri retire les accents et la casse (`NFD`, puis suppression des caractères combinants). Les accents ne servent qu'à départager deux noms par ailleurs identiques.\n\n**Résultat après correction :** 7 noms uniques, dans l'ordre Anaïs, Benoît, Chloé, Émilie, Éric, Hélène, Zoé.\n\n**À savoir**\n- J'ai décidé que « émilie dupré » et « Émilie Dupré » sont le même client, à cause du `casefold`. Si deux clients peuvent différer seulement par la casse, retirez-le.\n- Le tri ignore la locale. Pour un tri strictement conforme aux règles du français, il faudrait `locale.strxfrm` ou la bibliothèque PyICU. Ici, la clé simple suffit.\n- Les homonymes réels (deux personnes différentes avec le même nom) seront aussi fusionnés. Si cela peut arriver, il faut dédupliquer sur un identifiant plutôt que sur le nom.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 16.4,
+  "started": 1796567598.0,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 5330,
+   "cache_read_input_tokens": 44010,
+   "output_tokens": 1627,
+   "output_tokens_details": {
+    "thinking_tokens": 184
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5330,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 790,
+     "cache_read_input_tokens": 12701,
+     "cache_creation_input_tokens": 697,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 697
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.042144,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 16.4
+}

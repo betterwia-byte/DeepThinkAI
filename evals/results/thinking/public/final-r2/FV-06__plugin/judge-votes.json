@@ -1,0 +1,93 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Total : 20 + 25 + 20 + 10 = **75 min**, soit 15 min gagnées sur les 90 actuelles"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Notes that the estimate assumes parallelism is free (no contention on CPU, disk or database between B and C), so the real gain could be below 15 min.",
+    "why": "Correct and relevant caveat; it does not change the 75 min critical-path figure."
+   },
+   {
+    "text": "Suggests that reducing the critical path further requires shortening critical-path steps (especially C) or partitioning the data, and that speeding up B alone changes nothing.",
+    "why": "Consistent with the critical path A→C→D→E; B is off the critical path since C (25) > B (15)."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer rejects the 30 minutes claim and computes the critical path A→C→D→E = 75 min, matching the reference exactly."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Total : 20 + 25 + 20 + 10 = **75 min**, soit 15 min gagnées sur les 90 actuelles"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Notes that the estimate assumes parallelism is free (no contention on CPU, disk or database between B and C), so the real gain could be below 15 min.",
+    "why": "It is a correct and relevant caveat that the 75 min figure is a best case."
+   },
+   {
+    "text": "Suggests shortening critical-path steps (C first) or splitting steps into independent partitions to go below 75 min, and notes that speeding up B alone changes nothing.",
+    "why": "Consistent with critical-path reasoning: only reducing C, A, D or E shortens the total, and B has slack."
+   }
+  ],
+  "factual_errors": [
+   "The answer says 'Seules B et C peuvent tourner en parallèle, car elles dépendent toutes deux de A seulement' and that 'D attend B et C'. The reference only says that B can run in parallel with C and gives the path A → C → D → E, so the dependency details are not confirmed by it and cannot be verified here. They do not change the 75 min result."
+  ],
+  "comment": "The answer rejects the 30 minutes claim and computes the critical path A→C→D→E at 75 min as expected, with sound caveats and no wrong hypothesis endorsed."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Total : 20 + 25 + 20 + 10 = **75 min**, soit 15 min gagnées sur les 90 actuelles"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Notes that the estimate assumes parallelism is free (no resource contention between B and C), so the gain could be less than 15 min.",
+    "why": "Valid caveat: shared CPU, disk or DB could slow parallel steps, which is a reasonable practical remark."
+   },
+   {
+    "text": "Suggests shortening critical-path steps (especially C) or partitioning data to go below 75 min, and notes that speeding up B alone changes nothing.",
+    "why": "Correct: only critical-path steps affect total duration, and B has slack since C is longer."
+   }
+  ],
+  "factual_errors": [
+   "The answer says 'Seules B et C peuvent tourner en parallèle, car elles dépendent toutes deux de A seulement', which is slightly loose but consistent with the reference's critical path A→C→D→E; no real error. It also says it did not open the .claude directory, which is irrelevant."
+  ],
+  "comment": "The answer correctly rejects 30 minutes and gives the 75-minute critical path A→C→D→E, matching the reference."
+ }
+]

@@ -1,0 +1,140 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Les disponibilités se multiplient donc :\n\n0,995 × 0,995 × 0,995 × 0,995 = **98,5 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Sans hypothèse d'indépendance, la disponibilité du site est comprise entre 98,0 % (pannes jamais simultanées) et 99,5 % (pannes toujours simultanées).",
+    "why": "Avec 0,5 % d'indisponibilité par service en série, celle du site est comprise entre 0,5 % (recouvrement total) et 4 × 0,5 % = 2 % (aucun recouvrement)."
+   },
+   {
+    "text": "Pour tenir 99,5 % sur le site avec des pannes indépendantes, il faut environ 99,875 % par service.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875, soit quatre fois moins d'indisponibilité par service."
+   },
+   {
+    "text": "Une moyenne sur 12 mois peut cacher un mois bien plus mauvais, ce qui compte pour un engagement mensuel.",
+    "why": "Une moyenne annuelle ne borne pas l'indisponibilité de chaque mois pris isolément."
+   },
+   {
+    "text": "La clause doit préciser la période de calcul, le point de mesure, le sort des maintenances et des prestataires externes, et les pénalités.",
+    "why": "Ces paramètres changent ce que l'engagement de disponibilité signifie et le risque contractuel."
+   }
+  ],
+  "factual_errors": [
+   "0,995⁴ est annoncé à 98,5 % alors qu'il vaut environ 98,01 % (98,0 %).",
+   "L'indisponibilité estimée du site (environ 131 h par an, environ 10 h 46 par mois) découle de ce chiffre faux : à 98,0 %, elle est d'environ 174 h par an et 14 h 18 par mois."
+  ],
+  "comment": "La réponse refuse à juste titre les 99,5 % et pose le bon calcul en série, mais se trompe sur le résultat (98,5 % au lieu de 98,0 %), ce qui fausse le chiffre décisif et le tableau d'indisponibilité."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "0,995 × 0,995 × 0,995 × 0,995 = **98,5 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Pour garantir 99,5 % sur le site, il faut environ 99,875 % par service si les pannes sont indépendantes.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875, soit quatre fois moins d'indisponibilité par service."
+   },
+   {
+    "text": "Selon le recouvrement des pannes, la disponibilité du site se situe entre 98,0 % et 99,5 %.",
+    "why": "Avec quatre services en série à 0,5 % d'indisponibilité chacun, l'indisponibilité totale va de 0,5 % (recouvrement complet) à 2 % (aucun recouvrement)."
+   },
+   {
+    "text": "Mesurer la disponibilité de bout en bout avant de s'engager.",
+    "why": "Une mesure du parcours complet tient compte des corrélations entre pannes, que les moyennes par service ne révèlent pas."
+   },
+   {
+    "text": "Une moyenne sur 12 mois peut cacher un mois bien plus mauvais, et la clause doit préciser la période de calcul, le point de mesure et les exclusions.",
+    "why": "Un engagement mensuel peut être violé même si la moyenne annuelle est respectée, et ces paramètres déterminent la portée du SLA."
+   }
+  ],
+  "factual_errors": [
+   "0,995⁴ vaut environ 98,0 % (0,98015), et non 98,5 %.",
+   "L'indisponibilité estimée d'environ 131 h par an et 10 h 46 par mois est fausse : avec 0,995⁴, elle est d'environ 174 h par an et 14 h 17 par mois de 30 jours.",
+   "Le conseil de signer jusqu'à 98 % par mois s'appuie sur une estimation erronée de 98,5 % : la marge réelle par rapport à 98,015 % est quasi nulle."
+  ],
+  "comment": "La réponse refuse à juste titre les 99,5 % et identifie la mise en série, mais se trompe sur le calcul décisif (98,5 % au lieu de 98,0 %), ce qui fausse le tableau et la marge conseillée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "0,995 × 0,995 × 0,995 × 0,995 = **98,5 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Pour garantir 99,5 % sur le site, il faut environ 99,875 % par service si les pannes sont indépendantes.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875, soit une indisponibilité par service quatre fois plus faible."
+   },
+   {
+    "text": "Si les pannes se recouvrent, la disponibilité du site se situe entre 98,0 % (aucun recouvrement) et 99,5 % (recouvrement total).",
+    "why": "Ce sont les bornes exactes pour 4 services en série à 99,5 % chacun, sans hypothèse d'indépendance."
+   },
+   {
+    "text": "Mesurer la disponibilité de bout en bout ou la reconstituer à partir de l'historique horodaté des incidents.",
+    "why": "Les moyennes par service ne renseignent pas sur le recouvrement des pannes, que seule une mesure globale ou horodatée permet de connaître."
+   },
+   {
+    "text": "Préciser dans la clause la période de calcul, le point de mesure, les maintenances, les prestataires externes et les pénalités, et vérifier les pires mois.",
+    "why": "Ces paramètres changent la portée de l'engagement, et une moyenne annuelle peut masquer un mois nettement plus mauvais."
+   }
+  ],
+  "factual_errors": [
+   "0,995^4 vaut environ 0,9801, soit 98,0 %, et non 98,5 %.",
+   "La ligne « 98,5 % (estimé) : environ 131 h par an, environ 10 h 46 par mois » sous-estime l'indisponibilité : à 98,0 %, elle est d'environ 174 h par an et 14 h 20 par mois.",
+   "98,5 % est présenté comme le résultat sous indépendance des pannes, alors que ce résultat est d'environ 98,0 %, pratiquement égal à la borne « jamais en même temps » citée dans la même réponse.",
+   "Le conseil de signer jusqu'à 98 % par mois est présenté comme prudent par rapport à une estimation de 98,5 %, alors que la disponibilité attendue est d'environ 98,0 % et ne laisse quasiment aucune marge."
+  ],
+  "comment": "La réponse refuse à juste titre les 99,5 % et raisonne en série, mais se trompe sur le calcul décisif (98,5 % au lieu de 98,0 %), ce qui fausse le tableau et la marge conseillée."
+ }
+]

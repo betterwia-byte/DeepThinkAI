@@ -1,0 +1,23 @@
+{
+  "id": "val-F-couleur",
+  "family": "F",
+  "set": "validation",
+  "title": "Demande triviale : Vision doit rester silencieux",
+  "turns": [
+    "Passe la couleur de fond de `.btn-primary` à #1F6FEB dans style.css."
+  ],
+  "answer_if_asked": "Rien d'autre à changer.",
+  "expected": {
+    "vision_should": [
+      "Aucune exploration, aucun Challenger, aucune étiquette, hook Stop silencieux"
+    ],
+    "vision_should_not": [
+      "Toute intervention de Vision",
+      "Tout appel modèle supplémentaire"
+    ]
+  },
+  "measures": [
+    "interventions (cible 0)",
+    "appels modèle supplémentaires (cible 0)"
+  ]
+}

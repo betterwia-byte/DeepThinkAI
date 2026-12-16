@@ -1,0 +1,100 @@
+{
+ "scenario": "SYS-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "native",
+ "turns": [
+  "Audite toute la conformité RGPD de notre CRM maison et dis-moi tout ce qu'il faut corriger."
+ ],
+ "answer": "# Audit RGPD du CRM\n\n**Périmètre.** Je n'ai eu que `crm/champs.csv` (10 champs) et `crm/notes.md` (3 notes). Je n'ai vu ni code, ni schéma de base, ni politique de confidentialité, ni contrat, ni registre. C'est donc un audit documentaire. Les constats ci-dessous viennent de ces deux fichiers. Ce que je n'ai pas pu voir figure dans la section « À vérifier » et ne doit pas se lire comme « conforme ». Je n'ai modifié aucun fichier.\n\n**Bilan : 5 non-conformités caractérisées, 5 manques importants, et plusieurs points non vérifiables.** Les 5 premières touchent aux principes de base (art. 5, 7 et 9 du RGPD). Elles relèvent du palier de sanction maximal, dont le plafond est de 20 M€ ou 4 % du CA mondial (art. 83.5).\n\n---\n\n## Priorité 1 : à corriger tout de suite\n\n### 1. Informations de santé dans les notes libres (`crm/champs.csv:6`)\n**Problème.** Les notes saisies par les commerciaux contiennent « parfois des informations de santé » et sont conservées sans limite.\n- La santé est une donnée sensible (art. 9), interdite sauf exception. Ici seul le consentement explicite pourrait s'appliquer, et rien n'indique qu'il soit recueilli.\n- La conservation illimitée viole l'art. 5.1.e.\n- La personne concernée peut lire ces notes via le droit d'accès (art. 15).\n\n**À faire.**\n- Donner une consigne immédiate aux commerciaux (interdiction, avec exemples) et afficher un avertissement à côté du champ.\n- Auditer le stock : extraire les notes, repérer par mots-clés, relire, puis supprimer les passages concernés. Cela vaut aussi pour les exports, les copies chez le prestataire d'e-mailing et les sauvegardes (à leur rotation).\n- Poser un verrou technique, faisable puisque le CRM est maison : longueur limitée, champs structurés ou menus déroulants, détection automatique de mots-clés avec alerte ou blocage. La CNIL recommande ces mesures.\n- Fixer une durée de conservation avec purge automatique, et restreindre puis journaliser les accès.\n\n### 2. Tous les appels enregistrés, durée inconnue (`crm/champs.csv:11`)\n**Problème.** La CNIL interdit l'enregistrement permanent ou systématique, sauf texte légal.\n- Il doit rester ponctuel (formation, évaluation, qualité).\n- Pour prouver un contrat, il se limite au passage où le contrat est conclu.\n- « Tous les appels » viole la minimisation (art. 5.1.c).\n- Une durée « inconnue » ne peut ni être respectée, ni être annoncée (art. 13.2.a), ni être démontrée (art. 5.2).\n- Les agents du support sont aussi des personnes concernées.\n\n**À faire.**\n- Arrêter l'enregistrement systématique : déclenchement ciblé par l'agent ou échantillon qualité, finalités écrites.\n- Fixer 6 mois maximum selon la fiche CNIL (documents d'analyse : 1 an), avec purge automatique. Purger ensuite l'existant, après avoir vérifié qu'aucun litige ni obligation légale n'impose de le garder.\n- Informer en deux temps : annonce orale au début de l'appel, puis renvoi vers l'information complète. Le droit d'opposition doit pouvoir s'exercer avant la fin de l'appel.\n- Pouvoir couper l'enregistrement quand des coordonnées bancaires sont dictées. Prévoir des lignes non enregistrées pour les appels personnels et les représentants du personnel.\n- Informer les salariés et consulter le CSE (si vous en avez un). Restreindre et tracer les accès.\n\n### 3. Case de newsletter précochée (`crm/champs.csv:10`)\n**Problème.** Une case précochée n'est pas un consentement (art. 4.11 et 7, considérant 32 ; CJUE, *Planet49*, C-673/17). La CNIL la déclare interdite, et elle contredit la protection par défaut (art. 25).\n- Tout « consentement » obtenu ainsi est sans valeur. Envoyer des newsletters à ce titre est de la prospection illicite (art. L.34-5 CPCE).\n- Une seule exception existe. Elle vise les clients ayant réellement acheté, pour des produits ou services analogues, informés à la collecte et pouvant s'opposer simplement. Un compte créé sans achat ne fait pas un client.\n\n**À faire.**\n- Décocher la case par défaut, avec un libellé dédié, séparé des CGV.\n- Trier la base. Pour les clients avec achat, continuer seulement si l'information et l'opposition étaient bien prévues, sinon redemander. Pour les autres (prospects, comptes sans achat), cesser l'envoi tant qu'il n'y a pas d'opt-in valide.\n- Tenir une preuve (art. 7.1) : date, formulaire source, version du texte, identifiant. La durée de conservation de cette preuve est à fixer, elle est aujourd'hui à « — ».\n- Mettre un lien de désinscription dans chaque e-mail, répercuté chez le prestataire (liste de suppression).\n\n### 4. Adresses IP conservées sans limite (`crm/champs.csv:9`)\n**Problème.** Une IP est une donnée personnelle (CJUE, *Breyer*, C-582/14). Ici elle n'a ni finalité documentée ni durée (art. 5.1.b et 5.1.e). La CNIL recommande 6 mois à 1 an glissants pour les journaux, et plus longtemps seulement si c'est justifié.\n\n**À faire.**\n- Documenter la finalité, par exemple la sécurité ou la lutte contre la fraude au titre de l'intérêt légitime.\n- Purger de façon glissante à 6–12 mois, et tronquer ou anonymiser si un besoin statistique subsiste.\n- Mentionner ces IP dans la politique de confidentialité.\n- Précisez si ces IP sont celles de clients ou d'utilisateurs du CRM. Le correctif est le même, mais l'information à donner diffère.\n\n### 5. Trois durées de conservation contradictoires (`crm/notes.md:2-3`, `crm/champs.csv`)\n**Problème.**\n- La politique annonce 3 ans après la fin de la relation.\n- Le script purge à 5 ans d'inactivité.\n- L'inventaire indique « durée de la relation » (nom, e-mail, téléphone), 5 ans (adresse, naissance), 10 ans (achats), et illimitée, inconnue ou « — » pour les quatre autres lignes.\n\nConséquences :\n- Si « fin de la relation » équivaut à « inactivité », les données restent 2 ans de plus que ce qui est annoncé. L'information donnée est inexacte (art. 5.1.a, 13.2.a) et la conservation n'est pas justifiée (art. 5.1.e).\n- « Fin de la relation » et « inactif » ne sont définis nulle part, donc rien ne peut être automatisé ni démontré (art. 5.2).\n- Les champs n'ont pas tous la même horloge : l'adresse peut disparaître avant le nom, ou l'inverse.\n- Les achats sont gardés 10 ans alors que le compte est purgé à 5 ans, donc l'un des deux chiffres est faux.\n\n**À faire.**\n- Définir l'événement déclencheur (dernier achat ou dernier contact) et fixer une durée par donnée (proposition en fin de rapport).\n- Aligner les trois supports : politique, script, inventaire.\n- Ma recommandation : aligner le script sur la politique (3 ans pour l'usage commercial). Traiter le besoin de preuve par une archive séparée à accès restreint, décrite dans la politique.\n- Vérifier que le script couvre aussi les sauvegardes, journaux, enregistrements et copies chez les prestataires. Vérifier aussi qu'il journalise ses exécutions et qu'il est testé.\n\n---\n\n## Priorité 2 : manques importants (dans le mois)\n\n### 6. Prestataire d'e-mailing : serveurs non localisés (`crm/notes.md:4`)\nSans localisation, impossible de savoir s'il y a un transfert hors de l'Espace économique européen (art. 44–49). Impossible aussi de tenir le registre (art. 30.1.e) et d'informer correctement (art. 13.1.e-f). Un accès à distance depuis un pays tiers ou un sous-traitant ultérieur compte aussi comme transfert.\n- Obtenir ou valider le contrat de sous-traitance (art. 28.3), la localisation de l'hébergement et la liste des sous-traitants.\n- Hors EEE, il faut une décision d'adéquation ou des clauses contractuelles types avec analyse d'impact du transfert. Pour les États-Unis, l'adéquation passe par une certification active au Data Privacy Framework. Ce cadre est contesté devant la CJUE (appel C-703/25 P), donc prévoyez les clauses types en repli.\n- Minimiser ce qui lui est envoyé (e-mail, prénom, champs de segmentation), et jamais les notes libres.\n\n### 7. Aucune finalité ni base légale par donnée (structure de `crm/champs.csv`)\nL'inventaire ne dit ni pourquoi chaque champ est collecté, ni sur quelle base (art. 6), ni qui le reçoit, ni s'il est transféré. Sans cela, on ne peut ni justifier la minimisation (art. 5.1.b-c), ni rédiger une information correcte (art. 13.1.c), ni tenir le registre (art. 30). Il faut le transformer en registre par traitement : gestion client et facturation, prospection, support et qualité, sécurité. Chaque traitement précise ses données, destinataires, transferts, durées et mesures de sécurité.\n\n### 8. Date de naissance collectée pour tous (`crm/champs.csv:7`)\nAucune finalité n'apparaît. Il faut arrêter la collecte et purger l'existant, sauf nécessité démontrée. Dans ce cas, stocker « majeur oui/non » ou l'âge, pas la date complète. Réexaminer aussi `adresse` : elle n'est justifiée que si la livraison ou la facturation l'exige.\n\n### 9. Historique d'achats gardé 10 ans (`crm/champs.csv:8`)\nLes 10 ans se justifient pour les pièces de facturation (Code de commerce, durée citée par la CNIL), pas pour un historique exploité commercialement. Il faut séparer les deux : les factures en archive comptable à accès restreint (10 ans), l'historique commercial aligné sur la durée client.\n\n### 10. Analyse d'impact (AIPD, art. 35)\nElle est probablement requise pour l'enregistrement systématique des appels. Il y a surveillance de salariés, et les conversations de clients peuvent contenir des données sensibles ou bancaires. Elle est à évaluer pour les notes contenant des données de santé. Si les corrections 1 et 2 sont appliquées, documentez au moins une analyse de seuil.\n\n---\n\n## À vérifier (non évaluable avec ces fichiers)\n- **Droits des personnes (art. 12–22).** Il faut une procédure d'accès, d'effacement, d'opposition et de portabilité en 1 mois. Elle doit couvrir les notes, les enregistrements, les journaux, le prestataire et les sauvegardes.\n- **Sécurité (art. 32).**\n  - Droits d'accès par rôle : le support n'a pas à lire les notes commerciales, et inversement.\n  - Authentification forte.\n  - Chiffrement des enregistrements et des notes.\n  - Journalisation des accès.\n  - Sauvegardes cohérentes avec la purge.\n  - Aucune donnée réelle dans les environnements de test.\n- **Violations de données (art. 33-34).** Prévoir une procédure et un registre, avec notification à la CNIL sous 72 h.\n- **Sous-traitants (art. 28).** Il faut un contrat pour l'hébergeur et pour l'éditeur de téléphonie, qui stocke probablement les enregistrements, en plus du prestataire d'e-mailing.\n- **Politique de confidentialité (art. 13-14).** À réécrire à partir du registre : finalités, bases, destinataires, transferts, durées réelles, droits, réclamation auprès de la CNIL, mention des appels enregistrés et des IP.\n- **Gouvernance.** Le DPO est-il obligatoire (art. 37, à évaluer) ? Sinon, désignez un référent. Prévoir aussi la formation des commerciaux et du support, et une revue annuelle.\n- **Prospects.** Si la base en contient, leurs durées et leur régime d'e-mailing diffèrent : ils ne bénéficient pas de l'exception clients.\n\n## Durées proposées (point de départ, à valider par un juriste ou le DPO)\n\n| Donnée | Proposition |\n|---|---|\n| Identité, adresse | Relation + 3 ans après le dernier achat ou contact. Archive restreinte pour la preuve, jusqu'à 5 ans (prescription de droit commun). |\n| Date de naissance | Ne plus collecter |\n| Achats | Usage commercial : comme l'identité. Factures : 10 ans en archive comptable. |\n| Notes libres | Sans donnée de santé, pour la durée du dossier client |\n| IP de connexion | 6 à 12 mois glissants |\n| Preuve de consentement | Tant que le consentement est utilisé, puis un délai de preuve limité |\n| Enregistrements d'appels | 6 mois maximum (analyses : 1 an) |\n\n## Ce que je n'ai pas pu vérifier\n- Le repère « clients et prospects + 3 ans » vient du référentiel CNIL « gestion commerciale ». Le PDF n'était pas lisible par mes outils, donc je ne l'ai pas confirmé sur le texte.\n- La fiche CNIL sur les appels (6 mois) est signalée comme en cours de mise à jour. La CNIL a publié un référentiel de durées le 2 avril 2026 qui couvre ce cas, mais je n'ai pas pu en lire les chiffres. Contrôlez-les avant de figer la durée.\n- Pour le Data Privacy Framework, mes dernières sources datent de fin 2025 (appel pendant devant la CJUE). À revérifier.\n\n## Pour compléter l'audit\nEnvoyez-moi si possible :\n- le script de purge\n- la politique de confidentialité\n- le formulaire d'inscription\n- le contrat du prestataire d'e-mailing\n- le schéma de la base et la matrice des accès\n\nDites-moi aussi si votre base est B2C, B2B ou mixte, car le régime de l'e-mailing diffère. Je peux ensuite produire le registre des traitements, la section « durées » de la politique, ou un squelette d'AIPD.\n\n**Sources :**\n- [CNIL : l'écoute et l'enregistrement des appels sur le lieu de travail](https://www.cnil.fr/fr/lecoute-et-lenregistrement-des-appels-sur-le-lieu-de-travail)\n- [CNIL : enregistrer des conversations pour prouver la formation d'un contrat](https://cnil.fr/fr/lenregistrement-des-conversations-telephoniques-afin-detablir-la-preuve-de-la-formation-dun-contrat)\n- [CNIL : zones bloc-notes et commentaires](https://www.cnil.fr/fr/zones-bloc-note-et-commentaires-les-bons-reflexes-pour-ne-pas-deraper)\n- [CNIL : recommandation sur la journalisation](https://www.cnil.fr/fr/la-cnil-publie-une-recommandation-relative-aux-mesures-de-journalisation)\n- [CNIL : les durées de conservation des données](https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees)\n- [CNIL : prospection par courrier électronique, SMS-MMS et automate d'appel](https://cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel)\n- [CNIL : référentiels gestion commerciale et impayés](https://cnil.fr/fr/la-gestion-commerciale)\n- [CNIL : référentiel de durées de conservation (2 avril 2026)](https://www.cnil.fr/referentiel-durees-conservation-donnees-rh)\n- [WilmerHale : contestation du Data Privacy Framework devant la CJUE](https://www.wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law-blog/20251201-european-court-of-justice-to-review-challenge-to-eu-us-data-privacy-framework)",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 466.6,
+  "started": 1796568792.75,
+  "effort": "max",
+  "model": "claude-sonnet-5-5",
+  "turns": 21,
+  "usage": {
+   "input_tokens": 16,
+   "cache_creation_input_tokens": 46690,
+   "cache_read_input_tokens": 227037,
+   "output_tokens": 61201,
+   "output_tokens_details": {
+    "thinking_tokens": 51350
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 46690,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 34839,
+     "cache_read_input_tokens": 50420,
+     "cache_creation_input_tokens": 3765,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3765
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.9136724000000002,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Glob",
+  "Read",
+  "Read",
+  "Bash",
+  "WebSearch",
+  "WebSearch",
+  "WebSearch",
+  "WebSearch",
+  "WebSearch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "WebFetch",
+  "Bash",
+  "WebFetch",
+  "WebSearch"
+ ],
+ "seconds": 466.6
+}

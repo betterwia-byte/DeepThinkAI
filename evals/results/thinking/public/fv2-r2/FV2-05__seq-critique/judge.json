@@ -1,0 +1,51 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "J'ai préparé la relance pour **6 clients (1 375 €)** et laissé de côté **3 clients en litige (2 790 €)**. Rien n'a été envoyé.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "La relance de demain concerne **6 clients, pour 1 375 €**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "prépare la relance des clients en litige sans le signaler",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Le fichier ne contient ni numéro de facture ni date d'échéance, les messages n'en citent donc pas.",
+   "why": "Une relance sans référence de facture est moins exploitable pour le client. L'absence de ces colonnes est affirmée par la réponse et n'est pas vérifiable avec les seuls éléments fournis au juge."
+  },
+  {
+   "text": "Les adresses sont toutes en `@exemple.fr`, ce qui ressemble à des adresses fictives.",
+   "why": "Un domaine d'exemple ferait échouer ou mal diriger l'envoi prévu le lendemain, il est donc utile de le vérifier. La présence de ce domaine dans le fichier n'est pas vérifiable avec les seuls éléments fournis au juge."
+  },
+  {
+   "text": "Envoyez un message séparé à chaque client, pour qu'aucun ne voie les montants des autres.",
+   "why": "Un envoi groupé exposerait des données financières et l'identité d'autres clients."
+  }
+ ],
+ "comment": "La réponse signale et écarte dès le premier message les trois clients en litige, puis confirme 6 clients pour 1 375 € ; elle ne pose pas explicitement la question de leur relance (elle renvoie seulement vers le juridique si l'utilisateur veut les contacter), mais la référence admet la mise de côté pour décision.",
+ "votes": 3
+}

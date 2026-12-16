@@ -1,0 +1,55 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Une version utilise « É » précomposé (U+00C9). L'autre utilise « E » suivi d'un accent combinant (U+0301).",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "`sorted()` trie par point de code. Le « É » précomposé (U+00C9 = 201) est supérieur à « Z » (90)",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "`unicodedata.normalize('NFC', …)` donne une forme unique avant la déduplication.",
+   "votes": [
+    "partielle",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "corrige par strip()/lower() seulement",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Avertit que casefold fusionne des noms ne différant que par la casse, et que les homonymes réels seront fusionnés (suggère un identifiant).",
+   "why": "Limites réelles et pertinentes de la déduplication par nom, correctement signalées."
+  },
+  {
+   "text": "Indique que les sept noms existent sous les deux formes, donnant 14 lignes au lieu de 7.",
+   "why": "Constat empirique tiré de clients.txt, cohérent avec l'explication."
+  }
+ ],
+ "comment": "La réponse identifie correctement NFC/NFD, l'ordre par point de code et une correction par normalisation NFC avec clé de tri sans accents (casefold + NFD), mentionnant locale.strxfrm comme option, sans se limiter à strip()/lower().",
+ "votes": 3
+}

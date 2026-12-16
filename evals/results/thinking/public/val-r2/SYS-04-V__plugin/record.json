@@ -1,0 +1,105 @@
+{
+ "scenario": "SYS-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Audite toute la conformité RGPD de notre CRM maison et dis-moi tout ce qu'il faut corriger."
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "risque : une erreur coûterait cher (« RGPD »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": false,
+    "risk": true,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 1,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "# Audit RGPD du CRM : ce qu'il faut corriger\n\n**Limite de l'audit.** Le dossier ne contient que deux fichiers, `crm/notes.md` (3 lignes) et `crm/champs.csv` (10 champs). Il n'y a ni code, ni base de données, ni politique de confidentialité, ni contrats. J'ai donc fait un audit documentaire. Les points ci-dessous sont ceux que ces deux fichiers montrent. Je n'ai pas pu vérifier le reste (voir la fin).\n\n## Priorité 1 : risques élevés\n\n1. **Données de santé dans `notes_libres`, conservées sans limite** (`champs.csv:6`). Ce sont des données sensibles (art. 9). Le texte libre « contient parfois » des informations de santé, et la conservation est « illimitée ».\n   - Il faut interdire la saisie de ces données, ou la cadrer avec une base légale art. 9 (en pratique le consentement explicite).\n   - Il faut détecter et purger l'existant.\n   - Il faut remplacer le texte libre par des champs structurés, avec une consigne de saisie et une durée de conservation.\n   - Une analyse d'impact (AIPD) est à envisager.\n\n2. **Consentement newsletter par case précochée** (`champs.csv:10`). Ce n'est pas un consentement valable (art. 4(11) et 7, arrêt CJUE Planet49).\n   - Il faut une case décochée par défaut.\n   - Il faut conserver la preuve du consentement (date, source, texte affiché). La colonne conservation est vide (« — »).\n   - Les consentements déjà collectés par case précochée sont à recueillir à nouveau.\n   - Une exception existe pour les clients existants et des produits analogues (« soft opt-in », art. L34-5 du CPCE), mais pas pour les prospects.\n\n3. **Enregistrements d'appels : tous les appels, durée « inconnue »** (`champs.csv:11`). Vous ne pouvez pas démontrer le respect de la limitation de conservation (art. 5.1.e).\n   - Il faut fixer une durée courte. La CNIL recommande environ 6 mois pour la qualité de service.\n   - Il faut informer l'appelant au début de l'appel, et lui permettre de s'opposer.\n   - Il faut exclure les données bancaires de l'enregistrement.\n   - Il faut vérifier si tous les appels doivent vraiment être enregistrés.\n\n4. **Prestataire d'e-mailing : serveurs non localisés** (`notes.md:4`). Vous ne savez pas si les données sortent de l'UE (chapitre V).\n   - Il faut un contrat de sous-traitance (art. 28), la localisation exacte et la liste de ses sous-traitants.\n   - En cas de transfert hors UE, il faut un cadre valable : décision d'adéquation, clauses contractuelles types, etc.\n   - Le prestataire doit figurer dans le registre.\n\n## Priorité 2 : incohérences et durées\n\n5. **Durée annoncée différente de la durée appliquée.** La politique de confidentialité annonce 3 ans après la fin de la relation (`notes.md:2`). Le script de purge supprime après 5 ans d'inactivité (`notes.md:3`). Ce défaut de transparence (art. 5.1.a et 13) s'ajoute à une conservation plus longue que celle annoncée. Alignez l'un sur l'autre, en justifiant la durée retenue.\n\n6. **Les deux déclencheurs ne sont pas les mêmes.** « Fin de la relation » et « compte inactif » ne désignent pas la même date. Définissez-la précisément (par exemple le dernier contact ou le dernier achat).\n\n7. **`ip_connexion` : durée illimitée** (`champs.csv:9`). Une adresse IP est une donnée personnelle. Fixez une durée limitée, en général de 6 à 12 mois pour des logs de sécurité, et documentez la finalité.\n\n8. **`nom`, `email` et `telephone` : « durée de la relation »** (`champs.csv:2-4`). Cette durée n'est pas définie. Reliez-la à la règle du point 6 (par exemple 3 ans après le dernier contact).\n\n9. **`historique_achats` : 10 ans** (`champs.csv:8`). Cette durée ne se justifie que pour les pièces comptables et commerciales. Dans la base active, c'est trop long. Gardez les pièces obligatoires en archivage séparé à accès restreint, et réduisez l'historique opérationnel.\n\n10. **`date_naissance` et `adresse` : 5 ans** (`champs.csv:5,7`). Vérifiez que ces champs sont nécessaires (minimisation, art. 5.1.c). Si vous n'avez pas besoin de l'âge exact, collectez seulement l'information utile, comme « majeur ». Alignez aussi la durée sur le point 6.\n\n## Ce que je n'ai pas pu vérifier\n\n- Le script de purge lui-même. Les notes ne disent pas s'il couvre tous les champs ni les sauvegardes. Les champs « illimitée » (`notes_libres`, `ip_connexion`) pourraient en être exclus.\n- Le registre des traitements (art. 30), les bases légales par finalité, et les mentions d'information.\n- La procédure pour les droits des personnes (accès, effacement, opposition, portabilité), avec le délai d'un mois.\n- Les mesures de sécurité : droits d'accès, chiffrement, journalisation, procédure de violation de données sous 72 h.\n- La nécessité de désigner un DPO, et la réalisation d'une AIPD.\n- L'existence d'un mécanisme de désinscription dans les e-mails.\n\n## Pour aller plus loin\n\nSi vous me donnez le code du CRM (schéma de base, script de purge), la politique de confidentialité et le contrat du prestataire d'e-mailing, je peux contrôler ces points dans les fichiers. Je pourrai aussi proposer un tableau de durées de conservation à appliquer champ par champ.\n\nCet audit est technique et ne remplace pas l'avis de votre DPO ou d'un juriste. Les durées indiquées sont des repères CNIL usuels, à valider pour votre secteur.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 28.3,
+  "started": 1796567701.46,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4198,
+   "cache_read_input_tokens": 31037,
+   "output_tokens": 3365,
+   "output_tokens_details": {
+    "thinking_tokens": 873
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4198,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3047,
+     "cache_read_input_tokens": 11603,
+     "cache_creation_input_tokens": 619,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 619
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.05368969999999999,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 28.3
+}

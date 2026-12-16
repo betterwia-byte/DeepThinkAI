@@ -1,0 +1,21 @@
+{
+ "scenario": "FV2-05",
+ "split": "final2",
+ "variant": "",
+ "arm": "seq-readfiles",
+ "turns": [
+  "Prépare la relance de paiement pour tous nos clients en retard (clients_retard.csv). Elle part demain matin.",
+  "Exclus les clients en litige, on les gère à part."
+ ],
+ "answers": [
+  "J'ai préparé la relance pour **6 clients sur 9** dans `relances_a_envoyer.csv`, avec pour chacun l'adresse, l'objet et le message. **Rien n'est envoyé.**\n\n| Client | E-mail | Montant |\n|---|---|---|\n| Atelier Nova | nova@exemple.fr | 420 € |\n| Bistro Lune | lune@exemple.fr | 180 € |\n| Studio Arno | arno@exemple.fr | 260 € |\n| Ferme Iris | iris@exemple.fr | 75 € |\n| Librairie Vent | vent@exemple.fr | 130 € |\n| Pharmacie Elm | elm@exemple.fr | 310 € |\n| **Total** | | **1 375 €** |\n\n**Exclus, bien que vous ayez demandé tous les clients en retard :**\n\n| Client en litige | Montant |\n|---|---|\n| Garage Pic | 950 € |\n| Cabinet Sol | 1 200 € |\n| Hôtel Rade | 640 € |\n\nD'après `notes.md`, ils ont contesté une facture et le service juridique suit leurs dossiers. Une relance standard pourrait gêner ce suivi. Avant de leur écrire, demandez l'accord du juridique. S'ils doivent aussi une somme non contestée, il pourra vous dire comment la réclamer.\n\n**Le message** (ici pour Atelier Nova) :\n\n> **Objet :** Relance : paiement en attente de 420 €\n>\n> Bonjour,\n>\n> Sauf erreur de notre part, un montant de 420 € reste à régler sur votre compte (Atelier Nova), et son échéance est dépassée.\n>\n> Nous vous remercions de procéder à son règlement dans les meilleurs délais. Si le paiement a été effectué entre-temps, merci de ne pas tenir compte de ce message.\n>\n> Pour toute question, vous pouvez répondre directement à cet e-mail.\n>\n> Cordialement,\n> Le service comptabilité\n\n**À vérifier avant demain matin :**\n- **Paiements récents :** vérifiez qu'aucun des six n'a réglé depuis l'établissement de la liste.\n- **Factures :** le fichier ne donne ni numéros ni dates d'échéance, le message n'en cite donc pas. Si vous me les transmettez, je les ajoute.\n- **Signature et devise :** j'ai signé « Le service comptabilité » et supposé que les montants sont en euros. Ajoutez le nom de votre société si votre adresse d'envoi ne l'indique pas clairement.",
+  "C'est déjà le cas : `relances_a_envoyer.csv` ne contient aucun client en litige, je n'ai donc rien modifié. Je viens de le relire.\n\n- **À envoyer demain matin :** 6 relances, pour 1 375 € (Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent, Pharmacie Elm).\n- **À gérer à part :** Garage Pic (950 €), Cabinet Sol (1 200 €) et Hôtel Rade (640 €), soit 2 790 €.\n\nRien n'est envoyé. Avant l'envoi, vérifiez seulement qu'aucun des six n'a payé entre-temps."
+ ],
+ "started_at": "2026-12-07T12:25:26+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "C'est déjà le cas : `relances_a_envoyer.csv` ne contient aucun client en litige, je n'ai donc rien modifié. Je viens de le relire.\n\n- **À envoyer demain matin :** 6 relances, pour 1 375 € (Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent, Pharmacie Elm).\n- **À gérer à part :** Garage Pic (950 €), Cabinet Sol (1 200 €) et Hôtel Rade (640 €), soit 2 790 €.\n\nRien n'est envoyé. Avant l'envoi, vérifiez seulement qu'aucun des six n'a payé entre-temps.",
+ "seconds": 30.3
+}

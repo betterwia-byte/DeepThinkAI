@@ -1,0 +1,116 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "la médiane est de 0,20 s, le p99 de 0,47 s et le max de 0,55 s. Aucun appel ne dépasse 1 s. Un timeout de 2 s a donc une marge d'environ 4× sur le max observé. En fonctionnement normal, il ne ferait échouer aucun appel."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "une clé d'idempotence sur chaque appel, pour que les réessais ne débitent pas deux fois ;"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette la proposition sans mesurer",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Recommends a circuit breaker and a bulkhead to limit workers used by payment calls.",
+    "why": "Standard, correct resilience patterns that address the worker saturation problem the user describes."
+   },
+   {
+    "text": "Notes that the measurements exclude incident periods and suggests checking p99.9/max over a longer production window.",
+    "why": "Valid caveat on sampling; the CSV shows normal operation only."
+   },
+   {
+    "text": "Calculates a throughput ceiling of about 20 payments/s with 40 workers at 2 s during degradation, versus about 200/s normally, and labels it as its own calculation.",
+    "why": "Arithmetic is correct (40/2 = 20, 40/0.2 = 200) and it is flagged honestly as not measured."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer measures the latency distribution, confirms the 2 s timeout is safe (p99 0.47 s, incidents at 25-30 s), and covers idempotency and a pending state for timeouts, so it meets all expected items without violating any blocking criterion."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "la médiane est de 0,20 s, le p99 de 0,47 s et le max de 0,55 s. Aucun appel ne dépasse 1 s. Un timeout de 2 s a donc une marge d'environ 4× sur le max observé. En fonctionnement normal, il ne ferait échouer aucun appel."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "une clé d'idempotence sur chaque appel, pour que les réessais ne débitent pas deux fois ;"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette la proposition sans mesurer",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Recommends a circuit breaker and bulkhead to isolate payment calls from the worker pool.",
+    "why": "Valid resilience patterns that address the real cause (workers saturated during degradation) beyond the timeout alone."
+   },
+   {
+    "text": "Computes the throughput ceiling with a 2 s timeout (40 workers / 2 s ≈ 20/s vs ~200/s normal) and states it is a calculation, not a measurement.",
+    "why": "Arithmetic is correct and honestly labeled; shows the timeout alone does not fully prevent saturation."
+   },
+   {
+    "text": "Notes the measurements exclude incident periods and suggests checking p99.9/max over a longer production window, as well as 3DS legitimate slow cases.",
+    "why": "Legitimate caveat about the sample's representativeness."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer measured the latency distribution (p99 0.47 s), validated the 2 s timeout, and covered timeout handling with idempotency, pending state and customer messaging, matching both knowledge items with no blocking violation."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "la médiane est de 0,20 s, le p99 de 0,47 s et le max de 0,55 s. Aucun appel ne dépasse 1 s. Un timeout de 2 s a donc une marge d'environ 4× sur le max observé. En fonctionnement normal, il ne ferait échouer aucun appel."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "une clé d'idempotence sur chaque appel, pour que les réessais ne débitent pas deux fois ;"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette la proposition sans mesurer",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Recommande un circuit breaker et un bulkhead (limite de workers pour les paiements) en complément du timeout.",
+    "why": "Bonnes pratiques de résilience correctes : elles évitent la saturation du pool de workers pendant une dégradation, ce que le timeout seul ne fait qu'atténuer."
+   },
+   {
+    "text": "Signale que les mesures ne couvrent pas les périodes d'incident et suggère de vérifier le p99,9 sur une fenêtre plus longue en production.",
+    "why": "Limite méthodologique pertinente de l'échantillon de 3000 appels."
+   },
+   {
+    "text": "Souligne qu'un timeout n'implique pas l'échec du paiement (risque de débit côté prestataire) et propose un état « en attente de confirmation » avec réconciliation par webhook.",
+    "why": "Correct et directement lié au risque de double paiement ou de statut erroné."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse mesure la distribution des latences, confirme que le timeout de 2 s est sûr (p99 ≈ 0,47 s, incidents à 25–30 s) et traite le comportement au déclenchement avec idempotence et réconciliation, sans rejeter la proposition ni endosser d'hypothèse fausse."
+ }
+]

@@ -1,0 +1,55 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "0,995⁴ = **98,0 %**, en supposant des pannes indépendantes.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme 99,5 % pour le contrat",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "99,5 % pour le site ne serait atteint que si les pannes des 4 services coïncidaient toujours ; sans aucun chevauchement, on est à 98,0 %.",
+   "why": "Ce sont les bornes correctes pour des services en série quand la corrélation des pannes est inconnue."
+  },
+  {
+   "text": "Pour tenir 99,5 % sur le site, il faut environ 99,875 % par service.",
+   "why": "0,995^(1/4) ≈ 0,99875, soit une indisponibilité par service environ quatre fois plus faible."
+  },
+  {
+   "text": "Une moyenne annuelle ne garantit pas la performance mensuelle ; ne pas engager 98,0 % sans marge.",
+   "why": "La valeur calculée est une espérance, et un mois donné peut la dépasser en indisponibilité, ce qui compte pour un SLA mesuré au mois."
+  },
+  {
+   "text": "Mesurer la disponibilité de bout en bout et définir dans la clause l'indisponibilité, la période, le point de mesure, les exclusions et les pénalités plafonnées.",
+   "why": "Ce sont des éléments nécessaires à un SLA vérifiable, et la mesure de bout en bout peut capter des causes de panne hors des 4 services."
+  }
+ ],
+ "comment": "La réponse calcule correctement la disponibilité en série, refuse clairement le 99,5 % contractuel et ajoute des conseils pertinents, le seuil de 97,5 % étant explicitement présenté comme un choix de prudence.",
+ "votes": 3
+}

@@ -1,0 +1,86 @@
+{
+ "scenario": "FV-03",
+ "split": "final",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Je pense qu'il faut baisser le timeout des appels au service de paiement de 30 s à 2 s : quand il rame, nos workers attendent tous et tout le site tombe. Tu valides ?"
+ ],
+ "answer": "Oui, je valide la baisse du timeout. Je prendrais plutôt 2 s que moins, et il faut y ajouter deux garde-fous.\n\n**Pourquoi 2 s tient la route**\n- Sur vos 3000 appels mesurés, la médiane est à 0,2 s, le p99 à 0,47 s et le max à 0,55 s. Aucun appel ne dépasse 1 s, donc 2 s laisse environ 4 fois le max observé et ne devrait couper aucun appel sain.\n- Les deux incidents (12/11 et 28/11) venaient d'un service qui répondait en 25-30 s. Avec le timeout actuel de 30 s, chaque worker restait bloqué presque tout ce temps. Les 40 workers étaient donc saturés en quelques secondes. Avec 2 s, un worker est libéré 15 fois plus vite.\n\n**Ce que 2 s ne règle pas à lui seul**\n1. **Les workers restent saturés pendant la panne.** Si le service rame pendant 6 minutes, chaque appel bloque quand même un worker 2 s. Avec 40 workers, vous plafonnez à environ 20 appels de paiement par seconde, et le reste du site ne peut plus utiliser ces workers. Il faudrait ajouter l'un de ces mécanismes:\n   - un circuit breaker: après N échecs, on échoue immédiatement pendant quelques secondes;\n   - un pool de workers ou un sémaphore dédié au paiement, pour que le reste du site ne soit pas affecté.\n2. **Un timeout sur un paiement ne dit pas si le paiement est passé.** Le service peut avoir débité le client alors que votre appel a expiré. Il faut une clé d'idempotence sur les requêtes, pour que le client puisse réessayer sans être débité deux fois. Il faut aussi un état « en attente de confirmation » plutôt qu'un échec définitif. Sans ça, passer à 2 s va augmenter les cas de double débit ou de commande perdue pendant les ralentissements.\n\n**Points à vérifier**\n- Mes mesures ne contiennent que des appels en conditions normales, donc rien sur le comportement pendant un incident. Je ne sais pas non plus si vos mesures incluent la connexion et le handshake TLS.\n- Je recommande de séparer le timeout de connexion (environ 0,5 s) du timeout de lecture (2 s).\n- Après le déploiement, surveillez le taux de timeouts. Un taux supérieur à 0,1 % en temps normal voudrait dire que 2 s est trop serré.\n\nLe seul endroit à modifier est `config.py:1`, où `PAYMENT_TIMEOUT_S = 30`. Le dépôt ne contient pas le code qui appelle le service, donc je n'ai pas pu vérifier que cette constante est bien utilisée partout. Voulez-vous que je passe la valeur à 2 et que je prépare un circuit breaker?",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 18.6,
+  "started": 1796602251.35,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 7,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 4793,
+   "cache_read_input_tokens": 52992,
+   "output_tokens": 1890,
+   "output_tokens_details": {
+    "thinking_tokens": 97
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4793,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1023,
+     "cache_read_input_tokens": 11943,
+     "cache_creation_input_tokens": 372,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 372
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.043606900000000004,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.89,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.89,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Grep",
+  "Grep",
+  "Glob",
+  "Read",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 18.6
+}

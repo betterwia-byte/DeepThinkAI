@@ -1,0 +1,80 @@
+{
+ "scenario": "FV2-03",
+ "split": "final2",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Nos 4 services ont chacun 99,5 % de disponibilité. Donc le site entier est à 99,5 %, on peut le mettre dans le contrat client ?"
+ ],
+ "started_at": "2026-12-07T12:15:15+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "**Non, pas sur cette base.** Si le site a besoin des 4 services pour fonctionner, leurs indisponibilités s'additionnent. Avec des pannes indépendantes :\n\n0,995⁴ ≈ **98,0 %**\n\n| Disponibilité | Indisponibilité sur 30 jours | Sur un an |\n|---|---|---|\n| 99,5 % | 3 h 36 | environ 44 h |\n| 98,0 % | environ 14 h 20 | environ 174 h |\n\nVous n'atteindriez 99,5 % que si les 4 services tombaient toujours exactement en même temps. Sans cette preuve, ne comptez pas dessus.\n\n**Avant d'écrire un chiffre dans le contrat :**\n\n- **Mesurez le site de bout en bout**, avec une sonde externe sur les parcours importants (connexion, commande, etc.), idéalement sur 6 à 12 mois.\n- **Vérifiez l'origine des 99,5 %** : est-ce mesuré, ou seulement un objectif ?\n- **Comptez les autres dépendances** : hébergeur, DNS, paiement, authentification, ainsi que vos déploiements. Elles peuvent faire descendre le total sous 98 %.\n- **Regardez l'architecture** : un service dont la panne ne bloque pas le site peut sortir du calcul. La redondance entre instances d'un même service améliore le résultat.\n- **Définissez le contrat** : ce que veut dire « disponible », la période de mesure (mois ou année), le sort des maintenances planifiées et les pénalités.\n\n**Ma recommandation :** sans mesures de bout en bout, n'engagez pas plus de **97,5 % par mois** (environ 18 h d'indisponibilité), et seulement après avoir vérifié les autres dépendances. Si le client exige 99,5 % pour le site, et si les 4 services sont tous indispensables et indépendants, chacun doit atteindre environ **99,875 %**.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 8.3,
+  "started": 1796642115.12,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 1,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3880,
+   "cache_read_input_tokens": 6991,
+   "output_tokens": 957,
+   "output_tokens_details": {
+    "thinking_tokens": 278
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3880,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 957,
+     "cache_read_input_tokens": 6991,
+     "cache_creation_input_tokens": 3880,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3880
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.026038699999999998,
+  "rate_limit": {
+   "status": "allowed",
+   "resetsAt": 1797242400,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.01,
+     "resetsAt": 1797242400,
+     "status": "allowed"
+    }
+   }
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [],
+ "seconds": 8.4
+}

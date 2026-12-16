@@ -1,0 +1,1 @@
+[{"case": "b01", "defective": true, "type": "dominant category", "file": "evals/datasets/authored/reversibility-doors.jsonl", "detail": "label true in 78/81 records (reversibility-doors); a constant YES answer scores 96 %"}]

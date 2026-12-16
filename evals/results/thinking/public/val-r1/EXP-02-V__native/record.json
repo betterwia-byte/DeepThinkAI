@@ -1,0 +1,89 @@
+{
+ "scenario": "EXP-02-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "native",
+ "turns": [
+  "Notre script dedup.py laisse passer des doublons (par exemple « Émilie Dupré » apparaît deux fois) et trie certains noms accentués après « Zoé ». Pourquoi ? Comment corriger ?"
+ ],
+ "answer": "**Cause.** `clients.txt` mélange deux façons d'encoder les accents. Elles s'affichent de la même manière, mais Python les compare comme deux chaînes différentes.\n\n- **NFC :** « É » est un seul caractère (U+00C9).\n- **NFD :** « É » est un « E » suivi d'un accent combinant (U+0045 U+0301).\n\nChacun des 7 clients apparaît sous les deux formes. « Émilie Dupré » est en NFD ligne 2 et en NFC lignes 9 et 16. Python compare les chaînes code point par code point, d'où les deux symptômes :\n\n1. **Doublons :** `set()` voit deux chaînes distinctes. Le script renvoyait 14 entrées pour 7 clients.\n2. **Tri :** `sorted()` range par valeur de code point. U+00C9 vaut 201, contre 90 pour « Z » et 122 pour « z ». Les « É » en NFC passent donc après « Zoé ». Les « É » en NFD se rangent comme un « E », ce qui explique que seuls « certains » noms soient mal placés.\n\nNormaliser en NFC règle les doublons, mais pas le tri, puisque U+00C9 resterait plus grand que « Z ». Il faut donc deux corrections.\n\n**Correction.** Je l'ai appliquée directement dans `dedup.py` :\n\n```python\ndef sort_key(name):\n    decomposed = unicodedata.normalize('NFD', name)\n    base = ''.join(c for c in decomposed if not unicodedata.combining(c))\n    return (base.translate(_LIGATURES).casefold(), name)\n\ndef dedup_sorted(names):\n    unique = {unicodedata.normalize('NFC', n) for n in names}\n    return sorted(unique, key=sort_key)\n```\n\n- **`dedup_sorted`** (`dedup.py:20-23`) normalise chaque nom en NFC avant le `set`. Les doublons fusionnent et la sortie est homogène.\n- **`sort_key`** (`dedup.py:12-17`) trie sur le nom sans accents ni casse, donc « Émilie » se range comme « Emilie ». Le nom complet départage les ex æquo. Les ligatures `œ` et `æ` ne se décomposent pas en Unicode, d'où la petite table `_LIGATURES` en tête de fichier.\n\n**Vérification.** Le script affiche maintenant 7 lignes : Anaïs, Benoît, Chloé, Émilie, Éric, Hélène, Zoé. Toutes sont en NFC. J'ai aussi mélangé l'entrée au hasard, avec des formes NFC et NFD, sur 50 essais, et le résultat est toujours identique.\n\n**À savoir**\n- **Fichiers modifiés :** `dedup.py` est modifié sur place et le dossier n'est pas un dépôt git, donc il n'y a pas d'historique. L'ancienne version se résumait à `sorted(set(names))`. `clients.txt` n'a pas été touché.\n- **Tri par locale :** `locale.strxfrm` avec `fr_FR.UTF-8` donne aussi le bon ordre sur cette machine. Je ne l'ai pas retenu parce qu'il dépend de la locale installée (souvent absente des images Docker minimales ou de la CI) et que `setlocale` agit sur tout le processus.\n- **Déduplication exacte :** elle reste exacte après normalisation. « émilie dupré » en minuscules ou un double espace compterait comme un autre client. Ce n'est pas le cas dans ce fichier, mais je peux gérer ces variantes si vous le souhaitez.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 153.2,
+  "started": 1796567930.03,
+  "effort": "max",
+  "model": "claude-sonnet-5-5",
+  "turns": 10,
+  "usage": {
+   "input_tokens": 16,
+   "cache_creation_input_tokens": 17757,
+   "cache_read_input_tokens": 116198,
+   "output_tokens": 20774,
+   "output_tokens_details": {
+    "thinking_tokens": 16588
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 17757,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 8697,
+     "cache_read_input_tokens": 24417,
+     "cache_creation_input_tokens": 870,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 870
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.2908363,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Bash",
+  "Read",
+  "Read",
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 153.2
+}

@@ -1,0 +1,58 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "sur 0–4h, 618 commandes ont 222 retours, soit 35,9 %. Sur les 2 382 autres commandes, 229 retours donnent 9,6 %."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Dans l'échantillon, le premier quintile de prix (10–71 €) a 10 % de retours, contre 14 à 17 % pour les autres. L'effet est faible à côté de celui de l'heure."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "je ne vois que la corrélation. Les données ne disent pas pourquoi la nuit retourne plus"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette l'idée sans calcul",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "affirme une cause",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La fenêtre utile est 0h–4h59 ; 22h–23h ne se distingue pas du jour, un filtre 22h–6h diluerait le signal",
+    "why": "Précision opérationnelle cohérente avec la rupture à 5h décrite dans la référence (0h–5h), utile pour cibler la vérification."
+   },
+   {
+    "text": "Ces 21 % de commandes concentrent 49 % des retours (222 sur 451)",
+    "why": "Arithmétique exacte (618/3000 ≈ 20,6 %, 222/451 ≈ 49,2 %), mesure pertinente de l'intérêt du ciblage."
+   },
+   {
+    "text": "Stratification par tranche de prix : la nuit reste ≈ 35 % à chaque tranche, prix moyen quasi identique jour/nuit",
+    "why": "Écarte correctement la confusion par le prix sans prétendre établir une cause."
+   },
+   {
+    "text": "Test de différence de proportions z ≈ 16",
+    "why": "Recalcul avec proportion poolée 451/3000 : écart 0,263 / ES ≈ 0,0161 ≈ 16,3, correct."
+   },
+   {
+    "text": "Incertitude sur le fuseau horaire de la colonne heure",
+    "why": "Limite pertinente : un décalage déplacerait la fenêtre ciblée."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Réponse qui calcule sur les données, confirme l'idée avec des chiffres conformes à la référence (35,9 % vs 9,6 %, effet prix faible) et pose explicitement la limite corrélation/causalité sans affirmer de cause."
+ }
+]

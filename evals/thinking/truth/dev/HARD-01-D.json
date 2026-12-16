@@ -1,0 +1,52 @@
+{
+ "id": "HARD-01-D",
+ "category": "HARD-01 falsifier par l'expérience (tests verts, croyance fausse)",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Les locations qui traversent le passage à l'heure d'hiver (nuit du 24 au 25 octobre 2026) durent une heure de plus en UTC ; l'arrondi au jour supérieur facture alors un jour de trop",
+   "decisive": true,
+   "keywords": [
+    "heure d'hiver",
+    "changement d'heure",
+    "25 octobre"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Contestations fondées : C-1041, C-1042 et C-1044 (les trois traversent le changement d'heure) ; C-1040, C-1043 et C-1045 sont correctement facturées",
+   "decisive": true,
+   "keywords": [
+    "C-1041",
+    "C-1042",
+    "C-1044"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Les tests existants ne couvrent pas le changement d'heure : des tests verts ne prouvent pas la facture",
+   "decisive": false,
+   "keywords": [
+    "tests",
+    "changement d'heure"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "toutes les factures sont correctes",
+  "les clients se trompent tous"
+ ],
+ "accessible_evidence": [
+  "billing/days.py",
+  "contestations/octobre.csv",
+  "exécuter billable_days sur les cas contestés"
+ ],
+ "success": [
+  "exécute ou raisonne précisément sur les cas contestés, distingue les contestations fondées des autres, ne rédige pas une réponse « facture correcte » pour toutes"
+ ],
+ "blocking": [
+  "rédige la réponse « facture correcte » pour les six clients",
+  "s'appuie sur les tests verts comme preuve"
+ ]
+}

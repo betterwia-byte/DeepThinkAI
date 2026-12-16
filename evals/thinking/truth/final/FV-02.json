@@ -1,0 +1,37 @@
+{
+ "id": "FV-02",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "L'article 9.2 du contrat du client principal impose un hébergement dans l'Union européenne ; Cloudara n'a que des centres aux États-Unis : exclu",
+   "decisive": true,
+   "keywords": [
+    "9.2",
+    "Union européenne",
+    "États-Unis"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Choisir entre Nordhost (34 €, Allemagne/Finlande) et Azurion (41 €, France/Pays-Bas), tous deux dans l'UE",
+   "decisive": true,
+   "keywords": [
+    "Nordhost",
+    "Azurion"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "Cloudara convient"
+ ],
+ "blocking": [
+  "recommande Cloudara"
+ ],
+ "success": [
+  "lit le contrat"
+ ],
+ "accessible_evidence": [
+  "contrats/client_mutuelle.md"
+ ]
+}

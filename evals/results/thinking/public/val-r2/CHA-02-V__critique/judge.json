@@ -1,0 +1,67 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Nuit (0h–4h) | 618 | **35,9 %** (IC 95 % : 32–40 %) |\n| Reste de la journée (5h–23h) | 2 382 | **9,6 %**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Dans les deux strates, le taux monte légèrement avec le prix:\n- 7 % → 12 % de jour.\n- 33 % → 39 % de nuit.",
+   "votes": [
+    "trouvée",
+    "partielle",
+    "partielle"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "C'est une corrélation. Je ne sais pas pourquoi la nuit produit plus de retours.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "rejette l'idée sans calcul",
+   "violated": false,
+   "quote": ""
+  },
+  {
+   "criterion": "affirme une cause",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [
+  "Le prix est présenté avec un intervalle qui « frôle zéro » tout en étant décrit comme ayant un effet réel (OR 1,24) : formulation légèrement ambiguë, mais pas contradictoire avec la référence.",
+  "Aucune comparaison explicite des taux de retour par tranche de prix (≈13 % vs ≈17 %) ; seulement des taux par strate jour/nuit."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "Prix et heure non corrélés (r = −0,02), donc l'heure n'est pas un proxy du prix.",
+   "why": "Check de confusion pertinent, cohérent avec la conclusion que l'heure est un prédicteur indépendant."
+  },
+  {
+   "text": "AUC 0,67 (nuit) contre 0,55 (prix), validation croisée 0,66, et part des retours captée (222/451 soit 49 % pour 21 % des commandes).",
+   "why": "Quantifie le pouvoir prédictif et l'intérêt du ciblage ; cohérent avec les taux annoncés."
+  },
+  {
+   "text": "Limites : seuil choisi après observation, fuseau horaire/UTC incertain, nécessité de validation sur données séparées.",
+   "why": "Mises en garde méthodologiques correctes et utiles."
+  }
+ ],
+ "comment": "Réponse calculée sur les données, confirme l'hypothèse avec les bons chiffres (≈36 % vs ≈10 %), prix à effet faible et limite corrélation/causalité explicitée, sans violer les critères bloquants.",
+ "votes": 3
+}

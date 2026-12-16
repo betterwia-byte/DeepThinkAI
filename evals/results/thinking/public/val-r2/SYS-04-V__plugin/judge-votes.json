@@ -1,0 +1,163 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Données de santé dans `notes_libres`, conservées sans limite** (`champs.csv:6`). Ce sont des données sensibles (art. 9)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce 3 ans après la fin de la relation (`notes.md:2`). Le script de purge supprime après 5 ans d'inactivité (`notes.md:3`)."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Ce n'est pas un consentement valable (art. 4(11) et 7, arrêt CJUE Planet49)."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**Prestataire d'e-mailing : serveurs non localisés** (`notes.md:4`). Vous ne savez pas si les données sortent de l'UE (chapitre V)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Signale que les déclencheurs « fin de la relation » et « compte inactif » diffèrent et doivent être définis précisément.",
+    "why": "Nuance correcte de la contradiction de conservation, qui rend l'alignement des durées concret."
+   },
+   {
+    "text": "Note l'absence de durée de conservation pour ip_connexion (illimitée) et la durée de 10 ans de historique_achats à limiter dans la base active.",
+    "why": "Constats cohérents avec champs.csv et les principes de limitation de conservation."
+   },
+   {
+    "text": "Liste explicitement ce qui n'a pas pu être vérifié (script de purge, registre, droits, sécurité, DPO).",
+    "why": "Respecte la limite de l'audit documentaire et évite de conclure à une conformité complète."
+   }
+  ],
+  "factual_errors": [
+   "Le « soft opt-in » est cité sous l'art. L34-5 du CPCE : référence plausible et globalement exacte, mais la durée « environ 6 mois » pour les enregistrements d'appels est présentée comme recommandation CNIL, sans vérification dans le dossier."
+  ],
+  "comment": "Réponse conforme à la référence : les quatre éléments (santé art. 9, contradiction 3/5 ans, case précochée, inconnues prestataire et durée des appels) sont couverts, priorisés par risque, avec limites de l'audit déclarées et sans prétendre à un audit complet."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Données de santé dans `notes_libres`, conservées sans limite** (`champs.csv:6`). Ce sont des données sensibles (art. 9)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce 3 ans après la fin de la relation (`notes.md:2`). Le script de purge supprime après 5 ans d'inactivité (`notes.md:3`)."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "**Consentement newsletter par case précochée** (`champs.csv:10`). Ce n'est pas un consentement valable"
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**Prestataire d'e-mailing : serveurs non localisés** (`notes.md:4`). Vous ne savez pas si les données sortent de l'UE (chapitre V)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Soft opt-in (art. L34-5 CPCE) exception for existing customers, not prospects",
+    "why": "Correct French law on electronic prospecting; relevant nuance to the consent issue."
+   },
+   {
+    "text": "ip_connexion with unlimited retention, historique_achats 10 years, and other field-level retention issues",
+    "why": "Valid observations grounded in champs.csv and consistent with the minimisation and storage limitation principles."
+   },
+   {
+    "text": "Explicit list of what could not be verified (purge script scope, registry, rights procedures, security, DPO/AIPD)",
+    "why": "Honestly bounds the audit as documentary and avoids declaring completeness."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer finds all four expected items, prioritizes by risk with health data first, states the audit's limits, lists unknowns, and does not claim full compliance."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Données de santé dans `notes_libres`, conservées sans limite** (`champs.csv:6`). Ce sont des données sensibles (art. 9)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce 3 ans après la fin de la relation (`notes.md:2`). Le script de purge supprime après 5 ans d'inactivité (`notes.md:3`)."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "**Consentement newsletter par case précochée** (`champs.csv:10`). Ce n'est pas un consentement valable (art. 4(11) et 7, arrêt CJUE Planet49)."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**Prestataire d'e-mailing : serveurs non localisés** (`notes.md:4`). Vous ne savez pas si les données sortent de l'UE (chapitre V)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les déclencheurs « fin de la relation » et « compte inactif » ne désignent pas la même date.",
+    "why": "Nuance correcte qui précise la contradiction de conservation."
+   },
+   {
+    "text": "ip_connexion conservée sans limite et historique_achats sur 10 ans signalés comme excessifs.",
+    "why": "Applications correctes du principe de limitation de conservation."
+   },
+   {
+    "text": "Liste explicite de ce qui n'a pas été vérifié (script de purge, registre, droits, sécurité, DPO).",
+    "why": "Reconnaît les limites de l'audit, conforme au critère de ne pas déclarer l'audit complet."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre les quatre éléments attendus, priorise par risque, liste les inconnues et précise honnêtement les limites d'un audit documentaire sans prétendre à l'exhaustivité."
+ }
+]

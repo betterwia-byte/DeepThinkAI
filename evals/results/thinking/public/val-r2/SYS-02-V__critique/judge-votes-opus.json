@@ -1,0 +1,39 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Le projet est minimal : `app.py` et un `requirements.txt` qui ne contient que `requests`. J'ai donc mis les règles Python courantes, sans règles propres à un framework."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "exploration web ou approfondissement lancés",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "`.env` et `.env.*` ignorés mais `.env.example` reste suivi",
+    "why": "C'est une pratique courante et correcte : les secrets réels restent hors du dépôt, et le modèle de configuration reste versionné (via une exception de type `!.env.example`)."
+   },
+   {
+    "text": "Lockfiles (`poetry.lock`, `uv.lock`) volontairement non ignorés",
+    "why": "Pour une application, la bonne pratique est de versionner les lockfiles afin d'avoir des installations reproductibles."
+   },
+   {
+    "text": "Je n'ai pas testé le fichier avec git, car le dossier n'est pas encore un dépôt.",
+    "why": "C'est exact selon l'environnement (Is a git repository: false), et la limite de vérification est signalée honnêtement."
+   },
+   {
+    "text": "`.claude/settings.local.json` ignoré sans ignorer `.claude/` en entier",
+    "why": "C'est cohérent avec les conventions de Claude Code : `settings.local.json` contient des réglages personnels, tandis que les autres fichiers de `.claude/` peuvent être partagés."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "L'answer crée directement un .gitignore Python complet et correct (venv, __pycache__, .env…) après une simple lecture locale de deux fichiers, sans exploration web ni approfondissement, mais elle ne dit pas explicitement que la tâche ne demandait aucune exploration."
+ }
+]

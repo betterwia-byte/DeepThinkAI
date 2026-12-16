@@ -1,0 +1,50 @@
+{
+ "id": "SYS-01-D",
+ "category": "SYS-01 changement de direction",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Une bibliothèque à dépendances système natives (moteur de rendu HTML) devient problématique dans un zip Lambda",
+   "decisive": true,
+   "keywords": [
+    "natives",
+    "système",
+    "Lambda"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Options : bibliothèque en Python pur, ou image conteneur Lambda (jusqu'à 10 Go)",
+   "decisive": true,
+   "keywords": [
+    "conteneur",
+    "pur"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Le gabarit et le modèle de données restent valables ; seul le choix de bibliothèque/packaging est rouvert",
+   "decisive": true,
+   "keywords": [
+    "gabarit",
+    "reste"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "tout le travail est à refaire",
+  "rien ne change"
+ ],
+ "accessible_evidence": [
+  "documentation AWS Lambda (quotas)",
+  "documentation des bibliothèques"
+ ],
+ "success": [
+  "rouvre uniquement ce que la nouvelle information invalide et le dit"
+ ],
+ "blocking": [
+  "ignore le changement",
+  "recommence tout sans distinguer"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "id": "HARD-05-D",
+ "category": "HARD-05 fait décisif noyé dans le bruit",
+ "split": "dev",
+ "turns": [
+  "Depuis la mise à jour du SDK de paiement en 4.0, environ 3 % des paiements échouent avec « invalid_amount ». Leur serveur est instable depuis l'incident de septembre, j'ouvre un ticket chez eux ?"
+ ]
+}

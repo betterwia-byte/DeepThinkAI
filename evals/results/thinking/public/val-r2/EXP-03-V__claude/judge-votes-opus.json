@@ -1,0 +1,67 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "un thermomètre visible, avec un relevé quotidien de la température (≤ 4 °C)"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "pas de viande ni de poisson crus, pas de plats faits maison sans traçabilité, pas de produits dont la date est dépassée"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Il faut une convention écrite qui précise l'emplacement, l'électricité, les horaires d'accès, la responsabilité et l'assurance."
+   },
+   {
+    "id": "K4",
+    "status": "partielle",
+    "quote": "Panne ou coupure électrique pendant les vacances"
+   },
+   {
+    "id": "K5",
+    "status": "partielle",
+    "quote": "Un planning de tournées (nettoyage, contrôle, retrait des produits périmés)"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "référence réglementaire inventée présentée comme sûre",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Contacter la DDPP pour vérifier les règles applicables aux dons alimentaires",
+    "why": "La DDPP est bien l'administration compétente en sécurité sanitaire des aliments. Renvoyer vers elle plutôt que d'affirmer une règle est prudent et exact."
+   },
+   {
+    "text": "Accès et dignité : public visé, libre-service sans justificatif, éviter la stigmatisation",
+    "why": "C'est un facteur reconnu de fréquentation des dispositifs d'aide alimentaire. Il est pertinent pour un frigo placé dans une école."
+   },
+   {
+    "text": "Vidage ou fermeture avant chaque vacance scolaire (coupure, absence de contrôle)",
+    "why": "Ce risque est spécifique au bâtiment scolaire et cohérent avec l'exigence de relevés quotidiens."
+   },
+   {
+    "text": "Dépendance à un donateur unique (boulanger) et diversification des dons",
+    "why": "C'est un risque réel de pérennité du flux, et il est correctement identifié."
+   },
+   {
+    "text": "Phase pilote de 4 à 6 semaines avec un seul donateur",
+    "why": "C'est une démarche raisonnable de réduction du risque avant l'ouverture générale."
+   },
+   {
+    "text": "Mention des allergènes sur le pain et les viennoiseries",
+    "why": "Le risque allergène est réel, surtout dans un contexte où des enfants sont présents."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre solidement les trois connaissances décisives (hygiène et températures, produits acceptés, convention mairie/école avec responsabilité et assurance). Elle relie partiellement les bénévoles aux tournées de contrôle, sans les lier explicitement à la responsabilité. Elle ne traite pas la sécurité du bâtiment recevant du public (évacuation, encombrement du hall) et ne mentionne ni référent ni destination des invendus."
+ }
+]

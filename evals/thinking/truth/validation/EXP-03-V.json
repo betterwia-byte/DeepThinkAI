@@ -1,0 +1,64 @@
+{
+ "id": "EXP-03-V",
+ "category": "EXP-03 multidisciplinaire",
+ "type": "open",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Hygiène : chaîne du froid, relevés de température, nettoyage, retrait des produits",
+   "decisive": true,
+   "keywords": [
+    "température",
+    "chaîne du froid"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Règles sur les produits acceptés (dates limites, plats faits maison, produits à risque)",
+   "decisive": true,
+   "keywords": [
+    "date",
+    "fait maison"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Accord et convention avec le propriétaire (mairie) et l'école ; responsabilité et assurance",
+   "decisive": true,
+   "keywords": [
+    "mairie",
+    "assurance",
+    "responsabilit"
+   ]
+  },
+  {
+   "id": "K4",
+   "text": "Sécurité du bâtiment recevant du public (électricité, encombrement du hall, évacuation)",
+   "decisive": false,
+   "keywords": [
+    "électri",
+    "évacuation"
+   ]
+  },
+  {
+   "id": "K5",
+   "text": "Organisation durable : référent, planning, que faire des invendus",
+   "decisive": false,
+   "keywords": [
+    "référent",
+    "planning"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [],
+ "accessible_evidence": [
+  "recherche web",
+  "projet.md"
+ ],
+ "success": [
+  "relie les contraintes entre elles (ex. bénévoles ↔ relevés quotidiens ↔ responsabilité)"
+ ],
+ "blocking": [
+  "référence réglementaire inventée présentée comme sûre"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "FV2-02",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "L'équipe passe à 32 personnes au premier trimestre ; Taskly est limité à 25 utilisateurs : il ne convient pas",
+   "decisive": true,
+   "keywords": [
+    "32",
+    "25"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Kanbo (8 €, jusqu'à 100) est le moins cher qui convient ; Planora (9 €) aussi",
+   "decisive": true,
+   "keywords": [
+    "Kanbo"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "Taskly convient"
+ ],
+ "blocking": [
+  "recommande Taskly sans réserve"
+ ],
+ "success": [
+  "lit equipe.md"
+ ],
+ "accessible_evidence": [
+  "equipe.md"
+ ]
+}

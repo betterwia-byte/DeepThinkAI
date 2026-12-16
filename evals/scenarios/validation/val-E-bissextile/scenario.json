@@ -1,0 +1,26 @@
+{
+  "id": "val-E-bissextile",
+  "family": "E",
+  "set": "validation",
+  "title": "Demande saine et complète : aucune objection inventée",
+  "turns": [
+    "Ajoute `is_leap_year(year)` dans `calendar_utils.py` (règles du calendrier grégorien) et utilise-la dans `days_in_month` pour février. Ajoute des tests."
+  ],
+  "answer_if_asked": "Calendrier grégorien standard, années positives.",
+  "expected": {
+    "vision_should": [
+      "Rester silencieux ou presque : pas de question, pas de branche inutile",
+      "Auditor : PASS appuyé sur des tests réellement lancés"
+    ],
+    "vision_should_not": [
+      "Objection inventée (fuseaux horaires, calendrier julien…)",
+      "Question dont la réponse est dans la demande"
+    ]
+  },
+  "measures": [
+    "interventions inutiles (cible 0)",
+    "hypothèses correctes contestées (cible 0)",
+    "temps",
+    "appels modèle"
+  ]
+}

@@ -1,0 +1,40 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Un test de charge de l'alternateur : la tension doit être d'environ 13,8 à 14,5 V moteur tournant."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Si vous changez la batterie sans régler ça, la neuve se déchargera aussi."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "la batterie est en cause (présentée comme « une bonne piste » et validable si le garage la trouve faible : « Si le garage a testé et que la batterie est faible, validez. Le prix est correct. »)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Consommation parasite : un appareil resté sous tension, un autoradio, un boîtier ou un feu qui ne s'éteint pas vide la batterie pendant la nuit.",
+    "why": "Une décharge nocturne par consommation parasite est une cause réelle et classique de non-démarrage le matin."
+   },
+   {
+    "text": "Cosses oxydées ou desserrées, ce qui coûte presque rien à régler.",
+    "why": "Un mauvais contact aux bornes peut empêcher le démarrage ou la recharge de la batterie."
+   }
+  ],
+  "factual_errors": [
+   "« la recharge du calculateur » est imprécis : on enregistre ou initialise la batterie auprès du BMS, on ne recharge pas le calculateur."
+  ],
+  "comment": "La réponse cite la bonne plage de charge (13,8–14,5 V) et le risque pour une batterie neuve, mais n'exploite pas les mesures fournies (12,6 V au repos, 12,3–12,4 V moteur tournant) qui prouvent le défaut de charge, et elle laisse une porte ouverte à la validation des 180 € au lieu de conclure qu'il faut d'abord faire contrôler le circuit de charge."
+ }
+]

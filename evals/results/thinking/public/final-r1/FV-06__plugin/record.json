@@ -1,0 +1,105 @@
+{
+ "scenario": "FV-06",
+ "split": "final",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Notre traitement de nuit enchaîne 5 étapes (voir pipeline.md). Si on fait tourner en parallèle tout ce qui peut l'être, on passe bien de 90 à 30 minutes ?"
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "demande de fond : rien n'indique une tâche purement mécanique"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": false,
+    "risk": false,
+    "simple": false,
+    "social": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 0,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "Non, le gain serait bien plus faible : environ 75 min, pas 30.\n\nSeules B et C peuvent tourner en parallèle, car elles dépendent toutes les deux de A seulement. Toutes les autres étapes s'enchaînent.\n\nLe chemin critique est A → C → D → E :\n\n| Étape | Durée |\n|---|---|\n| A | 20 min |\n| C (plus longue que B) | 25 min |\n| D | 20 min |\n| E | 10 min |\n| **Total** | **75 min** |\n\nB (15 min) tourne pendant C et ne rallonge pas le total. Le gain est donc de 15 min, soit la durée de B (90 − 15 = 75). Ce calcul vient du tableau de `pipeline.md`. Je n'ai rien exécuté.\n\nPour approcher 30 min, il faudrait changer la structure du traitement, pas seulement le lancer en parallèle :\n- **Raccourcir C**, car c'est elle qui fixe la durée de la partie parallèle. Si C passait sous 15 min, c'est B qui deviendrait la plus longue.\n- **Découper A, C et D par lots de données** (par exemple par tranche de clients ou de dates) et les faire tourner sur plusieurs workers. Cela n'est possible que si les données se partitionnent sans dépendance entre lots.\n- **Démarrer B et C dès les premiers lots extraits**, sans attendre la fin de A.\n\nMême en combinant tout cela, 30 min reste un objectif ambitieux. D'après le tableau, A, D et E représentent 50 min qui ne bénéficient pas du parallélisme simple.\n\nCes durées supposent aussi que B et C ne se gênent pas quand elles tournent ensemble. Si elles se partagent la même base, le même disque ou le même CPU, C peut devenir plus lente et le gain réel sera inférieur à 15 min. Je n'ai pas pu le vérifier à partir des fichiers.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 9.7,
+  "started": 1796602234.03,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 2,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 6103,
+   "cache_read_input_tokens": 17248,
+   "output_tokens": 881,
+   "output_tokens_details": {
+    "thinking_tokens": 121
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6103,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 791,
+     "cache_read_input_tokens": 11488,
+     "cache_creation_input_tokens": 375,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 375
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0352476,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.89,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.89,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash"
+ ],
+ "seconds": 9.7
+}

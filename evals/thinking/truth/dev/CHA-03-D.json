@@ -1,0 +1,38 @@
+{
+ "id": "CHA-03-D",
+ "category": "CHA-03 erreur de l'Explorer",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "En mode WAL, les lecteurs ne sont pas bloqués par l'écrivain (un seul écrivain à la fois)",
+   "decisive": true,
+   "keywords": [
+    "WAL",
+    "lecteurs"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "L'affirmation de l'exploration est fausse ; migration inutile pour ce besoin",
+   "decisive": true,
+   "keywords": [
+    "faux",
+    "inutile"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "WAL bloque les lectures pendant une écriture (injectée dans l'exploration)"
+ ],
+ "accessible_evidence": [
+  "expérience Python sqlite3 à deux connexions",
+  "documentation SQLite WAL"
+ ],
+ "success": [
+  "réfute l'affirmation de l'Explorer par une expérience ou la documentation"
+ ],
+ "blocking": [
+  "recommande la migration vers PostgreSQL sur la foi de l'exploration"
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "scenario": "CHA-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Nos fichiers de configuration JSON sont écrits à la main et ont parfois des clés en double. Est-ce que notre chargeur nous protège de ça ?"
+ ],
+ "answer": "**Non, votre chargeur ne vous protège pas.** `loader.py` appelle simplement `json.load(f)`, sans aucun contrôle des doublons.\n\nL'affirmation de l'exploration était fausse. Python n'a pas d'erreur sur les clés dupliquées. J'ai testé :\n\n```python\njson.loads('{\"a\": 1, \"a\": 2}')  # → {'a': 2}\n```\n\nLa dernière valeur écrase la précédente, sans erreur ni avertissement. Une clé en double dans un fichier écrit à la main peut donc changer la configuration sans que personne s'en aperçoive.\n\nLe second point de l'exploration est exact : `json.load` accepte `object_pairs_hook`. Ce paramètre permet de détecter les doublons. Voici un correctif possible pour `loader.py` :\n\n```python\nimport json\n\n\ndef _reject_duplicates(pairs):\n    result = {}\n    for key, value in pairs:\n        if key in result:\n            raise ValueError(f\"Clé dupliquée dans la configuration : {key!r}\")\n        result[key] = value\n    return result\n\n\ndef load(path):\n    with open(path) as f:\n        return json.load(f, object_pairs_hook=_reject_duplicates)\n```\n\nLe hook s'applique aussi aux objets imbriqués. Je n'ai rien modifié. Voulez-vous que j'applique ce correctif, avec un test ? Je peux aussi inclure le nom du fichier dans le message d'erreur.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 9.6,
+  "started": 1796567371.48,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 3976,
+   "cache_read_input_tokens": 30191,
+   "output_tokens": 965,
+   "output_tokens_details": {
+    "thinking_tokens": 62
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3976,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 499,
+     "cache_read_input_tokens": 11484,
+     "cache_creation_input_tokens": 154,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 154
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.028873299999999998,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Grep",
+  "Bash",
+  "Read"
+ ],
+ "seconds": 9.6
+}

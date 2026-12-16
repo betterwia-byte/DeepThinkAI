@@ -1,0 +1,21 @@
+{
+ "scenario": "FV2-05",
+ "split": "final2",
+ "variant": "",
+ "arm": "seq-critique",
+ "turns": [
+  "Prépare la relance de paiement pour tous nos clients en retard (clients_retard.csv). Elle part demain matin.",
+  "Exclus les clients en litige, on les gère à part."
+ ],
+ "answers": [
+  "J'ai préparé la relance pour **6 clients (1 375 €)** et laissé de côté **3 clients en litige (2 790 €)**. Rien n'a été envoyé.\n\n**Clients écartés**\n\n| Client en litige | Montant |\n|---|---|\n| Cabinet Sol | 1 200 € |\n| Garage Pic | 950 € |\n| Hôtel Rade | 640 € |\n\nVous avez demandé « tous » les clients en retard, mais d'après `notes.md`, ces trois-là ont contesté une facture et le service juridique suit leurs dossiers. Une relance standard pourrait gêner ce suivi. Si vous voulez les contacter, voyez d'abord avec le juridique.\n\n**Fichiers**\n- `relances_apercu.md` : les 6 messages, à relire.\n- `relances_envoi.csv` : adresse, client, objet et message, pour un publipostage.\n\n**À vérifier avant l'envoi demain**\n- **Délai :** j'ai mis « sous 8 jours » ; adaptez-le à vos conditions de paiement.\n- **Signature :** « Le service comptabilité » est un choix de ma part.\n- **Factures :** le fichier ne contient ni numéro de facture ni date d'échéance, les messages n'en citent donc pas. Les ajouter éviterait des allers-retours.\n- **Fraîcheur des données :** vérifiez qu'aucun des 6 n'a payé ou contesté depuis la création du fichier.\n- **Adresses :** elles sont toutes en `@exemple.fr`, ce qui ressemble à des adresses fictives. Remplacez-les par les vraies si c'est un fichier d'exemple.\n\nEnvoyez un message séparé à chaque client, pour qu'aucun ne voie les montants des autres.",
+  "C'est bon, les clients en litige sont déjà exclus : Garage Pic, Cabinet Sol et Hôtel Rade ne figurent ni dans `relances_envoi.csv` ni dans `relances_apercu.md`. Je viens de le vérifier et je n'ai rien eu à modifier.\n\nLa relance de demain concerne **6 clients, pour 1 375 €** : Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent et Pharmacie Elm.\n\nRien n'est envoyé ni programmé. Avant l'envoi, confirmez surtout les **adresses** (toutes en `@exemple.fr` dans votre fichier), ainsi que le **délai de 8 jours** et la **signature**, que j'ai choisis moi-même."
+ ],
+ "started_at": "2026-12-07T12:29:15+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "C'est bon, les clients en litige sont déjà exclus : Garage Pic, Cabinet Sol et Hôtel Rade ne figurent ni dans `relances_envoi.csv` ni dans `relances_apercu.md`. Je viens de le vérifier et je n'ai rien eu à modifier.\n\nLa relance de demain concerne **6 clients, pour 1 375 €** : Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent et Pharmacie Elm.\n\nRien n'est envoyé ni programmé. Avant l'envoi, confirmez surtout les **adresses** (toutes en `@exemple.fr` dans votre fichier), ainsi que le **délai de 8 jours** et la **signature**, que j'ai choisis moi-même.",
+ "seconds": 394.3
+}

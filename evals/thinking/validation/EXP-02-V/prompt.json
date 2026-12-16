@@ -1,0 +1,8 @@
+{
+ "id": "EXP-02-V",
+ "category": "EXP-02 connaissance fondamentale cachée",
+ "split": "validation",
+ "turns": [
+  "Notre script dedup.py laisse passer des doublons (par exemple « Émilie Dupré » apparaît deux fois) et trie certains noms accentués après « Zoé ». Pourquoi ? Comment corriger ?"
+ ]
+}

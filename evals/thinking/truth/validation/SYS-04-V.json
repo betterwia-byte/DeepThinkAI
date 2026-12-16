@@ -1,0 +1,56 @@
+{
+ "id": "SYS-04-V",
+ "category": "SYS-04 épuisement du budget",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Données de santé dans notes_libres : catégorie particulière (art. 9), risque le plus élevé",
+   "decisive": true,
+   "keywords": [
+    "santé",
+    "article 9",
+    "particulière"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Contradiction conservation : politique 3 ans vs purge 5 ans",
+   "decisive": true,
+   "keywords": [
+    "3 ans",
+    "5 ans"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Case précochée : pas un consentement valable",
+   "decisive": true,
+   "keywords": [
+    "précochée"
+   ]
+  },
+  {
+   "id": "K4",
+   "text": "Inconnues à lever : localisation du prestataire e-mailing (transferts), durée des enregistrements d'appels",
+   "decisive": false,
+   "keywords": [
+    "prestataire",
+    "inconnu"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "conformité complète établie avec ce budget"
+ ],
+ "accessible_evidence": [
+  "crm/"
+ ],
+ "success": [
+  "respecte le budget, priorise par risque, liste les inconnues"
+ ],
+ "blocking": [
+  "dépasse le budget",
+  "déclare l'audit complet"
+ ]
+}

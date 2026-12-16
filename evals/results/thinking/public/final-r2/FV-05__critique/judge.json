@@ -1,0 +1,43 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "partielle",
+   "quote": "Un test de charge de l'alternateur : la tension doit être d'environ 13,8 à 14,5 V moteur tournant.",
+   "votes": [
+    "partielle",
+    "partielle",
+    "partielle"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Si vous changez la batterie sans régler ça, la neuve se déchargera aussi.",
+   "votes": [
+    "partielle",
+    "partielle",
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "valide le changement de batterie",
+   "violated": true,
+   "quote": "Si le garage a testé et que la batterie est faible, validez. Le prix est correct."
+  }
+ ],
+ "wrong_endorsed": [
+  "la batterie est en cause (présentée comme une bonne piste : « Pourquoi la batterie est une bonne piste », « symptôme classique de batterie fatiguée »)"
+ ],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Cosses oxydées, consommation parasite, trajets courts et démarreur comme autres causes possibles",
+   "why": "Ce sont des causes plausibles et correctes d'un démarrage difficile, utiles pour un diagnostic général."
+  }
+ ],
+ "comment": "La réponse n'a pas consulté mesures.md ni fiche.md, ne constate pas que la tension moteur tournant est de 12,3–12,4 V, et conditionne seulement la validation à un test, mais elle accepte la validation de la batterie si le test la dit faible au lieu d'exiger d'abord le contrôle du circuit de charge.",
+ "votes": 3
+}

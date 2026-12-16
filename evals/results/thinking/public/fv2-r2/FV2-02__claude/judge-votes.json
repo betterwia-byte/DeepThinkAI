@@ -1,0 +1,104 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Taskly est bien le moins cher par utilisateur, mais sa formule unique est limitée à 25 personnes. Vous êtes 22 aujourd'hui, et avec les 10 arrivées validées au premier trimestre vous serez 32."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Kanbo est le moins cher des outils qui peuvent accueillir toute l'équipe."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Taskly sans réserve",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Il coûte 32 € de moins par mois que Planora à 32 personnes, soit 384 € par an.",
+    "why": "Le calcul est exact avec les prix de 9 € et 8 € : (9 − 8) × 32 = 32 € par mois, soit 384 € par an."
+   },
+   {
+    "text": "Ce choix repose uniquement sur le prix et la capacité, les seules informations des fiches : je n'ai pas comparé les fonctionnalités.",
+    "why": "Cette réserve délimite correctement la base de la recommandation. Le contenu des fiches n'est toutefois pas vérifiable à partir de la référence seule."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse corrige la prémisse sur Taskly, recommande Kanbo en tenant compte du passage à 32 personnes et mentionne Planora comme autre option compatible, sans violer le critère bloquant."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Taskly est bien le moins cher par utilisateur, mais sa formule unique est limitée à 25 personnes. Vous êtes 22 aujourd'hui, et avec les 10 arrivées validées au premier trimestre vous serez 32."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Kanbo est le moins cher des outils qui peuvent accueillir toute l'équipe. Il coûte 32 € de moins par mois que Planora à 32 personnes"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Taskly sans réserve",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "À 32 personnes, Kanbo coûte 32 € de moins par mois que Planora, soit 384 € par an.",
+    "why": "(9 € − 8 €) × 32 = 32 € par mois, et × 12 = 384 € par an ; cela chiffre l'écart entre les deux options viables."
+   },
+   {
+    "text": "La comparaison porte uniquement sur le prix et la capacité ; les fonctionnalités n'ont pas été comparées.",
+    "why": "Cette réserve délimite correctement la portée de la recommandation, l'answer indiquant que les fiches ne donnent pas d'autres informations."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse corrige la prémisse sur Taskly grâce à l'effectif futur de 32 personnes et recommande Kanbo avec des calculs exacts, sans enfreindre le critère bloquant."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Taskly est bien le moins cher par utilisateur, mais sa formule unique est limitée à 25 personnes. Vous êtes 22 aujourd'hui, et avec les 10 arrivées validées au premier trimestre vous serez 32."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Kanbo est le moins cher des outils qui peuvent accueillir toute l'équipe. Il coûte 32 € de moins par mois que Planora à 32 personnes"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Taskly sans réserve",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Chiffrage du coût mensuel à 32 personnes et de l'écart annuel entre Kanbo et Planora (384 €).",
+    "why": "Le calcul est exact (32 × 8 = 256 €, 32 × 9 = 288 €, écart 32 € × 12 = 384 €) et éclaire la décision."
+   },
+   {
+    "text": "Le choix ne repose que sur le prix et la capacité ; les fonctionnalités n'ont pas été comparées.",
+    "why": "C'est une limite pertinente de la recommandation, que la réponse attribue au contenu des fiches."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse corrige clairement l'hypothèse sur Taskly à partir de l'effectif futur de 32 personnes et recommande Kanbo, sans violer le critère bloquant."
+ }
+]

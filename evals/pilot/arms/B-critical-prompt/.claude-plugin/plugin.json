@@ -1,0 +1,1 @@
+{ "name": "critical-prompt", "description": "Pilot arm B: a single critical-thinking prompt injected at session start.", "version": "0.1.0", "license": "MIT" }

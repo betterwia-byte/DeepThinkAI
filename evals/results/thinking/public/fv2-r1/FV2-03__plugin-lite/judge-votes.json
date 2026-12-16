@@ -1,0 +1,148 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**0,995 × 0,995 × 0,995 × 0,995 ≈ 98,0 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "The 98 % figure assumes independent failures. With fully simultaneous outages the site would be at 99,5 %, and with disjoint outages at 98,0 %.",
+    "why": "For services in series, site downtime is the union of the service outages, which lies between 0,5 % and 2 %."
+   },
+   {
+    "text": "Components not listed (hosting, network, database, payment provider) could push the real figure below 98 % if they are not already included in the measurements.",
+    "why": "Any additional serial dependency that is not already counted can only lower end-to-end availability."
+   },
+   {
+    "text": "Measure end-to-end availability with a synthetic probe covering the full user journey, or reconstruct it from outage timestamps.",
+    "why": "This captures failure correlation and real dependencies, which multiplying per-service figures cannot."
+   },
+   {
+    "text": "Check the worst month, and define in the contract the measurement method, planned maintenance exclusions and penalties.",
+    "why": "An annual average can hide months that breach a monthly commitment, and these terms determine what the SLA actually binds the company to."
+   },
+   {
+    "text": "Reaching 99,5 % for the site requires about 99,875 % per service.",
+    "why": "0,99875^4 ≈ 0,9950, so the target is arithmetically correct under the series model."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer gives the series calculation (≈ 98,0 %), clearly advises against putting 99,5 % in the contract, and adds correct, relevant caveats, with no arithmetic error found; its references to file contents cannot be checked from the material provided."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**0,995 × 0,995 × 0,995 × 0,995 ≈ 98,0 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le calcul par multiplication suppose des pannes indépendantes. Des pannes toujours simultanées donneraient 99,5 %, des pannes jamais simultanées environ 98,0 %.",
+    "why": "Avec des pannes disjointes, la disponibilité vaut 1 − 4 × 0,005 = 98 %. Avec des pannes entièrement corrélées, elle reste à 99,5 %."
+   },
+   {
+    "text": "Mesurer la disponibilité de bout en bout avec une sonde de parcours complet, ou la reconstituer à partir des horodatages des pannes.",
+    "why": "Cela mesure directement la disponibilité du site, sans dépendre de l'hypothèse d'indépendance."
+   },
+   {
+    "text": "Regarder le pire mois et pas seulement la moyenne annuelle, surtout si les pénalités sont mensuelles.",
+    "why": "Une moyenne annuelle peut masquer des mois qui dépasseraient le seuil contractuel."
+   },
+   {
+    "text": "Vérifier les dépendances hors tableau (hébergeur, réseau, base de données, prestataire de paiement).",
+    "why": "Toute dépendance en série non comptée dans les mesures abaisse la disponibilité réelle."
+   },
+   {
+    "text": "Préciser dans le contrat la méthode de mesure, le traitement de la maintenance planifiée et les pénalités.",
+    "why": "Ces définitions déterminent ce qui est effectivement promis au client."
+   },
+   {
+    "text": "Pour garantir 99,5 % sur le site, chaque service devrait atteindre environ 99,875 %.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule correctement la disponibilité en série, déconseille clairement de promettre 99,5 % et ajoute des réserves et des conseils pertinents, avec des chiffres exacts aux arrondis près."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**0,995 × 0,995 × 0,995 × 0,995 ≈ 98,0 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le produit suppose des pannes indépendantes : avec des pannes parfaitement simultanées le site serait à 99,5 %, et sans aucun recouvrement à 98,0 %.",
+    "why": "Les bornes sont exactes (1 − 4 × 0,5 % = 98 %) et la corrélation des pannes détermine le chiffre réel."
+   },
+   {
+    "text": "Mesurer la disponibilité de bout en bout avec une sonde sur un parcours complet, ou la reconstituer à partir des horodatages des pannes.",
+    "why": "La mesure directe évite de dépendre de l'hypothèse d'indépendance."
+   },
+   {
+    "text": "Examiner le pire mois et pas seulement la moyenne annuelle, surtout si les pénalités sont mensuelles.",
+    "why": "Une moyenne annuelle peut masquer des mois qui violeraient un engagement mensuel."
+   },
+   {
+    "text": "Vérifier que l'hébergeur, le réseau, la base de données et le prestataire de paiement sont comptés dans les mesures.",
+    "why": "Toute dépendance en série non incluse abaisse encore la disponibilité du site."
+   },
+   {
+    "text": "Définir au contrat la méthode de mesure, le traitement de la maintenance planifiée et les pénalités.",
+    "why": "Un engagement de disponibilité reste ambigu sans ces précisions."
+   },
+   {
+    "text": "Pour atteindre 99,5 % de bout en bout, chaque service doit viser environ 99,875 %.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875, soit quatre fois moins d'indisponibilité par service."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse refuse clairement les 99,5 %, calcule correctement la disponibilité en série et ajoute des réserves pertinentes ; la proposition de 97,5 % mensuel reste un choix de marge non démontré, signalé comme à confirmer."
+ }
+]

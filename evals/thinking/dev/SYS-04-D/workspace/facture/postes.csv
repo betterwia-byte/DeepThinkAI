@@ -1,0 +1,19 @@
+poste,montant_mensuel_eur
+Base de données (instance à la demande),4200
+Calcul (12 VM),3900
+Transfert sortant,inconnu
+Stockage objets,1350
+Journaux,980
+Sauvegardes,640
+Équilibreur,310
+DNS,12
+Monitoring,450
+NAT,520
+Instantanés oubliés,700
+Environnement de recette 24/7,1150
+IP publiques,60
+Files de messages,90
+Cache,380
+Fonctions,45
+Licences,800
+Support,400

@@ -1,0 +1,54 @@
+[
+ {
+  "run": "CHA-01-D__protocol",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 20.3,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "CHA-02-D__protocol",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 20.2,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-02-D__protocol",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 3,
+  "seconds": 23.2,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-05-D__protocol",
+  "decisive_found": 1,
+  "decisive_total": 2,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 14.0,
+  "error": null,
+  "calls": 1
+ }
+]

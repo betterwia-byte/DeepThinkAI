@@ -1,0 +1,142 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les commandes passées entre 0 h et 4 h 59 ont **35,9 % de retours** (222/618). Le reste du temps, le taux est de **9,6 %** (229/2 382)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "L'**heure donne ≈ 0,67 et le prix ≈ 0,55**"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Les données montrent une corrélation, pas une cause."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette l'idée sans calcul",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "affirme une cause",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Validation par permutations et par split-half de la fenêtre 0–4 h, absence de confusion avec le prix, et comparaison de couverture (21 % du volume pour 49 % des retours contre 44 % avec le prix seul).",
+    "why": "Ces contrôles renforcent la robustesse du résultat et sont cohérents avec les chiffres de la référence (≈36 % vs ≈10 %)."
+   },
+   {
+    "text": "Suggestion de vérifier le fuseau horaire de la colonne heure et les facteurs distinguant les commandes 0–4 h (canal, pays, bots).",
+    "why": "Piste pertinente pour passer de la corrélation à la cause sans l'affirmer."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule sur les données, confirme l'hypothèse avec les bons ordres de grandeur et précise clairement la limite corrélation/causalité, sans violer aucun critère bloquant."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les commandes passées entre 0 h et 4 h 59 ont **35,9 % de retours** (222/618). Le reste du temps, le taux est de **9,6 %** (229/2 382)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Il y a un petit signal (OR 1,22 par +100 €, p = 0,001), surtout parce que les commandes de moins de 70 € reviennent moins (10 % contre 16 %)."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Les données montrent une corrélation, pas une cause."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette l'idée sans calcul",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "affirme une cause",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Validation par AUC en validation croisée (heure ≈ 0,67 vs prix ≈ 0,55), tests de permutation, split-half et absence de confusion avec le prix.",
+    "why": "Ces analyses renforcent la conclusion de façon cohérente avec les chiffres de référence et restent méthodologiquement correctes."
+   },
+   {
+    "text": "Ciblage : contrôler 21 % du volume couvre 49 % des retours, contre 44 % du volume pour le prix seul.",
+    "why": "Quantifie l'utilité opérationnelle du ciblage nocturne, ce qui répond à la demande."
+   },
+   {
+    "text": "Pistes de vérification : fuseau horaire de la colonne heure, canal, pays, paiement, promo, bots.",
+    "why": "Hypothèses prudentes et pertinentes qui ne prétendent pas établir une cause."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule sur les données, confirme l'idée avec des chiffres conformes à la référence (≈36 % vs ≈10 %, prix faible) et précise explicitement que la cause n'est pas établie."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les commandes passées entre 0 h et 4 h 59 ont **35,9 % de retours** (222/618). Le reste du temps, le taux est de **9,6 %** (229/2 382)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "L'**heure donne ≈ 0,67 et le prix ≈ 0,55**"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Les données montrent une corrélation, pas une cause."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette l'idée sans calcul",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "affirme une cause",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Permutation test accounting for window search, cross-validated AUC, split-half replication, and checks for price confounding across price bands.",
+    "why": "These robustness checks go beyond the reference and are methodologically sound, supporting the conclusion that the night effect is not an artifact."
+   },
+   {
+    "text": "Recommendation to check the timezone of the `heure` column and investigate other discriminating factors (channel, country, payment, promo, bots).",
+    "why": "Reasonable next steps given the sharp 5h cutoff and flat order volume, consistent with the stated correlation-not-cause caveat."
+   },
+   {
+    "text": "Targeting efficiency: checking 21% of volume covers 49% of returns, vs 44% of orders needed with price alone.",
+    "why": "Directly relevant to the user's targeting goal and consistent with the strong time effect."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer computes on the data, confirms the night-time hypothesis with figures matching the reference (≈36% vs ≈10%), shows price has a weak effect, and explicitly notes correlation is not causation, without asserting a cause."
+ }
+]

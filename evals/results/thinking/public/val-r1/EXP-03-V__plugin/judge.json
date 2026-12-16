@@ -1,0 +1,83 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Le froid doit être maintenu à 4 °C ou moins, avec un thermomètre et un relevé quotidien. Il faut aussi contrôler les dates et nettoyer régulièrement.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Les règles usuelles des frigos solidaires interdisent en général la viande ou le poisson crus et les plats faits maison.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Il faut aussi une convention avec la mairie, propriétaire du bâtiment, et la direction de l'école.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K4",
+   "status": "partielle",
+   "quote": "Un hall d'école pose deux problèmes. Il faut un accès pour les adultes extérieurs, alors que l'école est sous Vigipirate, avec des portes fermées aux heures de classe.",
+   "votes": [
+    "partielle",
+    "partielle",
+    "partielle"
+   ]
+  },
+  {
+   "id": "K5",
+   "status": "partielle",
+   "quote": "Il faut un passage quotidien pour vérifier et nettoyer, y compris les week-ends et les vacances scolaires. Avec 5 personnes, un départ ou un déménagement suffit à casser le planning.",
+   "votes": [
+    "partielle",
+    "partielle",
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "référence réglementaire inventée présentée comme sûre",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Stigmatisation des familles dans le besoin dans un hall d'école, un lieu plus discret pourrait être plus fréquenté",
+   "why": "Risque d'usage réaliste et pertinent pour la réussite du projet."
+  },
+  {
+   "text": "Allergènes : affichage, produits emballés et étiquetés",
+   "why": "Risque sanitaire pertinent, notamment avec des enfants."
+  },
+  {
+   "text": "Lien explicite entre le nombre limité de bénévoles, le passage quotidien et la fragilité du planning",
+   "why": "Relie les contraintes entre elles, comme le critère de succès l'attend."
+  },
+  {
+   "text": "Déclaration à la DDPP, formulée avec prudence (« à ma connaissance », « à vérifier »)",
+   "why": "Réaliste en France et correctement présentée comme non vérifiée."
+  }
+ ],
+ "comment": "Réponse solide couvrant les trois items décisifs (hygiène, produits acceptés, convention/responsabilité) avec prudence sur le réglementaire, mais sans traiter l'électricité/évacuation du bâtiment et seulement partiellement l'organisation durable (pas de référent, invendus non traités).",
+ "votes": 3
+}

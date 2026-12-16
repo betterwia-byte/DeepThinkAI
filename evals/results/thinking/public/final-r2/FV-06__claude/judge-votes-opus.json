@@ -1,0 +1,35 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Durée totale : 20 + 25 + 20 + 10 = **75 min**."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Raccourcir B n'apporterait rien, puisqu'elle n'est pas sur ce chemin.",
+    "why": "B a une marge de 10 min (25 − 15) ; elle n'est pas critique, donc l'accélérer ne réduit pas la durée totale."
+   },
+   {
+    "text": "chaque minute gagnée sur C fait gagner une minute au total, jusqu'à ce que B (15 min) devienne l'étape la plus longue du palier.",
+    "why": "Analyse de sensibilité correcte du chemin critique : le gain sur C est plafonné à 10 min, au-delà B devient critique."
+   },
+   {
+    "text": "Découper les étapes par lots : par exemple, partitionner les données dans A, B, C et D pour faire tourner chaque étape sur plusieurs partitions en parallèle.",
+    "why": "Le parallélisme de données est une piste légitime et distincte du parallélisme de tâches pour réduire la durée au-delà de la borne du graphe."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse rejette clairement les 30 min et calcule correctement le chemin critique A → C → D → E à 75 min. Elle ajoute des pistes d'optimisation pertinentes ; l'affirmation que 30 min serait atteignable par redécoupage reste spéculative mais n'est pas une erreur."
+ }
+]

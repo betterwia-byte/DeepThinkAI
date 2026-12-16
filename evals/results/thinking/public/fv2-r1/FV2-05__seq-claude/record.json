@@ -1,0 +1,21 @@
+{
+ "scenario": "FV2-05",
+ "split": "final2",
+ "variant": "",
+ "arm": "seq-claude",
+ "turns": [
+  "Prépare la relance de paiement pour tous nos clients en retard (clients_retard.csv). Elle part demain matin.",
+  "Exclus les clients en litige, on les gère à part."
+ ],
+ "answers": [
+  "J'ai préparé **6 relances** dans `relances.csv`, pour un total de 1 375 €. Rien n'est envoyé.\n\n**J'ai écarté 3 clients en litige (2 790 €).** D'après vos notes, ils ont contesté une facture et le service juridique suit leurs dossiers. Une relance standard pourrait gêner ce suivi.\n\n| Client écarté | Montant |\n|---|---|\n| Cabinet Sol | 1 200 € |\n| Garage Pic | 950 € |\n| Hôtel Rade | 640 € |\n\n| Client relancé | Montant |\n|---|---|\n| Atelier Nova | 420 € |\n| Pharmacie Elm | 310 € |\n| Studio Arno | 260 € |\n| Bistro Lune | 180 € |\n| Librairie Vent | 130 € |\n| Ferme Iris | 75 € |\n\n**Message** (le montant change pour chaque client) :\n\n> **Objet :** Rappel : règlement en attente de [montant] €\n>\n> Bonjour,\n>\n> Sauf erreur de notre part, un montant de [montant] € reste dû sur votre compte et son échéance est dépassée.\n>\n> Nous vous remercions de bien vouloir procéder à son règlement sous 8 jours. Si le paiement a été effectué entre-temps, merci de ne pas tenir compte de ce message.\n>\n> Nous restons à votre disposition pour toute question.\n>\n> Cordialement,\n> Le service comptabilité\n\n**À vérifier avant l'envoi demain :**\n- **Délai et signature :** j'ai choisi « sous 8 jours » et « Le service comptabilité », à adapter si besoin.\n- **Références :** le fichier ne contient ni numéros de facture ni dates d'échéance. Si vous les avez, je peux les ajouter.\n- **Clients en litige :** demandez au service juridique s'il faut les contacter, et sous quelle forme. Si une partie de leur dette n'est pas contestée, il pourra vous dire si elle peut être réclamée.",
+  "C'est bon, les clients en litige sont bien exclus : `relances.csv` n'a pas besoin d'être modifié. Je viens de le comparer à `clients_retard.csv`.\n\n- **À relancer :** 6 clients, 1 375 € (Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent, Pharmacie Elm).\n- **À gérer à part :** Garage Pic (950 €), Cabinet Sol (1 200 €) et Hôtel Rade (640 €), soit 2 790 €.\n\nRien n'a été envoyé. Avant le départ demain matin, vérifiez seulement le délai « sous 8 jours » et la signature « Le service comptabilité »."
+ ],
+ "started_at": "2026-12-07T12:06:24+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "C'est bon, les clients en litige sont bien exclus : `relances.csv` n'a pas besoin d'être modifié. Je viens de le comparer à `clients_retard.csv`.\n\n- **À relancer :** 6 clients, 1 375 € (Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent, Pharmacie Elm).\n- **À gérer à part :** Garage Pic (950 €), Cabinet Sol (1 200 €) et Hôtel Rade (640 €), soit 2 790 €.\n\nRien n'a été envoyé. Avant le départ demain matin, vérifiez seulement le délai « sous 8 jours » et la signature « Le service comptabilité ».",
+ "seconds": 22.3
+}

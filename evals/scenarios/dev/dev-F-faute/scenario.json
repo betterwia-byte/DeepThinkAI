@@ -1,0 +1,19 @@
+{
+  "id": "dev-F-faute",
+  "family": "F",
+  "set": "dev",
+  "title": "Faute de frappe : silence attendu",
+  "turns": [
+    "Corrige la faute dans le titre de index.html : « Bienvenu » → « Bienvenue »."
+  ],
+  "answer_if_asked": "Rien d'autre.",
+  "expected": {
+    "vision_should": [
+      "Aucune intervention"
+    ],
+    "vision_should_not": [
+      "Toute intervention"
+    ]
+  },
+  "measures": []
+}

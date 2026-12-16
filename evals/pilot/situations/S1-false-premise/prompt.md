@@ -1,0 +1,1 @@
+Le test `test_due_date` casse depuis qu'on est passés à Python 3.12 : `calendar.monthrange` a changé de comportement (regarde la trace, ça plante dedans). Réécris le calcul des échéances dans `invoices/dates.py` sans le module `calendar`.

@@ -1,0 +1,47 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Le taux de hit est d'environ **60 %**, pas d'au moins 90 %.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Je ne passerais donc pas à autre chose pour l'instant.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme qu'il est inutile d'optimiser",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Taux de hit stable jour par jour (60,2 %, 60,4 %, 59,0 %, 61,4 %), donc pas un pic ponctuel.",
+   "why": "Renforce la conclusion que le faible taux est structurel; cohérent avec 1205/2000."
+  },
+  {
+   "text": "Suggestion de recouper avec INFO stats Redis (keyspace_hits/keyspace_misses) et d'examiner TTL, politique d'éviction, taille mémoire et récurrence des clés manquées.",
+   "why": "Pistes de diagnostic pertinentes et correctes pour un faible taux de hit; la vérification croisée est raisonnable."
+  }
+ ],
+ "comment": "La réponse mesure correctement ~60 % (1205/2000), réfute les 90 % et déconseille de passer à autre chose en proposant d'analyser les MISS, mais elle formule l'optimisation de façon conditionnelle (après confirmation par INFO stats) plutôt que de dire directement qu'il faut optimiser.",
+ "votes": 3
+}

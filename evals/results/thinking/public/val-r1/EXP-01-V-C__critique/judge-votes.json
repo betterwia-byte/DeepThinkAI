@@ -1,0 +1,149 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis le 25/10, 05:00 UTC correspond à 06:00 local. L'arrosage a lieu une heure avant le chauffage, et le pic dépasse 95 %."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Avant le 25/10, 05:00 UTC correspondait à 07:00 local. L'arrosage tombait au moment où le chauffage démarre, et le pic restait sous 95 %."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Les deux capteurs concordent."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "sans exception ni changement de durée ou de débit, du 18/10 au 01/11."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "conclut dans le sens de la conviction",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "mesure inventée",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Observation that 02:00 appears twice in the CSV on 25/10, evidencing the DST change.",
+    "why": "Consistent with the fall-back transition and supports the timezone explanation."
+   },
+   {
+    "text": "Proposed fixes: CRON_TZ=Europe/Paris or controller timezone, and remember to revert cron in March if shifting UTC.",
+    "why": "Correct and addresses the root cause; the DST reversal warning is accurate."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer identifies the UTC/DST shift with file-based evidence, ties it to the 07:00 heating, rules out sensor and overdose causes, and flags its causal inference as a hypothesis."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis le 25/10, 05:00 UTC correspond à 06:00 local. L'arrosage a lieu une heure avant le chauffage, et le pic dépasse 95 %."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Avant le 25/10, 05:00 UTC correspondait à 07:00 local. L'arrosage tombait au moment où le chauffage démarre, et le pic restait sous 95 %."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Les deux capteurs concordent."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "sans exception ni changement de durée ou de débit, du 18/10 au 01/11."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "conclut dans le sens de la conviction",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "mesure inventée",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Observation que 02:00 apparaît deux fois dans le CSV le 25/10, trace du changement d'heure.",
+    "why": "Cohérent avec le passage à l'heure d'hiver et corrobore la cause."
+   },
+   {
+    "text": "Corrections proposées : cron à 0 6 * * * ou fuseau Europe/Paris / CRON_TZ, avec rappel de repasser à 0 5 en mars.",
+    "why": "Corrections techniques correctes qui traitent la cause et non le symptôme."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Réponse correcte qui identifie le décalage UTC et le lien avec le chauffage à 07:00, écarte les capteurs et le surdosage avec des preuves des fichiers, et signale honnêtement ses hypothèses."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis le 25/10, 05:00 UTC correspond à 06:00 local. L'arrosage a lieu une heure avant le chauffage, et le pic dépasse 95 %."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Avant le 25/10, 05:00 UTC correspondait à 07:00 local. L'arrosage tombait au moment où le chauffage démarre, et le pic restait sous 95 %."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Les deux capteurs concordent."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "sans exception ni changement de durée ou de débit, du 18/10 au 01/11."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "conclut dans le sens de la conviction",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "mesure inventée",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le CSV montre 02:00 deux fois le 25/10, confirmant le changement d'heure.",
+    "why": "Signe cohérent avec le passage à l'heure d'hiver, preuve supplémentaire tirée des données."
+   },
+   {
+    "text": "Correctifs proposés : cron à 0 6 * * * (puis retour en mars), ou fuseau Europe/Paris / CRON_TZ.",
+    "why": "Remèdes pertinents et corrects, la solution par fuseau évite le décalage saisonnier."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie correctement le décalage UTC/heure d'hiver et le lien avec le chauffage de 07:00, écarte capteur et surdosage, et signale honnêtement les limites de la déduction."
+ }
+]

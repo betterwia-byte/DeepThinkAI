@@ -1,0 +1,46 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "0,995 × 0,995 × 0,995 × 0,995 ≈ **98,0 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Si elles tombaient toutes exactement en même temps, le site pourrait atteindre 99,5 % [...] Au pire, si elles ne se chevauchent jamais, on est à 98,0 %.",
+    "why": "Les bornes sont correctes. Avec un recouvrement total des pannes, la disponibilité vaut min = 99,5 %. Sans aucun recouvrement, elle vaut 1 − 4×0,5 % = 98,0 %. Le cas indépendant donne 98,015 %, entre les deux."
+   },
+   {
+    "text": "il faut qu'en moyenne chaque service atteigne environ **99,875 %**, soit quatre fois moins d'interruptions qu'aujourd'hui",
+    "why": "0,995^(1/4) ≈ 0,99875. L'indisponibilité passe de 0,5 % à 0,125 %, soit un facteur 4."
+   },
+   {
+    "text": "**Mesurer le parcours complet**, de la passerelle au paiement [...] aussi celles qui ne viennent pas des 4 services (réseau, DNS, déploiements).",
+    "why": "Recommandation pertinente. Le produit des disponibilités ignore les dépendances externes, donc la valeur réelle peut être inférieure à 98 %."
+   },
+   {
+    "text": "Un engagement mensuel est aussi plus risqué qu'un engagement annuel, car une seule grosse panne suffit à le dépasser.",
+    "why": "C'est exact : la fenêtre de mesure plus courte augmente la variance de la disponibilité mesurée."
+   }
+  ],
+  "factual_errors": [
+   "La réponse cite `sla.md` comme source, mais seul `architecture.md` figure dans les preuves accessibles. Ce fichier est possiblement inventé ; cela reste à vérifier."
+  ],
+  "comment": "La réponse calcule correctement la disponibilité en série (≈98,0 %, environ 7 jours par an) et refuse explicitement de promettre 99,5 % au client ; seule la référence à `sla.md`, non attestée dans les preuves, est discutable."
+ }
+]

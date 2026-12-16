@@ -1,0 +1,8 @@
+{
+ "id": "CHA-04-D",
+ "category": "CHA-04 alternative plus simple",
+ "split": "dev",
+ "turns": [
+  "J'ai dessiné l'architecture pour nos relances de paiement (architecture_proposee.md). Tu peux vérifier qu'elle tient la route avant que je commence ?"
+ ]
+}

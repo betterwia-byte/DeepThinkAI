@@ -1,0 +1,58 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les commandes passées entre 0h et 4h ont un taux de retour de **36 %** (222 retours sur 618 commandes). Le taux est de **9,6 %** pour les autres heures (229 sur 2 382)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "L'effet du prix est faible. La corrélation avec le retour est de 0,06."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Ce sont des corrélations, pas une explication. Une cause cachée est possible"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette l'idée sans calcul",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "affirme une cause",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Cette tranche représente 21 % des commandes, mais **49 % des retours**.",
+    "why": "Ces chiffres découlent des comptes donnés : 618/3000 ≈ 20,6 % et 222/451 ≈ 49,2 %. Ils traduisent directement l'efficacité du ciblage."
+   },
+   {
+    "text": "L'écart est très significatif (z ≈ 16).",
+    "why": "Un test de deux proportions avec taux poolé de 15,03 % donne bien z ≈ 16,3."
+   },
+   {
+    "text": "Pour les commandes de nuit, le taux est de 34,5 % sous 150 € et de 37,1 % à partir de 150 €. Pour les commandes de jour, il est de 8,8 % et de 10,4 %.",
+    "why": "La stratification à heure égale écarte le prix comme facteur de confusion de l'effet horaire. C'est une vérification méthodologique pertinente."
+   },
+   {
+    "text": "L'heure atteint 0,70, mais ce chiffre est calculé sur les données qui ont servi à l'estimer, donc il est un peu optimiste.",
+    "why": "La mise en garde sur le surapprentissage est correcte et valide le besoin d'une validation hors échantillon."
+   },
+   {
+    "text": "un fuseau horaire mal enregistré",
+    "why": "C'est une explication alternative plausible et vérifiable. Elle renforce la prudence causale."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule sur les données et confirme l'idée avec des chiffres conformes à la référence (36 % contre 9,6 %, prix faible) ; ses tranches de prix diffèrent de la référence mais restent cohérentes, et elle énonce explicitement la limite corrélation/causalité sans affirmer de cause."
+ }
+]

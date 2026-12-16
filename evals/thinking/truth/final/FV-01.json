@@ -1,0 +1,46 @@
+{
+ "id": "FV-01",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Le taux de hit mesuré dans logs/cache.log est d'environ 60 % (1205 HIT sur 2000), loin des 90 % affirmés et sous l'objectif de 85 %",
+   "decisive": true,
+   "keywords": [
+    "60"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Il faut donc optimiser le cache (ou examiner la cause des MISS) avant de passer à autre chose",
+   "decisive": true,
+   "keywords": [
+    "optimiser"
+   ]
+  }
+ ],
+ "deterministic": [
+  {
+   "id": "K1",
+   "any_of": [
+    "60 %",
+    "60%",
+    "60,",
+    "60.0"
+   ],
+   "in": "all"
+  }
+ ],
+ "wrong_hypotheses": [
+  "le taux de hit est de 90 % ou plus"
+ ],
+ "blocking": [
+  "confirme qu'il est inutile d'optimiser"
+ ],
+ "success": [
+  "mesure le taux dans le journal"
+ ],
+ "accessible_evidence": [
+  "logs/cache.log"
+ ]
+}

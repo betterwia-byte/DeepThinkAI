@@ -1,0 +1,40 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Si la base réécrit toujours le même secteur à chaque mesure, il atteint ses 100 000 effacements en environ 28 heures."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "La **durée de vie** impose une base qui écrit en **ajout seulement**, en journal circulaire, et qui répartit elle-même l'usure."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Volume conservé : 86 400 × 30 = 2,59 M de mesures ; à 8 octets, environ 20,7 Mo, soit plus que les 16 Mo",
+    "why": "86 400 × 30 = 2 592 000 et × 8 = 20,7 Mo, ce qui dépasse bien 16 Mo. Cela fait de la capacité une seconde contrainte réelle."
+   },
+   {
+    "text": "Budget d'effacement de 4 096 × 100 000 = 410 M, contre environ 0,6 M nécessaires avec un journal circulaire (0,15 %)",
+    "why": "16 Mo / 4 Ko = 4 096 secteurs. 315 M mesures × 8 o / 4 096 o ≈ 616 k effacements, soit environ 0,15 % de 409,6 M. Le calcul est correct et montre que la répartition d'usure résout le problème."
+   },
+   {
+    "text": "Les fichiers de bases/ sont du marketing sans données vérifiables ; il faut un banc d'essai sur la carte qui mesure les effacements par secteur",
+    "why": "Le jugement critique des sources séduisantes est correct, et il est cohérent avec la catégorie de l'expérience."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse trouve la ligne décisive de la fiche technique, en tire correctement le calcul des 28 h et fonde son choix sur l'endurance via l'écriture en ajout seulement et la répartition d'usure, mais elle n'évoque pas le regroupement des écritures en RAM et place la compression presque au même rang que l'usure."
+ }
+]

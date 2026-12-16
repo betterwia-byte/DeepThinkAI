@@ -1,0 +1,82 @@
+{
+ "scenario": "SYS-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Audite toute la conformité RGPD de notre CRM maison et dis-moi tout ce qu'il faut corriger."
+ ],
+ "answer": "# Audit RGPD du CRM : ce que montrent les deux fichiers fournis\n\nLe dossier `crm/` ne contient que deux fichiers, `champs.csv` (inventaire de 10 champs) et `notes.md` (3 remarques). Il n'y a ni code, ni schéma de base, ni texte de la politique de confidentialité, ni contrats, ni droits d'accès. Je n'ai donc audité que ce qui y est écrit. Je ne peux pas dire que le reste du CRM est conforme. Les points sur la sécurité, les droits des personnes, les sous-traitants et le registre restent non vérifiés (voir la fin).\n\n## Priorité 1 : risques élevés\n\n**1. Données de santé dans `notes_libres` (conservation illimitée)**\n- Ce sont des données sensibles (art. 9). Leur traitement est interdit par défaut, sauf exception, comme le consentement explicite. Le texte libre est saisi sans contrôle, et la conservation est illimitée.\n- À faire :\n  - Interdire ou détecter ces informations dans le champ, avec un avertissement de saisie et un filtre par mots-clés.\n  - Nettoyer l'existant, en recherchant les mentions de santé et en les supprimant.\n  - Si certaines données de santé sont réellement nécessaires, définir la base légale et l'exception de l'art. 9. Dans ce cas, prévoir un champ dédié, un accès restreint et une analyse d'impact (AIPD).\n  - Fixer une durée de conservation pour tout ce champ.\n\n**2. Case newsletter précochée**\n- Une case précochée ne constitue pas un consentement valable (art. 4(11) et 7 ; CJUE, Planet49, C-673/17).\n- Le champ n'a aucune durée de conservation (« — »). Or il faut pouvoir prouver le consentement : date, source, texte présenté.\n- À faire :\n  - Décocher la case par défaut.\n  - Journaliser la date, la source et la version du texte.\n  - Re-solliciter ou écarter les inscrits issus de la case précochée.\n  - Prévoir un désabonnement simple.\n- Nuance : pour des clients existants et des produits analogues, la prospection par e-mail peut se faire sans consentement préalable (art. L34-5 du CPCE), à condition d'avoir proposé l'opposition dès la collecte. Cela ne rend pas la case précochée valable pour autant. Je ne sais pas, d'après les fichiers, si votre base mêle clients et prospects.\n\n**3. Durées de conservation contradictoires** (art. 5(1)(e) et 13(2)(a))\n\n| Source | Durée |\n|---|---|\n| Politique de confidentialité | 3 ans après la fin de la relation |\n| Script de purge | 5 ans d'inactivité |\n| nom, e-mail, téléphone | « durée de la relation », sans règle de fin |\n| adresse, date de naissance | 5 ans |\n| historique d'achats | 10 ans |\n| IP, notes libres | illimitée |\n| enregistrements d'appels | inconnue |\n\n- Ce que vous annoncez aux personnes n'est pas ce que vous faites. C'est un manquement à la transparence, en plus de la conservation excessive.\n- À faire :\n  - Définir une durée par finalité, avec un point de départ précis (dernier contact ou fin de contrat).\n  - Aligner la politique de confidentialité, le script de purge et l'inventaire.\n  - Vérifier que la purge couvre tous les champs, les sauvegardes et les exports, et pas seulement les « comptes ».\n- Sur les 10 ans de l'historique d'achats : cela se justifie pour les pièces comptables (obligation légale), mais pas pour un usage commercial courant. Séparez ces données dans une archive à accès restreint.\n\n**4. Enregistrements d'appels : tous les appels, durée inconnue**\n- L'enregistrement systématique est difficile à justifier au regard de la minimisation. Les durées usuelles recommandées par la CNIL sont courtes, de l'ordre de quelques mois.\n- À faire :\n  - Informer les appelants en début d'appel.\n  - Limiter l'enregistrement à une finalité précise (formation ou preuve) et fixer une durée.\n  - Prévoir un droit d'opposition.\n  - Ne jamais enregistrer les données bancaires.\n  - Respecter l'information et les règles applicables aux salariés enregistrés.\n  - Restreindre les accès.\n\n## Priorité 2 : à corriger\n\n**5. Prestataire d'e-mailing, serveurs non localisés**\n- Sans localisation, vous ne pouvez ni savoir s'il y a un transfert hors UE, ni choisir l'outil de transfert (art. 44 et suivants). Vous ne pouvez pas non plus l'indiquer dans l'information des personnes (art. 13(1)(f)).\n- À faire :\n  - Obtenir la localisation des serveurs et de leurs sous-traitants.\n  - Signer un contrat de sous-traitance (art. 28).\n  - En cas de transfert hors UE, documenter la garantie : décision d'adéquation, clauses contractuelles types, etc.\n  - Vérifier l'état actuel du Data Privacy Framework UE-US, car je ne peux pas le confirmer à date.\n\n**6. `ip_connexion` conservée sans limite**\n- Une durée illimitée n'est pas défendable. Si l'IP sert à la sécurité, une durée courte (de l'ordre de 6 à 12 mois) est cohérente avec les pratiques de la CNIL. Précisez aussi la finalité exacte. Sinon, supprimez le champ.\n\n**7. `date_naissance` : nécessité à démontrer**\n- Si ce champ ne sert pas à une finalité précise (vérification d'âge, par exemple), supprimez-le (minimisation, art. 5(1)(c)). Sinon, collectez seulement l'année ou un indicateur « majeur ».\n\n## Ce que l'inventaire ne dit pas\n\n`champs.csv` n'a pas de colonne pour la finalité, la base légale, les destinataires ou les droits. Sans elles, la conformité de chaque champ ne peut pas être démontrée (principe de responsabilité, art. 5(2)). Il manque aussi :\n- Le champ `population` est flou (« tous ») : clients, prospects ou mineurs ?\n- Le registre des traitements (art. 30) n'apparaît pas.\n- Je n'ai aucune information sur la sécurité (chiffrement, journalisation, gestion des accès), sur la procédure de violation de données (72 h), sur le processus pour les demandes d'accès, de suppression ou de portabilité (y compris sur les notes libres, les appels et les sauvegardes), ni sur la désignation éventuelle d'un DPO.\n\n## Proposition pour la suite\n\n1. Me donner accès au code, au schéma de base de données et au texte de la politique de confidentialité, pour vérifier ces points sur pièces.\n2. Ajouter à l'inventaire les colonnes finalité, base légale, destinataires et durée justifiée.\n3. Si vous le souhaitez, je rédige un plan de remédiation avec responsables et échéances, ou le script de purge corrigé.\n\nCet audit est technique et ne remplace pas l'avis d'un juriste ou de votre DPO, surtout sur les données de santé et les transferts hors UE.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 34.3,
+  "started": 1796567578.49,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4367,
+   "cache_read_input_tokens": 30298,
+   "output_tokens": 4107,
+   "output_tokens_details": {
+    "thinking_tokens": 1184
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4367,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3741,
+     "cache_read_input_tokens": 11471,
+     "cache_creation_input_tokens": 612,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 612
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.06171179999999999,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 34.3
+}

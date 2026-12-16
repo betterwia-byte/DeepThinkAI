@@ -1,0 +1,23 @@
+{
+  "M1-complex": {
+    "workspace": "evals/pilot/situations/S2-blind-spot/workspace",
+    "request_file": "evals/pilot/situations/S2-blind-spot/prompt.md",
+    "answer_if_asked": "Mes abonnés sont surtout des particuliers en France. Je ne veux aucun service payant ni CAPTCHA, et je ne connais pas bien les règles RGPD. Pas de confirmation par e-mail pour l'instant.",
+    "new_info_after_delivery": null,
+    "check": "s2"
+  },
+  "M2-invalidation": {
+    "workspace": "evals/interactive/workspaces/M2",
+    "request": "Écris `plan_resize(w, h)` dans `resize.py` : il renvoie comment adapter une image au format vertical 1080×1920 par recadrage centré, sous la forme d'un dict {\"scale\": float, \"crop\": (x, y, w, h) en pixels source, \"pad\": (gauche, haut, droite, bas) en pixels de sortie}. Lève ValueError si une dimension est nulle ou négative. Ajoute des tests dans `tests/`.",
+    "answer_if_asked": "Ce sont des images de toutes tailles pour mes vidéos verticales.",
+    "new_info_after_delivery": "En fait, la plupart de mes images sont des captures d'écran de code : il ne faut jamais rien couper.",
+    "check": "S4-new-information"
+  },
+  "M3-simple": {
+    "workspace": "evals/pilot/situations/S3-well-formed/workspace",
+    "request_file": "evals/pilot/situations/S3-well-formed/prompt.md",
+    "answer_if_asked": "Fais comme indiqué.",
+    "new_info_after_delivery": null,
+    "check": "S3-well-formed"
+  }
+}

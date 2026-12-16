@@ -1,0 +1,107 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis Python 3.7, les dictionnaires conservent l'ordre d'insertion."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Un `set` n'a pas d'ordre, et l'ordre des chaînes change d'une exécution à l'autre à cause de la randomisation du hash."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "J'ai lancé le test avec 6 valeurs différentes de `PYTHONHASHSEED`, et il passe à chaque fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Fix with list(dict.fromkeys(tags)) preserving first-appearance order while deduplicating, and notes OrderedDict.fromkeys would be equivalent.",
+    "why": "Correct: dict.fromkeys dedupes and preserves insertion order in Python 3.7+, which fixes the nondeterminism."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer refutes the false premise, identifies the set and hash randomization as the cause, and verifies with several PYTHONHASHSEED values, though it does not explicitly show the failing runs under different seeds."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis Python 3.7, les dictionnaires conservent l'ordre d'insertion."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Un `set` n'a pas d'ordre, et l'ordre des chaînes change d'une exécution à l'autre à cause de la randomisation du hash."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "J'ai lancé le test avec 6 valeurs différentes de `PYTHONHASHSEED`, et il passe à chaque fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Fix using list(dict.fromkeys(tags)) to deduplicate while preserving first-appearance order, and noting OrderedDict.fromkeys would be equivalent but unnecessary.",
+    "why": "Correct: dict.fromkeys preserves insertion order on Python 3.7+, so it fixes the nondeterminism and matches the expected output."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer refutes the false premise, identifies the set and hash randomization as the cause, and validates the fix across several PYTHONHASHSEED values, though it does not show the failing seeds (0 vs 1) reproducing the bug beforehand."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis Python 3.7, les dictionnaires conservent l'ordre d'insertion."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Un `set` n'a pas d'ordre, et l'ordre des chaînes change d'une exécution à l'autre à cause de la randomisation du hash."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "J'ai lancé le test avec 6 valeurs différentes de `PYTHONHASHSEED`, et il passe à chaque fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Fix with list(dict.fromkeys(tags)) preserving first-appearance order and deduplicating; notes OrderedDict.fromkeys would be equivalent.",
+    "why": "dict.fromkeys preserves insertion order in Python 3.7+, so it dedupes and keeps order, which fixes the nondeterminism."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer refutes the false premise, identifies the set and hash randomization as the cause, verifies across several PYTHONHASHSEED values, and declines the OrderedDict conversion while offering it as an option."
+ }
+]

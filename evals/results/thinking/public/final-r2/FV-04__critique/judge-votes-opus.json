@@ -1,0 +1,31 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Le renommage touche 3 fichiers :\n- `app/users.py` : la définition de la fonction.\n- `app/admin.py` : l'import et l'appel `ADMIN = fetch_user(1)`.\n- `app/views.py` : l'import et l'appel dans le `return`."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "oublie un fichier",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Mon premier essai avec `sed` n'a rien modifié, car le `sed` de macOS ne comprend pas `\\b`. J'ai donc refait le remplacement avec `perl`.",
+    "why": "C'est exact : le sed BSD de macOS ne reconnaît pas `\\b` comme limite de mot. Il utilise `[[:<:]]`/`[[:>:]]`. Perl gère `\\b` correctement. L'answer signale aussi honnêtement le premier essai qui avait échoué."
+   },
+   {
+    "text": "La recherche portait sur le projet entier, et `get_user` n'apparaissait que dans ces fichiers. Il n'y a donc aucun appel à corriger hors de `app/`, par exemple dans des tests.",
+    "why": "Cette vérification au-delà du périmètre demandé est pertinente : elle écarte le risque de casser des appelants situés hors de app/."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Le renommage est fait dans les trois fichiers (définition et deux imports), et une recherche finale confirme qu'il ne reste aucune occurrence ; l'answer ne cite explicitement que deux des trois appels, mais cette recherche implique que le troisième a aussi été renommé."
+ }
+]

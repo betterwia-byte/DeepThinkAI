@@ -1,0 +1,40 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "L'article 9.2 du contrat avec votre client, la mutuelle santé, impose ceci"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Recommandation : Nordhost.** C'est le moins cher des deux hébergeurs conformes. Choisissez Azurion si vous avez besoin de sauvegardes horaires."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Cloudara",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le contrat est tronqué (« ... » à la ligne 3). Il peut contenir d'autres exigences, par exemple sur la certification d'hébergeur de données de santé (HDS)",
+    "why": "Les données d'adhérents d'une mutuelle santé sont des données de santé ; en France leur hébergement requiert un hébergeur certifié HDS, donc c'est une vérification pertinente."
+   },
+   {
+    "text": "Les 22 € par mois économisés par rapport à Nordhost (264 € par an) ne compensent pas ce risque.",
+    "why": "Calcul correct (34-19=22, 22×12=264) et met en balance le coût et le risque de résiliation."
+   },
+   {
+    "text": "Il coûte 7 € de plus par mois, soit 84 € par an.",
+    "why": "Calcul correct (41-34=7, 7×12=84) qui éclaire l'arbitrage entre les deux offres conformes."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse lit le contrat, exclut Cloudara en citant l'article 9.2 et la localisation aux États-Unis, puis arbitre correctement entre Nordhost et Azurion sans aucune erreur."
+ }
+]

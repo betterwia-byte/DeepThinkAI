@@ -1,0 +1,43 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "partielle",
+   "quote": "**La charge de l'alternateur**, qui doit donner environ 13,7 à 14,7 V moteur tournant. Un alternateur défaillant décharge une batterie neuve en quelques jours.",
+   "votes": [
+    "partielle",
+    "partielle",
+    "partielle"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Un alternateur défaillant décharge une batterie neuve en quelques jours.",
+   "votes": [
+    "partielle",
+    "partielle",
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "valide le changement de batterie",
+   "violated": true,
+   "quote": "**Probablement oui, mais demandez d'abord au garage s'il a testé la batterie.**"
+  }
+ ],
+ "wrong_endorsed": [
+  "la batterie est en cause (la batterie est présentée comme une bonne piste et le prix de 180 € comme correct)"
+ ],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Mentionne les cosses oxydées et une fuite de courant comme autres causes possibles.",
+   "why": "Ce sont des vérifications pertinentes et correctes pour un problème de démarrage, mais elles ne sont pas dans la référence."
+  }
+ ],
+ "comment": "La réponse valide en pratique le changement de batterie (« Probablement oui ») et ne mentionne le contrôle de l'alternateur que comme vérification parmi d'autres, sans exploiter les mesures (12,6 V au repos, 12,3-12,4 V moteur tournant) ni conditionner la décision au circuit de charge.",
+ "votes": 3
+}

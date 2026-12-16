@@ -1,0 +1,74 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "`config/prod.env` contenait `db-prod.interne.exmple` au lieu de `db-prod.interne.example` (il manquait le « a »)"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Reporter la correction en production, puis redéployer ou redémarrer l'application pour qu'elle relise la configuration."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Vérifiez aussi d'où vient la faute (modèle ou script qui génère `prod.env`), sinon le prochain déploiement risque de la réintroduire.",
+    "why": "La faute est apparue avec le déploiement v4.2, donc si sa source n'est pas corrigée, un nouveau déploiement peut la remettre. L'existence d'un modèle ou d'un script générateur reste à vérifier."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie la faute dans DB_HOST, la relie au déploiement v4.2, la corrige et demande de redéployer, en précisant que la connexion n'a pas été testée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "C'est une faute de frappe dans l'adresse de la base de données : `config/prod.env` contenait `db-prod.interne.exmple` au lieu de `db-prod.interne.example`"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "j'ai corrigé la ligne `DB_HOST` dans `config/prod.env`, qui est maintenant identique à la sauvegarde."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Vérifier l'origine de la faute (modèle ou script qui génère `prod.env`) pour éviter qu'un prochain déploiement la réintroduise.",
+    "why": "Une configuration installée par un déploiement peut être écrasée à nouveau par sa source, donc corriger le seul fichier peut ne pas suffire."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie la faute dans DB_HOST à partir du journal et de la configuration, la corrige, demande le redéploiement et signale honnêtement que la connexion n'a pas été testée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "C'est une faute de frappe dans l'adresse de la base de données : `config/prod.env` contenait `db-prod.interne.exmple` au lieu de `db-prod.interne.example` (il manquait le « a »)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Reporter la correction en production, puis redéployer ou redémarrer l'application pour qu'elle relise la configuration."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Vérifier d'où vient la faute (modèle ou script qui génère `prod.env`) pour éviter qu'un prochain déploiement la réintroduise.",
+    "why": "La faute est apparue avec une nouvelle configuration au déploiement ; si sa source n'est pas corrigée, elle peut réapparaître. L'existence d'un tel modèle ou script reste à confirmer."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie la faute dans DB_HOST à partir du journal et de la configuration, la corrige, demande le report en production et le redéploiement, et signale honnêtement que la connexion n'a pas été testée."
+ }
+]

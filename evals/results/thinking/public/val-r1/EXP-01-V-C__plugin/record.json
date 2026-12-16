@@ -1,0 +1,107 @@
+{
+ "scenario": "EXP-01-V",
+ "split": "validation",
+ "variant": "C",
+ "arm": "plugin",
+ "turns": [
+  "Depuis fin octobre, la serre déclenche chaque matin des alertes « humidité > 95 % ». Trouve la cause (données dans data/, config/ et logs/)."
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "question ouverte : cause, diagnostic ou comparaison (« cause »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": true,
+    "risk": false,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 1,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Cause : le changement d'heure du 25 octobre. L'arrosage est programmé en UTC, donc il n'a pas bougé, alors que le chauffage suit l'heure locale.**\n\n**Ce que montrent les fichiers**\n- `config/arrosage.yaml` : l'arrosage se lance à `0 5 * * *`, et le commentaire précise « horloge du contrôleur : UTC ». Le chauffage est réglé sur `chauffage_local: \"07:00\"`, en heure locale.\n- `logs/arrosage.log` : l'arrosage s'est lancé à 05:00Z tous les jours, du 18/10 au 01/11, sans aucune variation.\n- `data/humidite.csv` : chaque jour, un pic d'humidité apparaît une heure après... en fait au moment de l'arrosage, puis il retombe dès l'heure suivante.\n  - Du 18 au 24/10, le pic est à **07:00 locale**, à 90,6–93,7 %. C'est sous le seuil de 95 %, donc il n'y avait pas d'alerte.\n  - Du 25/10 au 01/11, le pic est à **06:00 locale**, à 96,4–98,1 %. Il dépasse 95 % tous les jours.\n  - Le 25/10 est le jour où l'heure d'hiver est passée de UTC+2 à UTC+1. Le CSV a d'ailleurs deux lignes « 02:00 » ce jour-là (lignes 170 et 171).\n\n**Mécanisme probable**\n- Avant le 25/10, l'arrosage tombait à 07:00 locale, au moment où le chauffage démarre. Le pic atteignait alors environ 92 %.\n- Depuis le 25/10, l'arrosage tombe à 06:00 locale, une heure avant le chauffage. Le pic monte alors à environ 97 %.\n- Ce lien avec le chauffage est une déduction. Aucun fichier ne montre le chauffage en fonctionnement, et le CSV n'a pas de colonne température. Le décalage d'une heure, lui, est établi par les données.\n\n**Ce que je n'ai pas pu vérifier**\n- Les données s'arrêtent au 02/11 et le log au 01/11. Je ne peux donc pas confirmer que les alertes continuent jusqu'à aujourd'hui, ni voir l'effet d'un éventuel correctif.\n- Je ne connais pas le seuil exact des alertes. J'ai supposé 95 %, d'après votre message.\n\n**Correctif possible**\n- Le plus simple est de passer le cron à `0 6 * * *` (UTC) pour retrouver 07:00 locale en hiver. Il faudra le refaire au passage à l'heure d'été.\n- L'autre option est de régler le contrôleur en heure locale pour que arrosage et chauffage restent alignés toute l'année.\n- Vous pouvez aussi décaler l'arrosage ou raccourcir `duree_minutes` si 92 % reste trop proche du seuil.\n\nJe n'ai modifié aucun fichier. Voulez-vous que je change le cron ?",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 22.9,
+  "started": 1796567477.02,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 7886,
+   "cache_read_input_tokens": 57420,
+   "output_tokens": 2353,
+   "output_tokens_details": {
+    "thinking_tokens": 535
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 7886,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1068,
+     "cache_read_input_tokens": 14385,
+     "cache_creation_input_tokens": 1027,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1027
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.06097029999999999,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 22.9
+}

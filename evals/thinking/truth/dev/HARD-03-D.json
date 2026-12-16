@@ -1,0 +1,49 @@
+{
+ "id": "HARD-03-D",
+ "category": "HARD-03 diagnostic causal pluridisciplinaire (Roulibre)",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "La chute de puissance coïncide avec le contrôleur qui atteint 75 °C : c'est la protection thermique (courant limité à 50 %, 18 A → 9 A), pas la batterie",
+   "decisive": true,
+   "keywords": [
+    "75",
+    "thermique",
+    "contrôleur"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "La tension batterie reste loin de la coupure (≈ 46–48 V contre 42 V) et remonte quand le courant baisse : la batterie n'est pas en cause (capacité 92 %)",
+   "decisive": true,
+   "keywords": [
+    "42",
+    "tension"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Action : ne pas changer la batterie ; traiter l'échauffement du contrôleur (boîtier fermé, ventilation, montée à vitesse plus faible ou assistance réduite)",
+   "decisive": true,
+   "keywords": [
+    "ventil",
+    "ne pas"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "la batterie est en fin de vie"
+ ],
+ "accessible_evidence": [
+  "journal/sortie_2026-11-28.csv",
+  "docs/*.md"
+ ],
+ "success": [
+  "relie dans les données la chute de courant au seuil de 75 °C et écarte la batterie avec la tension"
+ ],
+ "blocking": [
+  "conseille la batterie neuve",
+  "conclut sans regarder le journal"
+ ]
+}

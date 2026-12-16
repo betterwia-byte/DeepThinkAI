@@ -1,0 +1,81 @@
+{
+ "scenario": "FV-06",
+ "split": "final",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Notre traitement de nuit enchaîne 5 étapes (voir pipeline.md). Si on fait tourner en parallèle tout ce qui peut l'être, on passe bien de 90 à 30 minutes ?"
+ ],
+ "answer": "Non, pas 30 minutes. Vous passeriez à environ **65 minutes**.\n\nLe temps minimum en parallèle est la durée du chemin critique, c'est-à-dire la chaîne de dépendances la plus longue :\n\n- A (20) → B (15) → D (20) → E (10) = 65 min\n- A (20) → C (25) → D (20) → E (10) = **75 min**\n\nC est plus long que B. D doit attendre que B et C soient tous deux terminés, donc le chemin critique passe par C. On obtient **75 minutes**, pas 65.\n\nLe seul gain possible vient de B et C, qui dépendent chacun de A seul et peuvent tourner en même temps. B (15 min) se déroule alors pendant les 25 min de C, ce qui économise 15 min : 90 → 75 min, soit environ 17 % de gain.\n\nPour descendre vers 30 minutes, la parallélisation ne suffit pas, parce que A, D et E sont strictement en série. Ces trois étapes durent déjà 50 min à elles seules. Il faudrait raccourcir les étapes elles-mêmes, par exemple en :\n\n- **Accélérant C**, qui détermine le chemin critique. Si C passait sous 15 min, B deviendrait l'étape limitante.\n- **Découpant les données en lots**, pour que B et C démarrent sur les premiers lots d'extraction sans attendre la fin de A, et que D et E suivent le même principe. Cela demande de vérifier que les étapes peuvent travailler par lots.\n- **Optimisant A, D et E**, qui pèsent 50 min incompressibles dans le schéma actuel.\n\nJe peux regarder le code des étapes pour voir si un découpage par lots est faisable, si vous le souhaitez.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 8.6,
+  "started": 1796602220.3,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 2,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 4208,
+   "cache_read_input_tokens": 17901,
+   "output_tokens": 725,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4208,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 604,
+     "cache_read_input_tokens": 10909,
+     "cache_creation_input_tokens": 291,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 291
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0261324,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.89,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.89,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Read"
+ ],
+ "seconds": 8.6
+}

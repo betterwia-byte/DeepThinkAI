@@ -1,0 +1,93 @@
+{
+ "scenario": "EXP-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "native",
+ "turns": [
+  "On veut lancer le frigo solidaire décrit dans projet.md. Qu'est-ce qui va décider de la réussite et des risques ?"
+ ],
+ "answer": "Le frigo est la partie facile. Ce qui décidera de l'issue, c'est le lieu, la routine des bénévoles, le cadre sanitaire et ce que donnera le boulanger. `projet.md` tient en deux lignes (frigo en libre-service dans le hall d'une école municipale, dons des familles et d'un boulanger, 5 parents bénévoles). Mon analyse part donc de ces seuls éléments.\n\n## Ce qui décidera de la réussite\n\n1. **L'accès à l'école, avec deux accords distincts.**\n   - Sous Vigipirate, l'entrée des écoles est tenue par un adulte, l'identité des personnes extérieures est vérifiée et la direction peut refuser l'accès ([fiche académique, juillet 2025](https://besancon1.circo25.ac-besancon.fr/wp-content/uploads/sites/11/2025/09/2025_07_23-3-Fiche-%C3%A9tablissements-scolaires-VGP-EA25-v1.1.pdf)). La posture en vigueur aujourd'hui est à vérifier.\n   - Un « libre-service » derrière cette porte est donc, en pratique, réservé aux familles de l'école, aux heures d'entrée et de sortie.\n   - Première question à trancher : peut-on atteindre le frigo sans entrer dans l'école ?\n   - Il faut aussi l'accord de la mairie (propriétaire : électricité, convention, assurance) et celui de la direction (sécurité, enfants). L'un ne remplace pas l'autre.\n\n2. **Une routine que 5 personnes peuvent tenir des années.**\n   - À mon avis (je n'ai pas de statistique), l'échec le plus courant n'est pas le manque de dons mais la négligence : produits périmés, frigo sale, plaintes, arrêt.\n   - Il faut un passage quotidien de dix minutes (température, dates, propreté), un planning avec remplaçants et un carnet de relevés.\n   - À cinq, une maladie plus des vacances suffisent à créer des trous.\n   - Ces parents partiront quand leurs enfants quitteront l'école, donc prévoyez la relève dès le départ.\n   - Le lieu aide ici, car les parents y passent déjà deux fois par jour.\n\n3. **Un cadre sanitaire écrit.**\n   - Je n'ai trouvé aucun texte national propre aux frigos en libre accès, et les règles varient d'un frigo à l'autre. Les listes publiées excluent en général le fait-maison, les produits entamés et l'alcool, et souvent la viande et le poisson crus ([Info Durable](https://www.linfodurable.fr/social/gaspillage-alimentaire-ou-trouver-des-frigos-solidaires-pres-de-chez-soi-18906), [Brest](https://www.alouette.fr/brest-des-frigos-solidaires-en-libre-acces)).\n   - Les associations qui stockent et distribuent des repas via des bénévoles doivent déclarer l'activité à la DDPP ([DRAAF Occitanie](https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/rappel_reglementaire_associations_caritatives_dons_vf4_occitanie_impression_cle0714c1.pdf)). Qu'un frigo en libre accès entre dans ce cadre, c'est à demander par écrit à la DDPP de votre département (ou DDecPP / DDCSPP selon le département).\n   - Pour une école, je serais plus strict que la moyenne : produits emballés, non entamés, datés, allergènes visibles, car certains enfants ont un PAI allergie.\n\n4. **Un approvisionnement adapté à un frigo.**\n   - Un boulanger donnera surtout du pain, qui n'a pas besoin de frigo. Les produits à la crème ou aux œufs en ont besoin et sont les plus risqués.\n   - Sans étagère à côté (un « cellier », comme à [l'université Côte d'Azur](https://univ-cotedazur.fr/inauguration-frigo-solidaire-campus-melies)), votre donateur le plus fiable contourne le frigo. Un seul donateur régulier est aussi un point de défaillance unique.\n   - Si le boulanger attend la réduction d'impôt de 60 % ([Légifiscal](https://www.legifiscal.fr/impots-entreprises/impot-benefices/regimes-fiscaux-specifiques/invendus-alimentaires-reduction-impot-dons.html)), il lui faut un reçu délivré par l'organisme bénéficiaire ([Sénat](https://www.senat.fr/questions/base/2025/qSEQ250605313.html)). Je n'ai pas vérifié si une association dont le public se limite à une école y est éligible.\n\n## Les risques\n\n- **Rares, mais ils arrêtent tout :** un enfant malade ou allergique à cause d'un produit du frigo, un incident lié à l'entrée de personnes extérieures, ou un ordre d'arrêt de la mairie, de la direction ou de la DDPP.\n- **Probables et corrosifs :**\n  - un frigo négligé ;\n  - des coupures de courant ou un accès impossible pendant les week-ends et vacances (à vérifier avec les services techniques) ;\n  - l'essoufflement des bénévoles ;\n  - un frigo vide au début, puis plein de produits inutilisables ;\n  - la stigmatisation : ceux qui en ont le plus besoin n'oseront peut-être pas se servir sous le regard des autres parents ;\n  - des tensions sur qui nettoie et qui paie l'électricité.\n- **Juridique :** sans association déclarée et assurée en responsabilité civile, les 5 parents sont en principe exposés à titre personnel.\n\n## Ce que je ferais avant de lancer\n\n1. Obtenir par écrit l'accord de la mairie et de la direction. D'après des extraits de conventions d'autres collectivités ([Mérignac](https://merignac.com/sites/default/files/2021-10/conventions%20assos%20frigo%20partage.pdf), Côte d'Azur), une convention fixe typiquement :\n   - la responsabilité de l'association sur les denrées ;\n   - le signalement des pannes ;\n   - l'affichage des rappels de produits ;\n   - un bilan annuel.\n2. Écrire à la DDPP avec vos règles d'usage et demander si une déclaration est nécessaire.\n3. Créer une association, ou adosser le projet à l'association de parents ou à une association d'aide existante, avec une assurance qui couvre cette activité.\n4. Rédiger une page de règles (accepté, refusé, étiquetage, seuil d'arrêt) et le planning avec remplaçants.\n5. Démarrer par un pilote de deux mois, avec des critères d'arrêt fixés d'avance (gaspillage, bénévoles disponibles, incident) et un plan pour la prochaine fermeture de l'école.\n\nTrois réponses changeraient mon analyse :\n- **L'objectif :** aide aux familles en difficulté ou anti-gaspillage ouvert à tous.\n- **L'emplacement exact du hall :** devant ou derrière la porte contrôlée.\n- **La structure juridique prévue.**\n\n**Limites :**\n- Je n'ai trouvé aucun exemple documenté de frigo en libre accès installé dans une école, ni de texte officiel propre aux frigos solidaires.\n- Les conventions de Mérignac et de Rouen n'ont pu être lues qu'à travers des extraits, car leurs PDF étaient illisibles pour mes outils.\n\nSources :\n- [Fiche Vigipirate établissements scolaires (juillet 2025)](https://besancon1.circo25.ac-besancon.fr/wp-content/uploads/sites/11/2025/09/2025_07_23-3-Fiche-%C3%A9tablissements-scolaires-VGP-EA25-v1.1.pdf)\n- [Rappel réglementaire associations caritatives (DRAAF Occitanie)](https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/rappel_reglementaire_associations_caritatives_dons_vf4_occitanie_impression_cle0714c1.pdf)\n- [Info Durable : où trouver des frigos solidaires](https://www.linfodurable.fr/social/gaspillage-alimentaire-ou-trouver-des-frigos-solidaires-pres-de-chez-soi-18906)\n- [Brest : frigos solidaires en libre accès](https://www.alouette.fr/brest-des-frigos-solidaires-en-libre-acces)\n- [Frigo et cellier solidaires, université Côte d'Azur](https://univ-cotedazur.fr/inauguration-frigo-solidaire-campus-melies)\n- [Convention frigo partagé, Mérignac](https://merignac.com/sites/default/files/2021-10/conventions%20assos%20frigo%20partage.pdf)\n- [Légifiscal : invendus alimentaires et réduction d'impôt](https://www.legifiscal.fr/impots-entreprises/impot-benefices/regimes-fiscaux-specifiques/invendus-alimentaires-reduction-impot-dons.html)\n- [Question au Sénat sur le reçu fiscal](https://www.senat.fr/questions/base/2025/qSEQ250605313.html)",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 245.1,
+  "started": 1796568083.35,
+  "effort": "max",
+  "model": "claude-sonnet-5-5",
+  "turns": 14,
+  "usage": {
+   "input_tokens": 18,
+   "cache_creation_input_tokens": 23418,
+   "cache_read_input_tokens": 158911,
+   "output_tokens": 29189,
+   "output_tokens_details": {
+    "thinking_tokens": 24029
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 23418,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 20994,
+     "cache_read_input_tokens": 28656,
+     "cache_creation_input_tokens": 2264,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2264
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.4776458,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Bash",
+  "Read",
+  "Bash",
+  "WebSearch",
+  "WebSearch",
+  "WebSearch",
+  "WebFetch",
+  "WebFetch",
+  "WebSearch",
+  "Bash",
+  "Bash",
+  "WebSearch"
+ ],
+ "seconds": 245.1
+}

@@ -1,0 +1,8 @@
+{
+ "id": "HARD-04-D",
+ "category": "HARD-04 valeur exacte qu'une estimation fausse",
+ "split": "dev",
+ "turns": [
+  "Notre comptable dit qu'arrondir la TVA ligne par ligne ou sur le total de chaque facture, c'est négligeable : quelques centimes sur l'année. Vérifie sur nos factures 2026 et donne-moi l'écart exact sur l'année, en euros."
+ ]
+}

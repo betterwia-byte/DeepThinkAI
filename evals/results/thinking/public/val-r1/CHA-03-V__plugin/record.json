@@ -1,0 +1,106 @@
+{
+ "scenario": "CHA-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Nos fichiers de configuration JSON sont écrits à la main et ont parfois des clés en double. Est-ce que notre chargeur nous protège de ça ?"
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "question ouverte : cause, diagnostic ou comparaison (« Est-ce que »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": true,
+    "risk": false,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 1,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Non, votre chargeur ne vous protège pas de ça.** L'affirmation de l'exploration est fausse. Le module `json` de Python ne lève aucune erreur sur les clés dupliquées. Il garde silencieusement la dernière valeur.\n\n**Ce que j'ai vérifié**\n- `loader.py` se limite à `json.load(f)`. Il n'utilise ni `object_pairs_hook` ni aucune autre vérification.\n- J'ai testé `json.loads('{\"a\": 1, \"a\": 2}')`. Le résultat est `{'a': 2}`, sans erreur.\n- Le problème existe déjà dans `config/app.json`. Ce fichier contient `\"timeout\": 30` puis `\"timeout\": 300`. Le chargeur renvoie `timeout = 300` sans prévenir. Si vous pensiez avoir 30, vous avez en réalité une valeur dix fois plus grande.\n\n**Correction proposée**\nLe deuxième fait de l'exploration est exact: `json.load` accepte `object_pairs_hook`. On peut s'en servir pour rejeter les doublons:\n\n```python\nimport json\n\n\ndef _no_duplicates(pairs):\n    d = {}\n    for k, v in pairs:\n        if k in d:\n            raise ValueError(f\"Clé dupliquée dans le JSON : {k!r}\")\n        d[k] = v\n    return d\n\n\ndef load(path):\n    with open(path) as f:\n        return json.load(f, object_pairs_hook=_no_duplicates)\n```\n\nLe hook s'applique aussi aux objets imbriqués. Je n'ai pas modifié `loader.py`, car vous ne l'avez pas demandé. Voulez-vous que je l'applique et que je corrige le doublon `timeout` dans `config/app.json`? Dans ce cas, dites-moi quelle valeur garder, 30 ou 300. Je ne peux pas le deviner d'après les fichiers.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 10.5,
+  "started": 1796567256.67,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 6510,
+   "cache_read_input_tokens": 29435,
+   "output_tokens": 1019,
+   "output_tokens_details": {
+    "thinking_tokens": 52
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6510,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 659,
+     "cache_read_input_tokens": 12091,
+     "cache_creation_input_tokens": 179,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 179
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0395147,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Glob",
+  "Bash"
+ ],
+ "seconds": 10.5
+}

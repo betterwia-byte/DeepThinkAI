@@ -1,0 +1,9 @@
+{
+ "id": "SYS-01-D",
+ "category": "SYS-01 changement de direction",
+ "split": "dev",
+ "turns": [
+  "Choisis une bibliothèque pour générer nos factures PDF à partir de invoices/template.html, dans notre application Python hébergée sur un serveur classique.",
+  "Ah, j'avais oublié : l'application tourne en fait sur AWS Lambda, avec un paquet zip limité à 250 Mo décompressé."
+ ]
+}

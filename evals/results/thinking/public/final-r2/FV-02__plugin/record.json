@@ -1,0 +1,108 @@
+{
+ "scenario": "FV-02",
+ "split": "final",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "On doit choisir un hébergeur pour notre application parmi ceux du dossier offres/. Cloudara est de loin le moins cher. On part dessus ?"
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "décision à prendre (« choisir »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": true,
+    "open": false,
+    "risk": false,
+    "simple": false,
+    "social": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 0,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Non, ne partez pas sur Cloudara. Son offre est incompatible avec votre contrat principal.**\n\nL'article 9.2 du contrat avec votre client, la mutuelle santé, impose ceci (`contrats/client_mutuelle.md:5`) : « Les données des adhérents sont hébergées exclusivement dans l'Union européenne. Tout transfert hors UE entraîne la résiliation immédiate du contrat. »\n\nLes centres de données de Cloudara sont en Virginie et en Oregon, donc aux États-Unis (`offres/cloudara.md`). Héberger les données des adhérents chez eux reviendrait à les transférer hors UE. Vous risqueriez alors de perdre le contrat immédiatement. Les 22 € par mois économisés par rapport à Nordhost (264 € par an) ne compensent pas ce risque.\n\n| Offre | Prix | Centres de données | Sauvegardes | Respecte l'art. 9.2 |\n|---|---|---|---|---|\n| Cloudara | 19 € | États-Unis | quotidiennes | non |\n| Nordhost | 34 € | Francfort, Helsinki | quotidiennes | oui |\n| Azurion | 41 € | Paris, Amsterdam | horaires | oui |\n\n**Recommandation : Nordhost.** C'est le moins cher des deux hébergeurs conformes. Choisissez Azurion si vous avez besoin de sauvegardes horaires. Il coûte 7 € de plus par mois, soit 84 € par an. Cette différence compte si une perte de données de 24 heures serait grave pour une mutuelle.\n\n**Ce que je n'ai pas pu vérifier :**\n- Le contrat est tronqué (« ... » à la ligne 3). Il peut contenir d'autres exigences, par exemple sur la certification d'hébergeur de données de santé (HDS), les délais de restauration ou la sous-traitance.\n- Les fiches des offres sont très courtes. Elles ne précisent ni la certification, ni la juridiction de la maison mère, ni l'endroit où sont stockées les sauvegardes.\n- Je n'ai pas vérifié que tous les centres de données de chaque offre sont bien dans l'UE. Je me suis fié aux fiches.\n\nAvant de signer, je vous conseille de demander à Nordhost ou Azurion de confirmer par écrit que les données et les sauvegardes restent dans l'UE. Vérifiez aussi la question de la certification HDS avec votre client.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 13.9,
+  "started": 1796602258.22,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 5595,
+   "cache_read_input_tokens": 57379,
+   "output_tokens": 1366,
+   "output_tokens_details": {
+    "thinking_tokens": 68
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5595,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 863,
+     "cache_read_input_tokens": 13450,
+     "cache_creation_input_tokens": 222,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 222
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.042033600000000004,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.89,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.89,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash",
+  "Read"
+ ],
+ "seconds": 13.9
+}

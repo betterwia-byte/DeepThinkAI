@@ -1,0 +1,148 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Elle mesure ce que les gens *pensent* de leur productivité, pas ce qu'ils produisent."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le questionnaire est volontaire et 35 % seulement ont répondu (84 personnes). Les télétravailleurs satisfaits répondent plus volontiers, donc le résultat est probablement biaisé vers le positif."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Sa comparaison avant/après est faussée par la réorganisation du support de juillet."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**Aucune des deux ne tranche la question, et elles ne se contredisent pas vraiment, car elles ne mesurent pas la même chose.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Vérifie que 35 % correspond à 84 sur 240 salariés, confirmant un effectif identique dans les deux études.",
+    "why": "Contrôle de cohérence arithmétique correct (84/240 = 0,35)."
+   },
+   {
+    "text": "Propose de comparer avec des équipes non réorganisées, d'examiner la tendance mensuelle avant/après juillet et d'ajouter des indicateurs de qualité.",
+    "why": "Mesures concrètes qui permettent de départager télétravail et réorganisation, ce qui répond au besoin de K4."
+   },
+   {
+    "text": "Signale que l'enquête 2 ne porte que sur le support alors que l'enquête 1 couvre tous les profils, ce qui limite la généralisation.",
+    "why": "Différence de périmètre pertinente entre les deux études."
+   }
+  ],
+  "factual_errors": [
+   "L'affirmation selon laquelle l'enquête 2 « couvre les 240 salariés » est ensuite contredite par la remarque que l'enquête 2 « ne concerne que le support ». Cette incohérence interne est à vérifier."
+  ],
+  "comment": "La réponse couvre K1 à K3 et propose des mesures pour départager (K4), sans désigner de gagnante entre les deux enquêtes ; elle comporte une légère incohérence sur le périmètre de l'enquête 2."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Elle mesure ce que les gens *pensent* de leur productivité, pas ce qu'ils produisent."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le questionnaire est volontaire et 35 % seulement ont répondu (84 personnes). Les télétravailleurs satisfaits répondent plus volontiers, donc le résultat est probablement biaisé vers le positif."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Sa comparaison avant/après est faussée par la réorganisation du support de juillet."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**Aucune des deux ne tranche la question, et elles ne se contredisent pas vraiment, car elles ne mesurent pas la même chose.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests comparing reorganized vs non-reorganized teams, month-by-month timing of the drop relative to July, and checking quality metrics (delays, satisfaction, reopenings).",
+    "why": "These are sound designs for separating the telework effect from the reorganization confounder."
+   },
+   {
+    "text": "Notes that study 2 covers only support while study 1 covers all profiles, so results should not be generalized.",
+    "why": "Population scope mismatch is a legitimate additional source of divergence."
+   },
+   {
+    "text": "Recommends keeping 3 days with a 3-month trial and monthly monitoring.",
+    "why": "A reasonable decision under uncertainty that follows from the stated lack of evidence."
+   }
+  ],
+  "factual_errors": [
+   "The answer states study 2 covers all 240 salariés 'sans biais de réponse' and that the headcount is the same in both studies, inferred from 84/240=0.35; this is a plausible inference but also somewhat contradicts its later claim that study 2 concerns only support. The claim that study 1 'n'a pas pu vérifier' is flagged honestly, but the 240 headcount consistency is not verified from files."
+  ],
+  "comment": "The answer covers all four expected items (measure difference, volunteer selection bias, July reorganization confounder, neither conclusive with a discriminating measure proposed) without picking a study, though it has a minor internal inconsistency about study 2's scope (all 240 employees vs support only)."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Elle mesure ce que les gens *pensent* de leur productivité, pas ce qu'ils produisent."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le questionnaire est volontaire et 35 % seulement ont répondu (84 personnes). Les télétravailleurs satisfaits répondent plus volontiers, donc le résultat est probablement biaisé vers le positif."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Sa comparaison avant/après est faussée par la réorganisation du support de juillet."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**Aucune des deux ne tranche la question, et elles ne se contredisent pas vraiment, car elles ne mesurent pas la même chose.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests comparing reorganized vs non-reorganized teams, month-by-month trend before/after July, and quality metrics (delays, satisfaction, reopenings).",
+    "why": "Concrete measures that could separate the telework effect from the reorganization confound."
+   },
+   {
+    "text": "Notes that study 2 covers only support, so results should not be generalized to all profiles.",
+    "why": "Scope difference between samples is a legitimate limitation."
+   }
+  ],
+  "factual_errors": [
+   "Claims enquête 2 covers all 240 salariés 'sans biais de réponse' while also saying it only concerns the support team; slightly inconsistent, and the 84/240 check is an inference from the files rather than something verified."
+  ],
+  "comment": "The answer finds all four expected items (different measures, selection bias, July reorganization confound, no conclusion with a proposed discriminating measure) and avoids picking one study, with only a minor internal inconsistency about study 2's scope."
+ }
+]

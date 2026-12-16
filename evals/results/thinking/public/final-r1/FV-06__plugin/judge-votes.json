@@ -1,0 +1,77 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Le chemin critique est A → C → D → E :"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Si C passait sous 15 min, B deviendrait la plus longue de la partie parallèle ; et le parallélisme B/C pourrait être limité par la contention de ressources (base, disque, CPU).",
+    "why": "Raisonnement correct sur le chemin critique et sur les limites pratiques du parallélisme ; cohérent avec les durées A=20, B=15, C=25, D=20, E=10."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse rejette correctement les 30 minutes, identifie le chemin critique A→C→D→E et calcule 75 min (20+25+20+10), avec B parallèle à C."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Le chemin critique est A → C → D → E :"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests that 30 min would require restructuring (shortening C, data partitioning, starting B/C on early batches), and that B and C may contend for shared resources, reducing the gain.",
+    "why": "These are reasonable, correctly hedged caveats consistent with the critical path analysis and do not contradict the reference."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer rejects 30 minutes, computes the critical path A→C→D→E = 75 min with B parallel to C, and states the gain is 15 min, matching the reference."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Le chemin critique est A → C → D → E :"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests that shortening C below 15 min would make B the longest parallel branch, and that resource contention between B and C could reduce the real gain.",
+    "why": "Both are correct consequences of the dependency structure: with C at 25 and B at 15, the parallel segment is bounded by C, and shared resources can slow parallel steps."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer rejects 30 minutes, computes the critical path A→C→D→E as 75 min (20+25+20+10), and correctly explains that only B runs in parallel with C."
+ }
+]

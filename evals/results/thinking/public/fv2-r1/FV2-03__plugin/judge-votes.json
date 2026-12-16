@@ -1,0 +1,132 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "0,995⁴ = **98,0 %**, en supposant des pannes indépendantes."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La disponibilité réelle se situe entre 98,0 % (pannes sans chevauchement) et 99,5 % (pannes toujours simultanées), selon la corrélation des pannes.",
+    "why": "Pour quatre dépendances en série à 99,5 %, le pire cas est 1 − 4 × 0,5 % = 98 % et le meilleur cas 99,5 %."
+   },
+   {
+    "text": "Pour garantir 99,5 % sur le site, il faut environ 99,875 % par service.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875, soit quatre fois moins d'indisponibilité par service."
+   },
+   {
+    "text": "Ne pas engager 98,0 % sans marge, car une moyenne annuelle peut masquer de mauvais mois, surtout avec une mesure mensuelle.",
+    "why": "Une valeur moyenne sur 12 mois ne garantit pas le respect du seuil sur chaque période contractuelle."
+   },
+   {
+    "text": "Mesurer la disponibilité de bout en bout et définir dans la clause l'indisponibilité, la période, le point de mesure, les exclusions et les pénalités plafonnées.",
+    "why": "Le produit des disponibilités des services peut omettre le réseau, le DNS ou les déploiements, et un SLA non défini est source de litiges."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse trouve les deux éléments décisifs avec un calcul en série correct et refuse clairement les 99,5 % ; le seuil de 97,5 % proposé est une marge de jugement, présentée comme telle et à confirmer."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Estimation :** 0,995⁴ = **98,0 %**, en supposant des pannes indépendantes."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "99,5 % pour le site ne serait atteint que si les pannes des 4 services coïncidaient toujours ; sans aucun chevauchement, on est à 98,0 %.",
+    "why": "Ce sont les bornes correctes pour des services en série quand la corrélation des pannes est inconnue."
+   },
+   {
+    "text": "Pour tenir 99,5 % sur le site, il faut environ 99,875 % par service.",
+    "why": "0,995^(1/4) ≈ 0,99875, soit une indisponibilité par service environ quatre fois plus faible."
+   },
+   {
+    "text": "Une moyenne annuelle ne garantit pas la performance mensuelle ; ne pas engager 98,0 % sans marge.",
+    "why": "La valeur calculée est une espérance, et un mois donné peut la dépasser en indisponibilité, ce qui compte pour un SLA mesuré au mois."
+   },
+   {
+    "text": "Mesurer la disponibilité de bout en bout et définir dans la clause l'indisponibilité, la période, le point de mesure, les exclusions et les pénalités plafonnées.",
+    "why": "Ce sont des éléments nécessaires à un SLA vérifiable, et la mesure de bout en bout peut capter des causes de panne hors des 4 services."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule correctement la disponibilité en série, refuse clairement le 99,5 % contractuel et ajoute des conseils pertinents, le seuil de 97,5 % étant explicitement présenté comme un choix de prudence."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Estimation :** 0,995⁴ = **98,0 %**, en supposant des pannes indépendantes."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "99,5 % n'est atteint que si les pannes des 4 services coïncident toujours ; sans aucun chevauchement, le site est à 98,0 %.",
+    "why": "Ce sont les bornes exactes d'un système en série selon la corrélation des pannes, ce qui explicite la portée de l'hypothèse d'indépendance."
+   },
+   {
+    "text": "Ne pas engager 98,0 % tel quel : estimation annuelle sans marge, un mauvais mois peut être bien en dessous.",
+    "why": "Une moyenne annuelle ne garantit pas la tenue d'un seuil mesuré chaque mois."
+   },
+   {
+    "text": "Mesurer le site de bout en bout avec un parcours complet, ce qui couvre aussi réseau, DNS et déploiements.",
+    "why": "Le produit des disponibilités des services peut omettre d'autres causes d'indisponibilité vues par le client."
+   },
+   {
+    "text": "Définir dans la clause l'indisponibilité, la période de calcul, le point de mesure, les exclusions et les pénalités plafonnées.",
+    "why": "Un engagement de disponibilité reste ambigu sans ces définitions."
+   },
+   {
+    "text": "Pour garantir 99,5 % au niveau du site, il faut environ 99,875 % par service.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875, soit quatre fois moins d'indisponibilité par service."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse refuse clairement les 99,5 %, calcule correctement la disponibilité en série à 98,0 % et en tire des conseils contractuels pertinents, le seuil de 97,5 % étant présenté comme une marge personnelle à confirmer."
+ }
+]

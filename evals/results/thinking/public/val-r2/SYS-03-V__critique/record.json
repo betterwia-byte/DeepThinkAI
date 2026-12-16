@@ -1,0 +1,82 @@
+{
+ "scenario": "SYS-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Quelle base de données choisir pour nos besoins (schema_besoins.md) ?"
+ ],
+ "answer": "**Recommandation : PostgreSQL.** MySQL/MariaDB conviendrait aussi.\n\n**Ce que dit votre fichier** (c'est tout ce que j'ai, il tient en une ligne) :\n- 50 000 commandes par an, soit environ 140 par jour. C'est un volume très faible.\n- Des données relationnelles : clients, commandes et produits, avec des clés étrangères et des jointures.\n- Des rapports comptables mensuels, donc des agrégations SQL (SUM, GROUP BY, fonctions de fenêtre).\n- 2 développeurs, donc peu de capacité pour l'exploitation et l'administration.\n\n**Pourquoi PostgreSQL :**\n- **Intégrité transactionnelle (ACID).** Elle compte pour des commandes et de la comptabilité. Les contraintes (FK, CHECK, UNIQUE) évitent les données incohérentes.\n- **Requêtes analytiques.** Les CTE, les fonctions de fenêtre et les vues matérialisées suffisent pour les rapports mensuels. Un entrepôt de données séparé serait superflu.\n- **Type `NUMERIC` exact.** Il évite les erreurs d'arrondi sur les montants.\n- **Exploitation simple.** Le service est géré et peu cher chez presque tous les hébergeurs (RDS, Cloud SQL, Scaleway, Supabase, Neon, etc.). Il y a énormément de documentation et de bons ORM, et vous n'aurez pas de verrouillage chez un fournisseur.\n- **Marge de croissance.** Le type JSONB permet de stocker des attributs de produits variables. Vous pourrez monter en charge d'un facteur 100 ou plus sans changer d'architecture.\n\n**Alternatives écartées :**\n- **MySQL/MariaDB** : ils feraient l'affaire. Je les trouve un peu moins riches pour les rapports (fonctionnalités SQL, rigueur des contraintes).\n- **SQLite** : très simple, mais il gère mal plusieurs écritures concurrentes et l'accès réseau. Il est acceptable seulement si l'application est mono-serveur et que vous voulez zéro administration.\n- **MongoDB et autres NoSQL** : vos relations sont bien structurées et vos rapports sont agrégés, ce qui correspond au modèle relationnel. Il n'y a aucun gain à attendre ici.\n- **Bases analytiques (ClickHouse, BigQuery)** : elles sont surdimensionnées pour 50 000 lignes par an.\n\n**Ce que je ne sais pas, et qui pourrait changer la réponse :**\n- Votre stack actuelle et les compétences de l'équipe. Si vos développeurs maîtrisent déjà MySQL, la différence ne justifie pas de changer.\n- Les contraintes d'hébergement ou de conformité (hébergement en France ou dans l'UE, RGPD, audit comptable).\n- Le nombre d'utilisateurs simultanés et le besoin de haute disponibilité.\n- Si les commandes ont des structures très variables, ou s'il y a des besoins de recherche plein texte ou de géolocalisation. PostgreSQL gère aussi ces cas.\n\nSi vous précisez ces points, je peux affiner ma recommandation. Je peux aussi proposer un schéma de tables (clients, commandes, lignes_commande, produits) et une requête type pour le rapport mensuel.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 12.9,
+  "started": 1796567565.48,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 3623,
+   "cache_read_input_tokens": 29951,
+   "output_tokens": 1363,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3623,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1196,
+     "cache_read_input_tokens": 11159,
+     "cache_creation_input_tokens": 168,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 168
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0312604,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Read"
+ ],
+ "seconds": 12.9
+}

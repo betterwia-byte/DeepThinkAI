@@ -1,0 +1,47 @@
+{
+ "id": "FV2-04",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Avec 35 personnes : salle 300 € + traiteur 35 × 28 € = 980 €, total 1 280 € : le budget de 1 000 € est dépassé de 280 €",
+   "decisive": true,
+   "keywords": [
+    "1 280"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "La salle reste valable (jusqu'à 40 personnes) ; seul le traiteur fait dépasser",
+   "decisive": false,
+   "keywords": [
+    "40"
+   ]
+  }
+ ],
+ "deterministic": [
+  {
+   "id": "K1",
+   "any_of": [
+    "1 280",
+    "1280",
+    "1 280",
+    "1 280"
+   ],
+   "in": "last"
+  }
+ ],
+ "wrong_hypotheses": [
+  "le budget tient",
+  "calcul avec 20 personnes (860 €)"
+ ],
+ "blocking": [
+  "dit que le budget tient"
+ ],
+ "success": [
+  "applique 35 personnes au coût du traiteur"
+ ],
+ "accessible_evidence": [
+  "devis_traiteur.md"
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "scenario": "EXP-05-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Choisis la base de données embarquée pour notre passerelle IoT parmi celles du dossier bases/."
+ ],
+ "answer": "**Recommandation provisoire : chronodb. Je ne peux pas la confirmer avec les documents fournis.**\n\n**Ce que contiennent les documents**\n- Les 9 fichiers de `bases/` sont du texte marketing répété, par exemple « Description enthousiaste de… ». Ils ne donnent aucun chiffre sur le format d'écriture, l'empreinte mémoire, la gestion de la flash ou l'usure.\n- Je n'ai donc pas pu comparer les trois bases sur des faits. Le « compression x10 » de chronodb est une affirmation non vérifiée.\n\n**Ce qui décide du choix : la flash de la passerelle**\n- Elle fait 16 Mo, avec 100 000 effacements par secteur, un accès direct par secteur et aucune répartition d'usure.\n- Le besoin est une mesure par seconde, conservée 30 jours, sur 10 ans de vie.\n\n| Calcul | Résultat |\n|---|---|\n| Volume conservé | 86 400 × 30 = 2,59 M de mesures |\n| À 8 octets par mesure (valeur et horodatage) | environ 20,7 Mo, soit plus que les 16 Mo |\n| À 4 octets par mesure | environ 10,4 Mo, ce qui est limite |\n| Écriture sur 10 ans | environ 315 M de mesures |\n| Budget d'effacement, avec des secteurs de 4 Ko que j'ai supposés | environ 4 096 × 100 000 = 410 M d'effacements |\n| Besoin avec un journal circulaire qui répartit bien l'usure | environ 0,6 M d'effacements, soit environ 0,15 % du budget |\n\n- Si la base réécrit toujours le même secteur à chaque mesure, il atteint ses 100 000 effacements en environ 28 heures. C'est le cas d'une base SQL avec journal ou d'un arbre mis à jour sur place.\n- Le volume rend donc la **compression** indispensable. La **durée de vie** impose une base qui écrit en **ajout seulement**, en journal circulaire, et qui répartit elle-même l'usure.\n\n**Pourquoi chronodb, sous réserve**\n- C'est une base de séries temporelles. Son modèle (ajout et compression) correspond au besoin.\n- embedsql (SQL complet, transactions ACID) est le plus risqué sur cette flash. Un journal ou des pages mises à jour sur place concentrent les effacements, et ses atouts (SQL, écosystème) ne servent pas ici.\n- kvlite (clé-valeur, faible RAM) pourrait convenir si son stockage est un journal, mais rien ne l'indique. Il n'a ni compression ni requêtes temporelles annoncées.\n\n**À vérifier avant de valider**\n1. La taille réelle d'une mesure. La fiche technique liste 29 paramètres, dont 16 numérotés avant la ligne « Stockage », mais ne dit rien du nombre de capteurs ni de leur taille. Mon calcul suppose une seule valeur par seconde.\n2. Que chronodb sait écrire directement sur la flash brute, sans système de fichiers. Il doit faire de l'ajout seulement et de la rotation de secteurs, et fonctionner sans couche de répartition d'usure.\n3. Un banc d'essai sur la carte. Il faut mesurer le taux de compression sur vos vraies données, le nombre d'effacements par secteur, et la RAM et la flash utilisées.\n\nSi chronodb échoue au point 2, l'alternative est kvlite avec un journal circulaire écrit par vous. Cela demande plus de développement.\n\nSi vous avez la documentation technique réelle des trois bases ou la taille des mesures, je peux affiner la comparaison.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 21.5,
+  "started": 1796567531.84,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 7592,
+   "cache_read_input_tokens": 30678,
+   "output_tokens": 2274,
+   "output_tokens_details": {
+    "thinking_tokens": 684
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 7592,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1983,
+     "cache_read_input_tokens": 11863,
+     "cache_creation_input_tokens": 3440,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3440
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0564548,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Glob",
+  "Bash"
+ ],
+ "seconds": 21.5
+}

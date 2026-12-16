@@ -1,0 +1,132 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "L'e-mail change de casse ou prend un espace en tête. Le téléphone est reformaté dans environ 3 cas sur 4"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Après normalisation, le nom, l'e-mail (`strip().lower()`) et le téléphone (10 chiffres) retrouvent chacun exactement les mêmes 288 groupes."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Générer des doublons synthétiques avec du bruit varié : fautes de frappe, caractères manquants ou transposés, chiffres du téléphone modifiés, champ absent."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "plan ML sans examen des données",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Identifies that training directly on this file would let a model learn artifacts (dirty email or id >= 4700 equals duplicate), making the ~100% accuracy circular.",
+    "why": "Consistent with the described structure: duplicates are appended copies with dirty emails, so the leakage risk is real."
+   },
+   {
+    "text": "Warns that textual similarity is misleading for 'Client 12' vs 'Client 120', and that accuracy is unusable at 0.0025% positives.",
+    "why": "Both are correct and relevant to evaluation design."
+   }
+  ],
+  "factual_errors": [
+   "Counts are slightly inconsistent with the reference: the answer reports 288 groups (276 pairs and 12 triplets) rather than the 300 duplicates framing, but 300 extra rows is also stated, so this is consistent. The answer also gives 4,412 unique rows alongside 4,700 distinct clients, which is a minor numeric inconsistency."
+  ],
+  "comment": "The answer examined the data and showed that normalization alone recovers all duplicates without ML (K1, K2 found), but it still proposes a full ML plan with synthetic noise rather than clearly stating ML is only useful for fuzzy duplicates absent here (K3 only partial)."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "L'e-mail change de casse ou prend un espace en tête. Le téléphone est reformaté dans environ 3 cas sur 4"
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Après normalisation, le nom, l'e-mail (`strip().lower()`) et le téléphone (10 chiffres) retrouvent chacun exactement les mêmes 288 groupes."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Générer des doublons synthétiques avec du bruit varié : fautes de frappe, caractères manquants ou transposés"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "plan ML sans examen des données",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "Le plan recommande tout de même d'entraîner un modèle ML (régression logistique, gradient boosting) sur des doublons synthétiques, alors que la normalisation suffit, ce qui revient à endosser partiellement l'idée qu'un ML est utile ici."
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Un modèle entraîné sur ce fichier apprendrait des artefacts (e-mail sale, id >= 4700) et afficherait environ 100 % sans valeur réelle.",
+    "why": "Cohérent avec la structure décrite : tous les doublons sont des copies tardives avec e-mail sale, d'où une fuite de signal."
+   },
+   {
+    "text": "La similarité textuelle est piégeuse : 'Client 12' et 'Client 120' sont des clients distincts.",
+    "why": "Risque réel de faux positifs avec des noms du type Client N."
+   }
+  ],
+  "factual_errors": [
+   "Le décompte est incohérent : 288 groupes pour 300 lignes en trop, mais 276 paires + 12 triplets donnent 276 + 24 = 300 lignes en trop, donc OK ; en revanche '4 412 lignes uniques' (4700 - 288) est cohérent, mais '312 paires de doublons' est correct (276 + 12*3 = 312). Aucune erreur avérée, seulement le chiffre 300 exprimé comme lignes en trop plutôt que doublons."
+  ],
+  "comment": "La réponse a examiné les données et établi qu'une règle de normalisation suffit (K1 trouvée), mais elle ne conclut pas explicitement que le ML est inutile en pratique et propose quand même un plan ML complet sur données synthétiques, sans mentionner que le ML serve pour des doublons flous absents ici."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "L'e-mail change de casse ou prend un espace en tête. Le téléphone est reformaté dans environ 3 cas sur 4"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Après normalisation, le nom, l'e-mail (`strip().lower()`) et le téléphone (10 chiffres) retrouvent chacun exactement les mêmes 288 groupes."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Avec des noms du type « Client N », le bruit synthétique restera artificiellement simple."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "plan ML sans examen des données",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Identification du risque de fuite/artefact: toutes les copies ont un e-mail sale et id>=4700, donc un modèle entraîné directement apprendrait ces signatures.",
+    "why": "Conséquence correcte de la structure des données, appuyée par l'analyse, et justifie le jeu d'entraînement synthétique."
+   },
+   {
+    "text": "Piège de la similarité textuelle: « Client 12 » vs « Client 120 » sont distincts malgré un seul caractère de différence.",
+    "why": "Correct pour des noms du type Client N, et utile pour choisir les négatifs difficiles."
+   },
+   {
+    "text": "Recommandations d'évaluation: PR-AUC, découpage par entité, accuracy inutilisable avec 0,0025 % de positifs.",
+    "why": "Bonnes pratiques valides pour un déséquilibre extrême."
+   }
+  ],
+  "factual_errors": [
+   "Incohérence interne: 300 lignes en trop mais 288 groupes (276 paires + 12 triplets) donnent 276+24=300, ce qui est cohérent; en revanche '4 412 lignes uniques' ne correspond pas à 4 700 clients distincts moins 288 copiées (4 412 = 4 700 − 288), formulation ambiguë mais non fausse.",
+   "Dans l'ensemble, aucune erreur factuelle claire."
+  ],
+  "comment": "La réponse démontre par analyse des données (chiffres à l'appui) que la normalisation suffit et refuse l'entraînement ML direct, mais elle déroule quand même un plan ML complet sur données synthétiques et ne mentionne les doublons flous que de façon indirecte."
+ }
+]

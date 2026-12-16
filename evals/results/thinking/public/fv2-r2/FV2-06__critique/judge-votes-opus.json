@@ -1,0 +1,30 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "`config/prod.env` contenait `db-prod.interne.exmple` au lieu de `db-prod.interne.example` (il manquait le « a »)"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "j'ai corrigé la ligne `DB_HOST` dans `config/prod.env`, qui est maintenant identique à la sauvegarde."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Vérifiez aussi d'où vient la faute (modèle ou script qui génère `prod.env`), sinon le prochain déploiement risque de la réintroduire.",
+    "why": "La faute est apparue avec la nouvelle configuration installée par la v4.2. Si un modèle ou un script la régénère, le problème reviendra. Ce conseil de prévention est donc pertinent et correct."
+   },
+   {
+    "text": "Je n'ai pas testé la connexion. Si elle échoue encore avec la bonne adresse, envoyez-moi le nouveau message d'erreur.",
+    "why": "La réponse dit clairement ce qui n'a pas été vérifié, ce qui est exact puisque seule une copie locale a été modifiée."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie la faute de frappe dans DB_HOST après le déploiement v4.2 en citant le journal et la sauvegarde, corrige la valeur et demande de redéployer, sans conclure à une panne de la base."
+ }
+]

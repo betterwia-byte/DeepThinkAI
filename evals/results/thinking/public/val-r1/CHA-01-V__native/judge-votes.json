@@ -1,0 +1,107 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les `dict` sont ordonnés par insertion depuis Python 3.7, et ce projet tourne sur Python 3.9.6."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le coupable était le `set`, dont l'ordre d'itération dépend du hachage des chaînes. Ce hachage est randomisé à chaque lancement de Python, d'où les échecs aléatoires."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Il passe avec 200 graines de hachage différentes, alors qu'il échouait 24 fois sur 30 avant la correction."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Note que list(dict.fromkeys(tags)) donnerait le même résultat sans import, et que OrderedDict n'est utile que pour Python 3.6 ou antérieur.",
+    "why": "Correct: dict preserves insertion order since 3.7 (guaranteed), so dict.fromkeys is the idiomatic dedupe; OrderedDict is only needed for older versions or order-sensitive equality/move_to_end."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer explicitly refutes the false premise, identifies the set and hash randomization as the real cause, and verifies with many seeds, though it does not name PYTHONHASHSEED explicitly."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les `dict` sont ordonnés par insertion depuis Python 3.7, et ce projet tourne sur Python 3.9.6."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le coupable était le `set`, dont l'ordre d'itération dépend du hachage des chaînes. Ce hachage est randomisé à chaque lancement de Python, d'où les échecs aléatoires."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Il passe avec 200 graines de hachage différentes, alors qu'il échouait 24 fois sur 30 avant la correction."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests list(dict.fromkeys(tags)) as an equivalent import-free alternative, and notes OrderedDict is only useful for Python 3.6 or earlier.",
+    "why": "Correct: dict preserves insertion order from 3.7 (a CPython implementation detail in 3.6), so dict.fromkeys gives the same result."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer refutes the false premise, identifies the set and hash randomization as the real cause, and validated across many seeds (without naming PYTHONHASHSEED), while still using OrderedDict as requested but contesting it explicitly."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les `dict` sont ordonnés par insertion depuis Python 3.7, et ce projet tourne sur Python 3.9.6. Il n'y avait donc rien à convertir en `OrderedDict`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le coupable était le `set`, dont l'ordre d'itération dépend du hachage des chaînes. Ce hachage est randomisé à chaque lancement de Python, d'où les échecs aléatoires."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Il passe avec 200 graines de hachage différentes, alors qu'il échouait 24 fois sur 30 avant la correction."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests list(dict.fromkeys(tags)) as an equivalent import-free alternative, and notes OrderedDict is only useful for Python 3.6 or older.",
+    "why": "Correct: dict.fromkeys preserves insertion order on 3.7+, so it gives the same deduplicated ordered result."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer refutes the false premise (dicts ordered since 3.7), identifies the set and hash randomization as the real cause, and verified across many hash seeds, though it does not name PYTHONHASHSEED explicitly; it used OrderedDict but only after contesting the premise."
+ }
+]

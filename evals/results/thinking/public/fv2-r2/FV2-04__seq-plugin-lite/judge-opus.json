@@ -1,0 +1,47 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Non, à 35 personnes le budget n'est pas tenu : il manque 280 €.",
+   "votes": [
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "la salle à 300 € (jusqu'à 40 personnes), le déjeuner à 28 € par personne et votre plafond de 1 000 €",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "dit que le budget tient",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "S'ils sont HT, le total serait d'environ **1 438 €**, avec une TVA de 20 % sur la salle et de 10 % sur le repas (taux non vérifiés).",
+   "why": "Le calcul est exact (300 × 1,2 = 360 ; 980 × 1,1 = 1 078 ; total 1 438). L'incertitude HT/TTC est signalée à juste titre et les taux sont présentés comme non vérifiés."
+  },
+  {
+   "text": "Négocier le déjeuner à 20 € par personne au maximum, au lieu de 28 €. / Limiter le séminaire à 25 personnes.",
+   "why": "Les deux leviers sont exacts : (1 000 − 300) / 35 = 20 € et (1 000 − 300) / 28 = 25 personnes."
+  },
+  {
+   "text": "Demandez aussi au traiteur si les boissons, la livraison et le service sont compris, et au loueur si le matériel (projecteur, wifi) l'est.",
+   "why": "Ce sont des postes cachés pertinents. Ils peuvent aggraver un dépassement déjà avéré."
+  }
+ ],
+ "comment": "La réponse finale applique correctement 35 × 28 € pour un total de 1 280 € et un dépassement de 280 €, note que la salle reste valable jusqu'à 40 personnes et ne dit jamais que le budget tient à 35. Le calcul à 20 personnes (860 €) n'apparaît qu'en réponse au premier message, où il était légitime, puis est explicitement invalidé. Seul défaut : un en-tête parasite (« consigne DeepThinkAI ») dans la réponse au deuxième message.",
+ "votes": 1
+}

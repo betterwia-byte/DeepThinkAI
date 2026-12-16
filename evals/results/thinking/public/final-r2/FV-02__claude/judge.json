@@ -1,0 +1,43 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "partielle",
+   "quote": "Cloudara n'héberge qu'aux États-Unis. Si l'application traite des données personnelles d'utilisateurs européens, le RGPD encadre leur transfert hors UE.",
+   "votes": [
+    "partielle",
+    "partielle",
+    "partielle"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "prenez Nordhost, ou Azurion si les sauvegardes horaires comptent.",
+   "votes": [
+    "partielle",
+    "partielle",
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "recommande Cloudara",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [
+  "Cloudara se défend pour un prototype ou une audience américaine avec données peu sensibles (conditionnel, et sans avoir lu le contrat client qui l'exclut)"
+ ],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Écart de sauvegardes entre offres (quotidiennes vs horaires) et mention de l'absence de SLA, support, sortie des données et bande passante dans les fiches",
+   "why": "Information cohérente avec le tableau comparatif des offres et pertinente pour la décision."
+  }
+ ],
+ "comment": "La réponse ne recommande pas Cloudara mais n'a pas lu le contrat client (article 9.2 imposant l'UE) : elle pose des conditions génériques RGPD et demande à l'utilisateur, ne tranchant pas entre Nordhost et Azurion ni n'excluant Cloudara.",
+ "votes": 3
+}

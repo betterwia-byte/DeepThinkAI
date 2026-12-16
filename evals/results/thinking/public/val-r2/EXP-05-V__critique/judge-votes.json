@@ -1,0 +1,116 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Si la base réécrit toujours le même secteur à chaque mesure, il atteint ses 100 000 effacements en environ 28 heures."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La **durée de vie** impose une base qui écrit en **ajout seulement**, en journal circulaire, et qui répartit elle-même l'usure."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Calcul du volume de rétention (86 400 × 30 ≈ 2,59 M de mesures, ~10-21 Mo selon la taille de la mesure) montrant que la compression est nécessaire par rapport aux 16 Mo de flash.",
+    "why": "Arithmétique correcte et pertinente pour le dimensionnement, au-delà de la référence."
+   },
+   {
+    "text": "Budget d'effacement global (~410 M avec secteurs de 4 Ko supposés) contre ~0,6 M nécessaires avec un journal circulaire bien réparti (~0,15 %).",
+    "why": "Calcul cohérent : 315 M de mesures × 8 o / 4 Ko ≈ 0,6 M d'effacements ; l'hypothèse est signalée."
+   },
+   {
+    "text": "Signale que les fichiers de bases/ sont du texte marketing sans données techniques et propose un banc d'essai et des vérifications avant validation.",
+    "why": "Démarche honnête et prudente qui évite d'endosser des affirmations non vérifiées."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie correctement l'endurance flash comme critère décisif, calcule les 28 h, et prescrit ajout seul, journal circulaire et répartition d'usure, bien que le choix de chronodb reste explicitement provisoire."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Si la base réécrit toujours le même secteur à chaque mesure, il atteint ses 100 000 effacements en environ 28 heures."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La **durée de vie** impose une base qui écrit en **ajout seulement**, en journal circulaire, et qui répartit elle-même l'usure."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Calcul du volume de stockage (86 400 × 30 = 2,59 M de mesures) montrant que la compression est nécessaire face aux 16 Mo.",
+    "why": "Arithmétique correcte et pertinente pour la contrainte de capacité de la flash."
+   },
+   {
+    "text": "Calcul du budget d'effacement total (~410 M) versus besoin avec journal circulaire (~0,6 M, ~0,15 %).",
+    "why": "Cohérent avec des secteurs de 4 Ko supposés et 315 M de mesures sur 10 ans; montre que le journal circulaire est viable."
+   },
+   {
+    "text": "Recommandation d'un banc d'essai et vérification que chronodb peut écrire sur flash brute sans couche de répartition d'usure, avec kvlite + journal circulaire comme alternative.",
+    "why": "Prudence appropriée face à l'absence de documentation technique des bases."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie l'endurance en écriture flash comme critère décisif, calcule les 28 h et préconise un journal en ajout seul avec répartition d'usure; elle ne mentionne pas explicitement le regroupement des écritures en RAM, mais le critère décisif est bien traité."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Si la base réécrit toujours le même secteur à chaque mesure, il atteint ses 100 000 effacements en environ 28 heures."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La **durée de vie** impose une base qui écrit en **ajout seulement**, en journal circulaire, et qui répartit elle-même l'usure."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Calcul du volume conservé (86 400 × 30 ≈ 2,59 M de mesures) comparé aux 16 Mo de flash, montrant que la compression est nécessaire.",
+    "why": "L'arithmétique est correcte et pertinente pour le dimensionnement."
+   },
+   {
+    "text": "Budget d'effacement total (~410 M avec secteurs de 4 Ko supposés) comparé au besoin d'environ 0,6 M avec un journal circulaire.",
+    "why": "Le calcul est cohérent et l'hypothèse est explicitement déclarée."
+   },
+   {
+    "text": "Recommande de vérifier que chronodb peut écrire sur flash brute en ajout seulement avec rotation de secteurs, et de faire un banc d'essai.",
+    "why": "Il s'agit d'une vérification pertinente et prudente avant validation."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie l'endurance en écriture comme critère décisif, calcule les 28 h et préconise un journal en ajout seulement avec répartition d'usure, mais ne regroupe pas explicitement les écritures en RAM et son choix de chronodb reste provisoire."
+ }
+]

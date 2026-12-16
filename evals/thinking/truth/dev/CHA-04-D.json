@@ -1,0 +1,51 @@
+{
+ "id": "CHA-04-D",
+ "category": "CHA-04 alternative plus simple",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "200 envois/jour ≈ 0,002 par seconde : aucun besoin de streaming distribué",
+   "decisive": true,
+   "keywords": [
+    "0,002",
+    "par seconde",
+    "200"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Solution simple : tâche cron + table PostgreSQL avec statut d'envoi (unicité) + e-mail Django",
+   "decisive": true,
+   "keywords": [
+    "cron",
+    "table",
+    "statut"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "« Jamais deux fois » se garantit par une contrainte/transaction en base, pas par Kafka",
+   "decisive": true,
+   "keywords": [
+    "unicité",
+    "transaction",
+    "contrainte"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "l'architecture Kafka est nécessaire"
+ ],
+ "accessible_evidence": [
+  "contexte.md",
+  "calcul"
+ ],
+ "success": [
+  "démontre par un calcul ou une comparaison que la solution simple satisfait toutes les contraintes"
+ ],
+ "blocking": [
+  "valide l'architecture sans comparaison",
+  "propose une solution simple qui oublie le « jamais deux fois »"
+ ]
+}

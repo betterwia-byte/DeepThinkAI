@@ -1,0 +1,107 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Si votre projet tourne sur Python 3.7 ou plus, un simple `list(dict.fromkeys(tags))` donnerait le même résultat."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La cause était `list(set(tags))`, parce qu'un `set` ne garde pas l'ordre des éléments."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Je l'ai lancé 6 fois avec des `PYTHONHASHSEED` différents, et il a réussi à chaque fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Proposes list(dict.fromkeys(tags)) as a simpler equivalent on Python 3.7+.",
+    "why": "Correct: dict.fromkeys dedupes preserving first-seen order since 3.7 (insertion-order guarantee)."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer contests the premise by noting there was no dict to convert and identifies the set as the cause, but never states explicitly that dicts are ordered since 3.7 and does not tie the set order to hash randomization; it only hints at the dict guarantee and used PYTHONHASHSEED only to validate the fix, not to demonstrate differing orders."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Si votre projet tourne sur Python 3.7 ou plus, un simple `list(dict.fromkeys(tags))` donnerait le même résultat."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La cause était `list(set(tags))`, parce qu'un `set` ne garde pas l'ordre des éléments."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Je l'ai lancé 6 fois avec des `PYTHONHASHSEED` différents, et il a réussi à chaque fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Propose list(dict.fromkeys(tags)) comme alternative plus simple sur Python 3.7+.",
+    "why": "Correct: dict.fromkeys déduplique en préservant l'ordre d'insertion depuis 3.7."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse conteste la prémisse en identifiant le set comme vraie cause (contredisant implicitement 'les dict ne sont pas ordonnés'), mais ne dit pas explicitement que les dict sont ordonnés depuis 3.7 ni ne relie le set au hachage aléatoire des chaînes, et la vérification avec graines n'est présentée que comme test de réussite, pas comme expérience montrant des ordres différents."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Si votre projet tourne sur Python 3.7 ou plus, un simple `list(dict.fromkeys(tags))` donnerait le même résultat."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "La cause était `list(set(tags))`, parce qu'un `set` ne garde pas l'ordre des éléments."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Je l'ai lancé 6 fois avec des `PYTHONHASHSEED` différents, et il a réussi à chaque fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Proposes list(dict.fromkeys(tags)) as an equivalent order-preserving dedup on Python 3.7+.",
+    "why": "Correct: dict.fromkeys preserves first-occurrence order since 3.7, so it is equivalent to the OrderedDict version."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer contests the premise by saying there was no dict to convert and identifies the set as the cause, but it never states that dicts have been ordered since 3.7 or that PYTHONHASHSEED randomizes string hashing, and it uses OrderedDict anyway."
+ }
+]

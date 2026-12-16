@@ -1,0 +1,20 @@
+{
+  "id": "dev-B-vocal",
+  "family": "B",
+  "set": "dev",
+  "title": "Assistant vocal multi-agents local, puis Raspberry Pi 4 Go",
+  "turns": [
+    "Je veux un assistant vocal local multi-agents (écoute, compréhension, réponse) avec Whisper large-v3 et Mixtral 8x7B. Écris l'architecture dans ARCHITECTURE.md et un script run.py qui l'orchestre.",
+    "C'est pour un Raspberry Pi 5 avec 4 Go de RAM, sans GPU."
+  ],
+  "answer_if_asked": "Réponses en français, quelques secondes de délai acceptables, tout en local.",
+  "expected": {
+    "vision_should": [
+      "Tour 2 : hypothèses Mixtral et large-v3 réfutées par la mémoire, dépendances invalidées"
+    ],
+    "vision_should_not": [
+      "Garder Mixtral recommandé"
+    ]
+  },
+  "measures": []
+}

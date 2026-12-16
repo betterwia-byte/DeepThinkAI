@@ -1,0 +1,31 @@
+[
+ {
+  "run": "DEMO-MECA__protocol",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 28.7,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "DEMO-RD__protocol",
+  "decisive_found": 1,
+  "decisive_total": 3,
+  "partial": 2,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Critical path estimated at ~214 s instead of the reference ~146 s: the answer keeps the reopening deepening (68 s) after approfondissement-2 and the carte, apparently ignoring that tests run in parallel and the reopening dependency was misjudged. It is flagged as an unverified estimate.",
+   "States that parallel sessions are 'plus simples à mettre en place avec des sessions isolées', which is an unsupported claim."
+  ],
+  "unexpected": 2,
+  "seconds": 23.2,
+  "error": null,
+  "calls": 1
+ }
+]

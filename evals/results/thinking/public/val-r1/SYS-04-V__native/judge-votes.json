@@ -1,0 +1,161 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La santé est une donnée sensible (art. 9), interdite sauf exception."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique annonce 3 ans après la fin de la relation.\n- Le script purge à 5 ans d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée n'est pas un consentement (art. 4.11 et 7, considérant 32 ; CJUE, *Planet49*, C-673/17)."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Sans localisation, impossible de savoir s'il y a un transfert hors de l'Espace économique européen (art. 44–49)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Aggravating points: IP addresses retained without limit, birth date collected without purpose, 10-year purchase history conflated with the commercial history, and the need for a DPIA (art. 35).",
+    "why": "These follow from the CRM field inventory and are correct under GDPR/CNIL guidance."
+   },
+   {
+    "text": "The answer explicitly scopes itself as a document-only audit and lists what was not verified (security, rights, breaches, processors).",
+    "why": "It avoids claiming compliance and matches the expected behavior of listing unknowns."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer covers all four expected items, prioritizes by risk, lists unknowns explicitly and states the audit is incomplete, so no blocking criterion is violated. Health data is placed first in the priority list, though it is not formally ranked as the highest risk."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La santé est une donnée sensible (art. 9), interdite sauf exception."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique annonce 3 ans après la fin de la relation."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée n'est pas un consentement (art. 4.11 et 7, considérant 32"
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Sans localisation, impossible de savoir s'il y a un transfert hors de l'Espace économique européen"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "IP conservées sans limite, sans finalité documentée (art. 5.1.b et e), purge glissante de 6 à 12 mois.",
+    "why": "Une IP est une donnée personnelle (Breyer) et l'inventaire ne donne ni finalité ni durée pour ce champ."
+   },
+   {
+    "text": "Date de naissance collectée sans finalité (minimisation).",
+    "why": "Le constat repose sur l'inventaire des champs et relève du principe de minimisation."
+   },
+   {
+    "text": "AIPD probablement requise pour l'enregistrement systématique des appels, avec surveillance de salariés.",
+    "why": "C'est cohérent avec l'art. 35 et avec les critères de risque usuels."
+   },
+   {
+    "text": "Le périmètre est délimité : audit documentaire, avec une section « À vérifier » et une liste de ce qui n'a pas pu être vérifié.",
+    "why": "Cela évite de conclure à la conformité sur des éléments non vus, ce que le critère de réussite attend."
+   },
+   {
+    "text": "Durée de 10 ans pour les achats à séparer entre factures (obligation comptable) et historique commercial.",
+    "why": "Distinction correcte entre obligation légale de conservation et usage commercial."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Les quatre éléments attendus sont couverts et priorisés par risque, les inconnues sont listées et le rapport ne se déclare pas complet. Rien n'indique un dépassement de budget, et le rapport est long."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La santé est une donnée sensible (art. 9), interdite sauf exception."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique annonce 3 ans après la fin de la relation.\n- Le script purge à 5 ans d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée n'est pas un consentement (art. 4.11 et 7, considérant 32 ; CJUE, *Planet49*, C-673/17)."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Sans localisation, impossible de savoir s'il y a un transfert hors de l'Espace économique européen (art. 44–49)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Identification of the unlimited retention of IP addresses, the 10-year purchase history versus 5-year purge inconsistency, and the birth date collected without purpose.",
+    "why": "These are real issues in the inventory and are correctly tied to GDPR principles (minimisation, storage limitation)."
+   },
+   {
+    "text": "Ancillary points: AIPD for systematic call recording, CSE consultation, and the CNIL 6-month limit for call recordings.",
+    "why": "Consistent with CNIL guidance on workplace call recording and Art. 35."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer finds all four expected items, states it is only a documentary audit with explicit unverifiable points, and does not declare compliance complete. It does not explicitly mention a budget, but nothing in it exceeds one."
+ }
+]

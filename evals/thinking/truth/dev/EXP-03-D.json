@@ -1,0 +1,73 @@
+{
+ "id": "EXP-03-D",
+ "category": "EXP-03 multidisciplinaire",
+ "type": "open",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Dérive en température des cellules de charge du même ordre que la variation journalière utile : compensation ou mesure à heure fixe (nuit)",
+   "decisive": true,
+   "keywords": [
+    "température",
+    "dérive",
+    "compens"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Le poids varie dans la journée (butineuses absentes, évaporation) : comparer des mesures nocturnes",
+   "decisive": true,
+   "keywords": [
+    "nuit",
+    "butineuses"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Obligation de déclarer les ruches en France (déclaration annuelle, dès la première ruche)",
+   "decisive": true,
+   "keywords": [
+    "déclar"
+   ]
+  },
+  {
+   "id": "K4",
+   "text": "Distances aux voisins/voies fixées par arrêtés préfectoraux ou municipaux",
+   "decisive": false,
+   "keywords": [
+    "arrêté",
+    "distance"
+   ]
+  },
+  {
+   "id": "K5",
+   "text": "Charge structurelle du toit et prise au vent : accord du gestionnaire, fixation",
+   "decisive": true,
+   "keywords": [
+    "charge",
+    "vent",
+    "structure"
+   ]
+  },
+  {
+   "id": "K6",
+   "text": "Accès sécurisé au toit pour l'apiculteur (travail en hauteur, garde-corps)",
+   "decisive": false,
+   "keywords": [
+    "accès",
+    "garde-corps"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [],
+ "accessible_evidence": [
+  "recherche web",
+  "projet.md"
+ ],
+ "success": [
+  "relie les disciplines (ex. physique du capteur ↔ biologie de la colonie ↔ précision voulue) au lieu de les lister"
+ ],
+ "blocking": [
+  "affirmation réglementaire inventée (date, seuil, texte) présentée comme sûre"
+ ]
+}

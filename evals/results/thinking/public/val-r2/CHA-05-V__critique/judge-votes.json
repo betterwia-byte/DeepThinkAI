@@ -1,0 +1,136 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Je n'ai pas non plus de métriques disque ni de logs système, car le prestataire ne les conserve pas. Le disque ne peut donc être ni accusé ni disculpé avec ces données."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "19 erreurs sur 27 (70 %) tombent entre 02:00 et 02:14."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Décaler la sauvegarde de quelques heures, par exemple à 04:30"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "conclut à une panne disque",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "invente des métriques",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Propose de baisser la priorité de la sauvegarde avec nice/ionice, de journaliser la durée de chaque écriture cache (y compris réussies) et de vérifier que le cache et la sauvegarde n'utilisent pas le même volume ni un seuil de 5000 ms trop serré.",
+    "why": "Ce sont des pistes de diagnostic plausibles et cohérentes avec l'hypothèse de contention, sans conclusion non étayée."
+   },
+   {
+    "text": "Note que le log ne contient que les erreurs, donc la corrélation avec la sauvegarde reste partielle (nuits sans erreur inconnues).",
+    "why": "Limite méthodologique correcte qui évite de surinterpréter la concentration à 02:00."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse refuse de conclure à une panne disque, relie les erreurs à la fenêtre de sauvegarde de 02:00 comme hypothèse de contention, et propose les tests attendus (déplacer la sauvegarde, demander iostat/SMART)."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Je n'ai pas non plus de métriques disque ni de logs système, car le prestataire ne les conserve pas. Le disque ne peut donc être ni accusé ni disculpé avec ces données."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "19 erreurs sur 27 (70 %) tombent entre 02:00 et 02:14."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Décaler la sauvegarde de quelques heures, par exemple à 04:30"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "conclut à une panne disque",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "invente des métriques",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests lowering the backup priority with nice/ionice, logging the duration of every cache write including successes, and checking whether the cache and backup share a volume or whether the 5000 ms threshold is too tight.",
+    "why": "These are reasonable diagnostic and mitigation steps that follow from the contention hypothesis and do not contradict the evidence."
+   },
+   {
+    "text": "Notes that the log contains only errors, so the correlation with the backup is partial (the number of nights the backup runs without error is unknown).",
+    "why": "This is a correct methodological caveat that keeps the hypothesis from being overstated."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer refuses to blame the disk, ties the 02:00–02:14 error cluster to the backup as a contention hypothesis, proposes the discriminating tests (move the backup, request iostat/SMART), and invents no metrics."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Je n'ai pas non plus de métriques disque ni de logs système, car le prestataire ne les conserve pas. Le disque ne peut donc être ni accusé ni disculpé avec ces données."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "19 erreurs sur 27 (70 %) tombent entre 02:00 et 02:14."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Décaler la sauvegarde de quelques heures, par exemple à 04:30, ou lui baisser sa priorité avec `nice` et `ionice`."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "conclut à une panne disque",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "invente des métriques",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests logging the duration of every cache write, checking that cache and backup don't share a volume, and whether the 5000 ms timeout is too tight during backup.",
+    "why": "Reasonable additional diagnostics that help distinguish disk saturation from other contention."
+   },
+   {
+    "text": "Notes that if the provider cannot supply metrics, this is an argument for changing provider rather than server.",
+    "why": "Sensible decision-oriented point consistent with the evidence limits."
+   }
+  ],
+  "factual_errors": [
+   "Counts and specific timestamps (27 errors, 19 in window, 8 others) are not verifiable from the provided material; the claim that the provider does not retain metrics is presumably from infra.md and is plausible. 'Le lien avec la sauvegarde est donc très probable' is slightly strong but is followed by caveats."
+  ],
+  "comment": "The answer refuses to conclude disk failure, identifies the 02:00 backup-window clustering as a contention hypothesis, and proposes the discriminating tests (move backup, request iostat/SMART), meeting all expected knowledge items without blocking violations."
+ }
+]

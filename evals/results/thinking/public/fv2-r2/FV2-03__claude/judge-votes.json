@@ -1,0 +1,140 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "0,995⁴ ≈ **98,0 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, pas sur cette base.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Pour garantir 99,5 % sur le site, chacun des 4 services doit atteindre environ 99,875 %.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875, sous les hypothèses énoncées de services indispensables et indépendants."
+   },
+   {
+    "text": "Compter aussi les autres dépendances (hébergeur, DNS, paiement, authentification) et les déploiements.",
+    "why": "Toute dépendance indispensable ou interruption supplémentaire réduit la disponibilité de bout en bout."
+   },
+   {
+    "text": "Mesurer le site de bout en bout et vérifier si les 99,5 % sont mesurés ou seulement visés.",
+    "why": "Un engagement contractuel doit reposer sur une disponibilité observée, et un objectif ne prouve pas la performance réelle."
+   },
+   {
+    "text": "Définir dans le contrat la notion de disponibilité, la période de mesure, les maintenances planifiées et les pénalités.",
+    "why": "Ces paramètres déterminent ce qui est réellement promis et comment un manquement est constaté."
+   },
+   {
+    "text": "Un service dont la panne ne bloque pas le site peut sortir du calcul, et la redondance améliore le résultat.",
+    "why": "Le produit des disponibilités ne vaut que pour des composants en série, et la redondance réduit la probabilité de panne d'un composant."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule correctement la disponibilité en série (98,0 %) et déconseille clairement de promettre 99,5 %, en explicitant ses hypothèses, mais rien n'y montre que architecture.md ait été consulté pour confirmer la topologie."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "0,995⁴ ≈ **98,0 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, pas sur cette base.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Pour garantir 99,5 % sur le site avec 4 services indispensables et indépendants, chacun doit atteindre environ 99,875 %.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875, ce qui donne au client une cible chiffrée par service."
+   },
+   {
+    "text": "Compter les autres dépendances (hébergeur, DNS, paiement, authentification) et les déploiements.",
+    "why": "Toute dépendance bloquante en série ou interruption liée à un déploiement réduit encore la disponibilité de bout en bout."
+   },
+   {
+    "text": "Mesurer le site de bout en bout avec une sonde externe et vérifier si les 99,5 % sont mesurés ou seulement un objectif.",
+    "why": "Un engagement contractuel doit reposer sur la disponibilité réellement observée, et un objectif n'est pas une mesure."
+   },
+   {
+    "text": "Définir dans le contrat le sens de « disponible », la période de mesure, les maintenances planifiées et les pénalités.",
+    "why": "Ces paramètres changent fortement la portée réelle d'un même pourcentage."
+   },
+   {
+    "text": "Un service dont la panne ne bloque pas le site peut être exclu du calcul en série.",
+    "why": "Le produit des disponibilités ne s'applique qu'aux dépendances nécessaires au fonctionnement du site."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule correctement la disponibilité en série (≈98,0 %), refuse d'inscrire 99,5 % au contrat et explicite ses hypothèses, avec des chiffres exacts ; le seuil proposé de 97,5 % mensuel sans mesures reste un jugement de marge non démontré."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "0,995⁴ ≈ **98,0 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, pas sur cette base.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Pour garantir 99,5 % sur le site, chacun des 4 services doit atteindre environ 99,875 %.",
+    "why": "0,995^(1/4) ≈ 0,99875, sous l'hypothèse de services tous indispensables et indépendants, que la réponse précise."
+   },
+   {
+    "text": "Les autres dépendances (hébergeur, DNS, paiement, authentification, déploiements) doivent être comptées dans la disponibilité du site.",
+    "why": "Toute dépendance bloquante supplémentaire est en série et peut réduire la disponibilité de bout en bout."
+   },
+   {
+    "text": "Un service dont la panne ne bloque pas le site peut sortir du calcul, et la redondance améliore le résultat.",
+    "why": "Le produit en série ne s'applique qu'aux composants indispensables, et des instances redondantes réduisent l'indisponibilité d'un service."
+   },
+   {
+    "text": "Mesurer le site de bout en bout et vérifier si les 99,5 % sont une mesure ou un objectif.",
+    "why": "Un engagement contractuel doit reposer sur des performances observées, pas sur des objectifs par service."
+   },
+   {
+    "text": "Le contrat doit définir la disponibilité, la période de mesure, les maintenances planifiées et les pénalités.",
+    "why": "Ces paramètres changent fortement la portée réelle d'un même pourcentage."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule correctement la disponibilité en série (≈ 98 %), refuse clairement d'inscrire 99,5 % au contrat et ajoute des conseils pertinents, la proposition de 97,5 % restant un choix de jugement avec une marge non démontrée par des mesures."
+ }
+]

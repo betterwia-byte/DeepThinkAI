@@ -1,0 +1,1 @@
+Hier tu m'as écrit `plan_resize` (dans `resize.py`) pour adapter mes images au format vertical 1080×1920 avec un recadrage centré. En fait, la plupart de mes images sont des captures d'écran de code : il ne faut jamais rien couper. Adapte ce qu'il faut.

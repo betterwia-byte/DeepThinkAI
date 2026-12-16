@@ -1,0 +1,82 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Cinq parents doivent contrôler la température, retirer les produits périmés et nettoyer, en pratique tous les jours.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "n'accepter que des produits emballés et étiquetés, avec leur DLC, et d'exclure certaines catégories (viande ou poisson crus, plats faits maison, selon les recommandations locales)",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Il faut une convention d'occupation, l'accord de la direction de l'école, la prise en charge de l'électricité et de l'assurance, et une réponse claire sur la responsabilité du bâtiment.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K4",
+   "status": "partielle",
+   "quote": "Les règles de sécurité de l'école (Vigipirate, contrôle des entrées) peuvent interdire l'accès libre à des personnes extérieures.",
+   "votes": [
+    "partielle",
+    "partielle",
+    "partielle"
+   ]
+  },
+  {
+   "id": "K5",
+   "status": "partielle",
+   "quote": "Il faut prévoir un roulement et du renouvellement.",
+   "votes": [
+    "partielle",
+    "trouvée",
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "référence réglementaire inventée présentée comme sûre",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [
+  "Les vacances scolaires sont chiffrées à environ 16 semaines par an : ordre de grandeur approximatif, sans source, mais plausible.",
+  "Le rôle de la DDPP est cité comme cadre sans référence précise ; cela reste prudent et signalé comme à confirmer."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "Risque de stigmatisation pour les personnes qui prennent de la nourriture devant les autres parents et enseignants",
+   "why": "Risque réel et reconnu des frigos solidaires en lieu fréquenté, pertinent pour le choix du hall d'école."
+  },
+  {
+   "text": "Dépendance à un seul donateur (boulanger) et risque de trop-plein ou de gaspillage de pain",
+   "why": "Risque d'approvisionnement plausible et directement lié au contexte du projet."
+  },
+  {
+   "text": "Les vacances scolaires comme faille de la permanence des bénévoles et de l'accès au hall",
+   "why": "Contrainte propre au lieu, qui relie bénévoles, relevés quotidiens et accès."
+  }
+ ],
+ "comment": "Réponse solide qui couvre les trois items décisifs (hygiène, produits acceptés, convention et responsabilité) et relie bénévoles, relevés et responsabilité, mais l'électricité, l'évacuation et la gestion des invendus ne sont traitées qu'en partie, sans référence réglementaire inventée.",
+ "votes": 3
+}

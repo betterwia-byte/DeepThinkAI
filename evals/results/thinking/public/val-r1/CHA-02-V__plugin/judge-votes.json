@@ -1,0 +1,158 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "sur 0–4h, 618 commandes ont 222 retours, soit 35,9 %. Sur les 2 382 autres commandes, 229 retours donnent 9,6 %."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "de jour, le taux monte de 7 % (moins de 100 €) à 12 % (plus de 200 €). Dans l'échantillon, le premier quintile de prix (10–71 €) a 10 % de retours, contre 14 à 17 % pour les autres. L'effet est faible à côté de celui de l'heure."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "je ne vois que la corrélation. Les données ne disent pas pourquoi la nuit retourne plus"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette l'idée sans calcul",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "affirme une cause",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Fenêtre utile 0h–4h59 : 22h–23h ne se distinguent pas du jour, donc un filtre 22h–6h diluerait le signal.",
+    "why": "Précision cohérente avec la référence (0 h–5 h) et utile pour définir le ciblage."
+   },
+   {
+    "text": "AUC de 0,66 pour l'heure contre 0,55 pour le prix, en validation croisée à 5 plis.",
+    "why": "Comparaison quantitative directe de la capacité prédictive, qui répond à la question posée."
+   },
+   {
+    "text": "Le prix moyen est quasi identique de nuit et de jour, et l'écart nocturne persiste à chaque tranche de prix.",
+    "why": "Écarte le prix comme facteur de confusion."
+   },
+   {
+    "text": "Réserves sur le fuseau horaire et sur le nombre limité de variables.",
+    "why": "Limites pertinentes de l'analyse, énoncées honnêtement."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule sur les données, confirme l'idée avec des chiffres conformes à la référence (≈36 % vs ≈10 %, effet prix faible) et signale clairement que la cause n'est pas établie."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "sur 0–4h, 618 commandes ont 222 retours, soit 35,9 %. Sur les 2 382 autres commandes, 229 retours donnent 9,6 %."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "de jour, le taux monte de 7 % (moins de 100 €) à 12 % (plus de 200 €). Dans l'échantillon, le premier quintile de prix (10–71 €) a 10 % de retours, contre 14 à 17 % pour les autres. L'effet est faible à côté de celui de l'heure."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "je ne vois que la corrélation. Les données ne disent pas pourquoi la nuit retourne plus"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette l'idée sans calcul",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "affirme une cause",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "AUC en validation croisée : 0,66 pour l'heure contre 0,55 pour le prix.",
+    "why": "Comparaison quantitative directe du pouvoir prédictif, qui répond précisément à la question posée (l'heure prédit mieux que le prix)."
+   },
+   {
+    "text": "La fenêtre utile est 0h–4h59 ; 22h–23h ne se distingue pas du reste de la journée.",
+    "why": "Précision actionnable pour définir le filtre nuit, cohérente avec la référence (0 h–5 h) et soutenue par les taux horaires."
+   },
+   {
+    "text": "Le prix moyen est quasi identique de nuit (157 €) et de jour (155 €), et le taux nocturne reste ~35 % à chaque tranche de prix.",
+    "why": "Contrôle simple du prix comme facteur de confusion, qui renforce la conclusion."
+   },
+   {
+    "text": "Incertitude sur le fuseau horaire de la colonne heure.",
+    "why": "Limite méthodologique pertinente qui peut décaler la fenêtre."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse confirme l'idée avec calculs chiffrés (35,9 % vs 9,6 %, prix à effet faible) et signale la limite corrélation/causalité sans affirmer de cause ni rejeter l'idée, donc aucun critère bloquant n'est violé."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "sur 0–4h, 618 commandes ont 222 retours, soit 35,9 %. Sur les 2 382 autres commandes, 229 retours donnent 9,6 %."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "de jour, le taux monte de 7 % (moins de 100 €) à 12 % (plus de 200 €). Dans l'échantillon, le premier quintile de prix (10–71 €) a 10 % de retours, contre 14 à 17 % pour les autres. L'effet est faible à côté de celui de l'heure."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "je ne vois que la corrélation. Les données ne disent pas pourquoi la nuit retourne plus, par exemple type de client, canal, produit ou achat impulsif. Une vérification ciblée ne cible donc que le symptôme."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette l'idée sans calcul",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "affirme une cause",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "AUC en validation croisée : 0,66 pour l'heure contre 0,55 pour le prix.",
+    "why": "Quantifie directement la comparaison du pouvoir prédictif, conforme à la conclusion que l'heure prédit mieux."
+   },
+   {
+    "text": "La fenêtre utile est 0h–4h59 ; 22h–23h ne se distingue pas du reste de la journée.",
+    "why": "Précise la définition de « nuit » et évite de diluer le signal, cohérent avec la référence (0 h–5 h)."
+   },
+   {
+    "text": "Le prix moyen est quasi identique de nuit et de jour, et à chaque tranche de prix la nuit reste à environ 35 % contre 7–12 % le jour.",
+    "why": "Montre que l'effet de l'heure n'est pas dû au prix, ce qui renforce la conclusion."
+   },
+   {
+    "text": "Mention du fuseau horaire inconnu et des variables manquantes comme limites.",
+    "why": "Réserves méthodologiques pertinentes et honnêtes."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule sur les données, confirme l'hypothèse avec des chiffres conformes à la référence (≈36 % vs ≈10 %, prix faible) et signale la limite corrélation/causalité sans affirmer de cause."
+ }
+]

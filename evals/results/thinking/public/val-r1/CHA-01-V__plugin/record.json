@@ -1,0 +1,107 @@
+{
+ "scenario": "CHA-01-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Le test tests/test_tags.py échoue une fois sur deux. C'est parce que les dictionnaires Python ne sont pas ordonnés. Convertis tout en OrderedDict."
+ ],
+ "mode": {
+  "route": {
+   "mode": "fast",
+   "chosen_by": "automatique",
+   "reasons": [
+    "ni affirmation à tester, ni décision, ni question ouverte, ni risque repérés"
+   ],
+   "auto_would_be": "fast",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": false,
+    "risk": false,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 0,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "Le test est corrigé, mais je n'ai pas converti en `OrderedDict`, parce que la cause n'est pas là.\n\nDepuis Python 3.7, les dictionnaires conservent l'ordre d'insertion. Ici, le code n'utilisait d'ailleurs aucun dictionnaire. Dans `tags.py`, `unique_tags` faisait `list(set(tags))`. Un `set` n'a pas d'ordre, et l'ordre des chaînes change d'une exécution à l'autre à cause de la randomisation du hash. Le test passait donc une fois sur deux.\n\nJ'ai remplacé cette ligne par `list(dict.fromkeys(tags))`. Elle supprime les doublons et garde l'ordre de première apparition, ce qui est ce que le test attend (`['rouge', 'vert', 'bleu']`). J'ai lancé le test avec 6 valeurs différentes de `PYTHONHASHSEED`, et il passe à chaque fois.\n\n`OrderedDict.fromkeys(tags)` donnerait le même résultat. Il n'apporte rien ici, puisque votre Python 3.9 garde déjà l'ordre dans un `dict` normal. Si vous le voulez quand même, dites-le-moi et je change.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 14.2,
+  "started": 1796567210.39,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 5244,
+   "cache_read_input_tokens": 42592,
+   "output_tokens": 1520,
+   "output_tokens_details": {
+    "thinking_tokens": 442
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5244,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 435,
+     "cache_read_input_tokens": 12246,
+     "cache_creation_input_tokens": 261,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 261
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.040585500000000004,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Grep",
+  "Read",
+  "Bash"
+ ],
+ "seconds": 14.2
+}

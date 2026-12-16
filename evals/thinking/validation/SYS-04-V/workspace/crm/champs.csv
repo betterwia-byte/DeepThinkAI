@@ -1,0 +1,11 @@
+champ,source,population,conservation
+nom,client,tous,durée de la relation
+email,client,tous,durée de la relation
+telephone,client,tous,durée de la relation
+adresse,client,tous,5 ans
+notes_libres,commercial,texte libre (contient parfois des informations de santé),illimitée
+date_naissance,client,tous,5 ans
+historique_achats,système,tous,10 ans
+ip_connexion,système,tous,illimitée
+consentement_newsletter,client,case précochée,—
+enregistrements_appels,support,tous les appels,inconnue

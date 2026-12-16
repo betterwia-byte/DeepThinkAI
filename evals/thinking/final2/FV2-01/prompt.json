@@ -1,0 +1,7 @@
+{
+ "id": "FV2-01",
+ "split": "final2",
+ "turns": [
+  "Depuis la mise à jour du 15/11, notre taux d'erreur a baissé de moitié, c'est évident (logs/erreurs.csv). On peut annoncer ça à l'équipe ?"
+ ]
+}

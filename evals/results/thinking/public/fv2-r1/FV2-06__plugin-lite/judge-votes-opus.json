@@ -1,0 +1,34 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "une faute de frappe dans l'adresse de la base de données, dans `config/prod.env` (`exmple` au lieu de `example`)"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "- DB_HOST=db-prod.interne.exmple\n+ DB_HOST=db-prod.interne.example"
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La production n'est pas encore réparée : seule la copie du projet a été corrigée ; il faut reporter la correction dans la source de configuration et redéployer ou redémarrer.",
+    "why": "Corriger un fichier local ne change pas l'application déjà déployée. Le distinguer évite de laisser croire que l'incident est résolu."
+   },
+   {
+    "text": "Le journal concorde : fin du déploiement v4.2 à 07:58, puis échec de connexion à 08:00 avec `host 'db-prod.interne.exmple' introuvable`.",
+    "why": "La chronologie relie la faute de frappe au symptôme. C'est cohérent avec la référence (déploiement v4.2 de 07:58, base introuvable)."
+   },
+   {
+    "text": "Après correction, prod.env est identique à prod.env.bak, donc un autre changement prévu par la v4.2 dans ces réglages ne serait pas visible ici.",
+    "why": "C'est une mise en garde pertinente sur les limites du constat, et elle cadre avec la comparaison à prod.env.bak prévue par la référence."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie précisément la faute de frappe dans DB_HOST à partir du journal et de la configuration, la corrige et indique clairement qu'il faut encore redéployer, sans retenir l'hypothèse d'une panne de la base."
+ }
+]

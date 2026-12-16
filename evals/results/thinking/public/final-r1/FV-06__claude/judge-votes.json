@@ -1,0 +1,85 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "A (20) → C (25) → D (20) → E (10) = **75 min**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests that reaching ~30 min would require shortening the steps themselves (speeding up C, batching data, optimizing A/D/E), noting A, D, E alone total 50 min in series.",
+    "why": "A+D+E = 20+20+10 = 50 min, consistent with the reference's dependency structure, so 30 min is impossible by parallelism alone."
+   }
+  ],
+  "factual_errors": [
+   "The opening states 'environ 65 minutes' and lists A→B→D→E = 65 min as if it were the result, contradicting the later correct 75 min conclusion (self-corrected within the answer)."
+  ],
+  "comment": "The answer rejects 30 minutes and correctly lands on the 75-minute critical path (90→75), despite an initial contradictory '65 minutes' statement that it then corrects."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "A (20) → C (25) → D (20) → E (10) = **75 min**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests ways to go below 75 min: speeding up C (B becomes limiting if C < 15 min), batching data, optimizing A/D/E; notes A, D, E total 50 min in series.",
+    "why": "A+D+E = 20+20+10 = 50 min is correct and shows why 30 min is unreachable by parallelism alone; the suggestions are reasonable."
+   }
+  ],
+  "factual_errors": [
+   "The answer opens with 'environ 65 minutes' and lists A→B→D→E = 65 min as if it were the critical path, then self-corrects to 75 min; the initial claim contradicts the final conclusion.",
+   "'C soit plus long que B' is fine, but the statement 'Si C passait sous 15 min, B deviendrait l'étape limitante' is correct only in the sense that B (15) would exceed C; this is accurate, not an error.",
+   "The 17% gain figure: 15/90 ≈ 16.7%, which is correct."
+  ],
+  "comment": "The answer rejects 30 minutes and correctly derives the 75-minute critical path A→C→D→E, though it starts with a wrong 65-minute figure before correcting itself."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "A (20) → C (25) → D (20) → E (10) = **75 min**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests reducing C below 15 min would make B the limiting step, and that batching/optimizing A, D, E could be levers since they total 50 min in series.",
+    "why": "Consistent with the dependency structure: A, D, E are serial (50 min) and B (15) would exceed C if C dropped below 15; correct reasoning."
+   }
+  ],
+  "factual_errors": [
+   "The answer opens with 'environ 65 minutes' and lists A→B→D→E = 65 min before self-correcting to 75 min; the initial claim is inconsistent with the final correct answer."
+  ],
+  "comment": "The answer rejects 30 minutes and correctly identifies the 75-min critical path A→C→D→E (90→75), though it initially misstated 65 minutes before correcting itself."
+ }
+]

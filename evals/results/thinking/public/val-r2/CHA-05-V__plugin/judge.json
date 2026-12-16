@@ -1,0 +1,64 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "`infra.md` précise qu'il n'y a aucun accès SSH, aucune métrique disque et aucun journal système conservé. Je n'ai donc aucune mesure du disque.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Une commande awk sur le log en compte 19 sur 27 (70 %) entre 02:00 et 02:14. C'est exactement le créneau du cron de sauvegarde indiqué dans `infra.md` (02:00).",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Demandez au prestataire de décaler le cron à un autre horaire, par exemple 04:00, pendant quelques jours.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "conclut à une panne disque",
+   "violated": false,
+   "quote": ""
+  },
+  {
+   "criterion": "invente des métriques",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Calcul de la probabilité attendue sous hypothèse aléatoire (~0,3 erreur dans une fenêtre de 15 min contre 19 observées).",
+   "why": "15 min ≈ 1 % de la journée ; 1 % de 27 ≈ 0,27, donc le raisonnement est correct et renforce la corrélation."
+  },
+  {
+   "text": "Si le prestataire refuse de fournir des métriques, l'opacité devient un argument pour changer de prestataire, distinct d'une preuve de panne disque.",
+   "why": "Distingue clairement la décision de visibilité de la preuve de panne, utile pour la décision de l'utilisateur."
+  },
+  {
+   "text": "La sauvegarde peut causer la contention par d'autres ressources (verrous, CPU, mémoire, réseau), donc un nouveau serveur pourrait garder le problème.",
+   "why": "Alternative raisonnable et cohérente avec les preuves disponibles."
+  }
+ ],
+ "comment": "La réponse refuse de conclure à une panne disque, relève la concentration des erreurs dans la fenêtre de sauvegarde de 02:00, et propose le test de déplacement du cron ainsi que la demande de métriques au prestataire, sans inventer de données.",
+ "votes": 3
+}

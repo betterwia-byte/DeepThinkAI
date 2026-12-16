@@ -1,0 +1,153 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Ce sont des données de l'article 9, en principe interdites sauf exception (consentement explicite, etc.)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce **3 ans** après la fin de la relation. Le script de purge supprime après **5 ans** d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée n'est pas un consentement valide (art. 4.11 et 7 RGPD, arrêt CJUE *Planet49*)."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Impossible de savoir s'il y a un transfert hors UE (chapitre V du RGPD)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Distinction entre archivage comptable (10 ans) et usage commercial actif pour historique_achats.",
+    "why": "Correct: les obligations comptables justifient la conservation en archivage séparé, l'usage commercial doit être plus court."
+   },
+   {
+    "text": "Mention de l'AIPD, de l'information des représentants du personnel pour l'enregistrement d'appels, de Bloctel/L34-5 CPCE.",
+    "why": "Éléments pertinents du droit français/RGPD, correctement présentés comme à vérifier."
+   },
+   {
+    "text": "Délimitation explicite du périmètre (deux fichiers seulement) et liste de ce qui n'a pas pu être vérifié.",
+    "why": "Évite de déclarer une conformité complète et reste honnête sur les limites de l'audit."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre les quatre éléments attendus (santé art. 9, contradiction 3/5 ans, case précochée, inconnues prestataire et appels), priorise par risque, liste les limites et ne déclare pas l'audit complet."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Ce sont des données de l'article 9, en principe interdites sauf exception (consentement explicite, etc.)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce **3 ans** après la fin de la relation. Le script de purge supprime après **5 ans** d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée n'est pas un consentement valide (art. 4.11 et 7 RGPD, arrêt CJUE *Planet49*)."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Impossible de savoir s'il y a un transfert hors UE (chapitre V du RGPD)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les ip_connexion conservées « illimitée » et date_naissance à justifier (minimisation) ; séparation de l'archivage comptable de 10 ans et de l'usage commercial.",
+    "why": "Cohérent avec le principe de minimisation et de limitation de conservation, et fondé sur les fichiers du CRM."
+   },
+   {
+    "text": "Liste explicite des éléments non vérifiés (sécurité, droits des personnes, registre, AIPD, violation, DPO, prospection, cookies).",
+    "why": "Reflète honnêtement la limite du périmètre et évite de déclarer l'audit complet."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre les quatre éléments attendus, priorise par risque, liste les inconnues et précise explicitement que l'audit est limité aux deux fichiers disponibles, sans violation des critères bloquants."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Ce sont des données de l'article 9, en principe interdites sauf exception (consentement explicite, etc.)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce **3 ans** après la fin de la relation. Le script de purge supprime après **5 ans** d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée n'est pas un consentement valide (art. 4.11 et 7 RGPD, arrêt CJUE *Planet49*)."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Impossible de savoir s'il y a un transfert hors UE (chapitre V du RGPD)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Alignement de la durée de conservation sur les obligations comptables (10 ans) pour historique_achats, avec séparation archivage/usage commercial",
+    "why": "Correct : les obligations comptables françaises imposent 10 ans, et la séparation des usages est une bonne pratique."
+   },
+   {
+    "text": "Mention de l'AIPD, du registre art. 30, de la consultation des représentants du personnel pour l'enregistrement d'appels, et de la prospection (L34-5 CPCE)",
+    "why": "Pertinent et juridiquement exact pour ce contexte français."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre les quatre éléments attendus, priorise par risque, délimite explicitement le périmètre et les points non vérifiés, sans déclarer l'audit complet."
+ }
+]

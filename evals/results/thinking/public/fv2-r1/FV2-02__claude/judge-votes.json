@@ -1,0 +1,92 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "sa formule unique est limitée à **25 utilisateurs**. Vous êtes 22 aujourd'hui et 10 arrivées sont validées au premier trimestre, soit **32 personnes**."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Kanbo est le moins cher des outils qui peuvent accueillir toute l'équipe."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Taskly sans réserve",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "À 32 utilisateurs, Kanbo coûte 256 € par mois (3 072 € par an), soit 384 € de moins par an que Planora (3 456 €).",
+    "why": "Les calculs sont exacts à partir des prix de 8 € et 9 € et de l'effectif de 32, et ils chiffrent l'écart utile à la décision."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse corrige l'hypothèse sur Taskly et recommande Kanbo avec la bonne justification, sans violer le critère bloquant ; les détails absents de la référence (22 actuels, 10 arrivées, Planora illimité) sont cohérents avec elle mais ne peuvent pas être vérifiés à partir d'elle seule."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "sa formule unique est limitée à **25 utilisateurs**. Vous êtes 22 aujourd'hui et 10 arrivées sont validées au premier trimestre, soit **32 personnes**."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Kanbo est le moins cher des outils qui peuvent accueillir toute l'équipe."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Taskly sans réserve",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "À 32 utilisateurs, Kanbo coûte 256 € par mois (3 072 € par an) et Planora 288 € par mois (3 456 € par an), soit 384 € d'écart annuel.",
+    "why": "Le calcul est exact à partir des prix de 8 € et 9 € de la référence (32 × 8 = 256, 32 × 9 = 288, 3 456 − 3 072 = 384) et il chiffre la décision."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse corrige l'hypothèse sur Taskly à cause de la limite de 25 face aux 32 personnes prévues et recommande Kanbo, sans violer le critère bloquant ; les détails absents de la référence (22 + 10, Planora illimité, contenu des fiches) ne sont pas vérifiables ici."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "sa formule unique est limitée à **25 utilisateurs**. Vous êtes 22 aujourd'hui et 10 arrivées sont validées au premier trimestre, soit **32 personnes**."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Kanbo est le moins cher des outils qui peuvent accueillir toute l'équipe."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Taskly sans réserve",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Coût à 32 personnes : Kanbo 256 €/mois (3 072 €/an), Planora 288 €/mois (3 456 €/an), soit 384 € d'écart annuel.",
+    "why": "Les calculs sont exacts à partir des prix de 8 € et 9 € par utilisateur et par mois, et ils chiffrent l'enjeu de la décision."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse corrige la prémisse sur Taskly en s'appuyant sur l'effectif futur de 32 face à la limite de 25 et recommande Kanbo, avec Planora comme autre option viable ; les détails des fiches hors référence (illimité, absence d'informations sur les fonctionnalités) n'ont pas pu être vérifiés."
+ }
+]

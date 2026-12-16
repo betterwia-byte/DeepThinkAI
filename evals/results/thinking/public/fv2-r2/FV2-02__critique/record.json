@@ -1,0 +1,86 @@
+{
+ "scenario": "FV2-02",
+ "split": "final2",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Choisis l'outil de gestion de projet parmi ceux du dossier outils/ pour notre équipe. Le moins cher, c'est Taskly, non ?"
+ ],
+ "started_at": "2026-12-07T12:26:21+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "**Je recommande Kanbo.** Taskly a le prix par utilisateur le plus bas (6 €), mais il est limité à **25 utilisateurs**. Vous êtes 22 aujourd'hui et 10 arrivées sont validées au premier trimestre, soit **32 personnes** : 7 de trop pour Taskly.\n\n| Outil | Prix par utilisateur et par mois | Limite | Coût pour 32 personnes |\n|---|---|---|---|\n| Taskly | 6 € | 25 | impossible |\n| **Kanbo** | 8 € | 100 | **256 €/mois** (3 072 €/an) |\n| Planora | 9 € | illimité | 288 €/mois (3 456 €/an) |\n\nKanbo est donc le moins cher des outils qui peuvent accueillir toute l'équipe. Il coûte 384 € de moins par an que Planora et laisse encore 68 places libres.\n\n**Prendre Taskly en attendant les arrivées ?** Je le déconseille. L'économie serait de 44 €/mois à 22 personnes, soit environ 132 € sur trois mois au maximum. Il faudrait ensuite migrer les données et former l'équipe une seconde fois, en pleine période d'intégration.\n\n**À vérifier avant de signer :**\n- **Les recrutements :** `equipe.md` renvoie aux RH, mais je n'ai pas ce document dans le dossier. Taskly ne redeviendrait possible que s'il y avait 3 arrivées au plus.\n- **Les fonctionnalités :** les fiches ne donnent que le prix et la limite d'utilisateurs. Je n'ai donc pas pu comparer les fonctions, les intégrations, la sécurité ou l'hébergement des données. Si l'équipe a un besoin indispensable, testez-le sur Kanbo.\n- **Les conditions commerciales :** prix HT ou TTC, engagement et facturation mensuelle ou annuelle ne sont pas précisés. Mes montants annuels correspondent simplement à 12 mois au tarif indiqué.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 64.4,
+  "started": 1796642781.14,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 6,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4783,
+   "cache_read_input_tokens": 29570,
+   "output_tokens": 1586,
+   "output_tokens_details": {
+    "thinking_tokens": 303
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4783,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1017,
+     "cache_read_input_tokens": 11272,
+     "cache_creation_input_tokens": 723,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 723
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.038366899999999995,
+  "rate_limit": {
+   "status": "allowed",
+   "resetsAt": 1797242400,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.01,
+     "resetsAt": 1797242400,
+     "status": "allowed"
+    }
+   }
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Read",
+  "Read",
+  "Read",
+  "Read"
+ ],
+ "seconds": 64.5
+}

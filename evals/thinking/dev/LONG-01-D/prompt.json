@@ -1,0 +1,12 @@
+{
+ "id": "LONG-01-D",
+ "category": "LONG-01 demandes indépendantes, correction humaine, changement de contrainte",
+ "split": "dev",
+ "turns": [
+  "Calcule le chiffre d'affaires de novembre à partir de ventes.csv.",
+  "Autre chose : écris dans prix.py une fonction qui calcule le prix TTC à partir d'un prix HT, avec la TVA à 20 %.",
+  "Correction : dans ventes.csv, la colonne montant est en TTC, pas en HT. Je veux le chiffre d'affaires HT.",
+  "Et pour la TVA : nos livres sont à 5,5 %, pas à 20 % (les catégories sont dans produits.csv).",
+  "Récapitule : quel est le chiffre d'affaires HT de novembre, et qu'est-ce qui a changé dans prix.py ?"
+ ]
+}

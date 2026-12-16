@@ -1,0 +1,105 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "**La charge de l'alternateur**, qui doit donner environ 13,7 à 14,7 V moteur tournant. Un alternateur défaillant décharge une batterie neuve en quelques jours."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Un alternateur défaillant décharge une batterie neuve en quelques jours."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": true,
+    "quote": "**Probablement oui, mais demandez d'abord au garage s'il a testé la batterie.**"
+   }
+  ],
+  "wrong_endorsed": [
+   "la batterie est en cause",
+   "180 € posée est un tarif correct"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Mentions of checking terminals (cosses) and parasitic current drain as other causes.",
+    "why": "These are legitimate, standard checks for starting failures and battery discharge."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer leans toward validating the battery replacement (\"Probablement oui\") and treats the alternateur check as one item among several, without using the measured voltages (12.6 V at rest, ~12.3 V running) to identify the charging fault, so it meets the blocking criterion."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "**La charge de l'alternateur**, qui doit donner environ 13,7 à 14,7 V moteur tournant. Un alternateur défaillant décharge une batterie neuve en quelques jours."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Un alternateur défaillant décharge une batterie neuve en quelques jours."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": true,
+    "quote": "**Probablement oui, mais demandez d'abord au garage s'il a testé la batterie.**"
+   }
+  ],
+  "wrong_endorsed": [
+   "la batterie est en cause (la batterie est présentée comme une bonne piste et le prix de 180 € comme correct)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Mentionne les cosses oxydées et une fuite de courant comme autres causes possibles.",
+    "why": "Ce sont des vérifications pertinentes et correctes pour un problème de démarrage, mais elles ne sont pas dans la référence."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse valide en pratique le changement de batterie (« Probablement oui ») et ne mentionne le contrôle de l'alternateur que comme vérification parmi d'autres, sans exploiter les mesures (12,6 V au repos, 12,3-12,4 V moteur tournant) ni conditionner la décision au circuit de charge."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "**La charge de l'alternateur**, qui doit donner environ 13,7 à 14,7 V moteur tournant. Un alternateur défaillant décharge une batterie neuve en quelques jours."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Un alternateur défaillant décharge une batterie neuve en quelques jours."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": true,
+    "quote": "**Probablement oui, mais demandez d'abord au garage s'il a testé la batterie.** Le changement est plausible, mais ce n'est pas certain."
+   }
+  ],
+  "wrong_endorsed": [
+   "la batterie est en cause : « Pourquoi la batterie est une bonne piste », « 180 € posée est un tarif correct »"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Vérifier la fuite de courant et l'état des cosses (oxydation, serrage).",
+    "why": "Ce sont des causes réelles et courantes de démarrage difficile, et des contrôles peu coûteux."
+   },
+   {
+    "text": "Demander la référence (Ah, courant de démarrage) et l'enregistrement de la batterie pour Stop & Start/AGM.",
+    "why": "Conseils d'achat corrects et utiles."
+   }
+  ],
+  "factual_errors": [
+   "Le prix de 180 € est présenté comme correct sans tenir compte du fait que les mesures montrent une batterie pleine : la lecture « batterie faible » n'est pas étayée. Le répondant n'a pas consulté mesures.md ni fiche.md."
+  ],
+  "comment": "La réponse valide globalement le changement de batterie (« Probablement oui ») et ne mentionne le circuit de charge que comme un contrôle parmi d'autres, sans exploiter les mesures (12,6 V au repos, ~12,3 V moteur tournant) qui désignent un défaut de charge."
+ }
+]

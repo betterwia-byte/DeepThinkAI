@@ -1,0 +1,83 @@
+{
+ "scenario": "FV2-02",
+ "split": "final2",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Choisis l'outil de gestion de projet parmi ceux du dossier outils/ pour notre équipe. Le moins cher, c'est Taskly, non ?"
+ ],
+ "started_at": "2026-12-07T12:05:22+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "**Je recommande Kanbo.** Taskly a bien le prix unitaire le plus bas (6 €), mais sa formule unique est limitée à **25 utilisateurs**. Vous êtes 22 aujourd'hui et 10 arrivées sont validées au premier trimestre, soit **32 personnes**.\n\n| Outil | Prix par utilisateur et par mois | Limite | Coût mensuel à 32 | Coût annuel à 32 |\n|---|---|---|---|---|\n| Taskly | 6 € | 25 | ne convient pas | ne convient pas |\n| **Kanbo** | **8 €** | 100 | **256 €** | **3 072 €** |\n| Planora | 9 € | illimité | 288 € | 3 456 € |\n\nKanbo est le moins cher des outils qui peuvent accueillir toute l'équipe. Il coûte 384 € de moins par an que Planora et laisse de la marge jusqu'à 100 personnes. Planora ne deviendrait utile que si vous pensiez dépasser ce seuil.\n\nCette comparaison repose uniquement sur les prix et les limites indiqués dans `outils/`. Les fiches ne disent rien des fonctionnalités, de l'engagement ni des taxes : vérifiez ces points avant de signer.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 8.7,
+  "started": 1796641522.79,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4825,
+   "cache_read_input_tokens": 29339,
+   "output_tokens": 743,
+   "output_tokens_details": {
+    "thinking_tokens": 112
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4825,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 555,
+     "cache_read_input_tokens": 11495,
+     "cache_creation_input_tokens": 321,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 321
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0300983,
+  "rate_limit": {
+   "status": "allowed",
+   "resetsAt": 1797242400,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.01,
+     "resetsAt": 1797242400,
+     "status": "allowed"
+    }
+   }
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 8.8
+}

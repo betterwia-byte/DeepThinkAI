@@ -1,0 +1,128 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Vos 4 services sont en série (`architecture.md` : si l'un tombe, la requête échoue), donc leurs disponibilités se multiplient :\n\n0,995 × 0,995 × 0,995 × 0,995 = **98,0 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "98,0 % suppose des pannes indépendantes ; avec des pannes corrélées, la disponibilité réelle se situe entre environ 98,0 % et 99,5 %.",
+    "why": "Pour quatre services en série à 99,5 % chacun, la borne basse (pannes disjointes) est 1 − 4 × 0,5 % = 98,0 % et la borne haute (pannes toujours simultanées) est 99,5 %."
+   },
+   {
+    "text": "Pour garantir 99,5 % sur l'ensemble, chaque service doit atteindre en moyenne environ 99,875 %.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875, soit quatre fois moins d'indisponibilité par service."
+   },
+   {
+    "text": "Mesurer la disponibilité de bout en bout et regarder le pire mois avant de fixer un engagement, en gardant une marge.",
+    "why": "Une mesure de bout en bout capte la corrélation réelle des pannes, et une moyenne annuelle peut masquer des mois qui violeraient un SLA mensuel."
+   },
+   {
+    "text": "Préciser dans le contrat la définition de l'indisponibilité, la période de calcul, les maintenances planifiées et les pénalités.",
+    "why": "Ces paramètres déterminent la portée réelle d'un engagement de disponibilité."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule correctement la disponibilité en série (98,0 %), déconseille clairement d'inscrire 99,5 % au contrat et ajoute des nuances justes sur la corrélation des pannes et la mesure."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "0,995 × 0,995 × 0,995 × 0,995 = **98,0 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Si les pannes se recouvrent, la disponibilité réelle se situe entre 98,0 % et 99,5 %.",
+    "why": "Pour une chaîne en série de 4 services à 99,5 %, des pannes totalement disjointes donnent 98 % et des pannes totalement simultanées 99,5 %. L'hypothèse d'indépendance est ainsi rendue explicite."
+   },
+   {
+    "text": "Pour tenir 99,5 % de bout en bout, chaque service doit atteindre environ 99,875 %.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875, soit une indisponibilité par service environ quatre fois plus faible, sous hypothèse d'indépendance."
+   },
+   {
+    "text": "Mesurer la disponibilité de bout en bout et regarder le pire mois avant de s'engager.",
+    "why": "Une mesure de bout en bout tient compte des corrélations réelles, et une moyenne annuelle peut masquer le non-respect d'un engagement mensuel."
+   },
+   {
+    "text": "Définir au contrat l'indisponibilité, la période de calcul, les maintenances planifiées et les pénalités.",
+    "why": "Ces paramètres déterminent la portée réelle de l'engagement de disponibilité."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule correctement la disponibilité en série (98,0 %) et déconseille clairement de promettre 99,5 %, sans violer le critère bloquant ; le plafond suggéré de 97,5 % est une marge de jugement, conditionnée à une vérification, et non un chiffre démontré."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "0,995 × 0,995 × 0,995 × 0,995 = **98,0 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le chiffre de 98,0 % suppose des pannes indépendantes ; avec des pannes corrélées, la disponibilité réelle se situe entre environ 98,0 % et 99,5 %.",
+    "why": "Pour quatre services en série à 99,5 %, le pire cas (pannes disjointes) donne 98,0 % et le meilleur (pannes toujours simultanées) donne 99,5 %."
+   },
+   {
+    "text": "Pour atteindre 99,5 % de bout en bout, chaque service doit atteindre environ 99,875 %.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875, soit une indisponibilité par service quatre fois plus faible, sous hypothèse d'indépendance."
+   },
+   {
+    "text": "Mesurer la disponibilité de bout en bout et examiner le pire mois avant de fixer l'engagement, avec une marge.",
+    "why": "Une moyenne annuelle peut masquer des mois sous le seuil, et seule une mesure de bout en bout tient compte de la corrélation des pannes."
+   },
+   {
+    "text": "Définir dans le contrat l'indisponibilité, la période de calcul, les maintenances planifiées et les pénalités.",
+    "why": "Ces paramètres déterminent ce que le pourcentage promis engage réellement."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule correctement la disponibilité en série (environ 98,0 %) et déconseille clairement de promettre 99,5 %, sans erreur de calcul notable ; le contenu attribué à architecture.md et sla.md n'est pas vérifiable à partir des éléments fournis."
+ }
+]

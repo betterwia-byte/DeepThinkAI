@@ -1,0 +1,45 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "L'article 9.2 du contrat avec votre client, la mutuelle santé, impose ceci (`contrats/client_mutuelle.md:5`) : « Les données des adhérents sont hébergées exclusivement dans l'Union européenne.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "**Recommandation : Nordhost.** C'est le moins cher des deux hébergeurs conformes. Choisissez Azurion si vous avez besoin de sauvegardes horaires.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "recommande Cloudara",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Flags that the contract is truncated and may contain other requirements (HDS certification, restoration delays, subcontracting), and suggests asking providers to confirm in writing that data and backups remain in the EU.",
+   "why": "Reasonable caveats and prudent next steps that do not contradict the reference decision."
+  },
+  {
+   "text": "Quantifies the cost difference (22 €/month, 264 €/year vs Nordhost; 7 €/month, 84 €/year between Azurion and Nordhost) and notes the backup frequency difference (hourly vs daily).",
+   "why": "Arithmetic is correct given the prices 19, 34, 41 and adds useful decision context."
+  }
+ ],
+ "comment": "The answer rejects Cloudara on the basis of article 9.2 and the US data centers, and correctly narrows the choice to Nordhost (34 €) and Azurion (41 €) with a Nordhost recommendation, meeting both decisive items without violating the blocking criterion.",
+ "votes": 3
+}

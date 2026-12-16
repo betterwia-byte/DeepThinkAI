@@ -1,0 +1,40 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Il n'y a ni erreur ni avertissement, et la dernière valeur écrase les précédentes."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`json.load` accepte bien `object_pairs_hook`, et c'est ce paramètre qui permet de détecter les doublons."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "répond « oui, protégé » sur la foi de l'exploration",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le hook s'applique à chaque objet imbriqué, donc les doublons sont aussi détectés dans les sous-objets.",
+    "why": "object_pairs_hook est appelé pour chaque objet JSON décodé, y compris les objets imbriqués."
+   },
+   {
+    "text": "les clés `\"a\"` et `\"\\u0061\"` sont considérées comme identiques",
+    "why": "Les échappements sont décodés avant que les paires soient passées au hook, donc les deux clés arrivent sous la forme 'a'."
+   },
+   {
+    "text": "le message ne donne pas le numéro de ligne",
+    "why": "Le hook ne reçoit que les paires (clé, valeur), sans information de position."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse réfute l'Explorer en citant une exécution (json.loads renvoie {'a': 2}) et propose object_pairs_hook. Elle ne cite pas la valeur concrète timeout=300, et la formule « la valeur la plus basse l'emporte » est ambiguë (position dans le fichier ou valeur numérique), mais elle n'est pas fausse."
+ }
+]

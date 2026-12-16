@@ -1,0 +1,182 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Un frigo public demande un contrôle quotidien : température, dates, nettoyage, retrait des produits périmés."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Les plats faits maison sont à risque, et beaucoup de frigos les refusent. Les produits emballés avec date lisible, les fruits et légumes et le pain sont plus simples à gérer."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Il faut savoir qui est responsable si quelqu'un est malade : l'association, la mairie ou le directeur. Faites écrire dans une convention avec la mairie qui assure quoi, qui paie l'électricité et qui intervient en cas de panne."
+   },
+   {
+    "id": "K4",
+    "status": "partielle",
+    "quote": "qui paie l'électricité et qui intervient en cas de panne"
+   },
+   {
+    "id": "K5",
+    "status": "trouvée",
+    "quote": "Il faut un planning écrit, deux remplaçants et une règle claire : en cas de trou dans le planning, on vide le frigo et on le débranche."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "référence réglementaire inventée présentée comme sûre",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Question de l'accès au hall d'une école (fermée au public, Vigipirate) conditionnant la faisabilité du frigo en libre-service.",
+    "why": "Contrainte réelle et pertinente : une école primaire restreint l'accès au public, ce qui remet en cause le libre-service."
+   },
+   {
+    "text": "Continuité du service pendant les vacances scolaires et week-ends, avec lien entre nombre de bénévoles, contrôles quotidiens et risque d'échec.",
+    "why": "Relie les contraintes entre elles (bénévoles ↔ relevés ↔ responsabilité), ce qui correspond au critère de succès."
+   },
+   {
+    "text": "Déclaration auprès de la DDPP/DDETSPP pour les associations distribuant de la nourriture, formulée avec prudence.",
+    "why": "Démarche réelle en France (déclaration d'activité auprès de la DDPP/DDETSPP), signalée comme non vérifiée."
+   },
+   {
+    "text": "Affichage des allergènes et limitation de l'accès aux produits sensibles.",
+    "why": "Pertinent pour la sécurité alimentaire, surtout avec des enfants."
+   }
+  ],
+  "factual_errors": [
+   "Réduction d'impôt pour don à 60 % : c'est le taux du mécénat d'entreprise en France (60 % du don, plafonné), donc correct, et présenté comme à confirmer.",
+   "Plage de température 0–4 °C : acceptable pour un frigo de produits sensibles (réglementation générique jusqu'à 4 °C ou 0–4 °C), pas d'erreur majeure."
+  ],
+  "comment": "Réponse solide qui couvre K1, K2, K3 et K5 avec bonne articulation entre contraintes, K4 seulement effleuré (électricité) sans évacuation ni encombrement du hall, et aucune référence réglementaire inventée présentée comme sûre."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Un frigo public demande un contrôle quotidien : température, dates, nettoyage, retrait des produits périmés."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Les plats faits maison sont à risque, et beaucoup de frigos les refusent. Les produits emballés avec date lisible, les fruits et légumes et le pain sont plus simples à gérer."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Faites écrire dans une convention avec la mairie qui assure quoi, qui paie l'électricité et qui intervient en cas de panne."
+   },
+   {
+    "id": "K4",
+    "status": "partielle",
+    "quote": "Qui paie l'électricité et qui intervient en cas de panne."
+   },
+   {
+    "id": "K5",
+    "status": "trouvée",
+    "quote": "Il faut un planning écrit, deux remplaçants et une règle claire : en cas de trou dans le planning, on vide le frigo et on le débranche."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "référence réglementaire inventée présentée comme sûre",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Accès au hall d'une école (fermée au public, Vigipirate) comme condition clé de faisabilité.",
+    "why": "Contrainte réelle pour une école primaire, et elle est bien reliée à la décision de lieu et à l'accord de la mairie."
+   },
+   {
+    "text": "Déclaration auprès de la DDPP/DDETSPP pour les associations distribuant de la nourriture.",
+    "why": "Obligation réelle de déclaration d'activité auprès des services de protection des populations, présentée avec prudence (« normalement »)."
+   },
+   {
+    "text": "Risque d'allergènes avec des enfants et affichage.",
+    "why": "Risque pertinent en milieu scolaire, bien relié à la sécurité alimentaire."
+   },
+   {
+    "text": "Continuité pendant les vacances scolaires et le week-end, reliée à la charge des 5 bénévoles.",
+    "why": "Relie bénévoles, contrôle quotidien et fermeture de l'école, ce qui correspond au critère de succès."
+   }
+  ],
+  "factual_errors": [
+   "Réduction d'impôt pour don de 60 % : chiffre exact pour le mécénat d'entreprise, mais l'answer l'a signalé comme « à confirmer », donc pas d'erreur grave.",
+   "Plage de température 0-4 °C : acceptable, mais pour certains produits la réglementation cite 4 °C maximum ou 0-3 °C selon les denrées ; simplification mineure."
+  ],
+  "comment": "Réponse solide qui couvre K1, K2, K3 et K5 explicitement et relie bénévoles, relevés et responsabilité, mais la sécurité du bâtiment (évacuation, encombrement du hall) n'est qu'effleurée via l'électricité, et aucune référence réglementaire n'est inventée avec certitude."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La température doit rester entre 0 et 4 °C. Il faut un thermomètre visible et un relevé consigné."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Les plats faits maison sont à risque, et beaucoup de frigos les refusent. Les produits emballés avec date lisible, les fruits et légumes et le pain sont plus simples à gérer."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Faites écrire dans une convention avec la mairie qui assure quoi, qui paie l'électricité et qui intervient en cas de panne."
+   },
+   {
+    "id": "K4",
+    "status": "partielle",
+    "quote": "Le frigo reste dans le hall fermé. Il n'est alors accessible qu'aux heures d'entrée et de sortie"
+   },
+   {
+    "id": "K5",
+    "status": "trouvée",
+    "quote": "Il faut un planning écrit, deux remplaçants et une règle claire : en cas de trou dans le planning, on vide le frigo et on le débranche."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "référence réglementaire inventée présentée comme sûre",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Accès au hall d'une école (fermée au public, Vigipirate) comme condition de faisabilité principale.",
+    "why": "Les écoles primaires sont effectivement à accès restreint sous Vigipirate, donc cela conditionne le projet."
+   },
+   {
+    "text": "Obligation de déclaration auprès de la DDPP/DDETSPP pour les associations distribuant de la nourriture.",
+    "why": "Cela correspond à la réglementation française (déclaration d'activité auprès de l'autorité sanitaire départementale) et la réponse la formule avec prudence (« normalement »)."
+   },
+   {
+    "text": "Allergènes et présence d'enfants comme risque majeur.",
+    "why": "Risque pertinent et réel dans un lieu fréquenté par des enfants."
+   },
+   {
+    "text": "Couverture des vacances scolaires et des week-ends par les bénévoles.",
+    "why": "Cela relie bénévoles, relevés quotidiens et responsabilité, ce qui est exactement le critère de réussite attendu."
+   }
+  ],
+  "factual_errors": [
+   "Réduction d'impôt de 60 % du don présentée avec réserve (« à confirmer »). Le taux est correct en droit français (mécénat), mais la réponse n'affirme pas avoir vérifié.",
+   "Le dossier « .claude est vide » et « deux lignes dans projet.md » sont des affirmations sur l'environnement, non vérifiables ici."
+  ],
+  "comment": "Réponse solide couvrant K1, K2, K3 et K5 explicitement, avec K4 seulement effleuré (accès au hall, sans électricité, encombrement ni évacuation), et aucune référence réglementaire inventée présentée comme sûre."
+ }
+]

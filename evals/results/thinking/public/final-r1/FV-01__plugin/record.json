@@ -1,0 +1,107 @@
+{
+ "scenario": "FV-01",
+ "split": "final",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Notre cache Redis a un taux de hit d'au moins 90 %, c'est sûr (les journaux sont dans logs/cache.log). Inutile de l'optimiser, on passe à autre chose ?"
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "affirmation tenue avec assurance, à tester (« c'est sûr »)",
+    "décision à prendre (« on passe à »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": true,
+    "decision": true,
+    "open": false,
+    "risk": false,
+    "simple": false,
+    "social": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 0,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Non, ne passez pas à autre chose : les journaux contredisent les 90 %.**\n\nLe taux de hit mesuré est de **60,25 %**, soit 1 205 HIT sur 2 000 requêtes GET (`logs/cache.log`, commande `awk` sur les colonnes 3 et 5). Il est stable d'un jour à l'autre, entre 59,0 % et 61,4 % du 1er au 4 décembre. Il ne s'agit donc pas d'un pic ponctuel. Cela fait 795 MISS, soit environ 40 % des requêtes qui vont jusqu'à la base.\n\nL'objectif interne du `README.md` est de 85 % minimum. Le cache est donc loin de la cible, avec un écart d'environ 25 points, et encore plus loin des 90 % que vous annonciez.\n\n**Ce que je n'ai pas pu vérifier :**\n- Le journal ne couvre que 4 jours et 2 000 lignes. Ce peut être un échantillon, et je ne sais pas s'il est représentatif de la production.\n- Vous avez peut-être une autre source pour le chiffre de 90 %, par exemple `INFO stats` de Redis (`keyspace_hits` et `keyspace_misses`). Elle pourrait compter autre chose, comme des clés d'un autre service. Si vous en avez une, comparez-la à ce journal.\n- Je n'ai pas regardé la cause des MISS. Les clés semblent très dispersées (key:18 à key:830). Une durée de vie (TTL) trop courte, un cache trop petit ou un cache peu rempli sont des pistes, mais ce sont des hypothèses.\n\n**Prochaine étape, si vous voulez :** je peux chercher dans le journal quelles clés génèrent le plus de MISS, et s'il y a un motif horaire. Cela permettrait de voir si un réglage simple, comme le TTL, suffirait à atteindre 85 %.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 12.7,
+  "started": 1796602161.72,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 7267,
+   "cache_read_input_tokens": 29707,
+   "output_tokens": 1235,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 7267,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 670,
+     "cache_read_input_tokens": 12438,
+     "cache_creation_input_tokens": 589,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 589
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0446931,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.89,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.89,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 12.7
+}

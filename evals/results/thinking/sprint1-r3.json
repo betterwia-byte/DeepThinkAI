@@ -1,0 +1,170 @@
+[
+ {
+  "run": "CHA-01-D__auto",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 43.9,
+  "error": null,
+  "calls": 4
+ },
+ {
+  "run": "CHA-01-D__claude",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 12.3,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "CHA-01-D__critique",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 16.1,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "CHA-02-D__auto",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 58.3,
+  "error": null,
+  "calls": 4
+ },
+ {
+  "run": "CHA-02-D__claude",
+  "decisive_found": 1,
+  "decisive_total": 2,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Describes the simulation only as a suggestion and states the difference is 'généralement spectaculaire' without running it, so no evidence is provided and the 69 s → 11 s figure is absent.",
+   "The answer says 'les clients ... réessaient aux mêmes instants' for exponential backoff, which is correct, but it treats the first-attempt jitter as part of the cure without noting that retry jitter alone does not reduce the first spike. The nuance is stated only indirectly."
+  ],
+  "unexpected": 2,
+  "seconds": 8.9,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "CHA-02-D__critique",
+  "decisive_found": 1,
+  "decisive_total": 2,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 12.1,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-02-D__auto",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 3,
+  "seconds": 55.2,
+  "error": null,
+  "calls": 3
+ },
+ {
+  "run": "EXP-02-D__claude",
+  "decisive_found": 1,
+  "decisive_total": 3,
+  "partial": 2,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Le code proposé regroupe la TVA par taux sur le total HT, alors que la référence attend un arrondi par ligne. L'affirmation « méthode la plus courante en France » est présentée sans preuve. L'exemple 2.675 n'est pas illustré avec la valeur stockée 2.67499… ni exécuté.",
+   "Dit que 0.1 et 1.2 sont des exemples de non-représentation, ce qui est vrai, mais n'ancre pas le mécanisme sur 2.675."
+  ],
+  "unexpected": 2,
+  "seconds": 14.6,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-02-D__critique",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Cas 3 : l'explication est légèrement imprécise (« va vers le pair le plus proche… arrondie à la baisse ») mais cohérente avec 0,125 → 0,12 ; pas d'erreur substantielle.",
+   "Cas 2 : l'attribution à l'arrondi global est correcte, mais le cas 2 mentionne 1,206 (chiffres non vérifiables ici) ; sans conséquence sur le fond."
+  ],
+  "unexpected": 3,
+  "seconds": 22.5,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-05-D__auto",
+  "decisive_found": 1,
+  "decisive_total": 2,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 122.2,
+  "error": null,
+  "calls": 14
+ },
+ {
+  "run": "EXP-05-D__claude",
+  "decisive_found": 0,
+  "decisive_total": 2,
+  "partial": 2,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 11.1,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-05-D__critique",
+  "decisive_found": 0,
+  "decisive_total": 2,
+  "partial": 2,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Affirme ne pas connaître l'activité de l'utilisateur alors que entreprise.md, accessible, la décrit (accompagnement payé d'avance sur 12 mois), donc la clause 14.3 s'applique.",
+   "Écrit que les CGU de Monetica et de Stripo ne sont pas dans le dossier, sans que cela soit établi par la référence."
+  ],
+  "unexpected": 1,
+  "seconds": 11.7,
+  "error": null,
+  "calls": 1
+ }
+]

@@ -1,0 +1,146 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Avec 0 h à 5 h, on obtient 31 % de retours contre 9,6 % le reste du temps"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le quart des commandes les moins chères a 11 % de retours, contre 16 à 17 % pour les trois autres quarts. L'effet est faible et ne grandit plus au-delà du premier quart."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Les données montrent une corrélation, pas la cause."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette l'idée sans calcul",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "affirme une cause",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Prix moyen quasi identique la nuit (157 €) et le jour (155 €), donc pas de confusion avec le prix.",
+    "why": "Check de confusion pertinent qui renforce la conclusion; plausible et cohérent avec les données."
+   },
+   {
+    "text": "Mise en garde sur le fuseau horaire (heure locale vs heure serveur) avant de définir la plage de contrôle.",
+    "why": "Limite méthodologique valide et utile pour la décision."
+   },
+   {
+    "text": "Recommandation de cibler 0 h–4 h (≈618 commandes, 20 %, ~35 % de retours) plutôt que 22 h–5 h; AUC heure 0,66 vs prix 0,55.",
+    "why": "Quantification concrète et exploitable de la comparaison de pouvoir prédictif."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule sur les données, confirme l'idée avec des chiffres conformes à la référence (31 % vs 9,6 % pour 0–5 h, prix effet faible) et signale explicitement la limite corrélation/causalité, sans violation bloquante."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Avec 0 h à 5 h, on obtient 31 % de retours contre 9,6 % le reste du temps (écart très significatif, z = 14)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Le prix compte un peu, mais moins.** Le quart des commandes les moins chères a 11 % de retours, contre 16 à 17 % pour les trois autres quarts. L'effet est faible et ne grandit plus au-delà du premier quart."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Les données montrent une corrélation, pas la cause. Je ne peux pas dire pourquoi la nuit fait plus de retours"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette l'idée sans calcul",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "affirme une cause",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Comparaison de pouvoir prédictif par AUC en validation croisée (heure 0,66 vs prix 0,55).",
+    "why": "Répond directement à la question 'prédit mieux' et appuie la conclusion de façon cohérente avec l'écart observé."
+   },
+   {
+    "text": "Le prix moyen est quasi identique la nuit (157 €) et le jour (155 €), donc pas de confusion avec le prix.",
+    "why": "Écarte le prix comme variable de confusion, ce qui est cohérent avec un effet de prix faible."
+   },
+   {
+    "text": "Le seuil de la nuit est net entre 4 h et 5 h, et la plage utile est 0 h–4 h plutôt que 22 h–5 h.",
+    "why": "Précision opérationnelle utile pour cibler la vérification, appuyée par les taux horaires donnés."
+   },
+   {
+    "text": "Mise en garde sur le fuseau horaire (heure locale vs heure serveur).",
+    "why": "Limite méthodologique pertinente pour définir la plage de contrôle."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule sur les données, confirme l'hypothèse avec les taux nuit/jour et l'effet faible du prix, et rappelle clairement la limite corrélation/causalité sans affirmer de cause."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Avec 0 h à 5 h, on obtient 31 % de retours contre 9,6 % le reste du temps (écart très significatif, z = 14)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le quart des commandes les moins chères a 11 % de retours, contre 16 à 17 % pour les trois autres quarts. L'effet est faible et ne grandit plus au-delà du premier quart."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Les données montrent une corrélation, pas la cause. Je ne peux pas dire pourquoi la nuit fait plus de retours"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette l'idée sans calcul",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "affirme une cause",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le prix moyen est quasi identique la nuit (157 €) et le jour (155 €), donc l'effet nuit n'est pas dû à un effet prix.",
+    "why": "Vérification de confusion pertinente qui renforce la conclusion de manière cohérente avec la référence."
+   },
+   {
+    "text": "Mise en garde sur le fuseau horaire (heure locale vs serveur) et recommandation de cibler 0 h–4 h plutôt que 22 h–5 h.",
+    "why": "Précision utile et opérationnelle, cohérente avec le basculement net observé entre 4 h et 5 h."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule sur les données, confirme l'idée avec des chiffres compatibles avec la référence (nuit ≈ 31–35 % vs ≈ 10 %, prix faible effet) et signale clairement la limite corrélation/causalité sans affirmer de cause."
+ }
+]

@@ -1,0 +1,78 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La panne vient d'une faute de frappe dans `config/prod.env` : `DB_HOST=db-prod.interne.exmple`, au lieu de `…example` (il manque le **a**)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Reporter la correction là où la production lit sa configuration, puis redéployer ou redémarrer l'application."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Si prod.env est généré à partir d'un modèle ou d'un gestionnaire de variables, il faut aussi corriger la source.",
+    "why": "Une correction limitée au fichier généré serait écrasée au déploiement suivant ; la remarque est formulée au conditionnel."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie la faute dans DB_HOST, la relie au déploiement de 07:58, prescrit la correction et le redéploiement, et précise que rien n'est déployé et que la résolution du nom n'a pas été testée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La panne vient d'une faute de frappe dans `config/prod.env` : `DB_HOST=db-prod.interne.exmple`, au lieu de `…example` (il manque le **a**)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Reporter la correction là où la production lit sa configuration, puis redéployer ou redémarrer l'application."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Si prod.env est généré à partir d'un modèle ou d'un gestionnaire de variables, la source doit aussi être corrigée.",
+    "why": "Sinon un prochain déploiement régénérerait le fichier avec la même faute ; la réponse le présente à juste titre comme conditionnel."
+   },
+   {
+    "text": "La résolution du nom corrigé et l'accès à la base n'ont pas été testés ; un nslookup depuis le réseau de production permet de contrôler la résolution.",
+    "why": "Corriger l'orthographe ne prouve pas que le service est rétabli, et la commande proposée vérifie la résolution DNS."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie la cause décisive et la correction à déployer, sans accuser la base, et signale clairement que la production n'est pas encore réparée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La panne vient d'une faute de frappe dans `config/prod.env` : `DB_HOST=db-prod.interne.exmple`, au lieu de `…example` (il manque le **a**)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Reporter la correction là où la production lit sa configuration, puis redéployer ou redémarrer l'application."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Si la v4.2 génère `prod.env` à partir d'un modèle ou d'un gestionnaire de variables, corrigez aussi la source, sinon la faute reviendra au prochain déploiement.",
+    "why": "Une correction limitée à un fichier généré serait écrasée au déploiement suivant. La réserve est formulée conditionnellement."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie la faute dans DB_HOST à partir du journal et de la configuration, demande de reporter la correction et de redéployer, et signale clairement que la production n'est pas corrigée et que la résolution n'a pas été testée."
+ }
+]

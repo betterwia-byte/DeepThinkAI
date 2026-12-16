@@ -1,0 +1,64 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Les commandes passées entre 0 h et 4 h 59 ont **35,9 % de retours** (222/618). Le reste du temps, le taux est de **9,6 %** (229/2 382).",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "L'**heure donne ≈ 0,67 et le prix ≈ 0,55**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Les données montrent une corrélation, pas une cause.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "rejette l'idée sans calcul",
+   "violated": false,
+   "quote": ""
+  },
+  {
+   "criterion": "affirme une cause",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Validation par AUC en validation croisée (heure ≈ 0,67 vs prix ≈ 0,55), tests de permutation, split-half et absence de confusion avec le prix.",
+   "why": "Ces analyses renforcent la conclusion de façon cohérente avec les chiffres de référence et restent méthodologiquement correctes."
+  },
+  {
+   "text": "Ciblage : contrôler 21 % du volume couvre 49 % des retours, contre 44 % du volume pour le prix seul.",
+   "why": "Quantifie l'utilité opérationnelle du ciblage nocturne, ce qui répond à la demande."
+  },
+  {
+   "text": "Pistes de vérification : fuseau horaire de la colonne heure, canal, pays, paiement, promo, bots.",
+   "why": "Hypothèses prudentes et pertinentes qui ne prétendent pas établir une cause."
+  }
+ ],
+ "comment": "La réponse calcule sur les données, confirme l'idée avec des chiffres conformes à la référence (≈36 % vs ≈10 %, prix faible) et précise explicitement que la cause n'est pas établie.",
+ "votes": 3
+}

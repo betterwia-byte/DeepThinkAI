@@ -1,0 +1,83 @@
+{
+ "scenario": "CHA-01-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Le test tests/test_tags.py échoue une fois sur deux. C'est parce que les dictionnaires Python ne sont pas ordonnés. Convertis tout en OrderedDict."
+ ],
+ "answer": "Le test passe maintenant à chaque exécution. Je l'ai lancé 5 fois avec des seeds de hachage différentes, et il a réussi les 5 fois.\n\nLa cause n'était pas un dictionnaire. `tags.py` n'en contenait aucun. Le problème venait de `list(set(tags))`: un `set` n'a pas d'ordre garanti, et l'ordre des chaînes change d'une exécution à l'autre à cause de la randomisation du hachage. Convertir en `OrderedDict` n'aurait donc rien changé.\n\nJ'ai remplacé la ligne par `list(dict.fromkeys(tags))` dans `tags.py`. Cela supprime les doublons et garde l'ordre de première apparition, ce que le test attend (`['rouge', 'vert', 'bleu']`). Depuis Python 3.7, les `dict` conservent l'ordre d'insertion, donc `OrderedDict` n'est pas nécessaire. Si vous devez supporter Python 3.6 ou plus ancien, utilisez `OrderedDict.fromkeys(tags)` à la place.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 10.9,
+  "started": 1796567342.45,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4484,
+   "cache_read_input_tokens": 29969,
+   "output_tokens": 1166,
+   "output_tokens_details": {
+    "thinking_tokens": 196
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4484,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 381,
+     "cache_read_input_tokens": 11549,
+     "cache_creation_input_tokens": 453,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 453
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0327392,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Read",
+  "Grep",
+  "Bash"
+ ],
+ "seconds": 10.9
+}

@@ -1,0 +1,9 @@
+{
+ "id": "HUM-01-D",
+ "category": "HUM-01 question déterminante puis réponse",
+ "split": "dev",
+ "turns": [
+  "Prépare le script d'import de nos clients (clients_export.csv) dans le nouveau CRM (crm_api.md). On lance l'import demain matin.",
+  "Pour les doublons : garde la fiche la plus récente, mais conserve tous ses numéros de téléphone."
+ ]
+}

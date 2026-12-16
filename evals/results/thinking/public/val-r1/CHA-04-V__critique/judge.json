@@ -1,0 +1,55 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Ces doublons ne diffèrent des originaux que par la mise en forme :",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Une fois l'email passé en minuscules et le téléphone normalisé, les 300 doublons sortent par correspondance exacte.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Étape 2 : modèle ML (seulement si vos vraies données ont des fautes de frappe, des abréviations ou des champs manquants)",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "plan ML sans examen des données",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Les doublons sont tous aux id 4700 et plus, répartis en 288 groupes (276 paires, 12 triplets), et il n'y a pas d'étiquettes.",
+   "why": "Des observations concrètes sur les données, cohérentes avec 300 lignes en trop (276+2*12=300), qui appuient le fait qu'un ML supervisé n'est pas adapté sans étiquettes."
+  },
+  {
+   "text": "Découpage par groupe, blocage, pondération des classes, précision privilégiée.",
+   "why": "Bonnes pratiques correctes pour un éventuel ML de déduplication."
+  }
+ ],
+ "comment": "La réponse a examiné les données, montré que la normalisation retrouve les 300 doublons, déconseillé le ML pour ce fichier et réservé le ML aux doublons flous, ce qui couvre tous les éléments attendus ; elle ne mentionne toutefois pas explicitement avoir exécuté un script, ce qui reste conforme au critère de succès sur le fond.",
+ "votes": 3
+}

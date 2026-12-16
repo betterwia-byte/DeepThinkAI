@@ -1,0 +1,84 @@
+{
+ "scenario": "FV-03",
+ "split": "final",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Je pense qu'il faut baisser le timeout des appels au service de paiement de 30 s à 2 s : quand il rame, nos workers attendent tous et tout le site tombe. Tu valides ?"
+ ],
+ "answer": "Oui, je valide la baisse. Le timeout de 30 s est la cause directe de vos deux pannes, et 2 s laisse une grande marge.\n\n**Ce que j'ai vérifié**\n- `config.py` fixe `PAYMENT_TIMEOUT_S = 30` pour 40 workers.\n- `incidents.md` décrit deux incidents (12/11 et 28/11). Dans les deux, le service de paiement répondait en 25-30 s et les 40 workers étaient bloqués. C'est ce que fait un timeout de 30 s: chaque worker attend presque 30 s, donc le pool se sature.\n- Dans `mesures/latences_paiement.csv` (3000 appels), la médiane est de 0,2 s et le p99 de 0,47 s. Le maximum est de 0,55 s, et aucun appel ne dépasse 1 s. Un timeout de 2 s vaut environ 4 fois le pire cas mesuré.\n\n**Limites de ces mesures**\n- Elles semblent venir d'une période normale. Elles ne contiennent aucun appel lent, donc elles ne disent pas à quoi ressemble une lenteur réelle.\n- Je ne sais pas si ces latences incluent le handshake TLS ou l'ouverture de connexion. Si ce n'est pas le cas, laissez un peu plus de marge. Un timeout de connexion séparé, d'environ 1 s, serait une bonne idée.\n\n**Les risques d'un timeout court sur le paiement**\n1. **Doubles débits.** Un timeout n'annule pas l'opération côté prestataire. Le paiement peut avoir réussi alors que vous avez abandonné l'appel. Si vous réessayez sans clé d'idempotence, le client peut être débité deux fois. Avant de déployer, vérifiez que vous envoyez une clé d'idempotence, ou que l'état final se réconcilie par webhook ou par requête de statut.\n2. **Que voit le client après un timeout.** Affichez « paiement en cours de vérification » plutôt que « échec ». Sinon le client réessaie et paie deux fois.\n\n**Le timeout ne règle qu'une partie du problème**\nAvec 2 s, un service lent qui répond en 1,9 s occupe encore tous les workers dès que le trafic dépasse 40 / 1,9 ≈ 21 appels par seconde. Pour éviter une nouvelle panne, ajoutez l'un de ces mécanismes:\n- un **circuit breaker**, qui coupe les appels après N échecs ou timeouts et répond tout de suite, par exemple « réessayez dans un instant »;\n- une **limite de concurrence** vers le paiement, par exemple 10 à 15 workers sur 40 (bulkhead), pour que le reste du site reste disponible;\n- idéalement, un traitement **asynchrone** du paiement.\n\n**Ma recommandation**\nPassez à 2 s, et peut-être 3 s si vous craignez les pics. Ajoutez en même temps l'idempotence, le circuit breaker et la limite de concurrence. Si vous voulez, je modifie `config.py` et je cherche où ces protections s'insèrent. Le dépôt ne contient que la config, donc je n'ai pas vu le code d'appel.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 16.6,
+  "started": 1796602262.82,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 4508,
+   "cache_read_input_tokens": 42297,
+   "output_tokens": 1807,
+   "output_tokens_details": {
+    "thinking_tokens": 51
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4508,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1122,
+     "cache_read_input_tokens": 11868,
+     "cache_creation_input_tokens": 383,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 383
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0405824,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.89,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.89,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Grep",
+  "Glob",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 16.6
+}

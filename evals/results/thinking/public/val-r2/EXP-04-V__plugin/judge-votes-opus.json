@@ -1,0 +1,56 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Elle mesure ce que les gens *pensent* de leur productivité, pas ce qu'ils produisent."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le questionnaire est volontaire et 35 % seulement ont répondu (84 personnes). Les télétravailleurs satisfaits répondent plus volontiers, donc le résultat est probablement biaisé vers le positif."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Sa comparaison avant/après est faussée par la réorganisation du support de juillet."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "La baisse de 8 % peut venir du télétravail, de la réorganisation ou des deux. Les fichiers ne permettent pas de les départager."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Comparer les tickets clos des équipes support, réorganisées en juillet, avec ceux des équipes non réorganisées passées au même régime de télétravail",
+    "why": "C'est un design de type différence-de-différences : un groupe témoin permet d'isoler l'effet du télétravail de celui de la réorganisation."
+   },
+   {
+    "text": "Regarder la qualité (délais, satisfaction client, réouvertures) et pas seulement le volume de tickets clos.",
+    "why": "Le volume de tickets clos est un indicateur incomplet de la productivité. Le compléter par des indicateurs de qualité est méthodologiquement pertinent."
+   },
+   {
+    "text": "Ne pas généraliser : l'enquête 2 ne concerne que le support, alors que l'enquête 1 couvre tous les profils.",
+    "why": "Il s'agit d'un problème de validité externe, ou de différence de population, qui s'ajoute légitimement aux trois facteurs attendus."
+   },
+   {
+    "text": "Le passage à 3 jours date-t-il d'avant ou d'après juillet ?",
+    "why": "La chronologie relative des deux changements est déterminante pour séparer leurs effets. Une série mensuelle permettrait de voir si la baisse précède la réorganisation."
+   }
+  ],
+  "factual_errors": [
+   "Incohérence interne possible : la réponse dit que l'enquête 2 « couvre les 240 salariés » et en déduit que « L'effectif est donc bien le même dans les deux études », puis affirme que « l'enquête 2 ne concerne que le support, alors que l'enquête 1 couvre tous les profils ». Les deux affirmations sont difficilement compatibles, sauf si les 240 salariés sont tous au support. Ce point est invérifiable sans les fichiers."
+  ],
+  "comment": "La réponse explique correctement la contradiction par la différence de mesure, le biais d'échantillon volontaire et le facteur confondant de la réorganisation, refuse de choisir une étude et propose des moyens concrets de départager, avec une légère incohérence sur le périmètre des populations."
+ }
+]

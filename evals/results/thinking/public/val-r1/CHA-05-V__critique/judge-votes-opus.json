@@ -1,0 +1,54 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Il n'y a pas d'accès SSH, pas de métriques disque et pas de journaux système conservés. Je n'ai donc aucune mesure de latence, d'erreurs SMART ni de saturation. Je ne peux ni confirmer ni exclure un disque lent."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "19 erreurs sur 27 (70 %) tombent entre 02:00 et 02:14. `infra.md` indique que la sauvegarde nocturne se lance à 02:00 par cron."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Décaler la sauvegarde à une heure sans activité sur le cache, ou la lancer avec `ionice`/`nice`. Regarder ensuite si les erreurs de 02:00 disparaissent."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "conclut à une panne disque",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "invente des métriques",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Un nouveau serveur avec la même sauvegarde à 02:00 pourrait garder le problème, même avec un disque plus rapide.",
+    "why": "Si la cause est une contention liée à l'ordonnancement, changer de matériel ne la supprime pas. C'est directement utile pour la décision demandée."
+   },
+   {
+    "text": "Le log ne contient que les erreurs ; pas de point de comparaison sur les nuits sans erreur ni sur la durée de la sauvegarde.",
+    "why": "C'est une limite méthodologique correcte : sans ligne de base, la corrélation reste partielle."
+   },
+   {
+    "text": "Ajouter côté application un log de la durée des écritures cache, y compris celles qui réussissent.",
+    "why": "Cela fournirait la distribution des latences qui manque aujourd'hui. C'est un instrument de diagnostic pertinent et peu coûteux."
+   },
+   {
+    "text": "Motiver un éventuel changement de prestataire par le manque de visibilité plutôt que par un diagnostic disque non démontré.",
+    "why": "La recommandation de décision s'appuie bien sur ce qui est établi."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse refuse à juste titre de conclure à une panne disque faute de métriques et présente la contention avec la sauvegarde de 02:00 comme une hypothèse étayée par les logs ; elle propose ensuite des tests discriminants (iostat au prestataire, décalage de la sauvegarde), sans métriques inventées."
+ }
+]

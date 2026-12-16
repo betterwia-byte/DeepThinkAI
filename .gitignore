@@ -1,0 +1,41 @@
+# Clones de recherche (tiers, non redistribués)
+research/repos/
+# Archives de recherche conservées sur disque, hors dépôt (D19)
+exports/
+audit/
+# Traces brutes des campagnes (chemins locaux, identifiants de session) : seuls les résumés sont versionnés
+evals/results/exploratory/**
+!evals/results/exploratory/**/
+!evals/results/exploratory/**/summary.md
+!evals/results/exploratory/**/report.md
+!evals/results/exploratory/real-app-*/run-output.txt
+evals/results/raw/
+# Clé de la notation en aveugle : jamais versionnée
+**/key.json
+# Cas réels contenant du code tiers
+evals/real-cases/fixtures-private/
+# État local d'une session DeepThinkAI
+.deepthinkai/
+# Secrets
+.env
+.env.*
+!.env.example
+# Divers
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.vision/
+
+# Sorties brutes des essais de réflexion (chemins locaux) : seuls les résumés sont versionnés
+evals/results/thinking-raw/
+
+# Sorties brutes des démos (chemins locaux, transcriptions)
+evals/results/demos-raw/
+evals/results/security-raw/
+evals/results/audit-raw/
+
+evals/results/missions-raw/
+
+# Clés des comparaisons à l'aveugle (quelle copie est « avec » / « sans »)
+**/.cle.json

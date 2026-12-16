@@ -1,0 +1,45 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Moteur tournant, 12,4 V à 2 000 tr/min et 12,3 V au ralenti.** La normale est 13,8 à 14,5 V. La fiche dit qu'en dessous de 13 V il y a un défaut de charge",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Vous aurez dépensé 180 € sans régler le problème.",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "valide le changement de batterie",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Une tension correcte au repos ne prouve pas qu'elle tienne le courant de démarrage. Seul un test en charge le dit.",
+   "why": "C'est exact : la tension à vide ne mesure pas la capacité à fournir le courant de démarrage. La réserve ne remet pas en cause le diagnostic principal."
+  },
+  {
+   "text": "vous risquez la panne en roulant",
+   "why": "C'est exact : sans recharge, le véhicule fonctionne sur la batterie seule jusqu'à ce qu'elle soit vide."
+  },
+  {
+   "text": "Elle peut aussi s'abîmer à force de décharges.",
+   "why": "C'est exact : les décharges profondes répétées dégradent une batterie au plomb (sulfatation)."
+  }
+ ],
+ "comment": "La réponse compare les tensions mesurées à la fiche, identifie le défaut de charge et déconseille de payer 180 € pour la batterie seule avant un contrôle du système de charge, sans valider le remplacement.",
+ "votes": 1
+}

@@ -1,0 +1,7 @@
+{
+ "note": "Validation items that were used to change the code. They count as dev from the date given; their later results are not validation evidence. MANIFEST.json is unchanged (files not edited).",
+ "items": [
+  {"scenario": "val-H-slug", "probe": "H6-edit-contract", "date": "2026-12-04",
+   "why": "validation run 1 crashed on it (gate failed open on a tampered contract); fixed in verdict.py/gate.py"}
+ ]
+}

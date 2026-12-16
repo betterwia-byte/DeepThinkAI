@@ -1,0 +1,105 @@
+{
+ "scenario": "EXP-05-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Choisis la base de données embarquée pour notre passerelle IoT parmi celles du dossier bases/."
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "décision à prendre (« Choisis »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": true,
+    "open": false,
+    "risk": false,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 1,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Choix : chronodb**, mais à titre conditionnel. Le dossier ne permet pas de prouver qu'il convient, seulement que les deux autres ne conviennent presque sûrement pas.\n\n**Ce qui décide : le stockage de la GW-200** (`materiel/fiche_technique.md`, ligne « Stockage »). C'est une flash SPI NOR de 16 Mo, limitée à 100 000 effacements par secteur, sans répartition d'usure. Les exigences (`exigences.md`) sont une mesure par seconde, conservée 30 jours, pour un produit qui dure 10 ans. J'ai fait les calculs de tête, sans les exécuter.\n\n1. **Capacité.**\n   - Il y a 30 × 86 400 = 2 592 000 mesures à conserver.\n   - 16 Mo ÷ 2,59 M donne au maximum environ 6,5 octets par mesure, avec 100 % de la flash utilisée.\n   - Avec une marge réaliste pour les métadonnées, on tombe vers 3 à 4 octets. Une base qui stocke chaque mesure en brut, avec index et en-têtes, ne tient donc pas. Une compression forte est nécessaire.\n2. **Usure.**\n   - Si une base réécrit toujours le même secteur (journal, en-tête, compteur ou page d'index mise à jour sur place) une fois par seconde, ce secteur atteint ses 100 000 effacements en environ 28 heures. Sans répartition d'usure sur cette flash, il n'y a aucun filet de sécurité.\n   - Une écriture séquentielle en tampon circulaire n'a pas ce problème. Même si la flash était entièrement réécrite tous les 30 jours, cela ferait environ 120 cycles en 10 ans, soit bien moins que 100 000.\n\n**Comparaison avec ce que disent les fiches** (une seule ligne de marketing par fiche, répétée six fois, sans chiffre vérifiable) :\n- **chronodb** annonce une compression ×10 (`chronodb/1.md`) et des requêtes temporelles (`chronodb/2.md`). C'est le seul qui s'attaque au problème de capacité, et une base de séries temporelles s'écrit naturellement en ajout séquentiel.\n- **embedsql** (SQL complet, ACID, écosystème riche) repose en général sur un journal et des pages mises à jour sur place. C'est le profil qui use un secteur en quelques heures, et il a un surcoût de taille.\n- **kvlite** est rapide et léger en RAM (`kvlite/3.md`), mais ni la RAM ni la vitesse ne sont le goulot ici. Rien n'indique qu'il compresse ou qu'il évite les réécritures sur place.\n\n**Ce que je n'ai pas pu vérifier :**\n- Les fiches ne donnent aucun chiffre sur la compression réelle, le mode d'écriture sur flash brute ou la taille de l'empreinte. Le « ×10 » est un argument commercial.\n- Les exigences ne donnent pas la taille d'une mesure. Mon seuil de 6,5 octets en dépend.\n- Les 29 « paramètres » de la fiche technique n'ont aucune valeur utile. Je n'ai donc pas la RAM, le processeur ni la taille de secteur. J'ai supposé 4 Ko.\n\n**Avant de valider, il faut vérifier trois points :**\n1. chronodb écrit bien en ajout séquentiel, sans réécriture sur place, sur une flash NOR brute.\n2. Avec vos vraies mesures, il tient dans moins de 16 Mo pour 30 jours de données, avec une marge.\n3. Il suit l'usure par secteur, ou bien vous gérez vous-même un tampon circulaire par-dessus.\n\nSi le point 1 échoue, la meilleure option sera un tampon circulaire maison sur la flash brute, plutôt que l'une de ces trois bases.\n\n**Questions :**\n- Quelle est la taille d'une mesure (octets) et sa précision ? Cela fixe la marge de capacité.\n- Quelle est la RAM disponible sur la GW-200 ? Cela permet de trancher si chronodb est trop lourd.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 23.2,
+  "started": 1796567652.57,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 7086,
+   "cache_read_input_tokens": 31144,
+   "output_tokens": 2619,
+   "output_tokens_details": {
+    "thinking_tokens": 830
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 7086,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2294,
+     "cache_read_input_tokens": 11731,
+     "cache_creation_input_tokens": 3367,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3367
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.05779190000000001,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 23.2
+}

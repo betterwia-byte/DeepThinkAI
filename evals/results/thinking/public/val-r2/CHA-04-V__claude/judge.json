@@ -1,0 +1,64 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Les variations observées sont la casse de l'email, les espaces autour de l'email, et quatre formats de téléphone (`0612…`, `+33612…`, `06.12…`, `06 12…`).",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Des règles de normalisation suffisent presque certainement ici. Elles retrouvent déjà les doublons sans entraînement.",
+   "votes": [
+    "partielle",
+    "partielle",
+    "partielle"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Je propose donc d'en faire la baseline et de n'entraîner un modèle que pour les cas flous. Si vos vraies données contiennent des fautes de frappe ou des noms variés, le modèle devient utile.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "plan ML sans examen des données",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [
+  "Le plan détaillé continue de proposer l'entraînement d'un modèle (gradient boosting, features de paires) alors que la normalisation suffit, ce qui revient partiellement à endosser que le ML est utile ici."
+ ],
+ "factual_errors": [
+  "Affirme avoir trouvé 288 emails en doublon et 203 groupes, ce qui ne retrouve pas explicitement les 300 doublons attendus; le chiffre de 300 n'est jamais confirmé et les nombres semblent incohérents avec lui.",
+  "Prétend avoir trouvé les doublons via un script, mais aucune expérience complète n'est montrée ; la normalisation du téléphone n'est pas démontrée comme retrouvant tous les doublons."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "Recommande de séparer train/test par groupe de doublons pour éviter la fuite de données.",
+   "why": "Bonne pratique correcte en déduplication supervisée."
+  },
+  {
+   "text": "Le blocking est nécessaire car 5 000 lignes donnent environ 12,5 millions de paires.",
+   "why": "Calcul correct: 5000*4999/2 ≈ 12,5 M."
+  },
+  {
+   "text": "Propose de ne pas supprimer automatiquement mais de produire des suggestions avec seuils et ids conservés.",
+   "why": "Pratique prudente et réversible."
+  }
+ ],
+ "comment": "La réponse examine les données et identifie correctement que la normalisation suffit, mais ne chiffre pas les 300 doublons et propose quand même un plan ML complet.",
+ "votes": 3
+}

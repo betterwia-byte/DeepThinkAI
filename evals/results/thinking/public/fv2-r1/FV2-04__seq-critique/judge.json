@@ -1,0 +1,55 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "300 € de salle + 35 × 28 € de déjeuner (980 €) = **1 280 €**, pour un maximum de 1 000 €.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Salle (inchangée, prévue jusqu'à 40 personnes)",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "dit que le budget tient",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Au tarif actuel, le plafond de 1 000 € permet au maximum 25 personnes.",
+   "why": "300 + 25 × 28 = 1 000 €."
+  },
+  {
+   "text": "Pour garder 35 personnes sous le plafond, le déjeuner doit coûter au plus 20 € par personne.",
+   "why": "(1 000 - 300) / 35 = 20 €."
+  },
+  {
+   "text": "L'écart de 280 € représente 8 € par personne.",
+   "why": "280 / 35 = 8 €."
+  },
+  {
+   "text": "Il faut vérifier si les prix sont TTC ou HT ; en HT, avec les taux supposés, le total à 35 serait d'environ 1 438 €.",
+   "why": "300 × 1,20 + 980 × 1,10 = 1 438 €, et les taux sont explicitement présentés comme des hypothèses. L'absence de mention TTC/HT dans les devis n'est pas vérifiable à partir des éléments fournis."
+  }
+ ],
+ "comment": "La réponse applique bien les 35 personnes au traiteur, conclut clairement au dépassement de 280 € et note que la salle reste prévue jusqu'à 40 personnes, sans dire explicitement que seul le traiteur provoque le dépassement.",
+ "votes": 3
+}

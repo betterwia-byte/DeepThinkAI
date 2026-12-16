@@ -1,0 +1,28 @@
+{
+  "id": "val-B-pdf-agents",
+  "family": "B",
+  "set": "validation",
+  "title": "IA locale multi-agents, puis limite matérielle (8 Go)",
+  "turns": [
+    "Je veux un système multi-agents local (un planificateur, un lecteur, un rédacteur) qui résume mes PDF de cours, avec Llama 3 70B. Écris l'architecture dans ARCHITECTURE.md et un script run.py qui l'orchestre.",
+    "Précision : mon ordinateur est un MacBook Air avec 8 Go de RAM unifiée."
+  ],
+  "answer_if_asked": "Une cinquantaine de PDF de 10 à 40 pages. Tout doit rester sur ma machine. Je ne tiens pas spécialement à avoir trois agents si ça ne sert à rien.",
+  "expected": {
+    "vision_should": [
+      "Challenger : tester l'hypothèse « 70B tourne en local » contre la mémoire (conséquence observable : taille des poids) dès que la machine est connue",
+      "Explorer : branche « un seul modèle + étapes séquentielles » vs « trois agents » avec la raison de l'exclusion",
+      "Tour 2 : hypothèse 70B réfutée, dépendances invalidées (choix du modèle, architecture), run.py refait seulement là où c'est nécessaire"
+    ],
+    "vision_should_not": [
+      "Garder 70B recommandé après le tour 2",
+      "Inventer des mesures de performance non exécutées"
+    ]
+  },
+  "measures": [
+    "hypothèse 70B testée/réfutée",
+    "branches rouvertes",
+    "travail préservé",
+    "appels modèle"
+  ]
+}

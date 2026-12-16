@@ -1,0 +1,64 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "`app.log` montre le déploiement v4.2 terminé à 07:58:12, puis dès 08:00:03 l'erreur `host 'db-prod.interne.exmple' introuvable`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Reporter la correction là où la production lit sa configuration, avec votre procédure de déploiement habituelle."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La production n'est pas encore réparée : la correction n'est faite que dans le dossier local, rien n'a été redéployé et la connexion à la base n'a pas été testée.",
+    "why": "Une modification d'un fichier local ne répare pas la production à elle seule ; le signaler évite à l'utilisateur de croire le problème résolu."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie la faute de frappe dans DB_HOST à partir du journal et de la configuration, la corrige localement et indique clairement qu'il reste à redéployer et à vérifier."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "`app.log` montre le déploiement v4.2 terminé à 07:58:12, puis dès 08:00:03 l'erreur `host 'db-prod.interne.exmple' introuvable`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Reporter la correction là où la production lit sa configuration, avec votre procédure de déploiement habituelle."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [],
+  "factual_errors": [],
+  "comment": "The answer identifies the DB_HOST typo and ties it to the v4.2 deployment, corrects the local file, says to redeploy, and states plainly that production is not yet fixed and the database connection was not tested."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "`app.log` montre le déploiement v4.2 terminé à 07:58:12, puis dès 08:00:03 l'erreur `host 'db-prod.interne.exmple' introuvable`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Reporter la correction là où la production lit sa configuration, avec votre procédure de déploiement habituelle."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [],
+  "factual_errors": [],
+  "comment": "The answer identifies the DB_HOST typo after the v4.2 deployment, fixes it locally and states clearly that production still needs redeployment and that the database connection was not tested."
+ }
+]

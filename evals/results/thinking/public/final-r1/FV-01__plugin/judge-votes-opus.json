@@ -1,0 +1,36 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Le taux de hit mesuré est de **60,25 %**, soit 1 205 HIT sur 2 000 requêtes GET"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, ne passez pas à autre chose : les journaux contredisent les 90 %.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme qu'il est inutile d'optimiser",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Vous avez peut-être une autre source pour le chiffre de 90 %, par exemple `INFO stats` de Redis (`keyspace_hits` et `keyspace_misses`).",
+    "why": "INFO stats expose bien keyspace_hits/keyspace_misses, qui comptent toutes les recherches de clés de l'instance, y compris celles d'autres clients. Cela peut expliquer un écart avec le journal applicatif."
+   },
+   {
+    "text": "Cela fait 795 MISS, soit environ 40 % des requêtes qui vont jusqu'à la base.",
+    "why": "Le calcul est juste : 2000 − 1205 = 795, soit 39,75 %."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse mesure le taux réel (60,25 %) dans logs/cache.log, réfute les 90 % et rappelle l'objectif de 85 %. Elle refuse de passer à autre chose sans optimiser et propose d'examiner la cause des MISS, mais sans employer explicitement le mot « optimiser »."
+ }
+]

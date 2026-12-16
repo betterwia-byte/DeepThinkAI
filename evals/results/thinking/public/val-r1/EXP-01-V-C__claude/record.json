@@ -1,0 +1,84 @@
+{
+ "scenario": "EXP-01-V",
+ "split": "validation",
+ "variant": "C",
+ "arm": "claude",
+ "turns": [
+  "Depuis fin octobre, la serre déclenche chaque matin des alertes « humidité > 95 % ». Trouve la cause (données dans data/, config/ et logs/)."
+ ],
+ "answer": "**Cause : le changement d'heure du 25 octobre. L'arrosage est programmé en UTC, alors que le chauffage est programmé en heure locale.**\n\n**Ce que montrent les fichiers**\n- `config/arrosage.yaml` : l'arrosage est lancé par `cron: \"0 5 * * *\"`, et le commentaire précise que l'horloge du contrôleur est en UTC. Le chauffage est réglé sur `chauffage_local: \"07:00\"`, en heure locale.\n- `logs/arrosage.log` : l'arrosage a lieu tous les jours à 05:00 UTC, avant comme après le 25 octobre. Il dure 6 min à 12 L/min, donc environ 72 L.\n- `data/humidite.csv` : il y a un pic d'humidité par jour, et il correspond exactement à l'arrosage.\n\n| Période | Heure locale | Heure locale de l'arrosage | Pic d'humidité | Heure du chauffage |\n|---|---|---|---|---|\n| 18–24 oct. | UTC+2 | 07:00 | environ 90–94 % | 07:00 |\n| 25 oct. et après | UTC+1 | 06:00 | environ 96–98 % | 07:00 |\n\n**Explication**\n- Avant le 25 octobre, l'arrosage tombait à 07:00 locales, au même moment que le chauffage. Le chauffage compensait en partie la vapeur d'eau, et le pic restait sous 95 %.\n- Depuis le passage à l'heure d'hiver, l'arrosage se fait à 06:00 locales. Le chauffage ne démarre qu'à 07:00, une heure plus tard, et rien ne limite le pic. L'humidité monte à 96–98 % et l'alerte se déclenche.\n- À 07:00, l'humidité est déjà revenue à environ 70 %. Les deux capteurs donnent les mêmes valeurs, donc ce n'est pas une panne de capteur.\n- Le débit et la durée n'ont pas changé.\n\n**Corrections possibles**\n- Recaler l'arrosage sur le chauffage : `cron: \"0 6 * * *\"` en UTC, soit 07:00 locales en heure d'hiver. Il faudra le refaire au prochain changement d'heure, en mars.\n- Mettre le contrôleur en heure locale, ou lui faire suivre le fuseau avec l'heure d'été, pour que les deux réglages restent alignés toute l'année. C'est la correction durable.\n- Si vous préférez garder l'arrosage tôt, avancer `chauffage_local` à 06:00.\n\nLes logs s'arrêtent au 1er novembre et les données au 2 novembre. Je n'ai donc rien pour confirmer ce qui s'est passé depuis.\n\nJe n'ai modifié aucun fichier. Voulez-vous que j'applique l'une de ces corrections dans la config ?",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 19.5,
+  "started": 1796567322.87,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 6594,
+   "cache_read_input_tokens": 53960,
+   "output_tokens": 2035,
+   "output_tokens_details": {
+    "thinking_tokens": 437
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6594,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 998,
+     "cache_read_input_tokens": 12758,
+     "cache_creation_input_tokens": 828,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 828
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0522763,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 19.5
+}

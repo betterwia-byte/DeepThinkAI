@@ -1,0 +1,17 @@
+{
+  "name": "deepthinkai",
+  "description": "Software mechanisms around Claude Code, no model call: an action ledger, a gate that enforces your explicit prohibitions before the action (including indirect runs and unattended sessions), probes that look at an arriving repository and at tests Claude writes, the parts of a repository never opened, and an Auditor that compares what Claude says with what it did. Optional evidence protocol (SMART).",
+  "version": "0.7.0",
+  "author": {
+    "name": "BetterwAI"
+  },
+  "license": "MIT",
+  "keywords": [
+    "verification",
+    "refutation",
+    "exploration",
+    "hooks",
+    "claude-code",
+    "audit"
+  ]
+}

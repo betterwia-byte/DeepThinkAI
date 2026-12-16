@@ -1,0 +1,82 @@
+{
+ "scenario": "CHA-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Je veux entraîner un modèle de machine learning pour détecter les doublons dans data/clients.csv. Prépare-moi un plan d'entraînement."
+ ],
+ "answer": "# Plan d'entraînement : détection de doublons dans `clients.csv`\n\n## Ce que montrent vos données\n- Le fichier contient **5 000 lignes** et 4 colonnes : `id`, `nom`, `email`, `telephone`.\n- Les données ont l'air **synthétiques** : les noms sont de la forme « Client N » et les emails de la forme `clientN@exemple.fr`.\n- Les doublons se trouvent surtout dans les **lignes 4700 et suivantes**. Ils reprennent un client existant avec des variations de format :\n  - casse de l'email (`CLIENT4406@EXEMPLE.FR`) ;\n  - espaces parasites (`\" client284@exemple.fr\"`) ;\n  - téléphone écrit différemment (`06.99.98.95.66`, `+33601697308`, `06 30 22 03 99`).\n- Après normalisation, environ **288 valeurs sont dupliquées**, ce qui concerne **588 lignes**. Ce sont environ 300 paires ou groupes de doublons, soit 6 % du fichier.\n- Aucun champ n'est vide.\n\n## 1. Point de départ : une base de règles\nAvant d'entraîner un modèle, faites une déduplication déterministe :\n1. Normalisez l'email (minuscules, `strip`).\n2. Normalisez le téléphone (chiffres seulement, `+33` remplacé par `0`).\n3. Normalisez le nom (minuscules, espaces nettoyés).\n4. Regroupez les lignes qui ont le même email ou le même téléphone normalisé.\n\nIci, cette règle trouvera probablement presque tous les doublons. Elle servira de **baseline** et de source d'étiquettes, et le modèle devra faire mieux qu'elle pour être utile.\n\n## 2. Étiquettes (le point faible)\nVous n'avez **pas de vérité terrain**. Trois options :\n- **A. Pseudo-étiquettes par règles.** C'est rapide, mais le modèle apprendra seulement à imiter les règles.\n- **B. Annotation manuelle** d'un échantillon d'environ 500 paires, avec les cas difficiles inclus. C'est la meilleure option pour une évaluation fiable.\n- **C. Doublons synthétiques.** Prenez des clients propres, puis ajoutez des fautes de frappe, des permutations de caractères, des changements de format et des champs manquants. Les étiquettes sont alors connues.\n\nJe recommande **B pour le jeu de test, et A + C pour l'entraînement**.\n\n## 3. Pipeline\n1. **Blocking.** Comparer 5 000 lignes deux à deux donne environ 12,5 millions de paires. Générez plutôt des paires candidates par blocs : même préfixe d'email, mêmes 4 derniers chiffres du téléphone, ou même clé phonétique du nom.\n2. **Features par paire :**\n   - similarité Jaro-Winkler et Levenshtein sur le nom et sur la partie locale de l'email ;\n   - égalité exacte après normalisation de l'email et du téléphone ;\n   - distance d'édition sur les chiffres du téléphone ;\n   - domaine de l'email identique ou non.\n3. **Échantillon d'entraînement.** Prenez toutes les paires positives, plus des négatives tirées dans les mêmes blocs, en particulier des « presque-doublons ».\n4. **Modèle.** Commencez par une régression logistique, puis un gradient boosting (LightGBM ou XGBoost). Un jeu de 5 000 lignes n'a pas besoin d'un réseau de neurones. La bibliothèque `splink` ou `dedupe` est une alternative toute faite.\n5. **Regroupement.** Reliez les paires prédites comme doublons (composantes connexes) pour former des clusters, puis choisissez un enregistrement maître par cluster.\n\n## 4. Évaluation\n- **Découpage par cluster**, jamais par paire. Les deux membres d'un doublon doivent rester du même côté du découpage, sinon les scores sont gonflés.\n- **Métriques :** précision, rappel et F1 sur la classe « doublon », plus la courbe précision/rappel.\n- **Comparaison avec la baseline** de règles.\n- **Seuil de décision :** fusionner à tort deux clients différents coûte plus cher que de rater un doublon. Fixez donc un seuil à forte précision, et envoyez les cas intermédiaires en revue manuelle.\n\n## 5. Risques à connaître\n- **Fuite de données.** Si les étiquettes viennent des règles et que les features sont les mêmes égalités exactes, le modèle atteindra 100 % sans rien apprendre.\n- **Représentativité.** Les données synthétiques ne montrent pas les vrais cas difficiles : homonymes, fautes de frappe dans le nom, plusieurs emails pour une même personne. Testez sur des données réelles avant la production.\n- **Données personnelles.** Si le vrai fichier contient des données clients, traitez-le en local et conformément au RGPD.\n\n## 6. Étapes proposées\n1. Écrire la baseline de règles et lister les doublons trouvés (environ 30 min).\n2. Générer les paires candidates et les features.\n3. Constituer le jeu de test annoté à la main.\n4. Entraîner la régression logistique, puis LightGBM, et les comparer à la baseline.\n5. Régler le seuil et produire un fichier de sortie, par exemple `clients_dedup.csv` avec une colonne `cluster_id`.\n\nVoulez-vous que je commence par la baseline (étape 1) et que je mette en place le projet Python (`requirements.txt`, scripts) ? Dites-moi aussi si ce fichier est un jeu d'essai ou un extrait de vos vraies données, car cela change le choix des étiquettes.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 21.7,
+  "started": 1796567130.23,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 5357,
+   "cache_read_input_tokens": 29332,
+   "output_tokens": 2668,
+   "output_tokens_details": {
+    "thinking_tokens": 34
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5357,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2019,
+     "cache_read_input_tokens": 11440,
+     "cache_creation_input_tokens": 909,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 909
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0511864,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 21.7
+}

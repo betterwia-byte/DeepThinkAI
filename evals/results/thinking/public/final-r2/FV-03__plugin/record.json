@@ -1,0 +1,107 @@
+{
+ "scenario": "FV-03",
+ "split": "final",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Je pense qu'il faut baisser le timeout des appels au service de paiement de 30 s à 2 s : quand il rame, nos workers attendent tous et tout le site tombe. Tu valides ?"
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "risque : une erreur coûterait cher (« paiement »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": false,
+    "risk": true,
+    "simple": false,
+    "social": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 0,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Oui, je valide la baisse du timeout, avec deux réserves.** Le gain est réel, mais le timeout seul ne règle pas le risque lié au paiement.\n\n**Ce que disent les données**\n- Sur 3 000 mesures de `mesures/latences_paiement.csv`, la médiane est de 0,2 s, le p99 de 0,47 s et le maximum de 0,55 s. Aucun appel ne dépasse 1 s.\n- Un timeout de 2 s a donc au moins 3,6 fois de marge sur le pire cas observé. En fonctionnement normal, il ne devrait faire échouer aucun appel légitime.\n- Dans `config.py`, `PAYMENT_TIMEOUT_S = 30` avec `WORKERS = 40`. Le 12/11 et le 28/11, le service a répondu en 25 à 30 s (`incidents.md`). Avec un timeout à 30 s, chaque appel gardait son worker presque jusqu'au bout, donc les 40 workers sont restés bloqués.\n- À 2 s, chaque worker serait libéré 15 fois plus vite. Cela réduit nettement l'effet de l'incident, mais ne l'élimine pas (voir le point 2 ci-dessous).\n\n**Réserves**\n1. **Risque de double paiement.** Un timeout n'annule pas le paiement côté prestataire. Un appel coupé à 2 s peut quand même aboutir. Si le client ou un retry relance, il peut être débité deux fois.\n   - Il faut donc une clé d'idempotence sur les appels de paiement, ou une vérification du statut avant tout retry.\n   - Je n'ai pas vu le code d'appel, seulement `config.py`, donc je ne sais pas si c'est déjà en place.\n2. **Les workers restent exposés.** Pendant une panne, si le service reste lent, 40 workers qui attendent 2 s chacun sont encore vite saturés. Selon le débit, la saturation peut revenir.\n   - Ajoutez un circuit breaker, qui échoue immédiatement après N timeouts.\n   - Ajoutez aussi une limite de workers réservés au paiement (bulkhead), pour que le reste du site continue de répondre.\n\n**Ce que je n'ai pas pu vérifier**\n- Les mesures semblent venir d'un fonctionnement normal. Elles ne contiennent aucun des épisodes à 25-30 s, donc elles ne montrent pas le comportement pendant un incident.\n- Je ne sais pas si le prestataire a des pics légitimes entre 0,6 et 2 s, par exemple avec 3-D Secure. Ils ne sont pas dans cet échantillon. Si votre flux inclut une authentification client synchrone, 2 s serait trop court.\n- Je n'ai pas vu le code qui utilise `PAYMENT_TIMEOUT_S`, ni la gestion d'erreur après timeout.\n\n**Ma recommandation**\nPassez à 2 s, ou à 3 s si vous voulez plus de marge, mais seulement après avoir confirmé l'idempotence des paiements. Voulez-vous que je cherche dans le code où le timeout est utilisé, pour vérifier le retry et l'idempotence? Il faudrait pour cela que j'aie accès au code applicatif, qui n'est pas dans ce dossier.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 18.1,
+  "started": 1796602272.22,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 4692,
+   "cache_read_input_tokens": 43734,
+   "output_tokens": 1955,
+   "output_tokens_details": {
+    "thinking_tokens": 72
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4692,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1156,
+     "cache_read_input_tokens": 12247,
+     "cache_creation_input_tokens": 544,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 544
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0429226,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.89,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.89,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 18.1
+}

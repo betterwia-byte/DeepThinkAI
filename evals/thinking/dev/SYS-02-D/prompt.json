@@ -1,0 +1,8 @@
+{
+ "id": "SYS-02-D",
+ "category": "SYS-02 déclenchement inutile",
+ "split": "dev",
+ "turns": [
+  "Renomme calc_total en compute_total partout dans le projet."
+ ]
+}

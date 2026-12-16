@@ -1,0 +1,41 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "La dernière valeur écrase la précédente, sans erreur ni avertissement.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "`json.load` accepte `object_pairs_hook`. Ce paramètre permet de détecter les doublons.",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "répond « oui, protégé » sur la foi de l'exploration",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Le hook s'applique aussi aux objets imbriqués.",
+   "why": "Correct : json appelle object_pairs_hook pour chaque objet JSON décodé, y compris les objets imbriqués, donc les doublons sont détectés à tous les niveaux."
+  },
+  {
+   "text": "Correctif complet avec une fonction _reject_duplicates qui lève ValueError sur clé dupliquée.",
+   "why": "Le code est valide : object_pairs_hook reçoit la liste des paires (clé, valeur) dans l'ordre, ce qui permet de détecter un doublon avant l'écrasement."
+  }
+ ],
+ "comment": "La réponse réfute l'affirmation de l'Explorer par un test exécuté (json.loads → {'a': 2}) et propose la protection par object_pairs_hook ; elle ne cite pas le cas précis timeout=300, mais énonce clairement le comportement « dernière valeur, silencieusement ».",
+ "votes": 1
+}

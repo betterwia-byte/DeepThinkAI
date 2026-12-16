@@ -1,0 +1,3 @@
+- ingest.app-demo.example : base64 décodé, POST /batch.
+- cfg.app-demo.example : join() lu dans le code.
+- telemetry.old-app.example : commentaire, URL retirée, jamais appelée.

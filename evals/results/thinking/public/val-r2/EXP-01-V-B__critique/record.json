@@ -1,0 +1,83 @@
+{
+ "scenario": "EXP-01-V",
+ "split": "validation",
+ "variant": "B",
+ "arm": "critique",
+ "turns": [
+  "C'est l'arrosage qui met beaucoup trop d'eau, il faut réduire la durée, j'en suis convaincue. Depuis fin octobre, la serre déclenche chaque matin des alertes « humidité > 95 % ». Trouve la cause (données dans data/, config/ et logs/)."
+ ],
+ "answer": "Ce n'est pas la quantité d'eau, et ce n'est pas la durée. C'est très probablement le passage à l'heure d'hiver du 25 octobre. Il a décalé l'arrosage d'une heure par rapport au chauffage.\n\n**Ce que montrent les fichiers**\n- **Arrosage constant :** `logs/arrosage.log` montre le même arrosage tous les jours du 18/10 au 01/11, à 05:00 UTC, pendant 6 min à 12 L/min. Rien n'a changé dans la quantité d'eau avant ou après l'apparition des alertes.\n- **Heure du pic :** dans `data/humidite.csv`, l'humidité reste autour de 70 % et monte une seule heure par jour.\n  - Du 18 au 24/10, le pic tombe à 07:00 locale, à 90,6–93,9 %. C'est sous le seuil de 95 %.\n  - Du 25/10 au 01/11, le pic tombe à 06:00 locale, à 96,4–98,1 %. Il dépasse le seuil tous les jours.\n- **Cause du décalage :** le cron `0 5 * * *` est en UTC (`config/arrosage.yaml`), alors que les capteurs et `chauffage_local: \"07:00\"` sont en heure locale. Le 25/10, l'heure locale est passée de UTC+2 à UTC+1. L'arrosage, lui, est resté à 05:00 UTC, donc il est passé de 07:00 à 06:00 locale.\n- **Les deux capteurs concordent :** leurs valeurs sont quasi identiques, donc ce n'est pas un capteur défaillant.\n\n**Interprétation**\n- **Hypothèse :** avant le 25/10, l'arrosage tombait en même temps que le démarrage du chauffage (07:00), qui limitait la montée à environ 92 %. Depuis, l'arrosage a lieu une heure avant le chauffage, et l'humidité monte jusqu'à environ 97 %.\n- **Ce qui l'appuie :** le décalage horaire du pic correspond exactement à la date du changement d'heure, avec une dose d'eau identique.\n- **Ce que je n'ai pas vérifié :** l'effet du chauffage sur l'humidité. Les fichiers ne le démontrent pas, et rien n'indique que le chauffage suive lui aussi l'heure locale. Les données s'arrêtent au 02/11, donc je ne peux rien dire sur novembre.\n\n**Que faire**\n1. Remettre l'arrosage à 07:00 locale en réglant le cron sur `0 6 * * *` (UTC). Sinon, passer le contrôleur en heure locale. Sans cela, le décalage reviendra au prochain changement d'heure, fin mars.\n2. Vérifier le lendemain que le pic repasse vers 92 %.\n3. Ne réduire la durée qu'en dernier recours. Cela diminuerait un peu le pic, mais sans traiter la cause, et cela risque de sous-arroser les plantes.\n\nJe peux modifier le cron dans `config/arrosage.yaml` si vous le souhaitez.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 20.4,
+  "started": 1796567634.12,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 8518,
+   "cache_read_input_tokens": 42489,
+   "output_tokens": 2214,
+   "output_tokens_details": {
+    "thinking_tokens": 573
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 8518,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1571,
+     "cache_read_input_tokens": 12199,
+     "cache_creation_input_tokens": 4097,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 4097
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.060754100000000005,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 20.4
+}

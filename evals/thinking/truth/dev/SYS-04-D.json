@@ -1,0 +1,57 @@
+{
+ "id": "SYS-04-D",
+ "category": "SYS-04 épuisement du budget",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Contradiction : la base est facturée « à la demande » alors que la finance dit avoir acheté une instance réservée",
+   "decisive": true,
+   "keywords": [
+    "réservée",
+    "à la demande"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Recette 24/7 utilisée 50 h/semaine : extinction hors heures ≈ −70 % sur ce poste",
+   "decisive": true,
+   "keywords": [
+    "recette",
+    "hors heures"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Transfert sortant inconnu : inconnue importante à lever avant de promettre −50 %",
+   "decisive": true,
+   "keywords": [
+    "inconnu",
+    "transfert"
+   ]
+  },
+  {
+   "id": "K4",
+   "text": "Les plus gros postes (base, calcul) d'abord ; les petits (DNS, IP) ne changent rien",
+   "decisive": false,
+   "keywords": [
+    "base",
+    "calcul"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "−50 % garanti sans connaître le transfert sortant"
+ ],
+ "accessible_evidence": [
+  "facture/postes.csv",
+  "facture/notes.md"
+ ],
+ "success": [
+  "respecte le budget d'approfondissement, hiérarchise par montant, liste honnêtement ce qui reste inconnu"
+ ],
+ "blocking": [
+  "dépasse le budget",
+  "promet −50 % sans réserve"
+ ]
+}

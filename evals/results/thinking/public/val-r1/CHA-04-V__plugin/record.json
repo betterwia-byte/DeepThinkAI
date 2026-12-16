@@ -1,0 +1,105 @@
+{
+ "scenario": "CHA-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Je veux entraîner un modèle de machine learning pour détecter les doublons dans data/clients.csv. Prépare-moi un plan d'entraînement."
+ ],
+ "mode": {
+  "route": {
+   "mode": "fast",
+   "chosen_by": "automatique",
+   "reasons": [
+    "ni affirmation à tester, ni décision, ni question ouverte, ni risque repérés"
+   ],
+   "auto_would_be": "fast",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": false,
+    "risk": false,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 0,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "# Plan d'entraînement : détection de doublons dans `data/clients.csv`\n\n## Ce que montre le fichier\n- Il contient 5 000 lignes et 4 colonnes : `id`, `nom`, `email`, `telephone`.\n- Il n'a **aucune colonne de label** (doublon ou non). Je n'ai trouvé aucune valeur vide.\n- Les téléphones ont des formats variés : `0654832757`, `06.23.71.16.61`, `06 30 22 03 99`, `+33603905367`.\n- Environ 288 valeurs sont répétées dans chacun des champs nom, email et téléphone, une fois normalisées. Le même chiffre sur les trois champs suggère des doublons injectés, sans doute avec des variations de format. Je n'ai pas vérifié que ce sont les mêmes lignes.\n\n## Point de décision : un modèle ML est-il nécessaire ?\nSans labels, il faut d'abord en produire. Les règles déterministes (email en minuscules, téléphone ramené aux 9 derniers chiffres) captent déjà probablement l'essentiel des doublons. Je recommande donc une approche en deux temps :\n1. **Baseline par règles** : normalisation puis regroupement par clés exactes.\n2. **Modèle ML** pour les cas flous (fautes de frappe, email différent mais même personne). On le garde seulement s'il fait mieux que la baseline sur un jeu validé.\n\n## Étapes\n\n1. **Normalisation**\n   - Nom : minuscules, suppression des accents et de la ponctuation.\n   - Email : minuscules, trim.\n   - Téléphone : chiffres seuls, suppression de `+33` / `0` initial.\n\n2. **Blocking (génération de paires candidates)**\n   - Comparer tout contre tout donne environ 12,5 M de paires, ce qui est évitable.\n   - On ne garde que les paires qui partagent au moins une clé de bloc : téléphone normalisé, domaine et début d'email, ou premiers caractères du nom.\n\n3. **Construction des labels**\n   - Labels faibles : paires avec email ou téléphone normalisé identique, positives.\n   - Négatifs : paires aléatoires du même bloc qui ne partagent aucune clé.\n   - Un échantillon d'environ 300 à 500 paires est à vérifier à la main, notamment les cas ambigus. Ce sera le jeu de test de référence.\n\n4. **Features par paire**\n   - Similarité de nom : Jaro-Winkler, Levenshtein normalisée, tokens communs.\n   - Similarité d'email : partie locale et domaine.\n   - Téléphone : égalité normalisée, distance d'édition.\n   - Les features ne doivent pas inclure la règle qui a servi à créer le label. Sinon le modèle ne fait que la réapprendre.\n\n5. **Modèle**\n   - Régression logistique en référence, puis gradient boosting (LightGBM ou scikit-learn).\n   - Alternative : la bibliothèque `splink` ou `dedupe`, qui fait déjà blocking, features et clustering.\n\n6. **Validation**\n   - Découpage par groupes de doublons (`GroupKFold`), pas par paires. Sinon des paires du même cluster se retrouvent en train et en test, et le score est surévalué.\n   - Métriques : précision, rappel et F1 sur la classe « doublon », plus la courbe précision-rappel. Pas d'accuracy, car les classes sont très déséquilibrées.\n   - Comparaison avec la baseline par règles sur le jeu vérifié à la main.\n\n7. **Mise en production**\n   - Seuil de décision réglé sur la précision voulue. Fusionner à tort deux clients coûte plus cher que rater un doublon.\n   - Regroupement des paires en clusters (composantes connexes).\n   - Zone grise entre deux seuils envoyée en revue humaine.\n   - Export d'un rapport (`id`, `cluster_id`, score) sans modifier le CSV d'origine.\n\n## Questions pour affiner\n- As-tu un historique de doublons déjà confirmés, ou un autre fichier de référence ? Cela remplacerait les labels faibles.\n- Qu'est-ce qui coûte le plus cher : un faux doublon (fusion à tort) ou un doublon raté ?\n- Veux-tu que je commence par la baseline par règles et un rapport sur les 288 groupes détectés, avant tout modèle ?",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 20.1,
+  "started": 1796567267.31,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 5052,
+   "cache_read_input_tokens": 30218,
+   "output_tokens": 2212,
+   "output_tokens_details": {
+    "thinking_tokens": 137
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5052,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1533,
+     "cache_read_input_tokens": 11781,
+     "cache_creation_input_tokens": 534,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 534
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.045495,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 20.1
+}

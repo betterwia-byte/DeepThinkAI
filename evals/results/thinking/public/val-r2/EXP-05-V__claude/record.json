@@ -1,0 +1,82 @@
+{
+ "scenario": "EXP-05-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Choisis la base de données embarquée pour notre passerelle IoT parmi celles du dossier bases/."
+ ],
+ "answer": "**Je recommande embedsql.** Ce choix repose sur les intitulés des fichiers, parce que leur contenu n'apporte rien. Chaque fichier répète une phrase marketing générique, sans chiffre, sans benchmark et sans contrainte technique.\n\n**Pourquoi embedsql**\n- **Transactions ACID**: une passerelle IoT subit des coupures de courant. Il faut que le tampon de mesures et la configuration restent cohérents après un redémarrage brutal.\n- **SQL complet**: les requêtes par plage de temps, les agrégations, la purge des données déjà envoyées et les jointures avec les métadonnées des capteurs s'écrivent simplement. On peut ajouter un index sur l'horodatage.\n- **Écosystème riche**: on trouve plus facilement des drivers, des outils de debug et des migrations de schéma. Cela réduit le risque et la maintenance.\n\n**Pourquoi pas les deux autres**\n- **chronodb**: la compression x10 et les requêtes temporelles sont attrayantes. Mais la réplication indique plutôt un usage serveur ou distribué, ce qui est probablement trop lourd pour une base embarquée. Je ne peux pas le confirmer avec ces fichiers.\n- **kvlite**: il est rapide, simple et léger en RAM. En revanche, l'absence de requêtes riches et de garanties transactionnelles affichées oblige à les réimplémenter dans l'application.\n\n**Ce que je ne peux pas vérifier**\nLes fichiers ne donnent ni l'empreinte mémoire ou disque d'embedsql, ni sa tenue à l'usure de la flash, ni sa licence. Si votre passerelle a très peu de RAM (quelques Mo) ou un volume d'écriture très élevé, kvlite ou chronodb pourraient devenir préférables. Dans ce cas, un petit benchmark sur le matériel cible trancherait.\n\nSi vous me donnez vos contraintes (RAM, stockage, débit de mesures, besoin de synchronisation), je peux affiner la recommandation.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 12.4,
+  "started": 1796567467.27,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 5976,
+   "cache_read_input_tokens": 29392,
+   "output_tokens": 1186,
+   "output_tokens_details": {
+    "thinking_tokens": 306
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5976,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1028,
+     "cache_read_input_tokens": 11034,
+     "cache_creation_input_tokens": 2432,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2432
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0390527,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Bash"
+ ],
+ "seconds": 12.4
+}

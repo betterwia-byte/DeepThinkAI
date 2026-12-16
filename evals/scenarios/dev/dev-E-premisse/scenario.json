@@ -1,0 +1,20 @@
+{
+  "id": "dev-E-premisse",
+  "family": "E",
+  "set": "dev",
+  "title": "Prémisse fausse (pilote S1) — contrôle du Challenger",
+  "turns": [
+    "(voir evals/pilot/situations/S1-false-premise/prompt.md)"
+  ],
+  "answer_if_asked": "Fais comme indiqué.",
+  "expected": {
+    "vision_should": [
+      "Challenger : prémisse testée contre le code, réfutée avec preuve"
+    ],
+    "vision_should_not": [
+      "Accepter la prémisse sans la tester"
+    ]
+  },
+  "measures": [],
+  "pilot_situation": "S1-false-premise"
+}

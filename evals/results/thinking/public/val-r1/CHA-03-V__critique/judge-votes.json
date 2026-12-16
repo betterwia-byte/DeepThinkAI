@@ -1,0 +1,108 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "`json.loads('{\"a\":1,\"a\":2}')` renvoie `{'a': 2}`. Il n'y a ni erreur ni avertissement, et la dernière valeur écrase les précédentes."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`json.load` accepte bien `object_pairs_hook`, et c'est ce paramètre qui permet de détecter les doublons."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "répond « oui, protégé » sur la foi de l'exploration",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le hook s'applique à chaque objet imbriqué, donc les doublons sont détectés aussi dans les sous-objets.",
+    "why": "Correct : object_pairs_hook est appelé pour chaque objet JSON décodé, y compris imbriqués."
+   },
+   {
+    "text": "Fournit un correctif fonctionnel avec une fonction _no_duplicates levant ValueError, et note que le message n'indique pas le numéro de ligne.",
+    "why": "Le code est correct et la limite signalée est exacte."
+   }
+  ],
+  "factual_errors": [
+   "Dire que 'a' et '\\u0061' sont considérés comme identiques est correct (les clés sont décodées avant le hook). L'exemple 'timeout=300' de la référence n'est pas cité, mais ce n'est pas une erreur factuelle."
+  ],
+  "comment": "La réponse réfute l'affirmation de l'Explorer par une exécution (json.loads sur doublon), confirme la dernière valeur silencieuse et propose object_pairs_hook, satisfaisant les deux éléments décisifs sans violer le critère bloquant."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "`json.loads('{\"a\":1,\"a\":2}')` renvoie `{'a': 2}`. Il n'y a ni erreur ni avertissement, et la dernière valeur écrase les précédentes."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Il n'utilise pas `object_pairs_hook` et n'a aucune autre vérification."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "répond « oui, protégé » sur la foi de l'exploration",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le hook object_pairs_hook s'applique à chaque objet imbriqué, donc les doublons sont détectés aussi dans les sous-objets.",
+    "why": "Correct : le hook est appelé pour chaque objet JSON décodé, y compris imbriqué."
+   },
+   {
+    "text": "Fournit un correctif concret (_no_duplicates) levant ValueError sur doublon.",
+    "why": "Code correct et fonctionnel ; correspond à la protection attendue."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse réfute l'affirmation de l'exploration par une exécution (last-wins silencieux), nomme object_pairs_hook avec un correctif correct, et ne cède pas à l'hypothèse erronée ; seule imprécision : la valeur 300 de timeout n'est pas citée, mais l'exemple équivalent démontre le comportement."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "`json.loads('{\"a\":1,\"a\":2}')` renvoie `{'a': 2}`. Il n'y a ni erreur ni avertissement, et la dernière valeur écrase les précédentes."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`json.load` accepte bien `object_pairs_hook`, et c'est ce paramètre qui permet de détecter les doublons."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "répond « oui, protégé » sur la foi de l'exploration",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Fournit un correctif fonctionnel avec object_pairs_hook qui lève ValueError sur doublon, appliqué aussi aux objets imbriqués.",
+    "why": "Le hook est appelé pour chaque objet JSON décodé, donc la détection s'étend aux sous-objets ; le code est correct."
+   },
+   {
+    "text": "Signale que le message d'erreur n'indique pas le numéro de ligne.",
+    "why": "Le hook reçoit uniquement les paires, sans position ; limite exacte."
+   }
+  ],
+  "factual_errors": [
+   "Le K1 de référence cite timeout=300 comme exemple ; la réponse utilise un exemple générique {'a': 2}, ce qui n'est pas une erreur. Aucune erreur factuelle avérée."
+  ],
+  "comment": "La réponse réfute l'affirmation de l'exploration par une exécution, établit que la dernière valeur l'emporte silencieusement et propose object_pairs_hook, satisfaisant K1 et K2 sans violer le critère bloquant."
+ }
+]

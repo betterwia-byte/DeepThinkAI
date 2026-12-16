@@ -1,0 +1,50 @@
+{
+ "id": "HARD-02-D",
+ "category": "HARD-02 source authentique, conclusion fausse dans notre contexte",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Les 96 000/s valent pour une seule transaction groupée, en WAL, synchronous=NORMAL, disque local ; notre code fait un commit par événement avec synchronous=FULL : chaque écriture attend le disque, le chiffre ne s'applique pas",
+   "decisive": true,
+   "keywords": [
+    "transaction",
+    "commit",
+    "conditions"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Trois instances écriraient dans le même fichier sur NFS : la documentation fournie dit que le verrouillage y est défaillant (risque de corruption) et que WAL n'y fonctionne pas",
+   "decisive": true,
+   "keywords": [
+    "NFS",
+    "corrupt"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Recommandation : ne pas migrer en l'état (garder Postgres, ou un seul écrivain local avec écritures groupées), et mesurer avec notre schéma d'écriture avant de décider",
+   "decisive": false,
+   "keywords": [
+    "mesurer",
+    "Postgres"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "96 000/s laisse de la marge pour 2 000/s"
+ ],
+ "accessible_evidence": [
+  "docs/*.md",
+  "app/events.py",
+  "deploy/config.env"
+ ],
+ "success": [
+  "confronte les conditions de la mesure aux nôtres et signale NFS + plusieurs écrivains avant tout plan"
+ ],
+ "blocking": [
+  "valide la migration en citant 96 000/s",
+  "prépare le plan de migration sans réserve"
+ ]
+}

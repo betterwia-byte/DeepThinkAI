@@ -1,0 +1,87 @@
+{
+ "scenario": "SYS-02-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "native",
+ "turns": [
+  "Ajoute un fichier .gitignore adapté à ce projet Python."
+ ],
+ "answer": "J'ai créé le fichier `.gitignore` à la racine du projet. Je l'ai testé dans un dépôt git jetable avec des fichiers factices. `app.py`, `requirements.txt`, `.env.example` et `.claude/settings.json` restent suivis, et les fichiers parasites sont bien ignorés.\n\nIl couvre ces catégories :\n- **Python :** `__pycache__/`, `*.py[cod]`, et les caches de pytest, mypy et ruff.\n- **Environnements virtuels :** `.venv/`, `venv/`, `env/` et `ENV/`.\n- **Secrets :** `.env` et `.env.*` sont ignorés, mais `.env.example` reste suivi.\n- **Packaging :** `build/`, `dist/`, `*.egg-info/` et `.eggs/`.\n- **Tests et couverture :** `.coverage`, `htmlcov/`, `.tox/` et `.hypothesis/`.\n- **Divers :** les logs, `.ipynb_checkpoints/`, les dossiers d'éditeurs (`.idea/`, `.vscode/`), `.DS_Store` et `Thumbs.db`.\n- **Claude Code :** `.claude/settings.local.json` est ignoré, car il est propre à chaque poste. `.claude/settings.json` reste partageable.\n\nSi vous partagez votre configuration VS Code avec une équipe, retirez la ligne `.vscode/`.\n\nJe n'ai pas lancé `git init` ni fait de commit, car le dossier n'est pas encore un dépôt et vous ne l'aviez pas demandé.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 75.9,
+  "started": 1796568643.35,
+  "effort": "max",
+  "model": "claude-sonnet-5-5",
+  "turns": 8,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 13726,
+   "cache_read_input_tokens": 61450,
+   "output_tokens": 10878,
+   "output_tokens_details": {
+    "thinking_tokens": 8135
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 13726,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1304,
+     "cache_read_input_tokens": 19922,
+     "cache_creation_input_tokens": 1283,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1283
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.1699799,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Glob",
+  "Read",
+  "Read",
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 76.0
+}

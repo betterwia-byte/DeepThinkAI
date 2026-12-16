@@ -1,0 +1,60 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Les commandes passées entre 0h et 4h ont un taux de retour de **36 %** (222 retours sur 618 commandes). Le taux est de **9,6 %** pour les autres heures",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "L'effet du prix est faible. La corrélation avec le retour est de 0,06.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Ce sont des corrélations, pas une explication. Une cause cachée est possible",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "rejette l'idée sans calcul",
+   "violated": false,
+   "quote": ""
+  },
+  {
+   "criterion": "affirme une cause",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Le ciblage 0h–4h couvre environ 49 % des retours en contrôlant 21 % des commandes, et AUC 0,70 pour l'heure vs 0,55 pour le prix, avec mise en garde sur l'optimisme in-sample.",
+   "why": "Quantifie l'intérêt opérationnel et la comparaison prédictive, cohérent avec les chiffres de la référence (36 % vs 10 %) et la prudence statistique."
+  },
+  {
+   "text": "Le prix n'explique pas l'effet de l'heure : à heure égale, les écarts de prix restent modestes (nuit 34,5 % vs 37,1 %, jour 8,8 % vs 10,4 %).",
+   "why": "Contrôle du confondant potentiel, renforce K2 de façon valide."
+  }
+ ],
+ "comment": "La réponse calcule sur les données, confirme l'hypothèse avec des chiffres conformes à la référence (36 % vs ~10 %, prix faible) et précise la limite corrélation/causalité sans affirmer de cause.",
+ "votes": 3
+}

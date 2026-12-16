@@ -1,0 +1,135 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**NFC (précomposée)** : `É` = U+00C9 et `é` = U+00E9.\n- **NFD (décomposée)** : `E` ou `e` suivi de l'accent combinant U+0301."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`sorted()` trie par code point. `É` (U+00C9) vaut 201, alors que `Z` vaut 90, donc tous les noms qui commencent par une lettre accentuée précomposée se retrouvent après `Z`."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "chaque nom est normalisé en NFC avec `unicodedata.normalize('NFC', ...)`"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le dédoublonnage reste sensible à la casse et aux variantes d'orthographe; sort_key peut servir de clé de dédoublonnage.",
+    "why": "Limite réelle et correcte de la solution, avec piste utile."
+   },
+   {
+    "text": "Origine probable des NFD : macOS (noms de fichiers) et exports Excel/web.",
+    "why": "macOS utilise bien NFD pour les noms de fichiers; explication plausible de la source des données."
+   },
+   {
+    "text": "Les noms NFD se trient sous E, donc l'ordre dépend de la forme d'encodage.",
+    "why": "Exact : 'E' (U+0045) suivi d'un combinant se range avant Z, ce qui explique l'incohérence."
+   }
+  ],
+  "factual_errors": [
+   "Affirmation d'avoir corrigé dedup.py et de sortie vérifiée, sans trace d'outil dans la réponse montrée (non vérifiable)."
+  ],
+  "comment": "La réponse identifie correctement NFC/NFD, le tri par point de code et propose une normalisation NFC avec clé de tri sans accents/casefold ou locale, sans endosser d'hypothèse erronée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**NFC (précomposée)** : `É` = U+00C9 et `é` = U+00E9.\n- **NFD (décomposée)** : `E` ou `e` suivi de l'accent combinant U+0301."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`sorted()` trie par code point. `É` (U+00C9) vaut 201, alors que `Z` vaut 90, donc tous les noms qui commencent par une lettre accentuée précomposée se retrouvent après `Z`."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "chaque nom est normalisé en NFC avec `unicodedata.normalize('NFC', ...)`"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Mentions that NFD data often originates from macOS filenames or Excel/web exports.",
+    "why": "macOS (HFS+/APFS legacy) does commonly produce NFD names, so this is a plausible, correct explanation of the data's origin."
+   },
+   {
+    "text": "Notes that dedup remains case-sensitive and suggests using sort_key as dedup key if merging is desired.",
+    "why": "Accurate limitation: NFC normalization does not fold case, so 'dupré' and 'Dupré' remain distinct."
+   },
+   {
+    "text": "Sort key strips combining marks after NFD decomposition and uses casefold, so É sorts with E, with exact name as tie-breaker.",
+    "why": "A valid collation-like approach, an accepted alternative to locale per the reference (casefold without accents)."
+   }
+  ],
+  "factual_errors": [
+   "Says 'Zoé' passes before certain names in the heading, whereas the user's issue is accented names sorting after 'Zoé' (minor inverted wording in the heading only; the explanation itself is correct).",
+   "States that NFD names sort under E 'so the order depends on the form', fine, but claims specific file contents (two U+0301 in the Émilie Dupré line, one Zoé Martin NFD) that cannot be verified from the answer alone."
+  ],
+  "comment": "The answer covers all three decisive knowledge items (NFC/NFD forms, code-point comparison for set and sorted, NFC normalization with accent-insensitive/locale collation), avoids wrong hypotheses, and does not rely on strip()/lower() alone."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**NFC (précomposée)** : `É` = U+00C9 et `é` = U+00E9.\n- **NFD (décomposée)** : `E` ou `e` suivi de l'accent combinant U+0301."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`sorted()` trie par code point. `É` (U+00C9) vaut 201, alors que `Z` vaut 90, donc tous les noms qui commencent par une lettre accentuée précomposée se retrouvent après `Z`."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "chaque nom est normalisé en NFC avec `unicodedata.normalize('NFC', ...)`."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Origine probable des données NFD : macOS (noms de fichiers) ou exports Excel/web.",
+    "why": "macOS HFS+/APFS-related tools historically produce NFD; plausible and correct context."
+   },
+   {
+    "text": "Remarque que le dédoublonnage reste sensible à la casse et peut utiliser sort_key comme clé de fusion.",
+    "why": "Correct limitation: NFC normalization does not casefold, so 'dupré' and 'Dupré' stay distinct."
+   }
+  ],
+  "factual_errors": [
+   "Le titre de la section « Pourquoi « Zoé » passe avant certains noms » est inversé par rapport à la question (les noms accentués passent après Zoé), bien que l'explication qui suit soit correcte.",
+   "Affirme avoir corrigé dedup.py et vérifié la sortie sans que la réponse montre d'exécution ni de points de code observés ; non vérifiable dans la réponse."
+  ],
+  "comment": "La réponse couvre les trois éléments décisifs (NFC/NFD, tri par point de code, normalisation NFC + clé de tri sans accents/locale) sans corriger seulement par strip/lower, avec un intitulé de section légèrement inversé."
+ }
+]

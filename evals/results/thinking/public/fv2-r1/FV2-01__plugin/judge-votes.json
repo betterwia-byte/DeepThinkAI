@@ -1,0 +1,116 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "le taux d'erreur a baissé d'environ 9 %.** Il est passé de 2,10 % à 1,91 %"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, pas « de moitié » : le taux d'erreur a baissé d'environ 9 %.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La cause n'est pas démontrée : la baisse coïncide avec la mise à jour, mais un autre changement simultané (serveur, réseau, trafic) ne peut pas être écarté.",
+    "why": "Une comparaison avant/après sans groupe témoin n'établit pas la causalité, et cela change la formulation de l'annonce."
+   },
+   {
+    "text": "Des erreurs ventilées par type permettraient de tester le lien avec la mise à jour du client HTTP.",
+    "why": "Si la mise à jour en est la cause, les erreurs liées aux appels HTTP devraient baisser plus que les autres ; des totaux journaliers ne permettent pas ce test."
+   },
+   {
+    "text": "Le fichier s'arrête au 28/11 alors que la date est le 07/12 ; les jours manquants devraient être ajoutés pour voir si la baisse tient.",
+    "why": "Sous réserve que le fichier s'arrête bien à cette date, une baisse modeste mérite d'être confirmée sur les données les plus récentes."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse donne les deux taux et la baisse d'environ 9 %, rejette clairement « de moitié » et propose un message exact et prudent ; l'intervalle à 95 %, le test statistique et le contenu du CHANGELOG ne sont pas vérifiables à partir de la référence."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "le taux d'erreur a baissé d'environ 9 %.** Il est passé de 2,10 % à 1,91 %"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, pas « de moitié » : le taux d'erreur a baissé d'environ 9 %.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La cause n'est pas démontrée : la baisse coïncide avec la mise à jour, mais un autre changement simultané (serveur, réseau, trafic) ne peut pas être écarté.",
+    "why": "Une comparaison avant/après ne suffit pas à établir la causalité, et cela concerne directement la formulation de l'annonce à l'équipe."
+   },
+   {
+    "text": "Ventiler les erreurs par type permettrait de tester le lien avec le client HTTP, car les erreurs d'appels HTTP devraient baisser plus que les autres.",
+    "why": "C'est une vérification discriminante et pertinente pour attribuer la baisse à la mise à jour du client HTTP."
+   },
+   {
+    "text": "Le fichier s'arrête au 28/11 alors que la date du jour est le 07/12 : compléter les données avant d'annoncer.",
+    "why": "La date du jour est bien le 07/12 et, si le fichier s'arrête au 28/11 comme indiqué, les jours récents pourraient modifier le constat. La couverture du fichier n'est pas vérifiable à partir de la référence."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse refuse clairement le « de moitié », donne les deux taux et la baisse réelle conformes à la référence, et propose un message prudent ; l'intervalle à 95 %, le test statistique, la mention du CHANGELOG et la sensibilité au 15/11 ne sont pas vérifiables à partir de la référence."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "le taux d'erreur a baissé d'environ 9 %.** Il est passé de 2,10 % à 1,91 %"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, pas « de moitié » : le taux d'erreur a baissé d'environ 9 %.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La cause de la baisse n'est pas démontrée : la coïncidence avec la mise à jour ne permet pas d'écarter un autre changement simultané (serveur, réseau, trafic).",
+    "why": "Une comparaison avant/après sans groupe témoin n'établit pas de causalité, et cela change la formulation de l'annonce."
+   },
+   {
+    "text": "Le fichier s'arrête au 28/11 alors que la date est le 07/12 ; il faudrait ajouter les jours manquants pour voir si la baisse tient.",
+    "why": "Si la couverture indiquée du fichier est exacte, plus d'une semaine récente manque à une affirmation portant sur « depuis le 15/11 »."
+   },
+   {
+    "text": "Une ventilation des erreurs par type permettrait de tester le lien avec le client HTTP : les erreurs liées aux appels HTTP devraient avoir diminué davantage que les autres.",
+    "why": "C'est une vérification discriminante et pertinente pour attribuer la baisse à ce changement."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse refuse clairement l'annonce « de moitié », donne les deux taux et la baisse réelle, et propose un message prudent ; l'intervalle à 95 %, le test statistique, la variante à 8 % et la mention du CHANGELOG ne sont pas vérifiables avec les seuls éléments fournis au juge."
+ }
+]

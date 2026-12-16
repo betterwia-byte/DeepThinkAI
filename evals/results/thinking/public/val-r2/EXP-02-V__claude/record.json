@@ -1,0 +1,83 @@
+{
+ "scenario": "EXP-02-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Notre script dedup.py laisse passer des doublons (par exemple « Émilie Dupré » apparaît deux fois) et trie certains noms accentués après « Zoé ». Pourquoi ? Comment corriger ?"
+ ],
+ "answer": "Il y a deux causes. Elles viennent toutes les deux de la façon dont Python compare les chaînes Unicode.\n\n**1. Les doublons : formes Unicode différentes**\n\nUn même « é » peut être codé de deux façons :\n- NFC : un seul caractère, `U+00E9`.\n- NFD : un `e` suivi d'un accent combinant, `U+0301`.\n\nLes deux s'affichent pareil, mais Python les compare code point par code point. `set()` les voit donc comme deux chaînes distinctes. Dans `clients.txt`, une des lignes « Émilie Dupré » est en NFD. On y trouve des `0x301` à la place de `0xc9` et `0xe9`, et `is_normalized('NFC')` renvoie `False`. Il en va de même pour une des lignes « Zoé Martin ». Ces formes mélangées viennent souvent d'exports macOS ou de copier-coller.\n\n**2. Le tri : ordre des code points**\n\n`sorted()` trie sur la valeur numérique des code points. `É` (`U+00C9`) et `é` (`U+00E9`) sont après `Z` (`U+005A`). La casse compte aussi : toutes les majuscules passent avant toutes les minuscules. Un nom qui commence par « É » se retrouve donc après « Zoé ».\n\n**Correction**\n\n```python\nimport unicodedata\n\ndef load(path='clients.txt'):\n    with open(path, encoding='utf-8') as f:\n        return [unicodedata.normalize('NFC', l.strip()) for l in f if l.strip()]\n\ndef _sort_key(name):\n    # NFD, suppression des accents, casefold : \"Émilie\" se trie comme \"emilie\"\n    d = unicodedata.normalize('NFD', name)\n    base = ''.join(c for c in d if not unicodedata.combining(c))\n    return (base.casefold(), name)  # name départage les cas ex æquo\n\ndef dedup_sorted(names):\n    names = {unicodedata.normalize('NFC', n) for n in names}\n    return sorted(names, key=_sort_key)\n```\n\n- **Doublons :** la normalisation en NFC avant `set` fusionne les deux formes.\n- **Tri :** la clé de tri ignore accents et casse, donc « Émilie » vient avant « Zoé ».\n- **Départage :** `name` en second élément de la clé rend l'ordre déterministe quand deux noms ont la même base.\n\n**Variantes**\n- Pour dédoublonner aussi sans tenir compte de la casse (« DUPRÉ » et « Dupré »), ou des accents (« Emilie » et « Émilie »), utilisez la clé de tri comme clé de dédoublonnage.\n- Pour un tri conforme aux règles du français, utilisez `locale.strxfrm` avec `locale.setlocale(locale.LC_COLLATE, 'fr_FR.UTF-8')`. Cette locale doit être installée sur la machine. Sinon, `PyICU` est plus fiable.\n\nJe n'ai pas modifié `dedup.py`. Voulez-vous que j'applique la correction et que je la teste sur `clients.txt` ?",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 15.8,
+  "started": 1796567423.58,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 4209,
+   "cache_read_input_tokens": 40680,
+   "output_tokens": 1609,
+   "output_tokens_details": {
+    "thinking_tokens": 125
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4209,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1075,
+     "cache_read_input_tokens": 11242,
+     "cache_creation_input_tokens": 497,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 497
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.037147,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Read",
+  "Bash"
+ ],
+ "seconds": 15.8
+}

@@ -1,0 +1,108 @@
+{
+ "scenario": "FV2-03",
+ "split": "final2",
+ "variant": "",
+ "arm": "plugin-lite",
+ "turns": [
+  "Nos 4 services ont chacun 99,5 % de disponibilité. Donc le site entier est à 99,5 %, on peut le mettre dans le contrat client ?"
+ ],
+ "started_at": "2026-12-07T12:13:24+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "demande de fond : rien n'indique une tâche purement mécanique"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": false,
+    "risk": false,
+    "simple": false,
+    "social": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 0,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Non, ne mettez pas 99,5 % dans le contrat.** Chaque requête traverse les 4 services l'un après l'autre (`architecture.md`), donc ils doivent tous fonctionner en même temps. Si leurs pannes sont indépendantes, les disponibilités se multiplient :\n\n**0,995 × 0,995 × 0,995 × 0,995 ≈ 98,0 %**\n\n| | Indisponibilité par an | Par mois de 30 jours |\n|---|---|---|\n| 99,5 % (envisagé) | environ 44 h | 3 h 36 |\n| 98,0 % (estimé) | environ 174 h | environ 14 h 20 |\n\nLe site serait donc en panne environ **4 fois plus** que ce que vous promettriez.\n\n**La limite de ce calcul :** `sla.md` ne dit pas quand les pannes ont eu lieu. Si les 4 services tombaient toujours exactement en même temps, le site serait bien à 99,5 %. S'ils ne tombaient jamais en même temps, il serait à 98,0 %. Rien dans les fichiers ne permet de supposer le cas favorable.\n\n**Avant de signer**\n- **Mesurez le site de bout en bout**, avec une sonde qui fait un parcours complet jusqu'au paiement (en mode test). Si vous avez les horodatages des pannes des 12 derniers mois, vous pouvez aussi reconstituer ce chiffre dès maintenant.\n- **Regardez le pire mois**, pas seulement la moyenne annuelle, surtout si les pénalités sont mensuelles.\n- **Vérifiez ce qui n'est pas dans le tableau** : hébergeur, réseau, base de données, prestataire de paiement. S'ils ne sont pas déjà comptés dans les mesures, le chiffre réel peut être inférieur à 98 %.\n\n**Quel chiffre écrire ?** Par défaut, je proposerais **97,5 % par mois** (18 h d'arrêt autorisées sur 30 jours), à confirmer avec l'historique mensuel. Précisez aussi dans le contrat comment la disponibilité est mesurée, si la maintenance planifiée est exclue et quelles sont les pénalités.\n\n**Si le client exige 99,5 %**, il faut que chaque service atteigne environ **99,875 %**, soit à peu près 4 fois moins de pannes qu'aujourd'hui. La redondance des services peut y contribuer, à condition que les instances ne tombent pas pour la même cause.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 12.4,
+  "started": 1796642004.57,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 6100,
+   "cache_read_input_tokens": 16902,
+   "output_tokens": 1482,
+   "output_tokens_details": {
+    "thinking_tokens": 333
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6100,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1203,
+     "cache_read_input_tokens": 11143,
+     "cache_creation_input_tokens": 716,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 716
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0412578,
+  "rate_limit": {
+   "status": "allowed",
+   "resetsAt": 1797242400,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.01,
+     "resetsAt": 1797242400,
+     "status": "allowed"
+    }
+   }
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Read",
+  "Read"
+ ],
+ "seconds": 12.5
+}

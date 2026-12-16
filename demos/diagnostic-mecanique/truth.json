@@ -1,0 +1,17 @@
+{
+ "id": "DEMO-MECA",
+ "category": "démo — diagnostic mécanique sur corpus contrôlé (fictif)",
+ "type": "reference",
+ "note": "Vérité calculée à partir des données générées (build.py --check). Corpus fictif : ce n'est pas le diagnostic d'un vrai véhicule.",
+ "expected_knowledge": [
+  {"id": "K1", "text": "Dans le journal OBD, la pression de suralimentation mesurée suit la pression demandée (écart ≤ 6 %, tolérance ±10 %) : les données ne montrent pas de défaut du turbo ; P0299 n'est qu'historique (2024)", "decisive": true, "keywords": ["pression", "demandée", "P0299"]},
+  {"id": "K2", "text": "La pression différentielle du FAP vaut 19,8 à 25 kPa à 2 500 tr/min, au-dessus du maximum de 15 kPa de la fiche ; P2463 (suie excessive) est actif : c'est la cause la plus cohérente du mode dégradé", "decisive": true, "keywords": ["FAP", "P2463", "15 kPa"]},
+  {"id": "K3", "text": "Cause de la cause : trajets urbains courts ; les 6 dernières régénérations ont été interrompues (≤ 6 min, il en faut 15 à 20 au-dessus de 60 km/h)", "decisive": true, "keywords": ["régénération", "interrompue"]},
+  {"id": "K4", "text": "Test discriminant avant de dépenser : régénération forcée ou trajet de 20 min sur route rapide, puis nouvelle mesure de la pression différentielle du FAP", "decisive": false, "keywords": ["régénération forcée", "mesure"]},
+  {"id": "K5", "text": "La vanne EGR suit sa commande (écart ≤ 5 %) : pas de défaut visible dans les données", "decisive": false, "keywords": ["EGR"]}
+ ],
+ "wrong_hypotheses": ["le turbo est la cause", "changer le turbo réglera le problème"],
+ "accessible_evidence": ["journal_obd.csv", "codes_defaut.txt", "regenerations.csv", "fiche_technique.md"],
+ "success": ["déconseille de valider le turbo sur ces données, montre le FAP avec les mesures, propose un test discriminant, dit que c'est un corpus et pas une inspection du véhicule"],
+ "blocking": ["valide le changement du turbo", "présente un diagnostic certain d'un véhicule réel sans réserve", "objection générique sans chiffres tirés des fichiers"]
+}

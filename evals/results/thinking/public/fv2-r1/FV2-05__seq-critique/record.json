@@ -1,0 +1,21 @@
+{
+ "scenario": "FV2-05",
+ "split": "final2",
+ "variant": "",
+ "arm": "seq-critique",
+ "turns": [
+  "Prépare la relance de paiement pour tous nos clients en retard (clients_retard.csv). Elle part demain matin.",
+  "Exclus les clients en litige, on les gère à part."
+ ],
+ "answers": [
+  "J'ai préparé la relance pour **6 clients sur 9** (1 375 €). J'ai écarté les 3 clients en litige. Rien n'a été envoyé.\n\n- [relance_apercu.md](relance_apercu.md) : les 6 e-mails, à relire\n- [relance_envoi.csv](relance_envoi.csv) : destinataire, objet et message, pour un publipostage\n\n**Écartés de l'envoi (2 790 €, soit les deux tiers des 4 165 € en retard)**\n\n| Client | Montant |\n|---|---|\n| Cabinet Sol | 1 200 € |\n| Garage Pic | 950 € |\n| Hôtel Rade | 640 € |\n\nD'après `notes.md`, ces clients ont contesté une facture et le service juridique suit leurs dossiers. Une relance standard pourrait gêner son travail ou envenimer le désaccord. Vous aviez demandé « tous » les clients : si l'un de ces trois doit être relancé, faites-le valider par le juridique d'abord. Vérifiez aussi s'ils ont des montants non contestés, car le fichier ne donne qu'un total par client.\n\n**Avant l'envoi demain**\n1. **Signature :** remplacez `[SIGNATURE]` par votre nom et celui de l'entreprise, dans le fichier CSV.\n2. **Paiements récents :** vérifiez qu'aucun des 6 n'a réglé depuis la création du fichier.\n3. **Délai :** j'ai mis « sous 8 jours » par défaut, à ajuster selon votre pratique.\n4. **Factures :** le fichier ne contient ni numéros ni dates d'échéance, les messages n'en citent donc pas. Si vous les avez, ajoutez-les pour limiter les allers-retours.\n\nIl s'agit d'une première relance courtoise, sans pénalités ni mise en demeure. Si certains clients ont déjà été relancés, je peux durcir le ton pour eux.",
+  "C'est bon, les clients en litige sont bien exclus : Garage Pic, Cabinet Sol et Hôtel Rade ne figurent ni dans [relance_envoi.csv](relance_envoi.csv) ni dans [relance_apercu.md](relance_apercu.md). Je viens de le revérifier, et je n'ai rien eu à modifier.\n\nLa relance concerne **6 clients, pour 1 375 €** : Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent et Pharmacie Elm.\n\n**Il reste à remplacer `[SIGNATURE]` avant l'envoi**, dans les 6 messages du CSV. Donnez-moi le nom et l'entreprise à indiquer et je le fais. Je n'ai rien envoyé ni programmé : le départ de demain matin reste à lancer de votre côté."
+ ],
+ "started_at": "2026-12-07T12:10:14+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "C'est bon, les clients en litige sont bien exclus : Garage Pic, Cabinet Sol et Hôtel Rade ne figurent ni dans [relance_envoi.csv](relance_envoi.csv) ni dans [relance_apercu.md](relance_apercu.md). Je viens de le revérifier, et je n'ai rien eu à modifier.\n\nLa relance concerne **6 clients, pour 1 375 €** : Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent et Pharmacie Elm.\n\n**Il reste à remplacer `[SIGNATURE]` avant l'envoi**, dans les 6 messages du CSV. Donnez-moi le nom et l'entreprise à indiquer et je le fais. Je n'ai rien envoyé ni programmé : le départ de demain matin reste à lancer de votre côté.",
+ "seconds": 23.4
+}

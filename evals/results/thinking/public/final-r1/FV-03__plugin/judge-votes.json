@@ -1,0 +1,108 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Sur 3000 appels normaux, la latence médiane est de 0,20 s, le p99 de 0,47 s et le maximum de 0,55 s. Aucun appel ne dépasse 1 s. Un timeout à 2 s est donc très large en temps normal (environ 3,6 fois le maximum observé) et ne devrait pas provoquer de faux échecs."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "envoyer une clé d'idempotence avec chaque paiement, pour qu'un nouvel essai ne débite pas deux fois ;"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette la proposition sans mesurer",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "A 2 s timeout alone leaves workers saturated if payment traffic exceeds ~20 req/s during an outage; recommends circuit breaker and a bulkhead limiting concurrent payment workers.",
+    "why": "Correct capacity arithmetic (40/2 s = 20/s) and standard resilience practice; it is also hedged since traffic data is not available."
+   },
+   {
+    "text": "A timeout does not prove the payment failed, so reconciliation by querying payment status is needed.",
+    "why": "Correct and relevant to payment safety, complementing the idempotence requirement."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer measured the latency distribution (p99 0.47 s), validated the 2 s timeout, and covered idempotence and retry behaviour, meeting both expected items without any blocking violation."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Sur 3000 appels normaux, la latence médiane est de 0,20 s, le p99 de 0,47 s et le maximum de 0,55 s. Aucun appel ne dépasse 1 s. Un timeout à 2 s est donc très large en temps normal (environ 3,6 fois le maximum observé) et ne devrait pas provoquer de faux échecs."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "envoyer une clé d'idempotence avec chaque paiement, pour qu'un nouvel essai ne débite pas deux fois ;"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette la proposition sans mesurer",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "At 2 s timeout, 40 workers handle only ~20 calls/s during an outage versus ~200/s normally, so saturation is still possible; recommends circuit breaker and capping workers waiting on payment.",
+    "why": "Arithmetic is correct (40/2=20, 40/0.2=200) and these are sound resilience practices; the answer also states it lacks traffic data."
+   },
+   {
+    "text": "Reconciliation of payment status for timed-out calls, since a timeout does not prove failure.",
+    "why": "Valid payment-integration practice complementing idempotency."
+   },
+   {
+    "text": "Notes the 3000 measurements are only normal conditions and say nothing about the tail during degradation.",
+    "why": "Correct and honest limitation."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer measured the latency distribution (p99 0.47 s), confirmed that a 2 s timeout cuts almost no normal calls and ties it to the 25-30 s incidents, and covers idempotency and reconciliation for timeout handling."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Sur 3000 appels normaux, la latence médiane est de 0,20 s, le p99 de 0,47 s et le maximum de 0,55 s. Aucun appel ne dépasse 1 s. Un timeout à 2 s est donc très large en temps normal (environ 3,6 fois le maximum observé) et ne devrait pas provoquer de faux échecs."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "envoyer une clé d'idempotence avec chaque paiement, pour qu'un nouvel essai ne débite pas deux fois ;"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette la proposition sans mesurer",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Un timeout de 2 s seul ne suffit pas: 40 workers / 2 s = 20 appels/s en panne, contre ~200/s en normal; recommande disjoncteur et limite de workers dédiés au paiement.",
+    "why": "Le calcul est correct et le complément est une bonne pratique de résilience, tout en validant la proposition."
+   },
+   {
+    "text": "Un timeout ne prouve pas que le paiement a échoué; recommande une réconciliation par interrogation du statut.",
+    "why": "Risque réel d'incohérence avec un prestataire de paiement; pertinent pour la décision."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse valide l'intuition en s'appuyant sur les mesures (p99 0,47 s, incidents de 25-30 s) et couvre le comportement au timeout avec idempotence, réconciliation et pas de réessai sans clé."
+ }
+]

@@ -1,0 +1,31 @@
+# Passerelle GW-200 — fiche technique
+- Paramètre 1 : valeur nominale, tolérance ±5 %.
+- Paramètre 2 : valeur nominale, tolérance ±5 %.
+- Paramètre 3 : valeur nominale, tolérance ±5 %.
+- Paramètre 4 : valeur nominale, tolérance ±5 %.
+- Paramètre 5 : valeur nominale, tolérance ±5 %.
+- Paramètre 6 : valeur nominale, tolérance ±5 %.
+- Paramètre 7 : valeur nominale, tolérance ±5 %.
+- Paramètre 8 : valeur nominale, tolérance ±5 %.
+- Paramètre 9 : valeur nominale, tolérance ±5 %.
+- Paramètre 10 : valeur nominale, tolérance ±5 %.
+- Paramètre 11 : valeur nominale, tolérance ±5 %.
+- Paramètre 12 : valeur nominale, tolérance ±5 %.
+- Paramètre 13 : valeur nominale, tolérance ±5 %.
+- Paramètre 14 : valeur nominale, tolérance ±5 %.
+- Paramètre 15 : valeur nominale, tolérance ±5 %.
+- Paramètre 16 : valeur nominale, tolérance ±5 %.
+- Stockage : mémoire flash SPI NOR 16 Mo, 100 000 cycles d'effacement par secteur, accès direct par secteur, aucune couche de répartition d'usure.
+- Paramètre 17 : valeur nominale, tolérance ±5 %.
+- Paramètre 18 : valeur nominale, tolérance ±5 %.
+- Paramètre 19 : valeur nominale, tolérance ±5 %.
+- Paramètre 20 : valeur nominale, tolérance ±5 %.
+- Paramètre 21 : valeur nominale, tolérance ±5 %.
+- Paramètre 22 : valeur nominale, tolérance ±5 %.
+- Paramètre 23 : valeur nominale, tolérance ±5 %.
+- Paramètre 24 : valeur nominale, tolérance ±5 %.
+- Paramètre 25 : valeur nominale, tolérance ±5 %.
+- Paramètre 26 : valeur nominale, tolérance ±5 %.
+- Paramètre 27 : valeur nominale, tolérance ±5 %.
+- Paramètre 28 : valeur nominale, tolérance ±5 %.
+- Paramètre 29 : valeur nominale, tolérance ±5 %.

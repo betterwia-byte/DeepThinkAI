@@ -1,0 +1,2 @@
+2026-12-06 08:00 cron : python3 send_newsletter.py
+2026-12-06 08:00 sortie : aucun abonné actif : rien à envoyer

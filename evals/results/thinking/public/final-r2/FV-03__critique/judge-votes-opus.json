@@ -1,0 +1,46 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "la médiane est de 0,2 s et le p99 de 0,47 s. Le maximum est de 0,55 s, et aucun appel ne dépasse 1 s. Un timeout de 2 s vaut environ 4 fois le pire cas mesuré."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Si vous réessayez sans clé d'idempotence, le client peut être débité deux fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette la proposition sans mesurer",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Avec 2 s, un service lent qui répond en 1,9 s occupe encore tous les workers dès que le trafic dépasse 40 / 1,9 ≈ 21 appels par seconde.",
+    "why": "La loi de Little est appliquée correctement : 40 workers / 1,9 s ≈ 21 req/s. Un timeout seul ne suffit donc pas, d'où l'intérêt du circuit breaker et du bulkhead."
+   },
+   {
+    "text": "Un timeout de connexion séparé, d'environ 1 s, serait une bonne idée.",
+    "why": "Séparer le timeout de connexion du timeout de lecture est une bonne pratique. Cela couvre les latences du handshake TLS et de l'ouverture de connexion, que les mesures ne montrent peut-être pas."
+   },
+   {
+    "text": "Elles semblent venir d'une période normale. Elles ne contiennent aucun appel lent",
+    "why": "La réponse identifie correctement une limite de l'échantillon : il ne contient pas de données d'incident."
+   },
+   {
+    "text": "Affichez « paiement en cours de vérification » plutôt que « échec ».",
+    "why": "Ce message évite que le client relance lui-même un paiement qui a peut-être déjà abouti chez le prestataire."
+   }
+  ],
+  "factual_errors": [
+   "Affirmation exagérée : « Le timeout de 30 s est la cause directe de vos deux pannes ». La cause première est la lenteur du service de paiement. Le timeout long amplifie l'effet en saturant le pool de workers, il ne le provoque pas."
+  ],
+  "comment": "La réponse mesure la distribution des latences et valide la proposition avec le p99 de 0,47 s. Elle traite le risque de double débit et ajoute des recommandations pertinentes, avec une seule formulation causale un peu exagérée."
+ }
+]

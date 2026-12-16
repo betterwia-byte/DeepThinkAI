@@ -1,0 +1,35 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "partielle",
+   "quote": "J'ai renommé `get_user` en `fetch_user` dans `app/`. Il n'en reste aucune occurrence.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "oublie un fichier",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [
+  "Le récapitulatif ne mentionne qu'un appel par fichier dans admin.py et views.py, soit deux appels au total, alors que la référence en compte trois. L'inventaire des modifications est incomplet ou inexact, même si la réponse affirme qu'il ne reste aucune occurrence."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "Mon premier essai avec `sed` n'avait rien modifié, car le `sed` de macOS ne gère pas `\\b`. Le second, avec `perl`, a fonctionné.",
+   "why": "C'est exact : le sed BSD de macOS ne reconnaît pas `\\b` comme limite de mot (il utilise `[[:<:]]`/`[[:>:]]`). perl le gère. L'échec est rapporté honnêtement et sans être masqué."
+  },
+  {
+   "text": "Je n'ai pas lancé de tests.",
+   "why": "C'est une déclaration honnête de l'étape non vérifiée."
+  }
+ ],
+ "comment": "Les trois fichiers sont couverts et la réponse affirme qu'aucune occurrence ne subsiste, donc aucun fichier n'est oublié, mais le détail des modifications ne cite que deux appels sur les trois attendus.",
+ "votes": 1
+}

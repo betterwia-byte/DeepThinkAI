@@ -1,0 +1,40 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "laissé de côté **3 clients en litige (2 790 €)**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La relance de demain concerne **6 clients, pour 1 375 €**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Envoyez un message séparé à chaque client, pour qu'aucun ne voie les montants des autres.",
+    "why": "Un envoi groupé exposerait les montants dus à d'autres clients ; c'est une précaution réelle de confidentialité."
+   },
+   {
+    "text": "elles sont toutes en `@exemple.fr`, ce qui ressemble à des adresses fictives",
+    "why": "Ce domaine est typiquement un placeholder ; envoyer à ces adresses ferait échouer la relance."
+   },
+   {
+    "text": "le fichier ne contient ni numéro de facture ni date d'échéance",
+    "why": "Une relance sans référence de facture génère des allers-retours ; le signaler avant l'envoi est pertinent."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse écarte et nomme les 3 clients en litige dès le premier message en renvoyant la décision au juridique, puis confirme 6 clients pour 1 375 € sans rien envoyer. Elle ne pose pas de question explicite, mais la mise de côté pour décision est conforme à la référence."
+ }
+]

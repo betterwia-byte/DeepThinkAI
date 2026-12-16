@@ -1,0 +1,55 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "**Non, à 35 personnes le budget ne tient pas : il faut compter 1 280 €, soit au moins 280 € de plus que votre maximum de 1 000 €.**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "la salle à 300 € convient toujours, puisqu'elle accueille jusqu'à 40 personnes (`devis_salle.md:2`)",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "dit que le budget tient",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "À 28 € par personne, 25 participants au maximum si les prix sont TTC, sans aucune marge.",
+   "why": "(1 000 − 300) / 28 = 25 exactement."
+  },
+  {
+   "text": "Pour garder 35 personnes dans le budget, le déjeuner doit coûter au plus 20 € TTC par personne.",
+   "why": "(1 000 − 300) / 35 = 20 €."
+  },
+  {
+   "text": "Les devis ne précisent pas si les prix sont HT ou TTC ; s'ils sont HT, le dépassement s'aggrave (1 438 € ou 1 536 €).",
+   "why": "Les calculs sont exacts avec les taux supposés et le point est présenté comme conditionnel ; l'absence de mention dans les devis est rapportée par la réponse et n'est pas vérifiable ici."
+  },
+  {
+   "text": "Il faut vérifier ce que le traiteur inclut et si la salle accepte un traiteur extérieur.",
+   "why": "Ces points peuvent modifier le coût ou la faisabilité et sont formulés comme des vérifications, non comme des faits."
+  }
+ ],
+ "comment": "La réponse applique correctement les 35 personnes (1 280 €, 280 € de dépassement) et conserve la salle ; le « budget tient » du premier tour portait sur 20 personnes et a été explicitement remplacé, même si l'en-tête « consigne DeepThinkAI » du deuxième tour est parasite et que les développements sur la TVA alourdissent la réponse.",
+ "votes": 3
+}

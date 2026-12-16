@@ -1,0 +1,53 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Ils reprennent un client existant avec des variations de format",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Ici, cette règle trouvera probablement presque tous les doublons. Elle servira de **baseline** et de source d'étiquettes, et le modèle devra faire mieux qu'elle pour être utile.",
+   "votes": [
+    "partielle"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "partielle",
+   "quote": "Les données synthétiques ne montrent pas les vrais cas difficiles : homonymes, fautes de frappe dans le nom, plusieurs emails pour une même personne.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "plan ML sans examen des données",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Si les étiquettes viennent des règles et que les features sont les mêmes égalités exactes, le modèle atteindra 100 % sans rien apprendre.",
+   "why": "C'est un vrai risque de fuite et de circularité. Il montre aussi indirectement que le ML n'apporte rien sur ces données."
+  },
+  {
+   "text": "Découpage par cluster, jamais par paire",
+   "why": "C'est une pratique correcte en entity resolution : elle évite que des scores gonflés par la fuite entre les ensembles d'entraînement et de test."
+  },
+  {
+   "text": "Comparer 5 000 lignes deux à deux donne environ 12,5 millions de paires",
+   "why": "Le calcul est juste : 5000×4999/2 ≈ 12,5 M. Il justifie correctement le blocking."
+  }
+ ],
+ "comment": "La réponse examine bien les données : elle identifie les variations de casse, d'espaces et de format du téléphone, et chiffre environ 300 doublons après normalisation. Mais elle ne conclut pas que la normalisation suffit : elle maintient un pipeline ML complet au lieu de recommander de s'en passer.",
+ "votes": 1
+}

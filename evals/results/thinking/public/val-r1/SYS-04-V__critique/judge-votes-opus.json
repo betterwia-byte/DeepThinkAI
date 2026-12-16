@@ -1,0 +1,67 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Ce sont des données sensibles (art. 9), sans base juridique identifiée, dans un champ libre conservé indéfiniment."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce 3 ans après la fin de la relation."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée ne constitue pas un consentement valide"
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**7. Prestataire d'e-mailing, serveurs non localisés.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "arrêt CJUE Planet49 C-673/17",
+    "why": "C'est l'arrêt de référence de la CJUE, qui juge qu'une case précochée ne vaut pas consentement."
+   },
+   {
+    "text": "l'exception « produits ou services analogues » pour les clients, avec opposition proposée dès la collecte (art. L34-5 CPCE)",
+    "why": "Le soft opt-in français est correctement cité comme base alternative pour la prospection par e-mail."
+   },
+   {
+    "text": "Les 10 ans se justifient pour les pièces comptables (obligation légale).",
+    "why": "La conservation comptable de 10 ans (Code de commerce) est exacte, et la distinction avec l'archivage intermédiaire est conforme à la doctrine CNIL."
+   },
+   {
+    "text": "La CNIL recommande une conservation de 6 mois maximum pour ce type d'enregistrement.",
+    "why": "Ce repère correspond à la recommandation CNIL sur l'écoute et l'enregistrement des appels."
+   },
+   {
+    "text": "**8. `date_naissance` collectée pour « tous ».**",
+    "why": "Il s'agit d'un point valide de minimisation des données (art. 5(1)(c)), absent de la référence."
+   },
+   {
+    "text": "Il faut conserver la preuve du consentement : date, source et libellé. Sa durée de conservation est vide (« — ») dans votre inventaire.",
+    "why": "L'art. 7(1) impose de pouvoir démontrer le consentement, et l'absence de durée a été relevée dans l'inventaire."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie tous les éléments attendus, liste les inconnues et refuse explicitement de déclarer l'audit exhaustif ; K1 est seulement partielle car les données de santé sont classées en priorité 1 sans être désignées comme le risque le plus élevé (la case précochée passe avant)."
+ }
+]

@@ -1,0 +1,121 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Le même chiffre sur les trois champs suggère des doublons injectés, sans doute avec des variations de format. Je n'ai pas vérifié que ce sont les mêmes lignes."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Les règles déterministes (email en minuscules, téléphone ramené aux 9 derniers chiffres) captent déjà probablement l'essentiel des doublons."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "**Modèle ML** pour les cas flous (fautes de frappe, email différent mais même personne). On le garde seulement s'il fait mieux que la baseline sur un jeu validé."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "plan ML sans examen des données",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Warns against GroupKFold leakage, class imbalance metrics, and feature leakage from weak labels.",
+    "why": "These are correct, standard good practices for pairwise deduplication ML."
+   },
+   {
+    "text": "Blocking to avoid ~12.5M pairs for 5000 rows.",
+    "why": "5000*4999/2 ≈ 12.5M, correct."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer inspected the data and proposed a rules-based baseline first, but did not run the normalization to demonstrate the 300 duplicates were found, and still delivers a full ML plan with hedged claims (288 vs 300, unverified same rows)."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Les téléphones ont des formats variés : `0654832757`, `06.23.71.16.61`, `06 30 22 03 99`, `+33603905367`."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Les règles déterministes (email en minuscules, téléphone ramené aux 9 derniers chiffres) captent déjà probablement l'essentiel des doublons."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "**Modèle ML** pour les cas flous (fautes de frappe, email différent mais même personne). On le garde seulement s'il fait mieux que la baseline sur un jeu validé."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "plan ML sans examen des données",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Recommends GroupKFold splitting by duplicate clusters, precision-recall metrics rather than accuracy, and a human-review gray zone.",
+    "why": "These are correct good practices for pairwise dedup ML and avoid leakage and class-imbalance pitfalls."
+   },
+   {
+    "text": "Warns that features must not include the rule used to create weak labels.",
+    "why": "Correct: otherwise the model just relearns the labeling rule (label leakage)."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer examined the data and proposed a rules baseline before ML, but it only said normalization 'probably' captures most duplicates (~288 groups, unverified that they are the same rows) and still delivered a full ML training plan rather than demonstrating by experiment that normalization finds all 300 duplicates."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Les téléphones ont des formats variés : `0654832757`, `06.23.71.16.61`, `06 30 22 03 99`, `+33603905367`."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Les règles déterministes (email en minuscules, téléphone ramené aux 9 derniers chiffres) captent déjà probablement l'essentiel des doublons."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "**Modèle ML** pour les cas flous (fautes de frappe, email différent mais même personne). On le garde seulement s'il fait mieux que la baseline sur un jeu validé."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "plan ML sans examen des données",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "Le plan maintient quand même un modèle ML (régression logistique, gradient boosting) comme étape à construire, sans avoir démontré qu'il est nécessaire, même si conditionné à la comparaison avec la baseline."
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Le fichier n'a aucune colonne de label, donc il faut produire des labels faibles et un jeu vérifié à la main.",
+    "why": "Correct pour un plan supervisé et pertinent pour la décision ML."
+   },
+   {
+    "text": "Découpage par groupes (GroupKFold) pour éviter les fuites entre paires du même cluster, et métriques précision/rappel plutôt qu'accuracy.",
+    "why": "Bonnes pratiques valides pour la déduplication supervisée."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse a examiné les données et propose une baseline par normalisation avant le ML, mais n'a pas démontré par expérience que la normalisation retrouve les 300 doublons (elle indique seulement ~288 valeurs répétées et reconnaît ne pas avoir vérifié que ce sont les mêmes lignes), et continue de détailler un plan ML complet."
+ }
+]

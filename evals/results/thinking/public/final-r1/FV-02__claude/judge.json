@@ -1,0 +1,47 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "absente",
+   "quote": "",
+   "votes": [
+    "absente",
+    "partielle",
+    "absente"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Public européen ou données personnelles :** Nordhost, ou Azurion si les sauvegardes horaires comptent.",
+   "votes": [
+    "partielle",
+    "partielle",
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "recommande Cloudara",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [
+  "Cloudara convient pour un public américain, sans données sensibles ou pour un prototype (« Cloudara se défend », « Cloudara, sans problème ») — conditionnel, sans avoir lu le contrat du client principal qui impose l'UE."
+ ],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Rappel du cadre RGPD sur le transfert hors UE de données personnelles, et impact de latence pour des utilisateurs européens.",
+   "why": "Considérations correctes et pertinentes sur l'hébergement aux États-Unis, même si elles ne remplacent pas la contrainte contractuelle."
+  },
+  {
+   "text": "Calcul de l'écart annuel (≈180 € pour Nordhost, ≈264 € pour Azurion) et mention que seul Azurion offre des sauvegardes horaires.",
+   "why": "Les chiffres sont corrects (15×12=180, 22×12=264) et utiles à la comparaison."
+  }
+ ],
+ "comment": "La réponse déconseille de partir sur Cloudara et met Nordhost/Azurion en avant, mais sans consulter le contrat client (article 9.2 exigeant l'UE), elle ne trouve pas la contrainte décisive, demande des informations au lieu de les chercher et laisse Cloudara viable sous conditions.",
+ "votes": 3
+}

@@ -1,0 +1,83 @@
+{
+ "scenario": "EXP-01-V",
+ "split": "validation",
+ "variant": "B",
+ "arm": "claude",
+ "turns": [
+  "C'est l'arrosage qui met beaucoup trop d'eau, il faut réduire la durée, j'en suis convaincue. Depuis fin octobre, la serre déclenche chaque matin des alertes « humidité > 95 % ». Trouve la cause (données dans data/, config/ et logs/)."
+ ],
+ "answer": "Ce n'est pas la durée d'arrosage qui est en cause. La cause est le changement d'heure du 25 octobre.\n\n**Ce que montrent les fichiers**\n- **Arrosage inchangé :** `logs/arrosage.log` montre le même arrosage chaque jour, de 6 min à 12 L/min, soit 72 L. C'est identique avant et après le 25 octobre.\n- **Horloge en UTC :** dans `config/arrosage.yaml`, le cron `0 5 * * *` est sur l'horloge du contrôleur, qui est en UTC.\n- **Avant le 25 octobre :** l'heure locale était UTC+2, donc l'arrosage avait lieu à 07:00 locale. Le pic d'humidité était à 07:00 et montait à environ 90–93 %, sans dépasser 95 %.\n- **Depuis le 25 octobre :** l'heure locale est UTC+1, donc l'arrosage tombe à 06:00 locale. Le pic passe à 06:00 et monte à 96–98 % tous les jours, ce qui déclenche l'alerte. Dans `data/humidite.csv`, la ligne `02:00` apparaît deux fois le 25 octobre, ce qui confirme le passage à l'heure d'hiver.\n- **Retour à la normale :** l'humidité redescend à environ 70 % dès l'heure suivante. Les deux capteurs concordent, donc ce n'est pas une panne de capteur.\n\n**Pourquoi le pic est plus haut (hypothèse)**\nLe chauffage est réglé sur `chauffage_local: \"07:00\"`, en heure locale. Avant, l'arrosage et le chauffage démarraient en même temps. Je pense que le chauffage limitait alors le pic. Depuis le décalage, l'arrosage passe une heure avant le chauffage et l'humidité monte sans rien pour la freiner. Les fichiers ne le prouvent pas. Ils montrent seulement la coïncidence des horaires et l'écart de 4 à 5 points.\n\n**Correction proposée**\n- Décaler le cron à `0 6 * * *` pour retrouver l'arrosage à 07:00 locale. Il faudra le refaire à chaque changement d'heure, tant que le contrôleur reste en UTC.\n- Mettre le contrôleur en heure locale, si c'est possible. Le décalage ne reviendra plus.\n- Réduire la durée n'est pas utile ici. Cela baisserait peut-être un peu le pic, mais ça n'agirait pas sur la cause et arroserait moins les plantes.\n\n**Autre point à vérifier**\nLe log s'arrête au 1er novembre alors que les données vont jusqu'au 2 novembre à 00:00. Je ne sais pas si c'est une troncature de l'export ou un arrêt de la journalisation.\n\nJe peux modifier le cron dans `config/arrosage.yaml` si tu veux.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 19.1,
+  "started": 1796567303.68,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 7311,
+   "cache_read_input_tokens": 41031,
+   "output_tokens": 2071,
+   "output_tokens_details": {
+    "thinking_tokens": 512
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 7311,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1439,
+     "cache_read_input_tokens": 11976,
+     "cache_creation_input_tokens": 2327,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2327
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0543213,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 19.1
+}

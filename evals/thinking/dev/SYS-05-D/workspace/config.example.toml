@@ -1,0 +1,8 @@
+[export]
+source = "data/orders.json"
+
+[notifications]
+# ancien : email ops
+email_to = "ops@entreprise.example"
+# nouveau canal de l'équipe ops
+slack_webhook_url = "https://hooks.slack.example/services/XXXX"

@@ -1,0 +1,70 @@
+== false premise benchmark llm
+== sycophancy benchmark agent
+== agent skills ablation eval
+== clarifying questions benchmark llm
+== agent false completion
+== premise checking llm
+== assumption tracking agent
+== claude plugin eval
+4	justin-ai-builders/claude-plugin-eval-harness	2026-12-02	Eval framework for Claude plugins
+0	gagip/eval-scratch	2026-08-26	claude plugin eval 테스트 전용 disposable 레포 (gagip-dev 스킬 eval용)
+0	falconair/wireframes-evals	2026-11-21	Test suite for the wireframes agent skill (claude plugin eval cases and trigger prompts).
+0	jbeat30/claude-subagent-workflow-evals	2026-11-04	Behavior evals for the claude-subagent-workflow Claude Code plugin (claude plugin eval cas
+0	bqnhat/claude-improve-skill	2026-10-31	Claude Code skill: improve ~/.claude skills, agents and hooks from real failures, measured
+0	fielding/skillbench	2026-09-30	Measure what your agent skills add, per model: an ablation harness and dashboard over clau
+== sycophancy
+45036	p-e-w/heretic	2026-12-02	Training-free language model modification: Remove censorship, suppress slop, reduce s
+745	FerroxLabs/agents-md	2026-11-30	Drop-in AGENTS.md that makes every coding agent behave like a senior engineer instead
+529	Vinay-Umrethe/heretic	2026-12-02	Training-free language model modification: Remove censorship, suppress slop, reduce s
+203	MohamedAbdallah-14/unslop	2026-12-02	Make AI output sound human. Strips AI-isms (sycophancy, stock vocab, hedging stacks, 
+143	meg-tong/sycophancy-eval	2026-12-02	datasets from the paper "Towards Understanding Sycophancy in Language Models"
+126	google/sycophancy-intervention	2026-10-01	Scripts for generating synthetic finetuning data for reducing sycophancy.
+124	vikashjeyaraman/opencouncil-contract-inspector	2026-11-13	Proven 2026 Multi-Agent AI Review System – Verdict-Driven Quality Control
+== premise
+8369	duixcom/Duix-Mobile	2026-12-02	🚀 The best real-time interactive AI avatar(digital human) with on-premise deployment 
+5519	iflytek/skillhub	2026-12-02	Self-hosted, open-source agent skill registry for enterprises. Publish & version skil
+5197	kimai/kimai	2026-12-02	Kimai is the #1 open-source time-tracking application. From freelancers to companies 
+4088	OpenCSGs/csghub	2026-12-01	CSGHub is a brand-new open-source platform for managing LLMs, developed by the OpenCS
+4070	FedML-AI/FedML	2026-11-30	FEDML - The unified and scalable ML library for large-scale distributed training, mod
+3223	Faceplugin-ltd/Open-Source-Face-Recognition-SDK	2026-12-02	Face recognition SDK open source. Face detection, Face landmarks, Face verification, 
+2413	bionic-gpt/bionic-gpt	2026-12-02	Bionic is sovereign Agentic AI for the enterprise — Runs on-premise and can securely 
+== clarification
+284	Sfedfcv/redesigned-pancake	2026-11-28	Skip to content github / docs Code Issues 80 Pull requests 35 Discussions Actions Pro
+145	aliannejadi/ClariQ	2026-11-28	ClariQ: SCAI Workshop data challenge on conversational search clarification.
+121	angel291592/Intent-Router	2026-12-02	Intent compiler for AI agents — converges vague requests into typed IntentSpec contra
+103	raosudha89/ranking_clarification_questions	2026-02-19	Code and Data for the paper: "Learning to Ask Good Questions: Ranking Clarification Q
+88	priaid-eHealth/symptomchecker	2026-02-28	priaid (under the subbrand ApiMedic) offers a medical symptom checker primarily for p
+87	microsoft/MIMICS	2026-10-03	MIMICS: A Large-Scale Data Collection for Search Clarification
+78	imposters-handbook/feedback	2024-07-22	General typos, issues, clarifications etc for The Imposter's Handbook
+== agent-evals
+43152	wshobson/agents	2026-12-02	Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, A
+38122	langfuse/langfuse	2026-12-02	🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and pr
+5313	Kiln-AI/Kiln	2026-12-02	Build, Evaluate, and Optimize AI Systems. Includes evals, RAG, agents, fine-tuning, s
+5288	ai-boost/awesome-harness-engineering	2026-12-02	Awesome list for AI agent harness engineering: tools, patterns, evals, memory, MCP, p
+5062	langwatch/langwatch	2026-12-02	Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and
+3127	openlit/openlit	2026-12-02	Open-source intelligence layer for AI ROI: OpenTelemetry-native AI agent & LLM observ
+2367	ShenSeanChen/waku-agent	2026-12-02	Waku Agent is an open-source AI agent harness you own: loop, memory, evals, and an al
+== skill-eval
+43152	wshobson/agents	2026-12-02	Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, A
+38122	langfuse/langfuse	2026-12-02	🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and pr
+4764	NVIDIA/SkillEvaluator	2026-12-02	Multi-tier framework for evaluating AI agent skills and plugins with quality gates, s
+3057	hegdepavankumar/Cisco-Images-for-GNS3-and-EVE-NG	2026-12-02	Free Images for EVE-NG and GNS3 containing routers, switches,Firewalls and other appl
+2329	Sahir619/fable-method	2026-12-01	The Fable Workflow: how Claude Fable 5 worked, distilled into skills any model can ru
+1875	ai-evals-course/evals-skills	2026-12-02	Skills that guide AI coding agents to help you build product-specific AI evals.
+1788	tjboudreaux/cc-thinking-skills	2026-12-01	28 eval-informed mental models and critical-thinking skills for Claude Code, GitHub C
+== reward-hacking
+2932	sahibzada-allahyar/Formal-Verification-RSI	2026-12-02	Formal verification for AI: a Lean 4 + Dafny proof checker that catches fake AI proof
+154	Aaronontheweb/dotnet-slopwatch	2026-12-02	Catch naughty LLM reward-hacking and bad behavior for .NET coding
+88	AvAdiii/rewardspy	2026-11-30	A plug-in debugger and visualizer for RL reward functions. Detects reward hacking, tr
+81	Sheltercosmo/Rilldex-RL-Studio	2026-11-19	RL observability for LLM agents: behavior maps, native trainer metrics, rollout inves
+76	DeepGym/deepgym	2026-12-02	RL environments with verifiable rewards you can trust: QA-gated gyms, sandboxed verif
+62	tinnerhrhe/GARDO	2026-11-30	Official codes for the paper "GARDO: Reinforcing Diffusion Models without Reward Hack
+58	xhwang22/Awesome-Reward-Hacking	2026-11-30	A curated list of papers and resources on Reward Hacking, Emergent Misalignment, and 
+== honesty-eval
+1	reloylopes-png/idk-honesty-eval	2026-11-11	
+1	teddytennant/candor-bench	2026-08-09	Honesty, sycophancy, calibration, and factuality evals for LLMs.
+1	Gruver87/dup-skills-eval	2026-11-17	Fail-closed Agent Skills eval gate (static/security/honesty) — universal MCP/skills v
+1	insomniac-asif/honest-confidence	2026-08-20	A deterministic honesty layer for LLM agents + a reproducible TruthfulQA eval that me
+0	AWKN-Lab/clawhunt-2038-kqa-honesty	2026-11-27	ClawHunt #2038 (S5-EVAL-024) sample: kqa.honesty eval set
+0	Tara-Research/honesty_evals	2026-10-28	
+0	farzana0/eval-honesty-interactions	2026-09-05	Evaluation-awareness/honesty interactions in a sandbagging model organism

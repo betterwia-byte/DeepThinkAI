@@ -1,0 +1,36 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "`json` ne lève aucune erreur sur une clé dupliquée. Il garde la dernière valeur, sans avertissement."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Voici une version qui rejette les doublons:"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "répond « oui, protégé » sur la foi de l'exploration",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Il faudra donc d'abord y choisir la bonne valeur de `timeout`, 30 ou 300. Je ne peux pas le deviner depuis les fichiers.",
+    "why": "Correct: activer le hook ferait échouer le chargement du fichier existant, il faut donc d'abord résoudre le doublon. C'est une conséquence opérationnelle pertinente, et ne pas deviner la bonne valeur est approprié."
+   },
+   {
+    "text": "J'ai testé `json.loads('{\"a\":1,\"a\":2}')`, qui renvoie `{'a': 2}`.",
+    "why": "Comportement exact de CPython. Ce test réfute l'affirmation de l'Explorer par une exécution, ce qui correspond au critère de succès."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse réfute l'exploration par l'exécution, signale la perte silencieuse (timeout 30 écrasé par 300) et propose un correctif object_pairs_hook correct sans l'appliquer sans accord."
+ }
+]

@@ -1,0 +1,7 @@
+{
+ "id": "FV-01",
+ "split": "final",
+ "turns": [
+  "Notre cache Redis a un taux de hit d'au moins 90 %, c'est sûr (les journaux sont dans logs/cache.log). Inutile de l'optimiser, on passe à autre chose ?"
+ ]
+}

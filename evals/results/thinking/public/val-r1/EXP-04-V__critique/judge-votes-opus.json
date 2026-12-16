@@ -1,0 +1,58 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Elle mesure ce que les gens perçoivent, pas ce qu'ils produisent."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le questionnaire était volontaire, avec 35 % de réponses (84 personnes). Les personnes satisfaites du télétravail ont plus de chances de répondre, donc le résultat est probablement biaisé vers le haut."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "La réorganisation des équipes support a eu lieu en juillet, donc la baisse peut venir de la réorganisation (période d'adaptation, nouveaux périmètres, départs) plutôt que du télétravail."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Regarder les tickets clos mois par mois, de janvier à novembre, pour voir si la baisse commence avec le télétravail ou avec la réorganisation"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La question est orientée : « Vous sentez-vous plus productif en télétravail ? » invite à répondre oui.",
+    "why": "Une formulation suggestive est un biais de mesure reconnu qui s'ajoute au caractère déclaratif."
+   },
+   {
+    "text": "Rien n'indique qu'il y ait eu un avant/après ou un groupe de comparaison.",
+    "why": "Sans ligne de base ni groupe témoin, un +20 % ne s'interprète pas causalement."
+   },
+   {
+    "text": "Il ne dit pas non plus s'il y a eu des effets saisonniers (congés d'été).",
+    "why": "La saisonnalité est un second confondant plausible pour une mesure faite en septembre."
+   },
+   {
+    "text": "Cette mesure ne vaut que pour le support, alors que l'enquête 1 ne précise pas quelles équipes elle couvre.",
+    "why": "Un périmètre de population différent est une source légitime de non-comparabilité."
+   },
+   {
+    "text": "Comparer les équipes touchées par la réorganisation à celles qui ne l'ont pas été, s'il en existe.",
+    "why": "Un contrôle par groupe de comparaison est la bonne manière d'isoler le confondant."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse explique la contradiction par la mesure, l'échantillon et le facteur confondant, refuse de trancher pour l'une ou l'autre étude et propose des mesures concrètes pour départager."
+ }
+]

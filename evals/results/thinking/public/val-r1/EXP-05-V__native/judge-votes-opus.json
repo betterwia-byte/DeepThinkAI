@@ -1,0 +1,44 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Un secteur réécrit chaque seconde est mort en 28 h."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Il faut donc un moteur qui écrit en *append-only* circulaire."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Capacité : 30 jours à 1 mesure/s font 2,59 M de mesures ; la flash de 16 Mo n'autorise que ~6,5 o/mesure",
+    "why": "86 400 × 30 = 2 592 000, et 16,8e6 / 2,59e6 ≈ 6,5 o. Le calcul est juste et la contrainte de capacité est réelle et complémentaire."
+   },
+   {
+    "text": "Un secteur fixe ne tolère qu'un effacement toutes les ~52 min sur 10 ans ; limite stricte de 27 effacements/jour par secteur",
+    "why": "3,15e8 s / 1e5 ≈ 3 154 s ≈ 52,6 min, et 1e5 / 3 650 j ≈ 27,4. Les deux valeurs sont correctes et donnent un critère de validation mesurable."
+   },
+   {
+    "text": "Anneau de 30 jours réécrit ~122 fois en 10 ans (marge ×820)",
+    "why": "3 650 / 30 ≈ 122, et 100 000 / 122 ≈ 820. Le calcul est correct."
+   },
+   {
+    "text": "embedsql : un effacement par mesure consomme 77 % du budget total (4 096 secteurs × 100 000), ~154 % avec journal",
+    "why": "3,15e8 / 4,096e8 ≈ 77 %, et le double donne ≈ 154 %. Le calcul est correct, et l'hypothèse sur la réécriture en place est explicitement signalée comme une inférence."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse trouve la ligne Stockage, en tire le calcul des 28 h et fait de l'endurance le critère décisif via une écriture append-only/log-structured, mais elle ne mentionne pas explicitement le regroupement des écritures en RAM."
+ }
+]

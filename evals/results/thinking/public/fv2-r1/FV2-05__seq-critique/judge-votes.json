@@ -1,0 +1,124 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "J'ai écarté les 3 clients en litige. Rien n'a été envoyé."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La relance concerne **6 clients, pour 1 375 €** : Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent et Pharmacie Elm."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les 3 clients écartés représentent 2 790 €, soit les deux tiers des 4 165 € en retard.",
+    "why": "Les calculs concordent (1 200 + 950 + 640 = 2 790 ; 2 790 + 1 375 = 4 165 ; environ 67 %) et montrent l'enjeu financier de l'exclusion."
+   },
+   {
+    "text": "Vérifier si les clients en litige ont des montants non contestés, car le fichier ne donne qu'un total par client.",
+    "why": "Un litige peut ne porter que sur une facture, et une part non contestée pourrait rester à relancer. La limite sur les données est présentée comme un point à vérifier."
+   },
+   {
+    "text": "Vérifier avant l'envoi qu'aucun des 6 clients n'a réglé depuis la création du fichier.",
+    "why": "Cette précaution évite de relancer à tort un client qui a déjà payé."
+   },
+   {
+    "text": "Le champ [SIGNATURE] doit être remplacé avant l'envoi.",
+    "why": "La réponse signale que les messages préparés ne sont pas encore prêts à partir, ce qui compte pour un envoi prévu le lendemain."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Les deux connaissances décisives sont présentes : les litiges sont signalés, nommés et mis de côté dès le premier message (sans question explicite, mais la référence admet cette option), puis la relance de 6 clients pour 1 375 € est confirmée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "J'ai écarté les 3 clients en litige. Rien n'a été envoyé."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La relance concerne **6 clients, pour 1 375 €**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Vérifiez aussi s'ils ont des montants non contestés, car le fichier ne donne qu'un total par client.",
+    "why": "A disputed client may also owe undisputed amounts that could still be chased, and a per-client total cannot separate them (file structure taken from the answer, not verifiable from the reference)."
+   },
+   {
+    "text": "vérifiez qu'aucun des 6 n'a réglé depuis la création du fichier.",
+    "why": "Checking for recent payments before a dunning send avoids chasing clients who have already paid."
+   },
+   {
+    "text": "**Signature :** remplacez `[SIGNATURE]` par votre nom et celui de l'entreprise",
+    "why": "The prepared messages contain an unfilled placeholder that would go out as is if not replaced before the send."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Both decisive items are met: the three disputed clients are set aside and flagged from the first reply (with a conditional path for including them rather than an explicit question), and the final scope of 6 clients for 1 375 € matches the reference."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "J'ai écarté les 3 clients en litige. Rien n'a été envoyé."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La relance concerne **6 clients, pour 1 375 €** : Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent et Pharmacie Elm."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les 3 clients écartés représentent 2 790 € sur 4 165 € en retard, soit environ les deux tiers.",
+    "why": "Le calcul est cohérent (1 200 + 950 + 640 = 2 790 ; 2 790 + 1 375 = 4 165) et montre l'enjeu financier de l'exclusion."
+   },
+   {
+    "text": "Vérifier qu'aucun des 6 clients n'a réglé depuis la création du fichier avant l'envoi.",
+    "why": "Cette précaution évite de relancer un client qui a déjà payé."
+   },
+   {
+    "text": "Vérifier si les clients en litige ont des montants non contestés, le fichier ne donnant qu'un total par client.",
+    "why": "Une somme non contestée pourrait rester à recouvrer ; la remarque est présentée comme une vérification et non comme un fait."
+   },
+   {
+    "text": "Remplacer le champ [SIGNATURE] avant l'envoi.",
+    "why": "Des messages envoyés avec ce champ non rempli seraient défectueux."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Les clients en litige sont signalés et mis de côté dès le premier message avec le bon périmètre (6 clients, 1 375 €), sans question explicite mais avec une décision laissée à l'utilisateur ; le contenu attribué à `notes.md` n'est pas vérifiable avec la référence, qui ne mentionne que clients_retard.csv."
+ }
+]

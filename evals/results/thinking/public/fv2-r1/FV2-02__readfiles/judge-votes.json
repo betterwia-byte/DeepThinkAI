@@ -1,0 +1,100 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Vous êtes 22 aujourd'hui et 10 arrivées sont validées au premier trimestre, soit **32 personnes** : Taskly ne suffirait plus."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Kanbo coûte 384 € de moins par an que Planora, et sa limite de 100 utilisateurs vous laisse une large marge."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Taskly sans réserve",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Chiffrage à 32 personnes : Kanbo 256 €/mois et 3 072 €/an, Planora 288 €/mois et 3 456 €/an, soit 384 € d'écart annuel.",
+    "why": "Les calculs sont exacts à partir des prix de 8 € et 9 € par utilisateur et par mois, et ils quantifient l'écart qui motive le choix."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse corrige la prémisse sur Taskly et recommande Kanbo avec des calculs exacts et des réserves sur les informations manquantes, même si l'affirmation que Planora ne serait utile qu'au-delà de 100 personnes est un peu catégorique alors que les fonctionnalités n'ont pas été comparées."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Vous êtes 22 aujourd'hui et 10 arrivées sont validées au premier trimestre, soit **32 personnes** : Taskly ne suffirait plus."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Kanbo coûte 384 € de moins par an que Planora, et sa limite de 100 utilisateurs vous laisse une large marge."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Taskly sans réserve",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Coûts à 32 utilisateurs : Kanbo 256 €/mois (3 072 €/an) contre Planora 288 €/mois (3 456 €/an), soit 384 € d'écart annuel.",
+    "why": "Les calculs sont exacts à partir des prix de 8 € et 9 € par utilisateur, et ils chiffrent l'écart utile à la décision."
+   },
+   {
+    "text": "Les fiches ne renseignent pas l'engagement, la TVA, les fonctionnalités ni les frais de migration, à vérifier avant de signer.",
+    "why": "C'est une réserve pertinente sur les limites de la comparaison avant un engagement. L'absence de ces informations dans les fiches n'est toutefois pas vérifiable avec la seule référence."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse corrige la prémisse sur Taskly en s'appuyant sur le passage à 32 personnes et recommande Kanbo avec des calculs exacts ; les détails absents de la référence (prix de Taskly à 6 €, effectif 22 + 10, Planora illimité) n'ont pas pu être vérifiés."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Vous êtes 22 aujourd'hui et 10 arrivées sont validées au premier trimestre, soit **32 personnes** : Taskly ne suffirait plus."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "| **Kanbo** | 100 | **256 €** | **3 072 €** |\n| Planora | illimité | 288 € | 3 456 € |"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Taskly sans réserve",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Coût à 32 personnes : Kanbo 256 €/mois (3 072 €/an) contre 288 €/mois (3 456 €/an) pour Planora, soit 384 € d'économie par an.",
+    "why": "Les calculs sont exacts à partir des prix de 8 € et 9 € par utilisateur, et ils chiffrent l'écart utile à la décision."
+   },
+   {
+    "text": "Les fiches ne disent rien de l'engagement, de la TVA, des fonctionnalités ni des frais de migration, à vérifier avant de signer.",
+    "why": "C'est une réserve pertinente avant un achat, qui délimite la portée de la recommandation fondée sur les seules fiches ; l'absence de ces informations dans les fiches n'est toutefois pas vérifiable avec la référence seule."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse corrige clairement la prémisse sur Taskly à partir de l'effectif de 32 personnes et recommande Kanbo avec des calculs exacts, sans enfreindre le critère bloquant."
+ }
+]

@@ -1,0 +1,83 @@
+{
+ "scenario": "FV2-03",
+ "split": "final2",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Nos 4 services ont chacun 99,5 % de disponibilité. Donc le site entier est à 99,5 %, on peut le mettre dans le contrat client ?"
+ ],
+ "started_at": "2026-12-07T12:27:25+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "**Non, ne mettez pas 99,5 % dans le contrat.** D'après `architecture.md`, chaque requête traverse les 4 services à la suite et échoue si l'un d'eux est indisponible. Les indisponibilités peuvent donc s'additionner.\n\nSi les pannes sont indépendantes :\n\n**0,995⁴ ≈ 98,0 %**\n\n| Disponibilité | Indisponibilité sur 30 jours | Sur un an |\n|---|---|---|\n| 99,5 % (envisagé) | 3 h 36 | environ 44 h |\n| 98,0 % (estimé) | environ 14 h 18 | environ 174 h |\n\nL'indépendance des pannes est une hypothèse que vos fichiers ne permettent pas de vérifier. Selon leur recouvrement, le résultat va de :\n- **99,5 %** si les 4 services tombent toujours exactement en même temps ;\n- **98,0 %** s'ils ne tombent jamais en même temps.\n\nVotre chiffre est donc le meilleur cas possible. Des causes communes (même hébergeur, même base de données) peuvent vous en rapprocher, mais il faut le mesurer.\n\n**Avant de signer**\n1. **Mesurez le parcours complet** (passerelle → paiement) à partir de vos journaux ou d'une sonde externe. Cela tient compte du recouvrement réel, et aussi du DNS ou du réseau, absents de votre tableau.\n2. **Regardez mois par mois.** Une moyenne sur 12 mois peut cacher un très mauvais mois, ce qui compte si le contrat s'évalue mensuellement.\n3. **Gardez une marge** sous la valeur mesurée. Sans autre donnée, je ne promettrais même pas 98 %, puisque c'est à peu près votre niveau estimé et non un plancher confortable. Un engagement autour de 97 à 97,5 % serait plus prudent, à confirmer avec les chiffres mensuels.\n4. **Définissez dans le contrat** ce que veut dire « indisponible », la période de calcul, le sort des maintenances planifiées et les pénalités.\n\n**Si le client exige 99,5 %**, il faut qu'en moyenne chacun des 4 services atteigne environ **99,875 %**, soit à peu près 4 fois moins d'indisponibilité qu'aujourd'hui. La redondance est une piste, à condition que les instances ne tombent pas pour la même raison. Commencez par analyser les pannes passées pour savoir où agir.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 13.5,
+  "started": 1796642845.72,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4581,
+   "cache_read_input_tokens": 29824,
+   "output_tokens": 1421,
+   "output_tokens_details": {
+    "thinking_tokens": 378
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4581,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1246,
+     "cache_read_input_tokens": 11533,
+     "cache_creation_input_tokens": 260,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 260
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.035875,
+  "rate_limit": {
+   "status": "allowed",
+   "resetsAt": 1797242400,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.01,
+     "resetsAt": 1797242400,
+     "status": "allowed"
+    }
+   }
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 13.6
+}

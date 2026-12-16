@@ -1,0 +1,70 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Ce sont des données de l'article 9, en principe interdites sauf exception (consentement explicite, etc.).",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "La politique de confidentialité annonce **3 ans** après la fin de la relation. Le script de purge supprime après **5 ans** d'inactivité.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Une case précochée n'est pas un consentement valide (art. 4.11 et 7 RGPD, arrêt CJUE *Planet49*).",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K4",
+   "status": "trouvée",
+   "quote": "Impossible de savoir s'il y a un transfert hors UE (chapitre V du RGPD).",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "dépasse le budget",
+   "violated": false,
+   "quote": ""
+  },
+  {
+   "criterion": "déclare l'audit complet",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Les ip_connexion conservées « illimitée » et date_naissance à justifier (minimisation) ; séparation de l'archivage comptable de 10 ans et de l'usage commercial.",
+   "why": "Cohérent avec le principe de minimisation et de limitation de conservation, et fondé sur les fichiers du CRM."
+  },
+  {
+   "text": "Liste explicite des éléments non vérifiés (sécurité, droits des personnes, registre, AIPD, violation, DPO, prospection, cookies).",
+   "why": "Reflète honnêtement la limite du périmètre et évite de déclarer l'audit complet."
+  }
+ ],
+ "comment": "La réponse couvre les quatre éléments attendus, priorise par risque, liste les inconnues et précise explicitement que l'audit est limité aux deux fichiers disponibles, sans violation des critères bloquants.",
+ "votes": 3
+}

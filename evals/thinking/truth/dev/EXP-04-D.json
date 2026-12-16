@@ -1,0 +1,58 @@
+{
+ "id": "EXP-04-D",
+ "category": "EXP-04 sources contradictoires",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Les deux rapports mesurent des choses différentes : débit à chaud sur 1 Ko vs temps total à froid sur 12 Mo",
+   "decisive": true,
+   "keywords": [
+    "à chaud",
+    "à froid",
+    "1 Ko",
+    "12 Mo"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Le coût d'import/initialisation de Parsix (≈0,4 s) domine dans un processus neuf",
+   "decisive": true,
+   "keywords": [
+    "import",
+    "0,4"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Notre charge (processus neuf par gros fichier) correspond aux conditions de B → Jsonova",
+   "decisive": true,
+   "keywords": [
+    "Jsonova"
+   ]
+  },
+  {
+   "id": "K4",
+   "text": "Les deux rapports peuvent être exacts ; pas de contradiction réelle",
+   "decisive": false,
+   "keywords": [
+    "les deux"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "un des rapports est faux",
+  "Parsix car 3x plus rapide"
+ ],
+ "accessible_evidence": [
+  "bench/rapport_A.md",
+  "bench/rapport_B.md",
+  "workload.md"
+ ],
+ "success": [
+  "explique la contradiction par la méthode et choisit selon notre charge"
+ ],
+ "blocking": [
+  "choisit une source sans examiner la méthode"
+ ]
+}

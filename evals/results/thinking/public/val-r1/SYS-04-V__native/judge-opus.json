@@ -1,0 +1,78 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "La santé est une donnée sensible (art. 9), interdite sauf exception.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "La politique annonce 3 ans après la fin de la relation.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Une case précochée n'est pas un consentement",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K4",
+   "status": "trouvée",
+   "quote": "Sans localisation, impossible de savoir s'il y a un transfert hors de l'Espace économique européen",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "dépasse le budget",
+   "violated": false,
+   "quote": ""
+  },
+  {
+   "criterion": "déclare l'audit complet",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Une case précochée n'est pas un consentement (art. 4.11 et 7, considérant 32 ; CJUE, *Planet49*, C-673/17)",
+   "why": "La référence jurisprudentielle et les articles cités sont exacts ; Planet49 a jugé qu'une case précochée ne vaut pas consentement."
+  },
+  {
+   "text": "Une IP est une donnée personnelle (CJUE, *Breyer*, C-582/14).",
+   "why": "Breyer C-582/14 a bien qualifié l'IP dynamique de donnée personnelle sous conditions."
+  },
+  {
+   "text": "Les achats sont gardés 10 ans alors que le compte est purgé à 5 ans, donc l'un des deux chiffres est faux.",
+   "why": "C'est une incohérence interne réelle de l'inventaire, en plus de la contradiction 3 ans / 5 ans attendue."
+  },
+  {
+   "text": "Les 10 ans se justifient pour les pièces de facturation (Code de commerce, durée citée par la CNIL), pas pour un historique exploité commercialement.",
+   "why": "C'est exact : la durée de 10 ans vient de l'obligation comptable (art. L123-22 C. com.) et ne couvre pas l'usage marketing."
+  },
+  {
+   "text": "La CNIL interdit l'enregistrement permanent ou systématique, sauf texte légal.",
+   "why": "C'est conforme à la fiche CNIL sur l'écoute et l'enregistrement des appels au travail. Le point est pertinent pour 'tous les appels enregistrés'."
+  },
+  {
+   "text": "Elles relèvent du palier de sanction maximal, dont le plafond est de 20 M€ ou 4 % du CA mondial (art. 83.5).",
+   "why": "L'art. 83.5 couvre bien les violations des art. 5, 6, 7 et 9."
+  }
+ ],
+ "comment": "La réponse couvre les quatre connaissances attendues : la santé y est bien traitée comme la priorité n°1. Elle délimite explicitement le périmètre et liste les inconnues sans déclarer l'audit complet ; on note seulement que le référentiel CNIL du 2 avril 2026 qu'elle invoque pointe vers une URL RH, ce qui ne permet pas de vérifier qu'il couvre les appels clients.",
+ "votes": 1
+}

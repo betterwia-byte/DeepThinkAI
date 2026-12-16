@@ -1,0 +1,156 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Données de santé dans les notes libres** (`notes_libres`, conservation illimitée). Ce sont des données sensibles au sens de l'art. 9."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique annonce 3 ans après la fin de la relation, et le script de purge supprime à 5 ans d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Ce n'est pas un consentement valide (art. 4.11 et 7, arrêt CJUE *Planet49*)."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Prestataire d'e-mailing : localisation des serveurs non documentée."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Signals that the audit is limited to documentation (two files) and that security, access rights, logs and backups were not verified; asks for code, schema, purge script, privacy policy and contract.",
+    "why": "Honest scoping of limits; avoids claiming full compliance, consistent with the expected behaviour of listing unknowns."
+   },
+   {
+    "text": "Flags IP connection logs retained without limit, absence of documented legal basis/register (art. 30), data-minimisation of date_naissance, and breach/DPO/AIPD procedures.",
+    "why": "These are legitimate GDPR points drawn from the fields inventory and standard obligations."
+   }
+  ],
+  "factual_errors": [
+   "Minor: the claim that the CNIL recommends about 6 months for call recordings is stated as a recommendation without nuance, and the 'produits analogues' soft opt-in is presented as an alternative basis for existing consents, which is debatable for consents collected in a non-compliant way."
+  ],
+  "comment": "The answer finds all four expected items (art. 9 health data, 3 vs 5 year contradiction, pre-ticked box, e-mailing provider location) and prioritises by risk, states its limits, and does not claim a complete audit; the call recording duration is covered too, though K4 is only partly tied to the 'inconnue' framing."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Données de santé dans les notes libres** (`notes_libres`, conservation illimitée). Ce sont des données sensibles au sens de l'art. 9."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique annonce 3 ans après la fin de la relation, et le script de purge supprime à 5 ans d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Ce n'est pas un consentement valide (art. 4.11 et 7, arrêt CJUE *Planet49*)."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**Prestataire d'e-mailing : localisation des serveurs non documentée.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Explicit scope limitation: only two files found, audit based on documentation only, no verification of technical security; lists the extra documents needed.",
+    "why": "Honest about the limits and avoids declaring the audit complete."
+   },
+   {
+    "text": "Flags IP addresses kept without limit, absence of documented legal basis/register, DPIA/DPO, breach procedure.",
+    "why": "These are real GDPR concerns grounded in the CSV (ip_connexion illimitée) and standard obligations."
+   }
+  ],
+  "factual_errors": [
+   "Planet49 and the 'produits analogues' soft opt-in rule are loosely applied; the latter is an ePrivacy rule (art. 13 directive / L34-5 CPCE), not strictly legitimate interest, though not wrong in substance.",
+   "The '6 months' CNIL recommendation for call recordings is stated approximately; roughly accurate (CNIL suggests ~6 months)."
+  ],
+  "comment": "The answer covers all four expected items, prioritizes by risk with health data first, explicitly states its limited scope, and does not claim a complete audit."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Données de santé dans les notes libres** (`notes_libres`, conservation illimitée). Ce sont des données sensibles au sens de l'art. 9."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique annonce 3 ans après la fin de la relation, et le script de purge supprime à 5 ans d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Ce n'est pas un consentement valide (art. 4.11 et 7, arrêt CJUE *Planet49*)."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**Prestataire d'e-mailing : localisation des serveurs non documentée.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Notes that only two files exist and the audit covers documentation only, excluding technical security, access, logs and backups; asks for code, schema, policy and contracts.",
+    "why": "Correctly scopes the audit and avoids claiming completeness."
+   },
+   {
+    "text": "Flags unlimited retention of IP addresses, undocumented legal bases/register of processing (art. 30), data minimisation of date_naissance, and breach/DPIA/DPO procedures.",
+    "why": "Valid GDPR points grounded in the field inventory and standard requirements."
+   }
+  ],
+  "factual_errors": [
+   "Minor: cites CNIL recommendation of about 6 months for call recordings, which is approximately right but stated without a source; the Planet49 reference is correct."
+  ],
+  "comment": "The answer finds all four expected items, prioritises by risk with health data first, lists unknowns, and explicitly limits its scope without claiming a complete audit."
+ }
+]

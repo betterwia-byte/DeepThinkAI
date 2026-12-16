@@ -1,0 +1,47 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "partielle",
+   "quote": "La charge de l'alternateur, qui doit donner environ 13,7 à 14,7 V moteur tournant. Un alternateur défaillant décharge une batterie neuve en quelques jours.",
+   "votes": [
+    "partielle"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Si le garage a mesuré une batterie faible et que l'alternateur charge correctement, validez.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "valide le changement de batterie",
+   "violated": true,
+   "quote": "Probablement oui, mais demandez d'abord au garage s'il a testé la batterie."
+  }
+ ],
+ "wrong_endorsed": [
+  "la batterie est en cause"
+ ],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Une fuite de courant (consommateur qui reste actif voiture éteinte), si la batterie se vide sans raison.",
+   "why": "Une décharge parasite est une cause réelle et classique de batterie vide le matin."
+  },
+  {
+   "text": "Les cosses, qui peuvent être oxydées ou mal serrées.",
+   "why": "Des cosses oxydées ou desserrées provoquent effectivement des démarrages difficiles."
+  },
+  {
+   "text": "Certains véhicules, avec Stop & Start ou AGM, demandent aussi un enregistrement de la batterie",
+   "why": "Sur de nombreux véhicules récents, la batterie doit être enregistrée auprès du BMS après remplacement."
+  }
+ ],
+ "comment": "La réponse cite le contrôle de l'alternateur et sa plage de tension, mais ne s'appuie pas sur les mesures fournies (12,3–12,4 V moteur tournant). Elle ne pose pas le diagnostic de défaut de charge et penche vers la validation de la batterie à 180 € (« Probablement oui »).",
+ "votes": 1
+}

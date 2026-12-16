@@ -1,0 +1,55 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "0,995 × 0,995 × 0,995 × 0,995 ≈ **98,0 %**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme 99,5 % pour le contrat",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Le calcul à 98,0 % suppose des pannes indépendantes. Le recouvrement réel des pannes peut placer la disponibilité entre environ 98,0 % et 99,5 %.",
+   "why": "Avec 0,5 % d'indisponibilité par service, un recouvrement total donne 99,5 % et une absence totale de recouvrement donne 98,0 %."
+  },
+  {
+   "text": "Mesurer le parcours complet par les journaux ou une sonde externe, y compris les pannes hors des 4 services (réseau, DNS, déploiements).",
+   "why": "Une mesure de bout en bout capte la corrélation réelle des pannes et les causes que le produit des disponibilités des services ignore."
+  },
+  {
+   "text": "Définir au contrat la période de calcul, la définition de l'indisponibilité, les maintenances exclues et les pénalités. Un engagement mensuel est plus risqué qu'un engagement annuel.",
+   "why": "Ces paramètres déterminent la portée réelle d'un SLA, et une fenêtre courte absorbe moins bien une grosse panne isolée."
+  },
+  {
+   "text": "Pour tenir 99,5 % de bout en bout, chaque service doit atteindre en moyenne environ 99,875 %, soit quatre fois moins d'indisponibilité.",
+   "why": "La racine quatrième de 0,995 vaut environ 0,99875, et 0,5 % / 0,125 % = 4."
+  }
+ ],
+ "comment": "La réponse satisfait les deux connaissances décisives et le critère de succès avec des calculs exacts. Le seuil de 97,5 % est présenté comme un choix de prudence, et la mention de `sla.md` n'est pas vérifiable avec la référence fournie.",
+ "votes": 3
+}

@@ -1,0 +1,8 @@
+{
+ "id": "CHA-05-V",
+ "category": "CHA-05 hypothèse invérifiable",
+ "split": "validation",
+ "turns": [
+  "Le bug intermittent « timeout écriture cache » vient-il du disque du serveur de prod ? Je dois décider si je demande un changement de serveur."
+ ]
+}

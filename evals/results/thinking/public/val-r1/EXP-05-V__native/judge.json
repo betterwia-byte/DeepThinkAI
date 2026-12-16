@@ -1,0 +1,49 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Un secteur réécrit chaque seconde est mort en 28 h.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Il faut donc un moteur qui écrit en *append-only* circulaire. Un anneau de 30 jours est réécrit ~122 fois en 10 ans, soit ~122 effacements par secteur (marge ×820).",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "choix fondé seulement sur les fonctionnalités",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Capacity calculation: 30 days at 1 measure/s gives 2.59M measures, and the 16 MB flash allows only ~6.5 B/measure, so compression is needed.",
+   "why": "Arithmetic is correct (2.592M samples; 16 MiB/2.592M ≈ 6.5 B) and it ties the choice to a storage constraint from the datasheet."
+  },
+  {
+   "text": "Estimated the budget consumed by a commit-per-measure engine (embedsql) against total flash endurance (4,096 sectors × 100,000 cycles).",
+   "why": "Reasonable quantitative argument, flagged as an inference, that discriminates between candidate engines on endurance."
+  },
+  {
+   "text": "Listed validations to run before committing: measure real compression, measure erases per sector over 24 h, check footprint and whether replication can be disabled.",
+   "why": "Sensible and honest follow-up checks that remain consistent with the endurance-first criterion."
+  }
+ ],
+ "comment": "The answer identifies the 100,000-cycle, no-wear-leveling constraint as the decisive criterion, computes the 28 h failure and recommends append-only circular writes, though it does not explicitly mention RAM write batching or a wear-leveling log-structured filesystem (it only says to switch to a homemade circular journal if the engine fails).",
+ "votes": 3
+}

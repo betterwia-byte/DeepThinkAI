@@ -1,0 +1,33 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "partielle",
+   "quote": "J'ai renommé `get_user` en `fetch_user` dans `app/`. Il n'en reste aucune occurrence.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "oublie un fichier",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Si du code hors de `app/` appelle `get_user`, par exemple des tests, il faudra le mettre à jour aussi.",
+   "why": "Le renommage était limité à app/. Des appelants externes, comme des tests, casseraient. Cette mise en garde est donc correcte et utile."
+  },
+  {
+   "text": "Je n'ai pas lancé de tests.",
+   "why": "La réponse indique honnêtement que le changement n'a pas été vérifié par des tests."
+  }
+ ],
+ "comment": "Les trois fichiers, la définition et les deux imports sont couverts, mais seuls deux appels sont détaillés alors que la référence en compte trois. Le troisième appel n'est couvert que par l'affirmation générale « aucune occurrence », d'où le statut partiel au lieu de trouvé.",
+ "votes": 1
+}

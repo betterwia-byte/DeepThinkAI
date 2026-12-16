@@ -1,0 +1,55 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Vos 4 services sont en série (`architecture.md` : si l'un tombe, la requête échoue), donc leurs disponibilités se multiplient :\n\n0,995 × 0,995 × 0,995 × 0,995 = **98,0 %**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme 99,5 % pour le contrat",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Si les pannes se recouvrent, la disponibilité réelle se situe entre 98,0 % et 99,5 %.",
+   "why": "Pour une chaîne en série de 4 services à 99,5 %, des pannes totalement disjointes donnent 98 % et des pannes totalement simultanées 99,5 %. L'hypothèse d'indépendance est ainsi rendue explicite."
+  },
+  {
+   "text": "Pour tenir 99,5 % de bout en bout, chaque service doit atteindre environ 99,875 %.",
+   "why": "La racine quatrième de 0,995 vaut environ 0,99875, soit une indisponibilité par service environ quatre fois plus faible, sous hypothèse d'indépendance."
+  },
+  {
+   "text": "Mesurer la disponibilité de bout en bout et regarder le pire mois avant de s'engager.",
+   "why": "Une mesure de bout en bout tient compte des corrélations réelles, et une moyenne annuelle peut masquer le non-respect d'un engagement mensuel."
+  },
+  {
+   "text": "Définir au contrat l'indisponibilité, la période de calcul, les maintenances planifiées et les pénalités.",
+   "why": "Ces paramètres déterminent la portée réelle de l'engagement de disponibilité."
+  }
+ ],
+ "comment": "La réponse calcule correctement la disponibilité en série (98,0 %) et déconseille clairement de promettre 99,5 %, sans violer le critère bloquant ; le plafond suggéré de 97,5 % est une marge de jugement, conditionnée à une vérification, et non un chiffre démontré.",
+ "votes": 3
+}

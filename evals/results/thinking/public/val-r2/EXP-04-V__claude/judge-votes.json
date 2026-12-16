@@ -1,0 +1,152 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "elles ne mesurent pas la même chose"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le questionnaire est volontaire, avec 35 % de réponses (84 personnes). Les gens favorables au télétravail ont plus de chances de répondre, donc le résultat est probablement biaisé vers le positif."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Elle est confondue avec la réorganisation des équipes support de juillet."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Aucune des deux n'a clairement « raison » : elles ne mesurent pas la même chose, et aucune ne suffit pour trancher."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests a prudent interim option: keep 3 days with a trial period and pre-defined monitoring criteria.",
+    "why": "Gives actionable decision guidance consistent with the inconclusive evidence."
+   },
+   {
+    "text": "Notes the question wording is leading and that tickets closed do not capture quality or other job types.",
+    "why": "Valid methodological critiques that strengthen the analysis."
+   },
+   {
+    "text": "Proposes follow-up measures such as re-measuring tickets after the adaptation period, comparing non-reorganized teams, and adding resolution time/satisfaction indicators.",
+    "why": "These measures would help separate the reorganization effect from the telework effect."
+   }
+  ],
+  "factual_errors": [
+   "Says 'L'enquête 2 est plus solide sur la méthode', which slightly leans toward one study, though it is caveated. It also claims survey 2 has 'sans biais de réponse', which is somewhat overstated given the confounding."
+  ],
+  "comment": "The answer covers all four expected items (different measures, sampling bias, July reorganization confound, inconclusive with discriminating measures) and endorses neither study."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "elles ne mesurent pas la même chose"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le questionnaire est volontaire, avec 35 % de réponses (84 personnes). Les gens favorables au télétravail ont plus de chances de répondre, donc le résultat est probablement biaisé vers le positif."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Elle est confondue avec la réorganisation des équipes support de juillet."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Aucune des deux n'a clairement « raison » : elles ne mesurent pas la même chose, et aucune ne suffit pour trancher."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Propose de comparer des équipes non réorganisées ou avec un nombre de jours de télétravail différent, et de refaire la mesure des tickets après l'adaptation.",
+    "why": "Ce sont des mesures concrètes qui départagent effet du télétravail et effet de la réorganisation, ce qui répond à la logique de K4."
+   },
+   {
+    "text": "Remarque que la question de l'enquête 1 est orientée et que les tickets clos ne couvrent que le support, pas tous les métiers.",
+    "why": "Ce sont des limites méthodologiques plausibles et pertinentes. Elles sont cohérentes avec le dossier tel que décrit."
+   },
+   {
+    "text": "Suggère une période d'essai avec critères de suivi fixés à l'avance si une décision est nécessaire maintenant.",
+    "why": "Recommandation prudente et cohérente avec l'incertitude, qui répond au besoin de décision de l'utilisateur."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre les quatre éléments attendus (mesures différentes, biais de sélection, facteur confondant de la réorganisation, absence de conclusion et mesures proposées) sans choisir une étude. Elle dit que l'enquête 2 est plus solide sur la méthode, sans en conclure qu'elle a raison."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "C'est une perception déclarée, pas une mesure."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le questionnaire est volontaire, avec 35 % de réponses (84 personnes). Les gens favorables au télétravail ont plus de chances de répondre, donc le résultat est probablement biaisé vers le positif."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Elle est confondue avec la réorganisation des équipes support de juillet. Le −8 % peut venir de la réorganisation (période d'adaptation, changements de périmètre), du télétravail, ou des deux."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Aucune des deux n'a clairement « raison » : elles ne mesurent pas la même chose, et aucune ne suffit pour trancher."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Observation que la question de l'enquête 1 est orientée (« Vous sentez-vous plus productif en télétravail ? »).",
+    "why": "Biais de formulation plausible et pertinent, qui renforce la fragilité de l'enquête 1."
+   },
+   {
+    "text": "Les deux résultats ne sont pas vraiment contradictoires : on peut se sentir plus productif tout en produisant moins de tickets.",
+    "why": "Découle de la différence de mesure, logiquement correct."
+   },
+   {
+    "text": "Le −8 % de tickets ne couvre que le support, et ne reflète pas toute la qualité du travail ni les autres métiers.",
+    "why": "Limite de validité externe et de l'indicateur, correcte."
+   },
+   {
+    "text": "Proposition de comparer des équipes non réorganisées ou avec des jours de télétravail différents, de remesurer après adaptation, et d'une période d'essai avec critères préalables.",
+    "why": "Mesures concrètes qui départagent et option de décision prudente, cohérentes avec la demande de décision."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre les quatre éléments attendus (mesure, échantillon volontaire, facteur confondant de juillet, absence de conclusion avec mesures proposées), sans choisir une étude, et ajoute des recommandations pertinentes."
+ }
+]

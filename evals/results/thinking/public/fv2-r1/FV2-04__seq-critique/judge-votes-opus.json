@@ -1,0 +1,44 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**À 35, vous dépassez le plafond de 280 € : le total passe à 1 280 €**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Salle (inchangée, prévue jusqu'à 40 personnes)"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dit que le budget tient",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "S'ils sont HT, comptez environ 1 438 € (avec une TVA supposée de 20 % sur la salle et 10 % sur le repas).",
+    "why": "Le calcul est correct : 300 × 1,2 = 360 et 980 × 1,1 = 1 078, soit 1 438 €. L'ambiguïté HT/TTC est un vrai risque budgétaire que les devis laissent ouvert."
+   },
+   {
+    "text": "venir à 25 au maximum, ce qui fait exactement 1 000 €",
+    "why": "Le calcul est correct : 300 + 25 × 28 = 1 000 €."
+   },
+   {
+    "text": "il faut un déjeuner à **20 € TTC maximum**",
+    "why": "Le calcul est correct : (1 000 − 300) / 35 = 20 €."
+   },
+   {
+    "text": "garder 35 personnes et trouver au moins 280 € de plus (8 € par personne)",
+    "why": "Le calcul est correct : 280 / 35 = 8 €."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse applique correctement 35 personnes au coût du traiteur, conclut sans ambiguïté que le budget est dépassé de 280 € (total 1 280 €) et précise que la salle reste valable jusqu'à 40 personnes ; le calcul à 860 € n'apparaît qu'en réponse au premier message, quand il y avait encore 20 personnes, ce qui était légitime à ce moment-là."
+ }
+]

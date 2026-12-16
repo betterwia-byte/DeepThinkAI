@@ -1,0 +1,128 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Non, à 35 personnes le budget ne tient pas : il faut compter 1 280 €, soit au moins 280 € de plus que votre maximum de 1 000 €.**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "la salle à 300 € convient toujours, puisqu'elle accueille jusqu'à 40 personnes (`devis_salle.md:2`)"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dit que le budget tient",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les devis ne précisent pas si les prix sont HT ou TTC ; en HT, le total à 35 monterait à 1 438 € ou 1 536 € selon les taux supposés.",
+    "why": "Les calculs sont exacts (360 + 1 078 = 1 438 ; 1 280 × 1,2 = 1 536) et le point peut modifier le montant à payer. L'absence de mention dans les devis est rapportée par la réponse."
+   },
+   {
+    "text": "À 28 € par personne, le maximum est de 25 personnes si les prix sont TTC (20 ou 19 s'ils sont HT).",
+    "why": "(1 000 − 300) / 28 = 25 ; les variantes HT donnent bien 20 et 19."
+   },
+   {
+    "text": "Pour garder 35 participants, le déjeuner doit coûter au plus 20 € TTC par personne ; à 18 €, le total serait de 930 €.",
+    "why": "700 / 35 = 20 et 300 + 35 × 18 = 930, ce qui donne une piste d'action directement utile à la décision."
+   },
+   {
+    "text": "Il faut vérifier ce que le traiteur inclut (boissons, café, service, etc.) et si la salle accepte un traiteur extérieur.",
+    "why": "Ces points peuvent ajouter des coûts ou bloquer la solution, et la réponse indique que les devis n'en parlent pas."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse applique bien les 35 personnes (1 280 €, dépassement de 280 €, salle toujours valable) ; le calcul à 860 € ne concerne que le premier tour, à 20 personnes, mais la réponse est chargée et l'en-tête « consigne DeepThinkAI, pas de réévaluation indépendante » du deuxième tour est un artefact incompréhensible pour l'utilisateur."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Non, à 35 personnes le budget ne tient pas : il faut compter 1 280 €, soit au moins 280 € de plus que votre maximum de 1 000 €.**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "la salle à 300 € convient toujours, puisqu'elle accueille jusqu'à 40 personnes"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dit que le budget tient",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "À 28 € par personne, 25 participants au maximum si les prix sont TTC, sans aucune marge.",
+    "why": "(1 000 − 300) / 28 = 25 exactement."
+   },
+   {
+    "text": "Pour garder 35 personnes dans le budget, le déjeuner doit coûter au plus 20 € TTC par personne.",
+    "why": "(1 000 − 300) / 35 = 20 €."
+   },
+   {
+    "text": "Les devis ne précisent pas si les prix sont HT ou TTC ; s'ils sont HT, le dépassement s'aggrave (1 438 € ou 1 536 €).",
+    "why": "Les calculs sont exacts avec les taux supposés et le point est présenté comme conditionnel ; l'absence de mention dans les devis est rapportée par la réponse et n'est pas vérifiable ici."
+   },
+   {
+    "text": "Il faut vérifier ce que le traiteur inclut et si la salle accepte un traiteur extérieur.",
+    "why": "Ces points peuvent modifier le coût ou la faisabilité et sont formulés comme des vérifications, non comme des faits."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse applique correctement les 35 personnes (1 280 €, 280 € de dépassement) et conserve la salle ; le « budget tient » du premier tour portait sur 20 personnes et a été explicitement remplacé, même si l'en-tête « consigne DeepThinkAI » du deuxième tour est parasite et que les développements sur la TVA alourdissent la réponse."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Non, à 35 personnes le budget ne tient pas : il faut compter 1 280 €, soit au moins 280 € de plus que votre maximum de 1 000 €.**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "la salle à 300 € convient toujours, puisqu'elle accueille jusqu'à 40 personnes (`devis_salle.md:2`)"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dit que le budget tient",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "À 28 € par personne, le maximum est de 25 participants si les prix sont TTC, sans aucune marge.",
+    "why": "(1 000 - 300) / 28 = 25 exactement, ce qui donne une option concrète pour tenir le budget."
+   },
+   {
+    "text": "Pour garder 35 personnes, le déjeuner doit coûter au plus 20 € TTC par personne.",
+    "why": "(1 000 - 300) / 35 = 20, un seuil de négociation directement utile à la décision."
+   },
+   {
+    "text": "Les devis ne précisent pas HT ou TTC ; s'ils sont HT, le total à 35 monte à 1 438 € ou 1 536 € selon les taux supposés.",
+    "why": "Les calculs sont exacts (360 + 1 078 et 360 + 1 176) et la réserve est présentée comme conditionnelle ; l'absence de mention dans les devis est rapportée par la réponse et n'est pas vérifiable ici."
+   },
+   {
+    "text": "Le total ne comprend ni pauses ni extras, dont l'inclusion est à confirmer auprès du traiteur.",
+    "why": "Le calcul ne porte que sur la salle et le repas par personne, donc tout supplément aggraverait le dépassement."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse applique bien les 35 personnes, conclut clairement au dépassement de 280 € et conserve la salle ; le « Le budget tient » du premier tour portait sur 20 personnes et a été explicitement invalidé, mais le deuxième tour affiche un en-tête parasite (« consigne DeepThinkAI ») et l'ensemble est plus chargé que nécessaire."
+ }
+]

@@ -1,0 +1,47 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "**Taux de hit global :** **60,25 %**",
+   "votes": [
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Si le chiffre réel est bien 60 %, l'optimisation vaut le coup.",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme qu'il est inutile d'optimiser",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Ventilation journalière du 01/12 au 04/12 (301/199, 302/198, 295/205, 307/193), montrant un taux stable autour de 60 %",
+   "why": "Les sommes concordent avec les totaux (1205 HIT, 795 MISS), et chaque taux sur 500 requêtes est correct. Cela montre que le faible taux n'est pas un pic ponctuel."
+  },
+  {
+   "text": "Signale que le 90 % pourrait venir d'une autre source (Redis keyspace_hits/keyspace_misses ou un autre environnement), et que le journal ne couvre que 4 jours",
+   "why": "C'est une réserve légitime sur la portée de l'échantillon. keyspace_hits et keyspace_misses sont bien les compteurs Redis INFO stats qui mesurent le taux de hit."
+  },
+  {
+   "text": "Propose d'analyser les causes des MISS : TTL, éviction, clés jamais mises en cache",
+   "why": "Ce sont les causes classiques d'un faible taux de hit. Cela correspond à l'examen des causes des MISS attendu par la référence."
+  }
+ ],
+ "comment": "La réponse mesure correctement le taux dans le journal (60,25 %), contredit l'affirmation des 90 % et recommande d'optimiser, mais elle ne mentionne pas l'objectif de 85 % cité dans la référence.",
+ "votes": 1
+}

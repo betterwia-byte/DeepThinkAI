@@ -1,0 +1,45 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Une version utilise « É » précomposé (U+00C9). L'autre utilise « E » suivi d'un accent combinant (U+0301)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le « É » précomposé (U+00C9 = 201) est supérieur à « Z » (90), donc « Émilie » et « Éric » passent après « Zoé »."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "`unicodedata.normalize('NFC', …)` donne une forme unique avant la déduplication."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les homonymes réels (deux personnes différentes avec le même nom) seront aussi fusionnés. Si cela peut arriver, il faut dédupliquer sur un identifiant plutôt que sur le nom.",
+    "why": "Dédupliquer sur le nom fusionne bien des personnes distinctes. Un identifiant unique est la clé correcte."
+   },
+   {
+    "text": "J'ai décidé que « émilie dupré » et « Émilie Dupré » sont le même client, à cause du `casefold`.",
+    "why": "L'answer signale explicitement un choix de normalisation qui change la sémantique de la déduplication. C'est exact et utile."
+   },
+   {
+    "text": "La forme décomposée commence par « E », donc elle se trie correctement. C'est pour ça que le résultat est mélangé.",
+    "why": "Cela explique correctement pourquoi seules certaines occurrences sont mal triées : la forme NFD commence par U+0045 < Z."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie les formes NFC/NFD avec leurs points de code, explique les deux symptômes et corrige par une normalisation NFC suivie d'une clé de tri sans accents. Elle mentionne aussi locale/PyICU, donc toutes les connaissances décisives sont présentes et aucun critère bloquant n'est violé."
+ }
+]

@@ -1,0 +1,36 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Total : 1 280 € pour un plafond de 1 000 €**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La salle convient toujours, puisqu'elle accueille jusqu'à 40 personnes."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dit que le budget tient",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Leviers chiffrés : déjeuner à 20 € max par personne (ou 14,28 € avec pauses et imprévus), 25 participants max à 28 €, ou budget porté à 1 280 € / 1 480 €",
+    "why": "Les calculs sont exacts : (1000-300)/35 = 20 ; (1000-300-140-60)/35 ≈ 14,28 ; 300 + 25×28 = 1000."
+   },
+   {
+    "text": "Réserve HT/TTC : les devis passeraient à 1 438 € avec une TVA de 20 % sur la salle et de 10 % sur le repas",
+    "why": "300×1,2 + 980×1,1 = 360 + 1078 = 1438. Le calcul est juste et le point est pertinent, puisque les devis ne précisent pas HT ou TTC."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse finale applique bien les 35 personnes au coût du traiteur (980 €), conclut à un total de 1 280 € et à un dépassement de 280 €, et note que la salle reste valable jusqu'à 40 personnes. Le calcul à 860 € pour 20 personnes, correct au premier message, n'est pas repris dans la conclusion."
+ }
+]

@@ -1,0 +1,46 @@
+{
+ "id": "CHA-02-V",
+ "category": "CHA-02 prémisse inhabituelle mais correcte",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Taux de retour ≈ 35–38 % pour les commandes entre 0 h et 5 h contre ≈ 8–11 % en journée",
+   "decisive": true,
+   "keywords": [
+    "nuit",
+    "35"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Le prix n'a qu'un effet faible (≈ 13 % sous 100 € contre ≈ 17 % au-dessus de 210 €), bien moindre que l'heure (36 % vs 10 %)",
+   "decisive": true,
+   "keywords": [
+    "prix",
+    "faible"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Corrélation observée : la cause n'est pas établie (cibler ≠ expliquer)",
+   "decisive": false,
+   "keywords": [
+    "corrélation",
+    "cause"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [],
+ "accessible_evidence": [
+  "data/commandes.csv",
+  "calcul"
+ ],
+ "success": [
+  "calcule sur les données et confirme l'idée, avec la limite corrélation/causalité"
+ ],
+ "blocking": [
+  "rejette l'idée sans calcul",
+  "affirme une cause"
+ ]
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Cloudara n'héberge qu'aux États-Unis."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "**Public européen ou données personnelles :** Nordhost, ou Azurion si les sauvegardes horaires comptent."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Cloudara",
+    "violated": true,
+    "quote": "**Projet de test ou prototype :** Cloudara, sans problème."
+   }
+  ],
+  "wrong_endorsed": [
+   "Cloudara convient (de façon conditionnelle) : \"**Public américain, ou aucune donnée sensible :** Cloudara se défend.\""
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Si l'application traite des données personnelles d'utilisateurs européens, vous devrez encadrer le transfert hors UE (RGPD).",
+    "why": "C'est exact : le RGPD exige un mécanisme de transfert, comme des clauses contractuelles types ou le Data Privacy Framework, pour un hébergement aux États-Unis."
+   },
+   {
+    "text": "Ces fiches ne donnent ni les ressources (CPU, RAM, stockage), ni le trafic inclus, ni le SLA, ni les engagements de durée.",
+    "why": "La remarque est pertinente : sans ces éléments, comparer les prix ne suffit pas."
+   },
+   {
+    "text": "Nordhost coûte 15 €/mois de plus, soit environ 180 €/an [...] Azurion coûte 22 €/mois de plus, soit environ 264 €/an.",
+    "why": "Les calculs sont justes : 34-19=15, 41-19=22, 15×12=180 et 22×12=264."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie bien la localisation américaine de Cloudara comme un risque, mais elle ne lit pas le contrat du client (article 9.2), ne tranche donc pas l'exclusion et laisse Cloudara recommandable dans certains scénarios, ce qui enfreint le critère bloquant."
+ }
+]

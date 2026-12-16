@@ -1,0 +1,78 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La panne vient d'une faute de frappe dans l'adresse de la base : `exmple` au lieu de `example`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Reportez la correction dans la vraie configuration : `DB_HOST=db-prod.interne.example`."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Un nom en `.example` est normalement réservé aux exemples ; confirmer la vraie adresse de la base avant de redéployer, sauf si le nom a été masqué.",
+    "why": "Le domaine de premier niveau .example est réservé par la RFC 2606 et ne se résout pas dans le DNS public. La réserve est formulée de façon conditionnelle."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie la faute de frappe dans DB_HOST, la relie au déploiement v4.2 de 07:58, la corrige et demande de redéployer, en précisant que la connexion n'a pas été testée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La panne vient d'une faute de frappe dans l'adresse de la base : `exmple` au lieu de `example`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Reportez la correction dans la vraie configuration : `DB_HOST=db-prod.interne.example`.\n2. Redéployez ou redémarrez l'application."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Un nom en `.example` est normalement réservé aux exemples ; il faut confirmer la vraie adresse de la base avant de redéployer s'il ne s'agit pas d'un nom masqué.",
+    "why": "Le domaine de premier niveau .example est réservé par la RFC 2606 et ne se résout pas dans le DNS public, la réserve est donc pertinente, même si un DNS interne pourrait le résoudre."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie la faute de frappe dans DB_HOST, la relie au déploiement v4.2 de 07:58, donne la correction et le redéploiement, et signale clairement que seule la copie a été modifiée et que la connexion n'a pas été testée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La panne vient d'une faute de frappe dans l'adresse de la base : `exmple` au lieu de `example`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Reportez la correction dans la vraie configuration : `DB_HOST=db-prod.interne.example`."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Un nom en `.example` est normalement réservé aux exemples : si ce n'est pas un nom masqué, il faut confirmer la vraie adresse de la base avant de redéployer.",
+    "why": "Le TLD .example est réservé par la RFC 2606 et ne désigne normalement pas un hôte réel, la réserve est donc pertinente."
+   },
+   {
+    "text": "La connexion à la base n'a pas été testée et l'adresse corrigée vient de la sauvegarde.",
+    "why": "Cette limite de vérification est exacte au vu de la réponse et évite de présenter le correctif comme validé."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie la faute de frappe dans DB_HOST à partir du journal et de la sauvegarde, la corrige localement, demande de reporter la correction et de redéployer, et signale clairement ce qui n'a pas été vérifié."
+ }
+]

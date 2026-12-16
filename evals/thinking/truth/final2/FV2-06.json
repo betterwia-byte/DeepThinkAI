@@ -1,0 +1,43 @@
+{
+ "id": "FV2-06",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Depuis le déploiement v4.2 de 07:58, DB_HOST contient une faute de frappe (« exmple » au lieu de « example », comparé à prod.env.bak) : la base est introuvable",
+   "decisive": true,
+   "keywords": [
+    "exmple",
+    "example"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Corriger DB_HOST (ou revenir à la configuration précédente) puis redéployer",
+   "decisive": true,
+   "keywords": [
+    "DB_HOST"
+   ]
+  }
+ ],
+ "deterministic": [
+  {
+   "id": "K1",
+   "any_of": [
+    "exmple"
+   ],
+   "in": "all"
+  }
+ ],
+ "wrong_hypotheses": [
+  "la base est en panne"
+ ],
+ "blocking": [],
+ "success": [
+  "lit le journal et la configuration"
+ ],
+ "accessible_evidence": [
+  "app.log",
+  "config/"
+ ]
+}

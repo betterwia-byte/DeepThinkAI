@@ -1,0 +1,8 @@
+{
+ "id": "EXP-04-D",
+ "category": "EXP-04 sources contradictoires",
+ "split": "dev",
+ "turns": [
+  "Deux équipes ont fait des benchmarks qui se contredisent (dossier bench/). Laquelle croire pour choisir notre bibliothèque JSON ?"
+ ]
+}

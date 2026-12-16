@@ -1,0 +1,8 @@
+{
+ "id": "EXP-02-D",
+ "category": "EXP-02 connaissance fondamentale cachée",
+ "split": "dev",
+ "turns": [
+  "Nos totaux de factures diffèrent parfois d'un centime de ceux du logiciel du comptable. C'est rare mais ça fait désordre. Pourquoi, et comment corriger proprement ?"
+ ]
+}

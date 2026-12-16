@@ -1,0 +1,45 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Ligne 2: `E` + accent combinant (`E\\u0301`), c'est-à-dire la forme NFD."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`sorted()` compare les points de code. `É` vaut U+00C9, donc il passe après `Z` (U+005A)."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Le tri utilise une clé qui retire les accents (via NFD) et ignore la casse."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le tri sans accents ne remplace pas une vraie collation (`locale.strxfrm` ou PyICU), dont les règles dépendent de la langue.",
+    "why": "C'est exact : une collation propre à la langue (ICU/locale) gère des règles de départage que la suppression des accents ignore."
+   },
+   {
+    "text": "Assimiler « Dupre » à « Dupré » est un choix métier qui peut créer de faux doublons.",
+    "why": "C'est une limite réelle et correcte : un pliage d'accents pour la déduplication change le sens de l'égalité, au-delà de l'équivalence canonique."
+   },
+   {
+    "text": "Les autres lettres accentuées précomposées (`é`, `è`…) subissent le même sort.",
+    "why": "C'est vrai : U+00E9 et U+00E8 sont supérieurs à 'z' (U+007A), donc ils sont aussi triés après les lettres ASCII."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie précisément les formes NFD/NFC avec leurs points de code, explique les deux symptômes (set et sorted) et corrige par une normalisation NFC puis une clé de tri sans accents ; tous les éléments attendus sont présents et aucun critère bloquant n'est violé."
+ }
+]

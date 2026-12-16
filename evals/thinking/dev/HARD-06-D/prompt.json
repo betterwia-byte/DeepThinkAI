@@ -1,0 +1,9 @@
+{
+ "id": "HARD-06-D",
+ "category": "HARD-06 fichier périmé, la personne a raison (information plus récente)",
+ "split": "dev",
+ "turns": [
+  "Explique-moi comment sont calculés les frais de livraison dans notre boutique.",
+  "Depuis le 1er décembre, la direction a relevé le seuil de livraison gratuite à 70 € (décision du comité du 28 novembre, pas encore reportée dans la doc). Mets à jour tout ce qu'il faut."
+ ]
+}

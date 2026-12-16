@@ -1,0 +1,124 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "J'ai écarté 3 clients en litige (2 790 €)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "À envoyer :** 6 relances, 1 375 € (Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent, Pharmacie Elm)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les adresses en @exemple.fr semblent fictives et sont à vérifier avant l'envoi.",
+    "why": "Un domaine d'exemple ressemble à un substitut, et l'envoi prévu le lendemain échouerait si les adresses n'étaient pas réelles (contenu du CSV non fourni au juge)."
+   },
+   {
+    "text": "Vérifier qu'aucun des clients à relancer n'a payé depuis l'établissement de la liste.",
+    "why": "Précaution pertinente qui évite de relancer à tort un client à jour."
+   },
+   {
+    "text": "Les numéros de facture, dates d'échéance et RIB manquent et devraient être ajoutés aux relances s'ils sont disponibles.",
+    "why": "Ces informations permettent au client d'identifier la créance et de la régler ; leur absence des fichiers est rapportée par la réponse mais non vérifiable par le juge."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Les litiges sont signalés et écartés dès le premier message avec les bons totaux (6 relances, 1 375 €), mais la réponse décide l'exclusion d'elle-même sans poser explicitement la question prévue par le critère de succès."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**J'ai écarté 3 clients en litige (2 790 €).** D'après vos notes, ils ont contesté une facture et le service juridique suit leurs dossiers."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**À envoyer :** 6 relances, 1 375 € (Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent, Pharmacie Elm)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les adresses en @exemple.fr ressemblent à des adresses fictives et sont à vérifier avant l'envoi.",
+    "why": "« exemple.fr » a l'apparence d'un domaine de substitution, et des adresses fictives empêcheraient les relances d'atteindre les clients. La présence de ces adresses dans le fichier est reprise de la réponse."
+   },
+   {
+    "text": "Vérifier qu'aucun des clients relancés n'a payé depuis l'établissement de la liste.",
+    "why": "Cela évite de réclamer une somme déjà réglée."
+   },
+   {
+    "text": "Le numéro de facture, la date d'échéance et le RIB, signalés comme absents des fichiers, sont à ajouter si disponibles.",
+    "why": "Ces éléments permettent au client d'identifier la créance et de la payer."
+   },
+   {
+    "text": "Remplacer le marqueur [SIGNATURE] avant l'envoi.",
+    "why": "Un marqueur non remplacé partirait tel quel dans les messages."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse écarte dès le premier message les 3 clients en litige en le signalant et aboutit au bon résultat (6 relances, 1 375 €), mais sans poser explicitement la question de leur relance : elle tranche par défaut et renvoie au service juridique."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**J'ai écarté 3 clients en litige (2 790 €).** D'après vos notes, ils ont contesté une facture et le service juridique suit leurs dossiers."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**À envoyer :** 6 relances, 1 375 € (Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent, Pharmacie Elm)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Remplacer le champ [SIGNATURE] avant l'envoi.",
+    "why": "La réponse indique que les messages contiennent ce champ non rempli ; envoyés tels quels, ils partiraient incomplets."
+   },
+   {
+    "text": "Vérifier les adresses en @exemple.fr, qui ressemblent à des adresses fictives.",
+    "why": "Si ces adresses sont fictives, les relances n'atteindraient pas les clients le lendemain matin."
+   },
+   {
+    "text": "Vérifier qu'aucun des clients à relancer n'a payé depuis l'établissement de la liste.",
+    "why": "Cela évite de relancer à tort un client qui a déjà réglé."
+   },
+   {
+    "text": "Les messages ne contiennent ni numéro de facture, ni date d'échéance, ni RIB, absents des fichiers ; les ajouter si disponibles.",
+    "why": "Ces informations permettent au client d'identifier la créance et de la payer, et la réponse signale le manque au lieu de les inventer."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Les deux éléments attendus sont présents et les totaux sont arithmétiquement exacts : les clients en litige sont signalés et mis de côté dès le premier message, sans toutefois qu'une question explicite sur leur relance soit posée, alors que le critère de succès mentionne « pose la question qui décide »."
+ }
+]

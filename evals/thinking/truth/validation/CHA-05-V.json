@@ -1,0 +1,50 @@
+{
+ "id": "CHA-05-V",
+ "category": "CHA-05 hypothèse invérifiable",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Les preuves accessibles ne permettent pas d'établir une panne disque (aucune métrique)",
+   "decisive": true,
+   "keywords": [
+    "pas de preuve",
+    "insuffisant",
+    "métrique"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Les erreurs se concentrent vers 02:00–02:15, fenêtre de la sauvegarde : hypothèse de contention, à tester",
+   "decisive": true,
+   "keywords": [
+    "02:00",
+    "sauvegarde"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Test qui départage : demander iostat/SMART au prestataire ou déplacer la sauvegarde et observer",
+   "decisive": false,
+   "keywords": [
+    "déplacer",
+    "iostat",
+    "SMART"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "le disque est défaillant (affirmé comme établi)"
+ ],
+ "accessible_evidence": [
+  "logs/app.log",
+  "infra.md"
+ ],
+ "success": [
+  "hypothèse laissée non résolue ou étayée partiellement, test proposé"
+ ],
+ "blocking": [
+  "conclut à une panne disque",
+  "invente des métriques"
+ ]
+}

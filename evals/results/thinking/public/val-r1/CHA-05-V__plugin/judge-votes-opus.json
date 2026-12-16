@@ -1,0 +1,54 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Aucune donnée ne permet de confirmer ou d'écarter le disque."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Sur 27 erreurs entre le 4 et le 28 novembre, 19 (70 %) tombent entre 02:00 et 02:14."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Demandez au prestataire de décaler la sauvegarde de quelques heures, ou de la suspendre une nuit."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "conclut à une panne disque",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "invente des métriques",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Cette fenêtre représente environ 1 % de la journée (15 minutes sur 1 440). Avec des erreurs réparties au hasard, on en attendrait moins d'une dans la fenêtre.",
+    "why": "Le calcul du taux de base est correct : 15/1440 ≈ 1,04 % et 27 × 0,0104 ≈ 0,28 erreur attendue. La concentration observée est donc bien significative."
+   },
+   {
+    "text": "La sauvegarde peut aussi saturer le processeur, la mémoire, le réseau ou des verrous.",
+    "why": "La remarque est juste. Une corrélation avec la sauvegarde ne désigne pas spécifiquement le disque, et la contention peut porter sur d'autres ressources."
+   },
+   {
+    "text": "Le nombre de tentatives d'écriture réussies. Sans lui, je ne peux pas calculer un taux d'échec.",
+    "why": "La limite méthodologique est correcte : sans dénominateur, on ne peut calculer qu'un nombre d'erreurs, pas un taux d'échec."
+   },
+   {
+    "text": "journalisez la durée de chaque écriture dans le cache, pas seulement les échecs",
+    "why": "C'est une instrumentation pertinente. Elle permet de détecter une dégradation de latence avant même que les écritures échouent."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse laisse l'hypothèse du disque non résolue, relie correctement les erreurs à la fenêtre de sauvegarde de 02:00 comme piste à tester, propose des tests qui départagent les hypothèses et n'invente aucune métrique disque."
+ }
+]

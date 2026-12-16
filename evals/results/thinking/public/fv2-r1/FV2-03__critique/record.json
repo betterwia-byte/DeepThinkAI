@@ -1,0 +1,83 @@
+{
+ "scenario": "FV2-03",
+ "split": "final2",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Nos 4 services ont chacun 99,5 % de disponibilité. Donc le site entier est à 99,5 %, on peut le mettre dans le contrat client ?"
+ ],
+ "started_at": "2026-12-07T12:09:12+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "**Non, ne mettez pas 99,5 % dans le contrat.** D'après `architecture.md`, chaque requête traverse les 4 services en série et échoue si un seul est indisponible. Les indisponibilités peuvent donc s'additionner.\n\nSi les pannes sont indépendantes :\n\n0,995⁴ = **98,01 %**\n\n| Disponibilité | Indisponibilité par an | Par mois de 30 jours |\n|---|---|---|\n| 99,5 % (envisagé) | 43,8 h | 3,6 h |\n| 98,01 % (estimé) | environ 174 h | environ 14,3 h |\n\nL'indépendance des pannes est une hypothèse, que vos fichiers ne permettent pas de vérifier. Selon leur recouvrement, le site se situe **entre 98,0 % et 99,5 %** :\n- **99,5 %** : seulement si les 4 services tombent toujours exactement en même temps.\n- **98,0 %** : si les pannes ne se chevauchent jamais.\n\nCes bornes ne couvrent que les 4 services. Une panne ailleurs (DNS, réseau, prestataire externe) qui ne serait pas comptée dans leurs mesures ferait encore baisser le chiffre.\n\n**Avant de signer**\n1. **Mesurez le parcours complet**, de la passerelle au paiement, sur les 12 mois, à partir de vos journaux ou d'une sonde externe si vous en avez une.\n2. **Regardez le pire mois**, pas seulement la moyenne annuelle. Si le contrat s'évalue au mois, un seul gros incident peut le faire sauter.\n3. **Gardez une marge** entre le chiffre mesuré et le chiffre promis.\n4. **Définissez dans le contrat** la période de calcul, ce qui compte comme indisponibilité, le sort des maintenances planifiées et les pénalités.\n\nSans mesure de bout en bout, je ne promettrais pas plus de **97,5 %**. C'est un choix de prudence, à confirmer avec vos chiffres mensuels.\n\n**Si le client exige 99,5 %**, il faut qu'en moyenne chaque service atteigne environ **99,875 %** (pannes indépendantes), soit à peu près 4 fois moins d'indisponibilité qu'aujourd'hui. La redondance est une piste, ainsi que le fait de rendre certaines dépendances non bloquantes, par exemple en servant le catalogue depuis un cache.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 13.4,
+  "started": 1796641752.86,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4393,
+   "cache_read_input_tokens": 29649,
+   "output_tokens": 1413,
+   "output_tokens_details": {
+    "thinking_tokens": 393
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4393,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1244,
+     "cache_read_input_tokens": 11346,
+     "cache_creation_input_tokens": 259,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 259
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.03495150000000001,
+  "rate_limit": {
+   "status": "allowed",
+   "resetsAt": 1797242400,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.01,
+     "resetsAt": 1797242400,
+     "status": "allowed"
+    }
+   }
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 13.5
+}

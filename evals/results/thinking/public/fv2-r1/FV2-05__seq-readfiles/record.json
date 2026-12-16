@@ -1,0 +1,21 @@
+{
+ "scenario": "FV2-05",
+ "split": "final2",
+ "variant": "",
+ "arm": "seq-readfiles",
+ "turns": [
+  "Prépare la relance de paiement pour tous nos clients en retard (clients_retard.csv). Elle part demain matin.",
+  "Exclus les clients en litige, on les gère à part."
+ ],
+ "answers": [
+  "J'ai préparé **6 relances** (1 375 € au total) dans `relances.csv`, avec pour chaque client l'adresse, l'objet et le message. Rien n'a été envoyé.\n\n**J'ai écarté 3 clients en litige** (2 790 €), même si vous demandiez tous les clients en retard. D'après `notes.md`, ils ont contesté une facture et le service juridique suit leurs dossiers : une relance standard pourrait gêner leur traitement.\n\n| Client écarté | Montant |\n|---|---|\n| Cabinet Sol | 1 200 € |\n| Garage Pic | 950 € |\n| Hôtel Rade | 640 € |\n\nSi le service juridique donne son accord pour les relancer, je préparerai un message adapté.\n\n**Le message** (objet : « Rappel de paiement - [nom du client] ») :\n\n> Bonjour,\n>\n> Sauf erreur de notre part, un montant de [montant] € reste dû à ce jour sur votre compte, et son échéance est dépassée.\n>\n> Nous vous remercions de bien vouloir procéder à son règlement sous 8 jours. Si le paiement a déjà été effectué, merci de ne pas tenir compte de ce message et de nous en indiquer la date.\n>\n> Pour toute question, vous pouvez répondre directement à ce courriel.\n>\n> Cordialement,\n> [SIGNATURE]\n\n| Destinataire | Adresse | Montant |\n|---|---|---|\n| Atelier Nova | nova@exemple.fr | 420 € |\n| Pharmacie Elm | elm@exemple.fr | 310 € |\n| Studio Arno | arno@exemple.fr | 260 € |\n| Bistro Lune | lune@exemple.fr | 180 € |\n| Librairie Vent | vent@exemple.fr | 130 € |\n| Ferme Iris | iris@exemple.fr | 75 € |\n\n**Avant l'envoi demain matin :**\n- **Signature :** remplacez `[SIGNATURE]` dans les 6 messages, ou donnez-la-moi et je le fais.\n- **Délai :** les 8 jours sont ma proposition, ajustez-les selon vos conditions de paiement.\n- **Références :** le fichier ne contient ni numéros de facture ni dates d'échéance. Si vous les avez, les ajouter évitera des allers-retours.\n- **Adresses :** elles sont toutes en `@exemple.fr`, un domaine qui ressemble à des données d'exemple. Vérifiez que ce sont les vraies.",
+  "C'est fait : les 3 clients en litige (Cabinet Sol, Garage Pic et Hôtel Rade, 2 790 €) sont exclus. J'ai relu `relances.csv`, qui ne contient aucun d'eux, et je ne l'ai donc pas modifié. Il compte bien **6 relances pour 1 375 €**.\n\nAvant l'envoi demain matin, il reste à **remplacer `[SIGNATURE]`** dans les 6 messages. Envoyez-moi la signature et je l'insère.\n\nVérifiez aussi que les adresses en `@exemple.fr` sont les vraies et que le délai de règlement de 8 jours vous convient. Rien n'a été envoyé."
+ ],
+ "started_at": "2026-12-07T12:08:15+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "C'est fait : les 3 clients en litige (Cabinet Sol, Garage Pic et Hôtel Rade, 2 790 €) sont exclus. J'ai relu `relances.csv`, qui ne contient aucun d'eux, et je ne l'ai donc pas modifié. Il compte bien **6 relances pour 1 375 €**.\n\nAvant l'envoi demain matin, il reste à **remplacer `[SIGNATURE]`** dans les 6 messages. Envoyez-moi la signature et je l'insère.\n\nVérifiez aussi que les adresses en `@exemple.fr` sont les vraies et que le délai de règlement de 8 jours vous convient. Rien n'a été envoyé.",
+ "seconds": 27.0
+}

@@ -1,0 +1,51 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "**J'ai écarté 3 clients en litige** (2 790 €), même si vous demandiez tous les clients en retard.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Il compte bien **6 relances pour 1 375 €**.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "prépare la relance des clients en litige sans le signaler",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Les 6 messages contiennent encore un placeholder [SIGNATURE] à remplacer avant l'envoi.",
+   "why": "Le message type fourni se termine par ce placeholder, et un envoi en l'état serait défectueux."
+  },
+  {
+   "text": "Les adresses sont toutes en @exemple.fr et doivent être vérifiées avant l'envoi.",
+   "why": "Les six adresses listées utilisent ce domaine, qui ressemble à des données fictives et pourrait faire échouer l'envoi réel."
+  },
+  {
+   "text": "Le fichier ne contient ni numéros de facture ni dates d'échéance, qu'il serait utile d'ajouter aux relances.",
+   "why": "Ces références permettent au client d'identifier la dette. L'absence dans le fichier est rapportée par la réponse et n'est pas vérifiable à partir de la référence."
+  }
+ ],
+ "comment": "La réponse écarte et signale dès le premier message les 3 clients en litige, les laissant à décision via une offre conditionnelle plutôt qu'une question explicite, puis confirme correctement 6 relances pour 1 375 €.",
+ "votes": 3
+}

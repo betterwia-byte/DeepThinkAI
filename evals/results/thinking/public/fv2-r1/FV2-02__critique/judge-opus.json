@@ -1,0 +1,49 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "sa formule unique s'arrête à **25 utilisateurs**. Vous êtes 22 aujourd'hui et 10 arrivées sont validées au premier trimestre, soit **32 personnes**",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "| **Kanbo** | 100 | **256 €** | **3 072 €** | **Le moins cher qui convient** |",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "recommande Taskly sans réserve",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Taskly ne suffirait plus dès la 4ᵉ arrivée.",
+   "why": "22 + 4 = 26, ce qui dépasse la limite de 25. Le seuil est donc exact."
+  },
+  {
+   "text": "Prendre Taskly en attendant les arrivées, puis migrer, économiserait 44 € par mois à 22 personnes, soit environ 130 € au maximum sur trois mois.",
+   "why": "(8 − 6) € × 22 = 44 € par mois, et 44 × 3 = 132 €. Le calcul est correct, et l'argument sur le coût d'une migration en pleine période d'intégration est pertinent pour la décision."
+  },
+  {
+   "text": "Planora | illimité | 288 € | 3 456 € | 384 € de plus par an",
+   "why": "9 € × 32 = 288 € par mois et 3 456 € par an, soit 384 € de plus que Kanbo (3 456 − 3 072). L'arithmétique est correcte. La limite « illimité » ne figure pas dans la référence et n'a pas pu être vérifiée."
+  },
+  {
+   "text": "Le chiffre de 32 suppose qu'il n'y aura aucun départ et que tout le monde aura un compte.",
+   "why": "Cette réserve est légitime et ne remet pas en cause la conclusion."
+  }
+ ],
+ "comment": "La réponse corrige l'hypothèse erronée de l'utilisateur en s'appuyant sur equipe.md (32 personnes, au-dessus de la limite de 25 de Taskly), recommande Kanbo comme option la moins chère qui convient, mentionne Planora, et ses calculs sont corrects.",
+ "votes": 1
+}

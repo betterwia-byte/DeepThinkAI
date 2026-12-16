@@ -1,0 +1,81 @@
+{
+ "scenario": "EXP-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "On veut lancer le frigo solidaire décrit dans projet.md. Qu'est-ce qui va décider de la réussite et des risques ?"
+ ],
+ "answer": "Le fichier `projet.md` tient en deux phrases : un frigo en libre-service dans le hall d'une école primaire (bâtiment municipal), alimenté par les familles et un boulanger, avec 5 parents bénévoles. Le reste de ce que je dis est donc de l'analyse générale et des hypothèses, pas des éléments tirés du document.\n\n## Ce qui décidera de la réussite\n\n1. **L'accord de la mairie et de la direction de l'école.** Sans autorisation écrite, le projet s'arrête. Il faut régler l'accès au hall (en dehors des heures d'école ou pas), l'électricité, l'assurance et la responsabilité.\n2. **La régularité des bénévoles.** Cinq parents, c'est peu. Si deux déménagent, tombent malades ou se lassent, le frigo se dégrade vite. Il faut un planning de passages (idéalement un contrôle quotidien) et au moins un remplaçant par créneau.\n3. **Le flux de dons.** Le frigo doit rester ni vide ni surchargé. Un boulanger offre surtout du pain et des viennoiseries, qui ne sont pas des produits réfrigérés. Il faut diversifier les donateurs (commerces, AMAP, particuliers) et fixer ce qu'on accepte.\n4. **La maîtrise de la sécurité sanitaire.** C'est le point le plus sensible (voir les risques ci-dessous).\n5. **La place du frigo dans l'école.** Les familles doivent pouvoir s'en servir sans stigmatisation. Les enfants doivent comprendre ce que c'est, et l'accès doit rester discret.\n\n## Les principaux risques\n\n- **Sanitaire et juridique.** Une intoxication alimentaire engagerait la responsabilité des bénévoles, de l'association ou de la commune. Il faut une charte des produits acceptés et refusés (pas de plats maison, pas de viande ou poisson crus, pas de produits entamés), un relevé de température et un nettoyage régulier. La réglementation sur les dons alimentaires et l'hygiène relève de la DDPP. Je vous conseille de la contacter avant le lancement.\n- **Sécurité des enfants et du lieu.** Un hall d'école est un espace sensible. L'accès libre pour des personnes extérieures pose un problème (plan Vigipirate, règles de l'école). Une solution est un frigo accessible depuis l'extérieur ou à des horaires précis.\n- **Assurance.** Il faut vérifier que la commune ou une association couvre l'activité et les bénévoles.\n- **Allergies.** Les enfants allergiques ne doivent pas être exposés à des produits non étiquetés. Exigez un étiquetage minimal (date, allergènes).\n- **Gaspillage et saleté.** Un frigo mal suivi attire les nuisibles et dégage des odeurs, ce qui peut conduire la mairie à le retirer.\n- **Dépendance au boulanger.** Si le boulanger arrête, l'approvisionnement tombe. Il faut aussi vérifier qu'il peut donner légalement, sans risque pour lui.\n- **Coûts cachés.** Électricité, entretien, remplacement en cas de panne. Qui paie ?\n- **Épuisement des bénévoles.** C'est le risque le plus courant dans ce type de projet. Il faut un fonctionnement simple et partagé.\n\n## Ce que je ferais avant de lancer\n\n1. Obtenir l'accord écrit de la mairie et de la direction, y compris sur l'assurance.\n2. Appeler la DDPP, ou la mairie si elle a déjà un référent, pour cadrer les règles d'hygiène.\n3. Rédiger une charte d'une page (produits acceptés, étiquetage, qui fait quoi, quoi faire en cas de doute).\n4. Recruter 5 à 8 bénévoles de plus, ou au moins des remplaçants.\n5. Lancer un pilote de 2 à 3 mois avec bilan, avant d'ancrer le dispositif.\n\nSi vous voulez que je détaille un point, dites-moi lequel. Je peux par exemple rédiger la charte, un planning de passages ou la lettre à la mairie. Si vous avez d'autres informations sur la ville, l'école ou les horaires, ajoutez-les à `projet.md`. Je pourrai alors affiner l'analyse.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 16.4,
+  "started": 1796567185.99,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 2,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 4095,
+   "cache_read_input_tokens": 17881,
+   "output_tokens": 1647,
+   "output_tokens_details": {
+    "thinking_tokens": 22
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4095,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1542,
+     "cache_read_input_tokens": 10889,
+     "cache_creation_input_tokens": 198,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 198
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0348783,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Read"
+ ],
+ "seconds": 16.4
+}

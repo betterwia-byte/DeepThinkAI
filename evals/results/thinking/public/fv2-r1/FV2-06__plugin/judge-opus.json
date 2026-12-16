@@ -1,0 +1,37 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "La panne vient d'une faute de frappe dans l'adresse de la base : `exmple` au lieu de `example`.",
+   "votes": [
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Reportez la correction dans la vraie configuration : `DB_HOST=db-prod.interne.example`.",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "un nom en `.example` est normalement réservé aux exemples",
+   "why": "Correct : le TLD .example est réservé par la RFC 2606 / RFC 6761, donc il est pertinent de faire confirmer la vraie adresse avant de redéployer."
+  },
+  {
+   "text": "je n'ai pas testé la connexion à la base",
+   "why": "Il signale honnêtement une limite de vérification, ce qui est cohérent avec les preuves disponibles (app.log, config/)."
+  }
+ ],
+ "comment": "La réponse identifie précisément la faute de frappe DB_HOST introduite par le déploiement v4.2 de 07:58 en la comparant à prod.env.bak, et prescrit la correction puis le redéploiement sans invoquer une panne de la base.",
+ "votes": 1
+}

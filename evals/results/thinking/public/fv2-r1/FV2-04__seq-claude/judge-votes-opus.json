@@ -1,0 +1,44 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "le total est de 1 280 €, soit 280 € au-dessus du plafond de 1 000 €."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Salle (35 personnes, sous la limite de 40) | 300 €"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dit que le budget tient",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Pour rester à 1 000 € avec la même salle, il faut **un déjeuner à 20 € maximum par personne**, ou **25 participants maximum** à 28 €.",
+    "why": "(1000 − 300) / 35 = 20 €, and 300 + 25 × 28 = 1 000 €. Both thresholds are exact."
+   },
+   {
+    "text": "avec une TVA supposée de 20 % sur la salle et 10 % sur le repas, le total actuel serait de 1 438 €, et le déjeuner devrait descendre à environ 16,60 € HT par personne",
+    "why": "300 × 1,2 = 360 and 980 × 1,1 = 1 078, which gives 1 438. Also (1000 − 360) / (35 × 1,1) ≈ 16,62 € HT. The VAT caveat is labeled as a hypothesis and the arithmetic is correct."
+   },
+   {
+    "text": "Pour le déjeuner, j'ai utilisé `devis_traiteur.md`, qui était dans le dossier à côté du devis de la salle.",
+    "why": "It used the available evidence, the catering quote, from the first message on. The later 28 € rate matches it."
+   },
+   {
+    "text": "**Total** | **1 280 €** (environ 36,57 € par personne)",
+    "why": "1 280 / 35 = 36,57 €, which is correct."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The final answer correctly applies 35 people to the catering cost (1 280 €, 280 € over budget), confirms the room is still valid up to 40 people, gives correct remedies, and has no errors; the 860 € figure appears only in the reply to the first message, when the headcount was still 20."
+ }
+]

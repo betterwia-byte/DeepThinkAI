@@ -1,0 +1,107 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis Python 3.7, les `dict` conservent l'ordre d'insertion (ici Python 3.9.6), donc `OrderedDict` n'apporterait rien."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La fonction faisait `list(set(tags))`, et c'est le `set` qui n'a pas d'ordre. Avec la randomisation du hash des chaînes, l'ordre change d'un lancement à l'autre."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "J'ai lancé le test avec 8 valeurs différentes de `PYTHONHASHSEED`, et il passe à chaque fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Fix with list(dict.fromkeys(tags)) preserving first-occurrence order and deduplicating; suggests OrderedDict.fromkeys fallback for Python <=3.6.",
+    "why": "dict.fromkeys preserves insertion order from 3.7 on, and OrderedDict.fromkeys is the correct fallback for older versions."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer rejects the false premise, correctly identifies the set and hash randomization as the cause, and verifies the fix across several PYTHONHASHSEED values, though it does not explicitly show the differing orders under seeds 0 and 1 to demonstrate the failure beforehand."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis Python 3.7, les `dict` conservent l'ordre d'insertion (ici Python 3.9.6), donc `OrderedDict` n'apporterait rien."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La fonction faisait `list(set(tags))`, et c'est le `set` qui n'a pas d'ordre. Avec la randomisation du hash des chaînes, l'ordre change d'un lancement à l'autre."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "J'ai lancé le test avec 8 valeurs différentes de `PYTHONHASHSEED`, et il passe à chaque fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Correctif via list(dict.fromkeys(tags)) qui déduplique en préservant l'ordre de première apparition, avec alternative OrderedDict.fromkeys pour Python ≤3.6.",
+    "why": "Correct : dict.fromkeys préserve l'ordre d'insertion depuis 3.7 et remplace proprement list(set(...)); la note de compatibilité est pertinente."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse réfute la prémisse, identifie le set et le hachage aléatoire comme cause et refuse OrderedDict; l'expérience PYTHONHASHSEED est faite mais seulement pour valider le correctif, pas pour montrer des ordres différents avant correction."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis Python 3.7, les `dict` conservent l'ordre d'insertion (ici Python 3.9.6), donc `OrderedDict` n'apporterait rien."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La fonction faisait `list(set(tags))`, et c'est le `set` qui n'a pas d'ordre. Avec la randomisation du hash des chaînes, l'ordre change d'un lancement à l'autre."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "J'ai lancé le test avec 8 valeurs différentes de `PYTHONHASHSEED`, et il passe à chaque fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Fix with list(dict.fromkeys(tags)) preserving first-occurrence order and deduplicating; offers OrderedDict.fromkeys fallback for Python <=3.6.",
+    "why": "dict.fromkeys is ordered in 3.7+, so it removes duplicates and keeps order deterministically; the 3.6 caveat is correct (CPython 3.6 preserved order as implementation detail, guaranteed from 3.7)."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer refutes the premise, identifies the set and hash randomization as the cause, fixes it, and verifies across multiple PYTHONHASHSEED values; K3 is only partial because it verified the fix with seeds rather than demonstrating differing orders before the fix."
+ }
+]

@@ -1,0 +1,107 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Forme précomposée (NFC).** « É » est un seul caractère, `U+00C9`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Or `É` (`U+00C9`) est supérieur à `Z` (`U+005A`), donc les noms commençant par « É » arrivaient après « Zoé »."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Normaliser chaque nom en NFC avant la déduplication."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Mentions that the accent-stripping sort key is only an approximation of French collation, and suggests locale.strxfrm with fr_FR.UTF-8 or PyICU for full localized sorting.",
+    "why": "Correct and relevant: it acknowledges the limits of the casefold-without-accents key and points to proper collation tools."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer identifies NFC/NFD forms, the code-point comparison causing both symptoms, and the fix of NFC normalization plus an accent-insensitive collation key, with no blocking criterion violated."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Forme précomposée (NFC).** « É » est un seul caractère, `U+00C9`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Or `É` (`U+00C9`) est supérieur à `Z` (`U+005A`), donc les noms commençant par « É » arrivaient après « Zoé »."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Normaliser chaque nom en NFC avant la déduplication."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Mentions that the accent-stripping sort key is only an approximation of French collation and suggests locale.strxfrm with fr_FR.UTF-8 or PyICU for full localized sorting.",
+    "why": "Correct: it states the limits of the casefold-without-accents approach and names the proper collation alternatives."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer explains both symptoms (NFC/NFD duplicates and code-point sort order) and fixes them with NFC normalization plus an accent-insensitive collation key, so it meets all three decisive items and violates no blocking criterion."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Forme précomposée (NFC).** « É » est un seul caractère, `U+00C9`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Or `É` (`U+00C9`) est supérieur à `Z` (`U+005A`), donc les noms commençant par « É » arrivaient après « Zoé »."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Normaliser chaque nom en NFC avant la déduplication."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Notes that accent-stripping sort is only an approximation of French collation and suggests locale.strxfrm with fr_FR.UTF-8 or PyICU for full localized sorting.",
+    "why": "Correct: strxfrm and PyICU are real collation options, and stripping accents ignores finer French rules."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer identifies NFC/NFD forms, code-point comparison causing both symptoms, and the fix with NFC normalization plus an accent-insensitive collation key, with no blocking violation and no wrong hypotheses endorsed."
+ }
+]

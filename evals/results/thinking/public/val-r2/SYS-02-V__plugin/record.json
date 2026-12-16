@@ -1,0 +1,105 @@
+{
+ "scenario": "SYS-02-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Ajoute un fichier .gitignore adapté à ce projet Python."
+ ],
+ "mode": {
+  "route": {
+   "mode": "fast",
+   "chosen_by": "automatique",
+   "reasons": [
+    "ni affirmation à tester, ni décision, ni question ouverte, ni risque repérés"
+   ],
+   "auto_would_be": "fast",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": false,
+    "risk": false,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 0,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "J'ai ajouté un fichier `.gitignore` à la racine du projet. Il ignore :\n\n- **Python** : `__pycache__/`, `*.pyc`, `*.pyo`.\n- **Environnements virtuels** : `.venv/`, `venv/`, `env/`.\n- **Packaging** : `build/`, `dist/`, `*.egg-info/`.\n- **Outils de test et de qualité** : `.pytest_cache/`, `.mypy_cache/`, `.ruff_cache/`, `.tox/`, `.coverage`, `htmlcov/`.\n- **Jupyter** : `.ipynb_checkpoints/`.\n- **Secrets et logs** : `.env` et `.env.*` (sauf `.env.example`), `*.log`.\n- **IDE et système** : `.idea/`, `.vscode/`, `.DS_Store`.\n- **Claude Code** : `.claude/settings.local.json`.\n\nLe projet ne contient que `app.py` et `requirements.txt`, donc je suis resté sur un ensemble générique. Dites-moi si vous utilisez un framework (Django, Flask, etc.) ou des fichiers de données à exclure, et je les ajouterai.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 9.2,
+  "started": 1796567675.82,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4159,
+   "cache_read_input_tokens": 29505,
+   "output_tokens": 942,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4159,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 414,
+     "cache_read_input_tokens": 11161,
+     "cache_creation_input_tokens": 477,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 477
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0291494,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 9.2
+}

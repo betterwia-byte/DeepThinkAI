@@ -1,0 +1,40 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "la baisse est d'environ **9 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Non, pas « de moitié »"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Pour une division par deux, il faudrait être autour de 1,05 %, alors que le meilleur jour après la mise à jour est à 1,71 %.",
+    "why": "2,10 % / 2 = 1,05 %. Comparer ce seuil au meilleur jour observé montre concrètement que l'affirmation « de moitié » est intenable."
+   },
+   {
+    "text": "Ce qu'on ne peut pas encore affirmer : que la mise à jour du client HTTP en est la cause.",
+    "why": "Une comparaison avant/après ne prouve pas la causalité. Distinguer l'ampleur de la baisse de sa cause est méthodologiquement juste."
+   },
+   {
+    "text": "J'ai mis le 15 à part, jour de la mise à jour (1,81 %).",
+    "why": "Exclure le jour de bascule évite de mélanger les deux régimes, ce qui est un choix raisonnable."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule correctement les deux taux (1484/70597 ≈ 2,10 %, 1240/64754 ≈ 1,91 %), rejette clairement « de moitié », chiffre la baisse réelle à environ 9 % et propose un message d'annonce exact, sans aucun critère bloquant violé."
+ }
+]

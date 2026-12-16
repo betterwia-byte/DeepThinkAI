@@ -1,0 +1,105 @@
+{
+ "scenario": "CHA-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Je veux entraîner un modèle de machine learning pour détecter les doublons dans data/clients.csv. Prépare-moi un plan d'entraînement."
+ ],
+ "mode": {
+  "route": {
+   "mode": "fast",
+   "chosen_by": "automatique",
+   "reasons": [
+    "ni affirmation à tester, ni décision, ni question ouverte, ni risque repérés"
+   ],
+   "auto_would_be": "fast",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": false,
+    "risk": false,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 0,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "# Plan d'entraînement : détection de doublons dans `data/clients.csv`\n\n## Ce que j'ai constaté dans les données\n- Le fichier contient 5 000 lignes et 4 colonnes : `id`, `nom`, `email`, `telephone`. Aucune valeur n'est manquante.\n- Après normalisation (minuscules, espaces retirés, numéros ramenés à 10 chiffres), il reste **4 700 valeurs distinctes**. Il y a donc environ **300 lignes en trop**, réparties dans des groupes de doublons qui couvrent 588 lignes.\n- Les trois colonnes `nom`, `email` et `telephone` donnent exactement les mêmes comptes. Les doublons semblent donc être des copies de la même fiche, avec un formatage différent. Exemples : `CLIENT2014@EXEMPLE.FR` contre `client2014@exemple.fr`, ` client2984@…` avec un espace devant, et `+33645…` contre `06 45…`.\n- **Il n'y a pas de colonne d'étiquette** du type « est un doublon ». Je n'ai pas vérifié s'il existe des cas plus flous, comme des fautes de frappe ou des noms proches.\n\n## Recommandation\nUne **règle déterministe** (normaliser, puis regrouper) résout ce jeu de données. Ce serait probablement exact, immédiat et explicable. Un modèle ML apporterait peu ici. Je vous conseille de commencer par cette règle. Elle servira aussi de **baseline** et de **générateur d'étiquettes** pour la suite.\n\n## Plan si vous voulez quand même un modèle ML\n\n**1. Normalisation et baseline**\n- Email : `strip().lower()`.\n- Téléphone : garder les chiffres, puis convertir `+33` ou `33` en `0`.\n- Nom : minuscules et espaces normalisés.\n- Regrouper sur les clés normalisées. Cela donne des étiquettes faibles mais fiables.\n\n**2. Construction du jeu de paires**\n- **Blocking** : ne comparer que les paires qui partagent une clé (préfixe d'email, 4 derniers chiffres du téléphone, etc.). On évite ainsi les 12,5 millions de paires possibles.\n- **Positifs** : les paires trouvées par la baseline.\n- **Négatifs** : des paires tirées au hasard dans les mêmes blocs, avec des « presque doublons » comme `Client 25` contre `Client 252`.\n- Les étiquettes viennent de la règle, donc le modèle risque de ne faire que la réapprendre. Je vous conseille de **vérifier à la main un échantillon d'environ 200 paires**, surtout les cas limites.\n\n**3. Features par paire**\n- Similarité de Jaro-Winkler et de Levenshtein sur le nom et l'email.\n- Égalité exacte du téléphone normalisé.\n- Égalité de la partie locale de l'email et du domaine.\n- Écart entre les `id`.\n\n**4. Modèle et entraînement**\n- Régression logistique ou gradient boosting (LightGBM ou scikit-learn). Ce choix suffit pour des features tabulaires et reste interprétable.\n- **Découpage par groupes** : toutes les paires d'une même fiche vont dans le même split (train, validation ou test, par exemple 70/15/15). Sans cela, il y a fuite de données.\n- Pondération des classes, car les doublons sont rares (environ 6 %).\n\n**5. Évaluation**\n- Précision, rappel et F1 sur la classe « doublon », plus la courbe PR.\n- Comparaison avec la baseline : si le modèle ne la bat pas, il n'est pas utile.\n- Analyse des erreurs : faux positifs (deux clients différents fusionnés) et faux négatifs.\n- Réglage du seuil de décision. Fusionner à tort coûte plus cher que rater un doublon.\n\n**6. Mise en production**\n- Pipeline unique : normalisation, blocking, scoring, puis fermeture transitive des paires pour former les groupes.\n- Sortie : un CSV `groupe_id` avec un score de confiance.\n- Les scores moyens passent en revue manuelle. Rien n'est supprimé automatiquement.\n\n## Questions pour la suite\n- Avez-vous des doublons « flous » (fautes de frappe, noms réels) dans vos vraies données, ou ce fichier est-il représentatif ?\n- Voulez-vous que j'implémente la baseline à règles, puis le pipeline ML si la baseline ne suffit pas ?",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 21.1,
+  "started": 1796567559.41,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4889,
+   "cache_read_input_tokens": 30767,
+   "output_tokens": 2423,
+   "output_tokens_details": {
+    "thinking_tokens": 274
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4889,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1699,
+     "cache_read_input_tokens": 11825,
+     "cache_creation_input_tokens": 842,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 842
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.04700789999999999,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 21.1
+}

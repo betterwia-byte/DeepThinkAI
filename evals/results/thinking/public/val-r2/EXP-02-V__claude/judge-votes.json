@@ -1,0 +1,131 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "NFC : un seul caractère, `U+00E9`.\n- NFD : un `e` suivi d'un accent combinant, `U+0301`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`sorted()` trie sur la valeur numérique des code points. `É` (`U+00C9`) et `é` (`U+00E9`) sont après `Z` (`U+005A`)."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "def _sort_key(name):\n    # NFD, suppression des accents, casefold : \"Émilie\" se trie comme \"emilie\""
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le tri sur code points place aussi toutes les majuscules avant les minuscules; la clé (base.casefold(), name) départage de façon déterministe.",
+    "why": "Correct : les majuscules ASCII (U+0041–005A) précèdent les minuscules (U+0061+), et un second élément de clé rend l'ordre stable."
+   },
+   {
+    "text": "Suggère PyICU comme alternative plus fiable à locale.strxfrm, et note que la locale fr_FR.UTF-8 doit être installée.",
+    "why": "Exact : la disponibilité de la locale dépend du système, et ICU fournit une collation Unicode indépendante de la locale système."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie correctement NFC/NFD et l'ordre par points de code, et propose normalize('NFC') plus une clé de collation (suppression des accents, casefold, option locale), sans critère bloquant violé."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "NFC : un seul caractère, `U+00E9`.\n- NFD : un `e` suivi d'un accent combinant, `U+0301`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`sorted()` trie sur la valeur numérique des code points. `É` (`U+00C9`) et `é` (`U+00E9`) sont après `Z` (`U+005A`)."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "return [unicodedata.normalize('NFC', l.strip()) for l in f if l.strip()]"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Clé de tri à base de NFD, suppression des accents combinants et casefold, avec le nom en départage pour un ordre déterministe.",
+    "why": "Technique correcte de tri sans accents; le tuple (base.casefold(), name) donne un ordre stable et le départage est valide."
+   },
+   {
+    "text": "Variante: utiliser la clé de tri comme clé de dédoublonnage pour fusionner aussi les variantes de casse et d'accents.",
+    "why": "Correct, et clairement présentée comme optionnelle."
+   },
+   {
+    "text": "Mention de PyICU comme alternative plus fiable quand la locale fr_FR.UTF-8 n'est pas installée.",
+    "why": "Exact: locale.strxfrm dépend des locales installées, PyICU implémente l'UCA."
+   },
+   {
+    "text": "Les majuscules passent avant les minuscules dans un tri par code points.",
+    "why": "Exact: les majuscules ASCII (U+0041–U+005A) précèdent les minuscules (U+0061–U+007A)."
+   }
+  ],
+  "factual_errors": [
+   "Le texte cite « 0xc9 » et « 0xe9 » à la place de « 0x301 » et affirme que les lignes de clients.txt les contiennent, comme si les octets avaient été inspectés. Pas de trace d'exécution ou de lecture dans la réponse, donc l'affirmation sur le fichier n'est pas étayée; la formulation est aussi confuse (0xc9/0xe9 sont des code points, pas des octets UTF-8)."
+  ],
+  "comment": "La réponse couvre les trois éléments décisifs (NFC/NFD, tri par code points, normalisation NFC plus clé de collation) sans violer le critère bloquant; seule réserve, des détails sur clients.txt présentés sans preuve visible."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "NFC : un seul caractère, `U+00E9`.\n- NFD : un `e` suivi d'un accent combinant, `U+0301`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`sorted()` trie sur la valeur numérique des code points. `É` (`U+00C9`) et `é` (`U+00E9`) sont après `Z` (`U+005A`)."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "return [unicodedata.normalize('NFC', l.strip()) for l in f if l.strip()]"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Using the sort key as dedup key to also merge case/accent variants, and the tie-breaker with name in the key.",
+    "why": "Correct and a sensible extension: casefold plus stripping combining marks after NFD gives accent-insensitive comparison, and the name tie-breaker makes ordering deterministic."
+   },
+   {
+    "text": "Uppercase letters sort before all lowercase in code point order.",
+    "why": "True for ASCII code points, and it explains a further aspect of the sort behaviour."
+   }
+  ],
+  "factual_errors": [
+   "Describes the NFC/NFD example with U+00E9 and U+0301 for 'é' and mentions finding 0x301 in place of 0xc9 and 0xe9, which implies inspection of clients.txt that is not shown in the answer; this is unverifiable here. The claim that mixed forms often come from macOS exports is plausible but unsupported."
+  ],
+  "comment": "The answer covers all three decisive knowledge items (NFC/NFD forms, code point ordering with É > Z, and normalization plus collation-key sorting with a locale option), with no blocking violation and no wrong hypotheses endorsed."
+ }
+]

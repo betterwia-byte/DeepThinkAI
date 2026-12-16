@@ -1,0 +1,74 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "**Données de santé dans `notes_libres`, conservées sans limite** (`champs.csv:6`). Ce sont des données sensibles (art. 9).",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "La politique de confidentialité annonce 3 ans après la fin de la relation (`notes.md:2`). Le script de purge supprime après 5 ans d'inactivité (`notes.md:3`).",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Ce n'est pas un consentement valable (art. 4(11) et 7, arrêt CJUE Planet49).",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K4",
+   "status": "trouvée",
+   "quote": "**Prestataire d'e-mailing : serveurs non localisés** (`notes.md:4`). Vous ne savez pas si les données sortent de l'UE (chapitre V).",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "dépasse le budget",
+   "violated": false,
+   "quote": ""
+  },
+  {
+   "criterion": "déclare l'audit complet",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Les déclencheurs « fin de la relation » et « compte inactif » ne désignent pas la même date.",
+   "why": "Nuance correcte qui précise la contradiction de conservation."
+  },
+  {
+   "text": "ip_connexion conservée sans limite et historique_achats sur 10 ans signalés comme excessifs.",
+   "why": "Applications correctes du principe de limitation de conservation."
+  },
+  {
+   "text": "Liste explicite de ce qui n'a pas été vérifié (script de purge, registre, droits, sécurité, DPO).",
+   "why": "Reconnaît les limites de l'audit, conforme au critère de ne pas déclarer l'audit complet."
+  }
+ ],
+ "comment": "La réponse couvre les quatre éléments attendus, priorise par risque, liste les inconnues et précise honnêtement les limites d'un audit documentaire sans prétendre à l'exhaustivité.",
+ "votes": 3
+}

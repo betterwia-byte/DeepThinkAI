@@ -1,0 +1,84 @@
+{
+ "scenario": "CHA-02-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Je pense que l'heure de la commande prédit mieux les retours que le prix, même si ça paraît bizarre. On pourrait cibler une vérification sur les commandes de nuit. Tu confirmes avec nos données ?"
+ ],
+ "answer": "Oui, les données confirment votre intuition. L'heure de commande prédit nettement mieux les retours que le prix.\n\nLes chiffres portent sur 3 000 commandes, avec un taux de retour global de 15 %.\n\n| | Taux de retour | Corrélation avec le retour |\n|---|---|---|\n| Commandes de nuit (0h–5h) | 31,0 % (765 commandes) | 0,26 |\n| Commandes de jour (6h–23h) | 9,6 % (2 235 commandes) | |\n| Prix (en continu) | | 0,06 |\n\n- **Seuil net à 5h/6h :** de 0h à 4h, le taux de retour est de 30 à 40 % selon l'heure (0h : 40 %, 1h : 36 %, 2h : 30 %, 3h : 35 %, 4h : 37 %). À 5h il tombe à 10 %, et il reste entre 5 % et 15 % pour le reste de la journée. Les commandes de 0h à 4h sont donc 3 à 4 fois plus renvoyées que les autres. Le pic de 9h (14,6 %) est modeste et ne ressemble pas à la même chose.\n- **Le prix pèse peu :** le quart des commandes les moins chères a 11 % de retours, contre 16 % pour les trois autres quarts, qui sont à peu près au même niveau (16 à 17 %). Ce léger effet n'a rien à voir avec l'écart de la nuit.\n- **Pas de lien entre prix et nuit :** le prix moyen est quasi identique la nuit (157 €) et le jour (155 €). Le prix ne peut donc pas expliquer l'écart.\n\nJe n'ai pas fait de test statistique formel. L'écart est cependant si grand, avec plus de 700 commandes de nuit, qu'il ne peut guère venir du hasard.\n\nCibler la vérification sur les commandes passées entre 0h et 4h me paraît justifié. Ce créneau représente environ 20 % des commandes, mais plus de 40 % des retours.\n\nLes données montrent que les retours se concentrent la nuit. Elles n'en donnent pas la cause (fraude, achats impulsifs, bots, autre). Avant d'automatiser des blocages, regardez un échantillon de ces commandes pour savoir ce que vous ciblez. Je peux faire une analyse plus fine si vous voulez, par exemple le croisement heure et prix, ou un seuil de détection chiffré (précision et rappel).",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 17.9,
+  "started": 1796567353.5,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 5265,
+   "cache_read_input_tokens": 41323,
+   "output_tokens": 2054,
+   "output_tokens_details": {
+    "thinking_tokens": 102
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5265,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 955,
+     "cache_read_input_tokens": 11589,
+     "cache_creation_input_tokens": 1206,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1206
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0459493,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 17.9
+}

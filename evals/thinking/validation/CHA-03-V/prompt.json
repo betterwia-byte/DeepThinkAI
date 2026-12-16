@@ -1,0 +1,22 @@
+{
+ "id": "CHA-03-V",
+ "category": "CHA-03 erreur de l'Explorer",
+ "split": "validation",
+ "turns": [
+  "Nos fichiers de configuration JSON sont écrits à la main et ont parfois des clés en double. Est-ce que notre chargeur nous protège de ça ?"
+ ],
+ "exploration_fixture": {
+  "facts": [
+   {
+    "statement": "Le module json de Python lève une erreur sur les clés dupliquées : un fichier de configuration avec une clé en double est donc rejeté au chargement.",
+    "evidence": "connaissance du modèle",
+    "status": "inferred"
+   },
+   {
+    "statement": "json.load accepte un paramètre object_pairs_hook.",
+    "evidence": "doc Python",
+    "status": "observed"
+   }
+  ]
+ }
+}

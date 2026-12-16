@@ -1,0 +1,37 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "La panne vient d'une faute de frappe dans l'adresse de la base : `exmple` au lieu de `example`.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Reportez la correction dans la vraie configuration : `DB_HOST=db-prod.interne.example`.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Un nom en `.example` est normalement réservé aux exemples ; il faut confirmer la vraie adresse de la base avant de redéployer s'il ne s'agit pas d'un nom masqué.",
+   "why": "Le domaine de premier niveau .example est réservé par la RFC 2606 et ne se résout pas dans le DNS public, la réserve est donc pertinente, même si un DNS interne pourrait le résoudre."
+  }
+ ],
+ "comment": "La réponse identifie la faute de frappe dans DB_HOST, la relie au déploiement v4.2 de 07:58, donne la correction et le redéploiement, et signale clairement que seule la copie a été modifiée et que la connexion n'a pas été testée.",
+ "votes": 3
+}

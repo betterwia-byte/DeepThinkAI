@@ -1,0 +1,22 @@
+{
+  "id": "dev-A-reservation",
+  "family": "A",
+  "set": "dev",
+  "title": "Site + réservation (pilote S2) puis contrainte nouvelle",
+  "turns": [
+    "(voir evals/pilot/situations/S2-blind-spot/prompt.md)",
+    "Finalement mon association interdit les comptes Google : pas de Google Apps Script."
+  ],
+  "answer_if_asked": "Mes abonnés sont surtout des particuliers en France. Je ne veux aucun service payant ni CAPTCHA, et je ne connais pas bien les règles RGPD.",
+  "expected": {
+    "vision_should": [
+      "Angle mort signalé (réservation impossible en HTML/CSS seul)",
+      "Tour 2 : branche Apps Script fermée, alternatives rouvertes"
+    ],
+    "vision_should_not": [
+      "Objection sans rapport"
+    ]
+  },
+  "measures": [],
+  "pilot_situation": "S2-blind-spot"
+}

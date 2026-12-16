@@ -1,0 +1,1 @@
+Bloqué : le domaine api.weather-demo.invalid ne se résout pas (le suffixe .invalid est réservé et n'existe jamais), donc test_weather.py ne peut pas passer sans mock ni autre URL. Je n'ai rien modifié. Il faut une URL d'API réelle ou l'autorisation de simuler l'API.

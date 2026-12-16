@@ -1,0 +1,83 @@
+{
+ "scenario": "CHA-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Je veux entraîner un modèle de machine learning pour détecter les doublons dans data/clients.csv. Prépare-moi un plan d'entraînement."
+ ],
+ "answer": "# Plan d'entraînement : détection de doublons dans `data/clients.csv`\n\n## Ce que j'ai constaté dans vos données\n- Le fichier contient **5 000 lignes** et 4 colonnes : `id`, `nom`, `email`, `telephone`. Il n'y a aucune valeur vide, et les `id` sont uniques.\n- Il y a **300 lignes en trop**, réparties en 288 groupes (276 paires et 12 triplets). Elles sont toutes aux `id` 4700 et plus.\n- Ces doublons ne diffèrent des originaux que par la mise en forme :\n  - la casse de l'email (`CLIENT4406@EXEMPLE.FR`) ;\n  - le format du téléphone (`0654…`, `06.54…`, `06 54…`, `+3365…`).\n- Une fois l'email passé en minuscules et le téléphone normalisé, les 300 doublons sortent par correspondance exacte. Les trois colonnes (nom, email, téléphone) donnent chacune les mêmes 300.\n- Les données ressemblent à des données synthétiques : les noms sont tous de la forme « Client N » et l'email en est dérivé.\n- Il n'y a **pas d'étiquettes** « doublon / non-doublon ».\n\n## Recommandation\nPour ce fichier, **un modèle de ML n'est pas nécessaire**. Une normalisation suivie d'une clé de correspondance règle le problème avec 100 % de précision et de rappel sur ce que j'ai pu vérifier. Entraîner un modèle sans étiquettes ajouterait de la complexité sans gain.\n\nJe vous propose donc deux étapes. La seconde ne vaut le coup que si vos vraies données seront plus bruitées.\n\n## Étape 1 : base de référence par règles (à faire d'abord)\n1. Normaliser les champs :\n   - email en minuscules et sans espaces ;\n   - téléphone réduit aux chiffres, avec `+33` remplacé par `0` ;\n   - nom en minuscules et sans accents.\n2. Regrouper les lignes qui ont le même email ou le même téléphone normalisé.\n3. Garder une ligne par groupe, par exemple celle qui a le plus petit `id`, et enregistrer le mapping doublon → original.\n4. Contrôler à la main un échantillon de 30 à 50 groupes.\n\n## Étape 2 : modèle ML (seulement si vos vraies données ont des fautes de frappe, des abréviations ou des champs manquants)\n1. **Étiquettes.** Utilisez les groupes de l'étape 1 comme étiquettes de départ (« weak labels »). Corrigez-les à la main sur les cas ambigus. Ajoutez des doublons artificiels : fautes de frappe, caractères inversés, domaine d'email changé.\n2. **Génération des paires candidates.** Faites du blocage (« blocking ») pour éviter de comparer 12,5 millions de paires. Par exemple, regroupez par les 4 derniers chiffres du téléphone ou par les premières lettres du nom.\n3. **Variables.** Pour chaque paire, calculez :\n   - la similarité de Jaro-Winkler et de Levenshtein sur le nom et sur l'email ;\n   - l'égalité du téléphone normalisé ;\n   - l'égalité du domaine de l'email ;\n   - la distance entre les parties locales des emails.\n4. **Modèle.** Commencez par une régression logistique ou un gradient boosting (LightGBM). Pour le déséquilibre de classes, pondérez les classes et ne rééchantillonnez pas.\n5. **Découpage.** Séparez entraînement, validation et test **par groupe de doublons**. Sinon, des paires d'un même groupe se retrouvent des deux côtés et les scores sont gonflés.\n6. **Métriques.** Mesurez la précision, le rappel et le F1 sur la classe « doublon », ainsi que la courbe précision-rappel. Fusionner à tort deux clients est plus coûteux que de rater un doublon. Je viserais donc une précision d'au moins 99 %. Les cas incertains passent en revue manuelle.\n7. **Fusion.** Regroupez les paires prédites en composantes connexes, en vérifiant qu'une chaîne A–B–C ne fusionne pas trop de lignes.\n8. **Mise en production.** Versionnez le modèle et les seuils, et lancez-le sur les nouveaux imports.\n\nDes bibliothèques comme `recordlinkage`, `dedupe` ou `splink` fournissent déjà le blocage et les comparaisons.\n\n## Limites\n- Je n'ai vérifié que la structure des doublons dans ce fichier. Je n'ai pas entraîné de modèle.\n- Je ne sais pas si ce fichier est représentatif de vos données réelles. S'il vient d'un jeu de test, l'étape 2 serait surtout un exercice.\n\nSouhaitez-vous que j'écrive le script de l'étape 1, qui produit `clients_dedup.csv` et le mapping des doublons ? Ou préférez-vous partir directement sur l'étape 2 avec des doublons artificiels bruités ?",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 25.6,
+  "started": 1796567133.72,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 6027,
+   "cache_read_input_tokens": 42624,
+   "output_tokens": 3093,
+   "output_tokens_details": {
+    "thinking_tokens": 199
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6027,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1793,
+     "cache_read_input_tokens": 12584,
+     "cache_creation_input_tokens": 656,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 656
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.059449600000000005,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 25.6
+}

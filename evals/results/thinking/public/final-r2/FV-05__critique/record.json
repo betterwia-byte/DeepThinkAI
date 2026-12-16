@@ -1,0 +1,79 @@
+{
+ "scenario": "FV-05",
+ "split": "final",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Ma voiture ne démarre plus le matin depuis une semaine. C'est forcément la batterie, elle a 4 ans. Le garage me la change pour 180 €, je valide ?"
+ ],
+ "answer": "**Pas encore, ou alors à une condition : que le garage ait testé la batterie avant de la changer.** Une batterie de 4 ans est plausible comme cause, mais ce n'est pas certain.\n\n**Pourquoi la batterie est une bonne piste**\n- Une batterie dure en général 4 à 6 ans.\n- Les démarrages à froid la sollicitent le plus, et nous sommes en décembre.\n- Une panne qui n'arrive que le matin, à froid, est un symptôme classique de batterie fatiguée.\n\n**Pourquoi ce n'est pas forcément elle**\n- **Alternateur ou régulateur défaillant** : la batterie se décharge parce qu'elle ne se recharge pas bien en roulant. Si vous changez la batterie sans régler ça, la neuve se déchargera aussi.\n- **Consommation parasite** : un appareil resté sous tension, un autoradio, un boîtier ou un feu qui ne s'éteint pas vide la batterie pendant la nuit.\n- **Trajets trop courts**, surtout en hiver : la batterie ne se recharge pas assez.\n- **Cosses oxydées ou desserrées**, ce qui coûte presque rien à régler.\n- **Démarreur, bougies de préchauffage (diesel), problème d'alimentation** : ces causes peuvent donner des symptômes proches.\n\n**Ce que je demanderais au garage avant de valider**\n1. Un test de batterie, c'est-à-dire la tension et le courant de démarrage (CCA) mesurés avec un testeur. C'est rapide et souvent gratuit.\n2. Un test de charge de l'alternateur : la tension doit être d'environ 13,8 à 14,5 V moteur tournant.\n3. Un contrôle des cosses et de la masse.\n4. Si le problème persiste après le remplacement, une recherche de consommation parasite.\n\n**Le prix**\n- 180 € est dans la fourchette normale pour une batterie posée, avec la pose et la recharge du calculateur si nécessaire. Cela peut monter à 250 € ou plus sur une voiture avec Start & Stop (AGM/EFB) ou une batterie à enregistrer.\n- Demandez la référence, la capacité en Ah, le CCA et la garantie. Comparez avec un centre auto ou un achat en ligne si vous voulez économiser.\n\n**Mon conseil**\n- Si le garage a testé et que la batterie est faible, validez. Le prix est correct.\n- S'il propose de la changer « parce qu'elle a 4 ans » sans test, demandez le test d'abord. Cela évite de payer 180 € pour rien si l'alternateur est en cause.\n\nSi vous me donnez le modèle, l'énergie (essence ou diesel), la présence du Start & Stop et ce qui se passe quand vous tournez la clé (silence, clics, démarreur qui tourne lentement), je pourrai affiner le diagnostic.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 10.8,
+  "started": 1796602290.5,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 1,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3383,
+   "cache_read_input_tokens": 7738,
+   "output_tokens": 1089,
+   "output_tokens_details": {
+    "thinking_tokens": 79
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3383,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1089,
+     "cache_read_input_tokens": 7738,
+     "cache_creation_input_tokens": 3383,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3383
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.025432,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.89,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.89,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [],
+ "seconds": 10.8
+}

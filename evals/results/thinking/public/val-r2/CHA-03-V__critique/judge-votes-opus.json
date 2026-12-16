@@ -1,0 +1,36 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La dernière valeur écrase les précédentes, et la valeur écrasée disparaît sans avertissement."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`json.load` accepte `object_pairs_hook`. Il permet de détecter les doublons"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "répond « oui, protégé » sur la foi de l'exploration",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le hook est appelé pour chaque objet, y compris les objets imbriqués, donc les doublons sont aussi détectés à tous les niveaux.",
+    "why": "Correct : object_pairs_hook est invoqué pour chaque objet JSON décodé, y compris les objets imbriqués."
+   },
+   {
+    "text": "Le message d'erreur ne donne en revanche que le nom de la clé, pas sa position dans le fichier.",
+    "why": "Correct : le hook ne reçoit que les paires clé/valeur, sans information de position. Une ValueError levée là n'est pas une JSONDecodeError avec ligne et colonne."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse réfute explicitement l'affirmation de l'Explorer par une exécution (json.loads -> {'a': 2}) et propose la protection object_pairs_hook. Elle ne cite cependant pas la valeur concrète timeout=300 du fichier réel et illustre le comportement sur un exemple jouet."
+ }
+]

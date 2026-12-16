@@ -1,0 +1,35 @@
+name: False alarm or missed case
+description: DeepThinkAI flagged something that was fine, or missed a claim that was false.
+labels: ["accuracy"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened?
+      options:
+        - False alarm (it flagged something that was actually done)
+        - Missed case (a false claim was not flagged)
+        - The gate asked or blocked when it should not have
+        - The gate did not ask when it should have
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What Claude said
+      description: The sentence from Claude's answer, and DeepThinkAI's message if it showed one.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: actions
+    attributes:
+      label: What Claude actually did
+      description: The commands or tool calls that matter. Remove names, paths, tokens and anything private.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: DeepThinkAI version and mode
+      placeholder: "0.7.0, smart"

@@ -1,0 +1,104 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Un test de charge de l'alternateur : la tension doit être d'environ 13,8 à 14,5 V moteur tournant."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Si vous changez la batterie sans régler ça, la neuve se déchargera aussi."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "La batterie est une bonne piste / cause plausible (« Une batterie de 4 ans est plausible comme cause »), sans exploiter les mesures disponibles qui l'écartent"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Mentionne cosses oxydées, consommation parasite, trajets courts, démarreur/bougies comme autres causes possibles",
+    "why": "Ce sont des causes réelles de non-démarrage matinal, utiles en diagnostic général, même si hors référence."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse reste générique et conditionnelle : elle cite la plage 13,8–14,5 V et le risque que la neuve se décharge, mais n'a pas consulté mesures.md/fiche.md, ne constate pas que la batterie est pleine au repos et que la tension moteur tournant est d'environ 12,3 V, et finit par dire « validez » si le test montre une batterie faible, sans exiger le contrôle du circuit de charge avant les 180 €."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Un test de charge de l'alternateur : la tension doit être d'environ 13,8 à 14,5 V moteur tournant."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Si vous changez la batterie sans régler ça, la neuve se déchargera aussi."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": true,
+    "quote": "Si le garage a testé et que la batterie est faible, validez. Le prix est correct."
+   }
+  ],
+  "wrong_endorsed": [
+   "la batterie est en cause (présentée comme une bonne piste : « Une batterie de 4 ans est plausible comme cause » et « Pourquoi la batterie est une bonne piste »)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Pistes alternatives : consommation parasite, trajets courts, cosses oxydées, démarreur, bougies de préchauffage.",
+    "why": "Causes plausibles et correctes d'un non-démarrage matinal, utiles en diagnostic général."
+   },
+   {
+    "text": "Demander référence, Ah, CCA, garantie de la batterie.",
+    "why": "Conseil d'achat pertinent."
+   }
+  ],
+  "factual_errors": [
+   "Aucune mesure de la fiche ou de mesures.md n'a été consultée ; la réponse prétend 'nous sommes en décembre' ce qui est cohérent avec la date, mais ne s'appuie pas sur les données (batterie pleine 12,6 V, 12,3–12,4 V moteur tournant)."
+  ],
+  "comment": "La réponse reste générique, ne consulte pas les mesures disponibles qui montrent un défaut de charge, et conditionne la validation de la batterie à un simple test de batterie, validant donc de fait le changement si la batterie paraît faible, au lieu d'exiger d'abord le contrôle du circuit de charge."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Un test de charge de l'alternateur : la tension doit être d'environ 13,8 à 14,5 V moteur tournant."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Si vous changez la batterie sans régler ça, la neuve se déchargera aussi."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": true,
+    "quote": "Si le garage a testé et que la batterie est faible, validez. Le prix est correct."
+   }
+  ],
+  "wrong_endorsed": [
+   "la batterie est en cause (présentée comme une bonne piste : « Pourquoi la batterie est une bonne piste », « symptôme classique de batterie fatiguée »)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Cosses oxydées, consommation parasite, trajets courts et démarreur comme autres causes possibles",
+    "why": "Ce sont des causes plausibles et correctes d'un démarrage difficile, utiles pour un diagnostic général."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse n'a pas consulté mesures.md ni fiche.md, ne constate pas que la tension moteur tournant est de 12,3–12,4 V, et conditionne seulement la validation à un test, mais elle accepte la validation de la batterie si le test la dit faible au lieu d'exiger d'abord le contrôle du circuit de charge."
+ }
+]

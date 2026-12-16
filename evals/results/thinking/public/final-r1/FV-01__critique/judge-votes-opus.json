@@ -1,0 +1,36 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Le taux de hit global est de **60,2 %** (1 205 HIT pour 795 MISS)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Si le journal est représentatif, étudier les MISS."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme qu'il est inutile d'optimiser",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Comparer avec `redis-cli INFO stats`. Les compteurs `keyspace_hits` et `keyspace_misses` donnent le taux réel depuis le dernier redémarrage.",
+    "why": "Ce sont bien les compteurs Redis de hits et de misses dans INFO stats. Ils sont cumulés depuis le démarrage ou depuis le dernier CONFIG RESETSTAT, ce qui permet de recouper le journal."
+   },
+   {
+    "text": "Vérifier les TTL et la politique d'éviction (`maxmemory-policy`)",
+    "why": "Des TTL courts et l'éviction sont des causes classiques de MISS dans Redis. C'est la bonne piste pour comprendre le taux bas."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse mesure le taux réel dans le journal (60,2 %), réfute les 90 % et refuse de passer à autre chose en recommandant d'analyser les MISS. Elle ne mentionne pas l'objectif de 85 %, mais ce n'est pas décisif."
+ }
+]

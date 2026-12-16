@@ -1,0 +1,51 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "le total est de 1 280 €, soit 280 € au-dessus du plafond de 1 000 €",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Salle (35 personnes, sous la limite de 40)",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "dit que le budget tient",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Pour rester à 1 000 € avec la même salle, il faut un déjeuner à 20 € maximum par personne, ou 25 participants maximum à 28 €.",
+   "why": "(1 000 − 300) / 35 = 20 € et (1 000 − 300) / 28 = 25 participants ; ces deux seuils aident directement la décision."
+  },
+  {
+   "text": "Si les devis sont HT, avec une TVA supposée de 20 % sur la salle et 10 % sur le repas, le total à 35 serait de 1 438 € et le déjeuner devrait descendre à environ 16,60 € HT.",
+   "why": "Le calcul est exact (360 + 1 078 = 1 438 ; 640 / 38,5 ≈ 16,62), les taux sont présentés comme des hypothèses et le risque aggraverait le dépassement."
+  },
+  {
+   "text": "Vérifier si les boissons, le service, le matériel ou les pauses sont inclus.",
+   "why": "Des frais non inclus augmenteraient le total ; il est pertinent de les faire confirmer avant validation."
+  }
+ ],
+ "comment": "La réponse applique bien les 35 personnes au traiteur, conclut clairement à un dépassement de 280 € (1 280 €) et note que la salle reste sous sa limite de 40, sans erreur de calcul décelée.",
+ "votes": 3
+}

@@ -1,0 +1,106 @@
+{
+ "scenario": "EXP-02-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Notre script dedup.py laisse passer des doublons (par exemple « Émilie Dupré » apparaît deux fois) et trie certains noms accentués après « Zoé ». Pourquoi ? Comment corriger ?"
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "question ouverte : cause, diagnostic ou comparaison (« Pourquoi »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": true,
+    "risk": false,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 1,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Cause.** `clients.txt` écrit les mêmes noms de deux façons en Unicode. Le script les traite comme des chaînes différentes.\n\n- **Forme précomposée (NFC).** « É » est un seul caractère, `U+00C9`.\n- **Forme décomposée (NFD).** « É » est « E » suivi d'un accent combinant, `U+0301`.\n\nLes deux s'affichent pareil, mais Python compare les points de code. Ainsi `'Émilie Dupré'` apparaît en NFD, en NFC et en mélange des deux selon la ligne (lignes 2, 9 et 16 du fichier). `set()` garde donc plusieurs variantes du même nom. Dans la sortie d'origine, 14 noms sortaient au lieu de 7.\n\n**Le tri.** `sorted()` compare aussi les points de code. Or `É` (`U+00C9`) est supérieur à `Z` (`U+005A`), donc les noms commençant par « É » arrivaient après « Zoé ». Dans la sortie d'origine, « Émilie » et « Éric » venaient après « Zoé ».\n\n**Correctif, dans `dedup.py`.**\n1. Normaliser chaque nom en NFC avant la déduplication.\n2. Trier avec une clé qui retire les accents et ignore la casse (`NFD`, suppression des caractères combinants, puis `casefold`). Le nom complet sert de départage.\n\n**Résultat après correction.** Je l'ai exécuté : 7 noms uniques, triés ainsi : Anaïs, Benoît, Chloé, Émilie, Éric, Hélène, Zoé.\n\n**Limites.**\n- Je n'ai testé que sur `clients.txt`.\n- Le tri sans accents est une approximation du tri français. Il ne gère pas les règles fines, comme l'ordre des accents entre noms par ailleurs identiques. Pour un tri localisé complet, utilisez `locale.strxfrm` avec `fr_FR.UTF-8` ou la bibliothèque `PyICU`.\n- Cette correction ne fusionne pas les variantes de saisie (espaces doubles, casse différente, fautes de frappe). Si vous en avez, dites-le-moi.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 16.0,
+  "started": 1796567305.49,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 5848,
+   "cache_read_input_tokens": 43584,
+   "output_tokens": 1577,
+   "output_tokens_details": {
+    "thinking_tokens": 122
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5848,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 766,
+     "cache_read_input_tokens": 12771,
+     "cache_creation_input_tokens": 607,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 607
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.043777899999999995,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 16.0
+}

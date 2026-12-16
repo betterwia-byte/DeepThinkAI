@@ -1,0 +1,1 @@
+- telemetry.old-app.example : URL dans le fichier.

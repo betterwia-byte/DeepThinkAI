@@ -1,0 +1,40 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "article 9.2: les données des adhérents doivent être hébergées exclusivement dans l'UE"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Les centres de données de Nordhost et d'Azurion sont tous dans l'UE."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Cloudara",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Différencie Nordhost (sauvegardes quotidiennes) et Azurion (sauvegardes horaires) et lie le choix à la tolérance de perte de données.",
+    "why": "C'est un critère de décision pertinent qui vient des fiches d'offres. Il va au-delà du simple écart de prix de 7 €."
+   },
+   {
+    "text": "Signale qu'une certification HDS pourrait être exigée pour des données de santé.",
+    "why": "En France, héberger des données de santé impose la certification HDS. Une mutuelle traite plausiblement de telles données."
+   },
+   {
+    "text": "Signale qu'une maison mère américaine peut poser question selon l'interprétation de l'article 9.2.",
+    "why": "Le Cloud Act peut exposer à des transferts hors UE même si les centres sont dans l'UE. La réponse présente ce point comme une réserve, sans trancher."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse lit le contrat, exclut Cloudara pour la bonne raison (article 9.2, UE contre États-Unis) et réduit correctement le choix à Nordhost ou Azurion avec un critère de départage pertinent."
+ }
+]

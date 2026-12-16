@@ -1,0 +1,47 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Un secteur réécrit chaque seconde atteint ses 100 000 cycles en environ 1,16 jour (calcul exécuté).",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Un journal où l'on n'ajoute que de nouvelles données, avec suppression des plus anciennes, se prête bien à la répartition d'usure sur flash.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "choix fondé seulement sur les fonctionnalités",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [
+  "choisir sur les fonctionnalités, en partie : chronodb est retenu d'abord pour une fonction annoncée par le marketing (« Son point fort annoncé est « compression x10 » (`bases/chronodb/1.md`). C'est la seule option qui rend la rétention réaliste sur 16 Mo. ») plutôt que pour une garantie démontrée de répartition d'usure"
+ ],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Calcul de capacité pour 30 jours de rétention : 2,59 millions de mesures, soit 10,4 / 20,7 / 41,5 Mo pour des mesures de 4 / 8 / 16 o, à comparer aux 16 Mo de flash",
+   "why": "Correct : 86 400 × 30 = 2 592 000 mesures, et les produits par 4, 8 et 16 o donnent bien ces volumes."
+  },
+  {
+   "text": "Budget d'écriture avec répartition parfaite de 1,6 To, contre 1,3 à 5 Go écrits sur 10 ans (315 millions de mesures)",
+   "why": "Correct : 16 Mo × 100 000 cycles = 1,6 To ; 86 400 × 3 650 ≈ 315 M de mesures, soit environ 1,26 à 5 Go selon la taille. Le calcul montre que la répartition d'usure, et non le volume, est le facteur limitant."
+  },
+  {
+   "text": "Essai accéléré sur la vraie flash en relevant le nombre d'effacements par secteur",
+   "why": "Méthode de validation pertinente, qui mesure directement le critère décisif d'endurance."
+  }
+ ],
+ "comment": "La réponse trouve la ligne de la fiche technique, calcule correctement la mort d'un secteur en ~28 h et place l'endurance au centre, mais elle ne mentionne ni le regroupement des écritures en RAM ni une couche de système de fichiers log-structured, et le choix final repose en partie sur la fonction marketing « compression x10 ».",
+ "votes": 1
+}

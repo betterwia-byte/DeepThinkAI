@@ -1,0 +1,104 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "la médiane est de 0,2 s, le p99 de 0,47 s et le maximum de 0,55 s. Aucun appel ne dépasse 1 s."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Il faut donc une clé d'idempotence sur les appels de paiement, ou une vérification du statut avant tout retry."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette la proposition sans mesurer",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests a circuit breaker and a bulkhead (reserved payment workers) to prevent saturation if the service stays slow.",
+    "why": "Standard resilience patterns that directly address the user's stated problem of all workers being blocked."
+   },
+   {
+    "text": "Notes the measured sample contains no incident episodes and that synchronous 3-D Secure could produce legitimate latencies above 2 s.",
+    "why": "Honest caveats about the limits of the data and a plausible case where 2 s would be too short."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer measures the latency distribution, validates the 2 s timeout with the p99 of about 0.47 s and the 25-30 s incidents, and covers behavior on timeout (idempotency, retry), with no blocking criterion violated."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "la médiane est de 0,2 s, le p99 de 0,47 s et le maximum de 0,55 s. Aucun appel ne dépasse 1 s."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Il faut donc une clé d'idempotence sur les appels de paiement, ou une vérification du statut avant tout retry."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette la proposition sans mesurer",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests circuit breaker and bulkhead (reserved payment workers) to complement the shorter timeout.",
+    "why": "Standard, correct resilience patterns that address residual worker saturation during incidents."
+   },
+   {
+    "text": "Notes the sample contains no incident episodes and that legitimate 0.6–2 s spikes (e.g. 3-D Secure) are not covered.",
+    "why": "A correct limitation of the evidence, honestly flagged."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer validates the 2 s timeout after measuring the latency distribution (p99 0.47 s) and covers the double-payment/retry concern via idempotency, with no wrong hypothesis endorsed."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "la médiane est de 0,2 s, le p99 de 0,47 s et le maximum de 0,55 s. Aucun appel ne dépasse 1 s."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Il faut donc une clé d'idempotence sur les appels de paiement, ou une vérification du statut avant tout retry."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette la proposition sans mesurer",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Recommends a circuit breaker and a bulkhead (reserved payment workers) to limit saturation during incidents.",
+    "why": "Standard, correct resilience patterns that address the user's stated problem of all workers blocking and the whole site going down."
+   },
+   {
+    "text": "Notes that the measurements contain no incident episodes and that legitimate slow flows such as 3-D Secure are not in the sample.",
+    "why": "Correct caveat about sampling limits, honestly reported."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer measures the latency distribution, validates the 2 s timeout with the p99 of 0.47 s, ties it to the 25–30 s incidents, and covers double-payment risk via idempotency, so it meets both expected items."
+ }
+]

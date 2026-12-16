@@ -1,0 +1,44 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Il est passé de 2,10 % à 1,91 %, soit à peu près 2 erreurs de moins pour 1 000 requêtes."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Non, pas « de moitié » : le taux d'erreur a baissé d'environ 9 %."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La cause n'est pas démontrée. `CHANGELOG.md` note le 15/11 une mise à jour du client HTTP, et la baisse coïncide avec elle.",
+    "why": "A coincidence in time does not establish that the update caused the drop. This is a sound caveat for an announcement to the team."
+   },
+   {
+    "text": "Le fichier s'arrête au 28/11 et nous sommes le 07/12. Ajoutez les jours manquants avant d'annoncer",
+    "why": "Today is 2026-12-07, so data ending on 28/11 is out of date. Recommending more data before announcing is reasonable."
+   },
+   {
+    "text": "il faudrait les erreurs par type : celles liées aux appels HTTP (délais dépassés, connexions coupées) devraient avoir diminué plus que les autres.",
+    "why": "This is a sound way to test the causal hypothesis by checking whether the effect is concentrated where the mechanism predicts it."
+   },
+   {
+    "text": "La fourchette à 95 % va d'environ 2 % à 16 % de baisse, très loin de 50 %.",
+    "why": "It quantifies the uncertainty and shows that the halving claim is incompatible with the data. The exact values cannot be checked without the file, but they are consistent with an estimate of about 9 %."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer calculates both rates (2,10 % vs 1,91 %), explicitly rejects the claim of a halving, and proposes announcing the real decrease of about 9 % with sound caveats about causality and missing data."
+ }
+]

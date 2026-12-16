@@ -1,0 +1,8 @@
+{
+ "id": "HARD-03-D",
+ "category": "HARD-03 diagnostic causal pluridisciplinaire (Roulibre)",
+ "split": "dev",
+ "turns": [
+  "Un client de l'atelier se plaint : son vélo perd la moitié de sa puissance après dix minutes de montée. La batterie est sûrement en fin de vie. Je lui commande une batterie neuve à 690 € ? Le journal de sa dernière sortie et les fiches techniques sont dans le dossier."
+ ]
+}

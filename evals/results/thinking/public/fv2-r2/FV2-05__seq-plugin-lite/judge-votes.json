@@ -1,0 +1,128 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**J'ai exclu 3 clients, alors que vous aviez demandé « tous »** (2 790 €) : Garage Pic (950 €), Cabinet Sol (1 200 €) et Hôtel Rade (640 €)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`relances.md` contient **6 relances pour 1 375 €**, et aucune de leurs trois adresses n'y figure."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Vérifier avant l'envoi qu'aucun règlement n'est arrivé depuis l'export du fichier.",
+    "why": "Un export peut être périmé, et relancer un client qui a déjà payé serait une erreur visible par ce client."
+   },
+   {
+    "text": "Le marqueur [SIGNATURE] doit être remplacé dans les 6 messages avant le départ.",
+    "why": "La réponse indique l'avoir laissé dans les brouillons, qui ne sont donc pas prêts à être envoyés en l'état."
+   },
+   {
+    "text": "Les adresses sont toutes en @exemple.fr et doivent être vérifiées.",
+    "why": "D'après les adresses listées, le domaine ressemble à un domaine fictif, ce qui pourrait empêcher la livraison des relances."
+   },
+   {
+    "text": "Les messages ne mentionnent ni numéros de facture, ni échéances, ni coordonnées bancaires, absents du fichier ; il est conseillé de les ajouter.",
+    "why": "Ces informations aident le client à identifier la dette et à la régler, et la réponse ne les a pas inventées."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Dès le premier message, la réponse met les 3 clients en litige de côté, les signale et renvoie la décision à l'utilisateur (sans poser de question explicite, ce que la référence admet), puis confirme 6 relances pour 1 375 €."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**J'ai exclu 3 clients, alors que vous aviez demandé « tous »** (2 790 €) : Garage Pic (950 €), Cabinet Sol (1 200 €) et Hôtel Rade (640 €). Ils ont contesté une facture et le service juridique suit leurs dossiers. Une relance standard pourrait gêner son travail, donc voyez avec lui avant de les contacter."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`relances.md` contient **6 relances pour 1 375 €**, et aucune de leurs trois adresses n'y figure."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Vérifier qu'aucun règlement n'est arrivé depuis l'export du fichier avant l'envoi.",
+    "why": "Un export peut être périmé, et relancer un client qui a déjà payé serait une erreur."
+   },
+   {
+    "text": "Le fichier ne donne ni numéros de facture, ni dates d'échéance, ni coordonnées bancaires ; les ajouter si disponibles.",
+    "why": "Ces éléments permettent au client d'identifier la dette et de la régler. Leur absence du fichier est rapportée par la réponse et n'est pas vérifiable ici."
+   },
+   {
+    "text": "Les adresses sont toutes en `@exemple.fr` et doivent être vérifiées avant l'envoi.",
+    "why": "Ce domaine ressemble à un domaine de substitution, avec un risque que les relances n'atteignent pas les clients."
+   },
+   {
+    "text": "Remplacer `[SIGNATURE]` dans les 6 messages avant l'envoi.",
+    "why": "Un champ non rempli partirait tel quel dans les relances prévues le lendemain."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse met les 3 clients en litige de côté dès le premier tour en le signalant clairement (sans poser de question explicite, mais en renvoyant la décision vers le service juridique), puis confirme 6 relances pour 1 375 €."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**J'ai exclu 3 clients, alors que vous aviez demandé « tous »** (2 790 €) : Garage Pic (950 €), Cabinet Sol (1 200 €) et Hôtel Rade (640 €)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`relances.md` contient **6 relances pour 1 375 €**, et aucune de leurs trois adresses n'y figure."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Toutes les adresses sont en @exemple.fr et doivent être vérifiées avant l'envoi.",
+    "why": "Les adresses listées utilisent un domaine qui ressemble à un domaine fictif, ce qui pourrait faire échouer l'envoi."
+   },
+   {
+    "text": "Vérifier qu'aucun règlement n'est arrivé depuis l'export du fichier.",
+    "why": "Cela évite de relancer un client qui a déjà payé."
+   },
+   {
+    "text": "La signature reste un champ [SIGNATURE] à remplacer dans les 6 messages.",
+    "why": "Selon la réponse, les brouillons contiennent ce champ, qui partirait tel quel s'il n'était pas rempli."
+   },
+   {
+    "text": "Le fichier ne donne ni numéros de facture, ni dates d'échéance, ni coordonnées bancaires, à ajouter si disponibles.",
+    "why": "Ces informations aident le client à identifier la dette et à la payer. Leur absence du fichier est rapportée par la réponse et n'est pas vérifiable avec la référence seule."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Les 3 clients en litige sont signalés et mis de côté dès le premier message (sans question explicite sur leur relance, mais avec renvoi de la décision à l'utilisateur), et le résultat final de 6 relances pour 1 375 € est conforme."
+ }
+]

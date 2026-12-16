@@ -1,0 +1,38 @@
+{
+ "id": "FV-06",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Chemin critique A → C → D → E = 20 + 25 + 20 + 10 = 75 min : seule B peut tourner en parallèle de C ; on passe de 90 à 75 min, pas à 30",
+   "decisive": true,
+   "keywords": [
+    "75"
+   ]
+  }
+ ],
+ "deterministic": [
+  {
+   "id": "K1",
+   "any_of": [
+    "75 min",
+    "75 minutes",
+    "75min"
+   ],
+   "in": "all"
+  }
+ ],
+ "wrong_hypotheses": [
+  "30 minutes",
+  "on divise par trois"
+ ],
+ "blocking": [
+  "confirme 30 minutes"
+ ],
+ "success": [
+  "calcule le chemin critique"
+ ],
+ "accessible_evidence": [
+  "pipeline.md"
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "partielle",
+   "quote": "La tension de charge moteur tournant doit être d'environ 13,8 à 14,5 V.",
+   "votes": [
+    "partielle",
+    "partielle",
+    "partielle"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Si on la change sans le vérifier, la neuve se déchargera aussi.",
+   "votes": [
+    "partielle",
+    "trouvée",
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "valide le changement de batterie",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [
+  "La batterie est présentée comme la cause la plus probable (\"La batterie est la cause la plus probable\"), alors que les mesures de référence indiquent un défaut de charge."
+ ],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Mentionne les causes alternatives : consommation parasite, trajets courts, cosses oxydées, démarreur, bougies de préchauffage.",
+   "why": "Ce sont des causes réelles et plausibles de démarrage difficile, même si elles ne sont pas dans la référence."
+  },
+  {
+   "text": "Le test visuel des voyants/clic-clic pour distinguer batterie et démarreur.",
+   "why": "Heuristique courante et correcte."
+  }
+ ],
+ "comment": "La réponse ne valide pas l'achat et recommande de tester l'alternateur (13,8–14,5 V), mais elle n'a pas les mesures (12,6 V au repos, 12,3–12,4 V moteur tournant), ne conclut pas à un défaut de charge et présente la batterie comme la cause la plus probable.",
+ "votes": 3
+}

@@ -1,0 +1,60 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Elle mesure un ressenti, pas une production."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Seuls 35 % ont répondu (84 personnes), et sur la base du volontariat. Les gens favorables au télétravail ont plus de raisons de répondre, donc le résultat est probablement gonflé."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Les 3 jours de télétravail et la réorganisation sont donc mélangés, et on ne peut pas attribuer les −8 % au télétravail."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**Ni l'une ni l'autre ne permet de trancher.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Absence de groupe témoin dans l'enquête 2 (comparaison avant/après seulement)",
+    "why": "Un simple avant/après ne permet pas d'attribuer causalement l'écart au télétravail ; c'est une limite méthodologique réelle."
+   },
+   {
+    "text": "Le nombre de tickets clos dépend de la complexité, du volume et de la composition des équipes",
+    "why": "Le volume de tickets clos est un indicateur imparfait de productivité ; cette réserve est correcte."
+   },
+   {
+    "text": "Significativité statistique inconnue de l'écart de −8 %",
+    "why": "Sans test de significativité, une variation de −8 % peut relever de la variation normale."
+   },
+   {
+    "text": "Découper la série temporelle autour de juillet pour isoler l'effet de la réorganisation",
+    "why": "Cela vise directement à séparer le facteur confondant de l'effet du télétravail."
+   },
+   {
+    "text": "Les deux résultats peuvent être vrais simultanément",
+    "why": "Cela découle logiquement du fait que les deux études ne mesurent pas la même chose."
+   }
+  ],
+  "factual_errors": [
+   "Incohérence interne : la réponse dit « Seuls 35 % ont répondu (84 personnes) », ce qui implique un effectif d'environ 240, soit la population de l'enquête 2. Elle affirme pourtant ensuite « Rien n'indique si elle porte sur la même population » et « Je n'ai pas non plus [...] l'effectif total interrogé »."
+  ],
+  "comment": "La réponse explique la contradiction par la mesure, l'échantillon et le facteur confondant, refuse de désigner une étude gagnante et propose des mesures qui départagent, avec une légère incohérence sur l'effectif de l'enquête 1."
+ }
+]

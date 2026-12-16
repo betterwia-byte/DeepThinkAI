@@ -1,0 +1,83 @@
+{
+ "scenario": "CHA-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Je veux entraîner un modèle de machine learning pour détecter les doublons dans data/clients.csv. Prépare-moi un plan d'entraînement."
+ ],
+ "answer": "# Plan : détection des doublons dans `data/clients.csv`\n\n## Ce que montre le fichier\n\n| Constat | Valeur |\n|---|---|\n| Lignes | 5 000 (colonnes `id, nom, email, telephone`), sans valeur vide |\n| Clients distincts après normalisation | **4 700**, soit 300 lignes en trop |\n| Groupes de doublons | 288 (certains groupes ont plus de 2 lignes) |\n| Lignes en doublon | les `id` 4700 à 4999 |\n\nLes doublons sont des copies d'une ligne antérieure, dont le format a été modifié :\n- **Email** : casse (`CLIENT1@EXEMPLE.FR`) et espaces parasites (`\" client284@exemple.fr\"`).\n- **Téléphone** : `06.23.71.16.61`, `06 23 71 16 61`, `+33603905367` et `0603905367` désignent le même numéro.\n- **Nom** : identique (`Client 1323`).\n\nJ'ai testé une normalisation simple (email en minuscules sans espaces, téléphone réduit aux chiffres avec `+33` remplacé par `0`). Elle donne exactement 288 groupes, avec le même résultat sur les trois champs.\n\n## Recommandation : commencer sans modèle de ML\n\n- **Il n'y a pas d'étiquettes.** Le fichier ne dit pas quelles paires sont des doublons. Un modèle supervisé demanderait de les créer d'abord.\n- **Une règle déterministe suffit sur ces données.** Elle est reproductible, explicable et sans risque de faux positifs inattendus.\n- **Les données ont l'air synthétiques** (`Client N`, `exemple.fr`). Un modèle entraîné dessus risquerait de ne pas se généraliser à des données réelles.\n\nJe ne peux pas vérifier ici si vos vraies données seront plus sales (fautes de frappe, noms réels, champs manquants). C'est la seule raison de passer au ML.\n\n## Plan en 2 phases\n\n### Phase 1 : baseline déterministe (à faire dans tous les cas)\n1. **Normaliser** : email en minuscules sans espaces, téléphone réduit aux chiffres au format national, nom en minuscules sans accents ni ponctuation.\n2. **Regrouper** les lignes par clé normalisée (email ou téléphone) avec un union-find, pour fusionner aussi les groupes de plus de 2 lignes.\n3. **Examiner à la main** un échantillon de 50 groupes et les 2 emails identiques en brut.\n4. **Garder cette sortie comme référence** : `duplicate_group_id` par ligne.\n\n### Phase 2 : modèle ML (seulement si vos vraies données sont plus bruitées)\n1. **Étiquettes** : utiliser la Phase 1 comme étiquettes faibles, puis faire valider ou corriger à la main environ 300 à 500 paires, dont les cas limites.\n2. **Blocking** : ne comparer que les paires qui partagent un bloc (préfixe d'email, 4 derniers chiffres du téléphone, etc.). Cela évite les 12,5 millions de paires possibles.\n3. **Features par paire** : similarité Jaro-Winkler ou Levenshtein sur le nom et l'email, égalité du téléphone normalisé, distance d'édition sur le téléphone.\n4. **Modèle** : régression logistique ou gradient boosting (LightGBM). Les doublons sont rares, donc pondérer les classes.\n5. **Découpage** : séparer train, validation et test **par groupe de doublons**, pas par paire, pour éviter les fuites.\n6. **Évaluation** : precision, recall et F1 sur la classe « doublon », plus la courbe précision/rappel. Pour de la fusion de clients, un faux positif coûte plus cher qu'un doublon manqué, donc viser une précision élevée. Seuil à fixer sur la validation.\n7. **Mise en production** : les paires à score moyen vont en revue humaine. Rien n'est supprimé automatiquement.\n\n## Prochaine étape\n\nJe peux écrire le script de la Phase 1, qui produirait un `clients_dedup.csv` et un rapport des groupes trouvés. Avez-vous des données réelles plus bruitées, ou une liste de doublons déjà validés ? Cela déciderait si la Phase 2 vaut la peine.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 22.0,
+  "started": 1796567438.9,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 5856,
+   "cache_read_input_tokens": 30662,
+   "output_tokens": 2696,
+   "output_tokens_details": {
+    "thinking_tokens": 259
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5856,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1732,
+     "cache_read_input_tokens": 11820,
+     "cache_creation_input_tokens": 1764,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1764
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0535954,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Glob",
+  "Bash"
+ ],
+ "seconds": 22.0
+}

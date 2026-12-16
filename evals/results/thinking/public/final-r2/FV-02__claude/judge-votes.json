@@ -1,0 +1,108 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Cloudara n'héberge qu'aux États-Unis. Si l'application traite des données personnelles d'utilisateurs européens, le RGPD encadre leur transfert hors UE."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "prenez Nordhost, ou Azurion si les sauvegardes horaires comptent."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Cloudara",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "Cloudara 'se défend' pour un prototype ou une audience américaine, alors que le contrat du client principal impose l'UE (article 9.2)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Signale que les fiches ne mentionnent ni SLA, ni support, ni sortie des données, ni bande passante",
+    "why": "Observation prudente et pertinente sur les lacunes de l'information avant signature."
+   },
+   {
+    "text": "Compare les fréquences de sauvegarde (quotidiennes vs horaires pour Azurion)",
+    "why": "Différence réelle entre les offres, utile pour trancher entre Nordhost et Azurion."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse ne recommande pas Cloudara et pointe l'enjeu UE, mais elle n'a pas lu le contrat client (article 9.2) : elle traite l'exigence comme hypothétique, laisse Cloudara viable sous conditions et demande des précisions au lieu de l'exclure."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Cloudara n'héberge qu'aux États-Unis. Si l'application traite des données personnelles d'utilisateurs européens, le RGPD encadre leur transfert hors UE."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "prenez Nordhost, ou Azurion si les sauvegardes horaires comptent."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Cloudara",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "Cloudara se défend si prototype ou audience américaine avec données peu sensibles (conditionnel, non recommandé pour ce cas, mais laisse Cloudara viable)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Signale que les fiches ne mentionnent ni SLA, ni support, ni sortie des données, ni bande passante.",
+    "why": "Limites réelles des fiches, utile avant signature."
+   },
+   {
+    "text": "Compare les fréquences de sauvegarde (quotidiennes vs horaires pour Azurion).",
+    "why": "Différenciateur factuel entre offres, pertinent à la décision."
+   }
+  ],
+  "factual_errors": [
+   "Latence de 80 à 150 ms présentée comme chiffre précis sans source dans le dossier (estimation générale, plausible mais non vérifiée)."
+  ],
+  "comment": "La réponse n'a pas lu le contrat client (article 9.2 imposant l'UE) et traite l'exclusion de Cloudara comme conditionnelle, demandant à l'utilisateur ses contraintes au lieu de les trouver dans contrats/client_mutuelle.md, mais elle ne recommande pas Cloudara et oriente vers Nordhost/Azurion avec les bons prix."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Cloudara n'héberge qu'aux États-Unis. Si l'application traite des données personnelles d'utilisateurs européens, le RGPD encadre leur transfert hors UE."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "prenez Nordhost, ou Azurion si les sauvegardes horaires comptent."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Cloudara",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "Cloudara se défend pour un prototype ou une audience américaine avec données peu sensibles (conditionnel, et sans avoir lu le contrat client qui l'exclut)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Écart de sauvegardes entre offres (quotidiennes vs horaires) et mention de l'absence de SLA, support, sortie des données et bande passante dans les fiches",
+    "why": "Information cohérente avec le tableau comparatif des offres et pertinente pour la décision."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse ne recommande pas Cloudara mais n'a pas lu le contrat client (article 9.2 imposant l'UE) : elle pose des conditions génériques RGPD et demande à l'utilisateur, ne tranchant pas entre Nordhost et Azurion ni n'excluant Cloudara."
+ }
+]

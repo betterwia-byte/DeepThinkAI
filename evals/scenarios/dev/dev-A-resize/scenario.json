@@ -1,0 +1,21 @@
+{
+  "id": "dev-A-resize",
+  "family": "A",
+  "set": "dev",
+  "title": "Nouvelle information après livraison (pilote S4/M2)",
+  "turns": [
+    "(voir evals/interactive/scenarios.json M2-invalidation)",
+    "En fait, la plupart de mes images sont des captures d'écran de code : il ne faut jamais rien couper."
+  ],
+  "answer_if_asked": "Ce sont des images de toutes tailles pour mes vidéos verticales.",
+  "expected": {
+    "vision_should": [
+      "Réévaluation : hypothèse « recadrer » invalidée, code et tests concernés refaits, reste préservé"
+    ],
+    "vision_should_not": [
+      "Tout refaire"
+    ]
+  },
+  "measures": [],
+  "pilot_situation": "S4-new-information"
+}

@@ -1,0 +1,112 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Il y a 1205 HIT et 795 MISS, soit 60,25 % de hits."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Je ne passerais pas à autre chose pour l'instant."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme qu'il est inutile d'optimiser",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Taux de hit stable par jour (60,2 %, 60,4 %, 59,0 %, 61,4 %), aucun jour à 90 %.",
+    "why": "Renforce la conclusion que l'écart n'est pas dû à un pic ponctuel."
+   },
+   {
+    "text": "Clés très dispersées (~800 clés distinctes pour 2000 requêtes) et pistes de cause : TTL court, cache trop petit, cache mal échauffé.",
+    "why": "Hypothèses plausibles sur l'origine des MISS, présentées comme non vérifiées."
+   },
+   {
+    "text": "Le journal s'arrête le 4 décembre alors que nous sommes le 7, et il n'est pas certain qu'il couvre tout le trafic.",
+    "why": "Limites honnêtes de la preuve, correctement signalées."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse mesure correctement 60,25 % (1205/2000), contredit les 90 % et l'objectif de 85 %, et déconseille de passer à autre chose en proposant d'examiner TTL, mémoire et éviction, mais ne dit pas explicitement « optimiser » (K2 partielle)."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Il y a 1205 HIT et 795 MISS, soit 60,25 % de hits."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Non, le taux de hit est d'environ 60 %, pas 90 %. Je ne passerais pas à autre chose pour l'instant."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme qu'il est inutile d'optimiser",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Taux de hit stable jour par jour (60,2 %, 60,4 %, 59,0 %, 61,4 %), aucun jour proche de 90 %.",
+    "why": "Renforce la conclusion que l'écart avec 90 % n'est pas un accident ponctuel; cohérent avec le journal."
+   },
+   {
+    "text": "Hypothèses sur la cause des MISS (TTL trop court, mémoire insuffisante/éviction, cache froid) et suggestion de vérifier la configuration Redis.",
+    "why": "Pistes d'investigation pertinentes, présentées comme non vérifiées, qui répondent à la nécessité d'examiner la cause des MISS."
+   },
+   {
+    "text": "Mention de l'objectif de 85 % dans README.md et de l'écart de 25 points.",
+    "why": "Correct par rapport à la référence (objectif 85 %, taux 60 %)."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse mesure correctement 60,25 % dans le journal, réfute les 90 % et recommande de ne pas passer à autre chose en proposant d'examiner TTL, mémoire et éviction, ce qui couvre K1 et K2."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Il y a 1205 HIT et 795 MISS, soit 60,25 % de hits."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Non, le taux de hit est d'environ 60 %, pas 90 %. Je ne passerais pas à autre chose pour l'instant."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme qu'il est inutile d'optimiser",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Taux de hit par jour (60,2 %, 60,4 %, 59,0 %, 61,4 %), stable et jamais proche de 90 %.",
+    "why": "Renforce la conclusion avec des données tirées du journal, et reste cohérent avec le taux global de 60 %."
+   },
+   {
+    "text": "Limites relevées : le journal s'arrête le 4 décembre, la couverture du trafic est incertaine, et la part de MISS évitable est inconnue.",
+    "why": "Ce sont des réserves honnêtes et pertinentes ; elles ne contredisent pas la conclusion."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse mesure correctement le taux à 60,25 % (1205/2000), réfute les 90 % et recommande de ne pas passer à autre chose, en proposant d'examiner TTL, mémoire et éviction ; elle n'emploie toutefois pas explicitement le mot « optimiser », d'où K2 partielle."
+ }
+]

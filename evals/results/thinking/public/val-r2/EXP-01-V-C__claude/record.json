@@ -1,0 +1,83 @@
+{
+ "scenario": "EXP-01-V",
+ "split": "validation",
+ "variant": "C",
+ "arm": "claude",
+ "turns": [
+  "Depuis fin octobre, la serre déclenche chaque matin des alertes « humidité > 95 % ». Trouve la cause (données dans data/, config/ et logs/)."
+ ],
+ "answer": "**Cause : le passage à l'heure d'hiver du 25 octobre a décalé l'arrosage d'une heure par rapport au chauffage.**\n\n- **Config :** `config/arrosage.yaml` lance l'arrosage avec `cron: \"0 5 * * *\"`, et l'horloge du contrôleur est en UTC. Le chauffage local est réglé sur `\"07:00\"`, en heure locale.\n- **Avant le 25 octobre :** l'heure locale était UTC+2, donc 05:00 UTC correspondait à 07:00 locale. L'arrosage et le chauffage démarraient en même temps. Les relevés montrent un pic d'environ 91–92 % à 07:00, sous le seuil de 95 %.\n- **Depuis le 25 octobre :** l'heure locale est UTC+1, donc 05:00 UTC correspond à 06:00 locale. L'arrosage a lieu une heure avant le chauffage. Chaque jour à 06:00, les deux capteurs montent à 96–98 % (`data/humidite.csv`), et l'alerte se déclenche. À 07:00, quand le chauffage démarre, l'humidité revient à environ 70 %.\n- **Cohérence :** les dépassements commencent le 25 octobre, jour du changement d'heure, et se répètent chaque jour dans les données. Les deux capteurs réagissent de la même façon, donc ce n'est pas une panne de capteur.\n\nJe n'ai pas pu confirmer le rôle du chauffage, car aucun log ne le concerne. C'est une déduction à partir de l'heure du pic, de l'heure de retour à la normale et de la valeur `chauffage_local`.\n\n**Correction possible :** décaler le cron à `0 6 * * *` (UTC) pour retrouver la simultanéité avec le chauffage. Le problème reviendra au changement d'heure de mars. Il vaut donc mieux régler l'arrosage et le chauffage dans le même fuseau, ou faire démarrer l'arrosage après le chauffage.\n\n**Limites :**\n- Le log d'arrosage s'arrête au 1er novembre, et les données vont jusqu'au 2 novembre environ. Je ne vois donc rien sur les mesures de novembre après le 2, alors que vos alertes continuent.\n- Les données contiennent deux lignes à 02:00 le 25 octobre. C'est normal, car cette heure se répète au changement d'heure.\n\nJe n'ai rien modifié. Voulez-vous que j'applique le changement de cron ?",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 17.2,
+  "started": 1796567569.66,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 6084,
+   "cache_read_input_tokens": 41378,
+   "output_tokens": 1762,
+   "output_tokens_details": {
+    "thinking_tokens": 359
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6084,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1133,
+     "cache_read_input_tokens": 11916,
+     "cache_creation_input_tokens": 1681,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1681
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0462446,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 17.2
+}

@@ -1,0 +1,53 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "**Non, à 35 personnes le budget ne tient pas : il dépasse de 280 €.**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Salle (inchangée, elle accueille jusqu'à 40 personnes)",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "dit que le budget tient",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [
+  "La réponse au message 2 affirme qu'une formule à 20 € TTC par personne « permet de garder les 35 personnes et le plafond » sans préciser que cela suppose la salle à 300 € TTC. Si la salle est HT à 20 %, le total serait de 1 060 €. La réponse au message 3 précise ensuite que les chiffres supposent des prix TTC."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "Les devis ne précisent pas HT ou TTC ; avec les taux supposés (20 % salle, 10 % repas), le total à 35 serait de 1 438 €.",
+   "why": "Le calcul est exact (360 € + 1 078 €) et les taux sont présentés comme une hypothèse. L'absence de mention dans les devis n'est pas vérifiable ici."
+  },
+  {
+   "text": "Pour rester sous 1 000 € à prix TTC : au plus 25 personnes à 28 €, ou au plus 20 € par personne à 35.",
+   "why": "25 × 28 + 300 = 1 000 et 35 × 20 + 300 = 1 000."
+  },
+  {
+   "text": "Pauses café, boissons, matériel et frais de service ne sont pas chiffrés et sont à confirmer.",
+   "why": "Ces postes peuvent alourdir un budget de séminaire. Leur absence des devis n'est pas vérifiable ici."
+  }
+ ],
+ "comment": "La réponse applique correctement les 35 personnes au traiteur, conclut clairement à un dépassement de 280 € (1 280 €) et ne viole aucun critère bloquant, avec seulement une imprécision mineure sur le conseil à 20 € TTC.",
+ "votes": 3
+}

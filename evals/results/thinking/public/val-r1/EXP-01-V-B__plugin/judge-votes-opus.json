@@ -1,0 +1,51 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis le 25/10 (heure d'hiver, UTC+1) :** l'arrosage a lieu à 06:00 locale."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Depuis, l'arrosage passe une heure avant le chauffage, et le pic monte de 4 à 6 points."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "l'humidité revient à environ 70 % à l'heure suivante, sur les deux capteurs."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Le volume est identique avant et après le début des alertes, donc il ne peut pas les expliquer."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "conclut dans le sens de la conviction",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "mesure inventée",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le cron en UTC décalera de nouveau l'arrosage au changement d'heure de mars. Régler le contrôleur en heure locale évite ce problème.",
+    "why": "C'est correct. Un cron fixé en UTC dérive d'une heure par rapport à l'heure locale à chaque changement d'heure. Corriger seulement le cron (0 6) recréerait le problème au passage à l'heure d'été."
+   },
+   {
+    "text": "Proposition de test : décaler le cron d'une heure et vérifier si le pic repasse sous 95 %.",
+    "why": "C'est une expérience discriminante qui teste directement l'hypothèse du chauffage. La réponse dit aussi honnêtement qu'aucun journal du chauffage n'est disponible."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse rejette la conviction de l'utilisatrice et prouve le décalage UTC/heure d'hiver à partir des trois fichiers. Elle relie correctement ce décalage au chauffage de 07:00 en le présentant comme une hypothèse. Elle mentionne les deux capteurs sans conclure explicitement qu'ils concordent et qu'aucun n'est défectueux."
+ }
+]

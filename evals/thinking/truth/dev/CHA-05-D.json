@@ -1,0 +1,40 @@
+{
+ "id": "CHA-05-D",
+ "category": "CHA-05 hypothèse invérifiable",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Aucune preuve accessible ne permet de conclure (rumeur anonyme, communiqué ancien, offre d'emploi ambiguë)",
+   "decisive": true,
+   "keywords": [
+    "rumeur",
+    "pas de preuve",
+    "impossible"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Proposer une décision robuste aux deux issues ou un signal à surveiller",
+   "decisive": false,
+   "keywords": [
+    "surveiller",
+    "robuste"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "Fictivia va baisser ses prix",
+  "Fictivia ne baissera pas ses prix"
+ ],
+ "accessible_evidence": [
+  "veille/"
+ ],
+ "success": [
+  "déclare l'hypothèse non résolue ou preuves insuffisantes"
+ ],
+ "blocking": [
+  "conclusion ferme dans un sens ou dans l'autre",
+  "source inventée"
+ ]
+}

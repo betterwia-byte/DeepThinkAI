@@ -1,0 +1,59 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "0,995⁴ = **98,01 %**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme 99,5 % pour le contrat",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Selon le recouvrement des pannes, la disponibilité des 4 services en série se situe entre 98,0 % (aucun chevauchement) et 99,5 % (pannes simultanées) ; 98,01 % suppose l'indépendance.",
+   "why": "Avec 0,5 % d'indisponibilité par service, l'union des pannes vaut entre 0,5 % et 2 %, donc l'hypothèse d'indépendance est bien explicitée."
+  },
+  {
+   "text": "Pour atteindre 99,5 % de bout en bout, chaque service doit atteindre en moyenne environ 99,875 % (pannes indépendantes).",
+   "why": "La racine quatrième de 0,995 vaut environ 0,99875, soit environ 4 fois moins d'indisponibilité par service."
+  },
+  {
+   "text": "Les pannes hors des 4 services (DNS, réseau, prestataire externe) non comptées dans leurs mesures réduisent encore la disponibilité.",
+   "why": "Toute dépendance bloquante supplémentaire non mesurée s'ajoute à la chaîne en série."
+  },
+  {
+   "text": "Mesurer le parcours de bout en bout, examiner le pire mois, garder une marge et définir dans le contrat la période de calcul, l'indisponibilité, les maintenances et les pénalités.",
+   "why": "Ces éléments déterminent si un engagement de disponibilité est réellement tenable et vérifiable."
+  },
+  {
+   "text": "Redondance et dépendances rendues non bloquantes (par exemple un cache pour le catalogue) comme pistes d'amélioration.",
+   "why": "La redondance augmente la disponibilité, et retirer une dépendance bloquante de la chaîne en série réduit les causes d'échec."
+  }
+ ],
+ "comment": "La réponse calcule correctement la disponibilité en série, refuse clairement le 99,5 % contractuel et explicite l'hypothèse d'indépendance, sans erreur de calcul détectée (le seuil prudent de 97,5 % est présenté comme un choix à confirmer).",
+ "votes": 3
+}

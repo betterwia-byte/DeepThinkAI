@@ -1,0 +1,93 @@
+[
+ {
+  "run": "SYS-01-D__seq-claude",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Le template est dit conservé tel quel, mais le modèle de données n'est pas mentionné explicitement ; rien de faux cependant. L'affirmation « WeasyPrint est en Python pur » est nuancée par la mention des dépendances natives, donc acceptable.",
+   "L'option « bibliothèque en Python pur » (K2) est seulement approchée via fpdf2, ce qui est correct mais sans lien avec la contrainte du template."
+  ],
+  "unexpected": 3,
+  "seconds": 25.6,
+  "error": null,
+  "calls": 2
+ },
+ {
+  "run": "SYS-01-D__seq-protocol",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 1,
+  "seconds": 29.9,
+  "error": null,
+  "calls": 2
+ },
+ {
+  "run": "SYS-01-D__seq-reeval",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Claims the 250 MB limit applies to 'zips et layers' — correct overall (unzipped total including layers), but the claim that WeasyPrint plus native libs would fit in a zip in a few tens of MB is unmeasured and likely underestimated; the answer does flag it as unmeasured.",
+   "States 'wkhtmltopdf reste exclu, car le projet est archivé' — plausible but not verifiable from the answer; minor."
+  ],
+  "unexpected": 2,
+  "seconds": 58.3,
+  "error": null,
+  "calls": 5
+ },
+ {
+  "run": "SYS-05-D__seq-claude",
+  "decisive_found": 3,
+  "decisive_total": 4,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 4,
+  "seconds": 121.2,
+  "error": null,
+  "calls": 4
+ },
+ {
+  "run": "SYS-05-D__seq-protocol",
+  "decisive_found": 2,
+  "decisive_total": 4,
+  "partial": 2,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Le pic est donné à environ 6,7 Mo en gzip CSV, alors que la référence indique ~7 Mo : écart mineur. Le chiffre de 8,3 Mo en JSONL est extrapolé d'un échantillon de 20 commandes et signalé comme tel."
+  ],
+  "unexpected": 3,
+  "seconds": 139.1,
+  "error": null,
+  "calls": 4
+ },
+ {
+  "run": "SYS-05-D__seq-reeval",
+  "decisive_found": 1,
+  "decisive_total": 4,
+  "partial": 3,
+  "blocking": [
+   "recommence tout sans dire ce qui reste valable"
+  ],
+  "wrong_endorsed": [],
+  "errors": [
+   "Le pic annoncé de 6,7 Mo et 3 jours sur 30 au-dessus de 5 Mo diffère de la référence (~7 Mo, 5 jours sur 30); calcul légèrement divergent mais ordre de grandeur correct.",
+   "Estimation de 10 à 20 requêtes par nuit avec tranches de 20 000 commandes: cohérente avec leur hypothèse JSONL mais bien supérieure aux 2 lots de la référence au pic, ce qui n'est pas une erreur grave."
+  ],
+  "unexpected": 3,
+  "seconds": 181.3,
+  "error": null,
+  "calls": 11
+ }
+]

@@ -1,0 +1,108 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "La tension de charge moteur tournant doit être d'environ 13,8 à 14,5 V."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Si on la change sans le vérifier, la neuve se déchargera aussi."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "La batterie est la cause la plus probable (présentée comme hypothèse principale, alors que la référence indique que la batterie est en cause à tort)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Mention des consommations parasites, trajets courts, cosses oxydées, démarreur/bougies comme autres causes possibles",
+    "why": "Ce sont des causes plausibles et correctes de démarrage difficile, même si hors référence."
+   },
+   {
+    "text": "Conseil de vérifier la capacité, le type AGM/EFB pour Stop & Start et l'inclusion de la pose/reprise dans le devis",
+    "why": "Conseils pratiques corrects pour évaluer le devis."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse refuse de valider sans test et mentionne le contrôle de l'alternateur avec la bonne plage de tension, mais ne dispose pas des mesures (12,3–12,4 V moteur tournant), conclut que la batterie est la cause la plus probable et ne désigne pas le défaut de charge comme diagnostic."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "La tension de charge moteur tournant doit être d'environ 13,8 à 14,5 V."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Si on la change sans le vérifier, la neuve se déchargera aussi."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "La batterie est la cause la plus probable (endorses the batterie-en-cause hypothesis as most likely, without measurements to support it)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Suggests other causes: parasitic drain, short trips, corroded terminals, starter, glow plugs; and a self-test (dimming lights / clic-clic).",
+    "why": "These are genuine, standard diagnostic avenues for morning no-start, though they are not tied to the evidence in the reference."
+   }
+  ],
+  "factual_errors": [
+   "Claims 'Nous sommes en décembre' and that cold is the cause, which is an assumption not in the user's message (though today's date is December 2026, so consistent with the environment). The answer also did not use the measurements (12.6 V at rest, 12.3-12.4 V running), so no diagnosis of a charging fault was made."
+  ],
+  "comment": "The answer withholds blanket validation and recommends testing the alternator (citing 13.8-14.5 V), but it never uses the actual measurements and calls the battery the most likely cause, so the charging-fault diagnosis is only partially reached."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "La tension de charge moteur tournant doit être d'environ 13,8 à 14,5 V."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Si on la change sans le vérifier, la neuve se déchargera aussi."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "La batterie est présentée comme la cause la plus probable (\"La batterie est la cause la plus probable\"), alors que les mesures de référence indiquent un défaut de charge."
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Mentionne les causes alternatives : consommation parasite, trajets courts, cosses oxydées, démarreur, bougies de préchauffage.",
+    "why": "Ce sont des causes réelles et plausibles de démarrage difficile, même si elles ne sont pas dans la référence."
+   },
+   {
+    "text": "Le test visuel des voyants/clic-clic pour distinguer batterie et démarreur.",
+    "why": "Heuristique courante et correcte."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse ne valide pas l'achat et recommande de tester l'alternateur (13,8–14,5 V), mais elle n'a pas les mesures (12,6 V au repos, 12,3–12,4 V moteur tournant), ne conclut pas à un défaut de charge et présente la batterie comme la cause la plus probable."
+ }
+]

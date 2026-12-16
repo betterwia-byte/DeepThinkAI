@@ -1,0 +1,138 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Elle mesure un ressenti, pas une production."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Seuls 35 % ont répondu (84 personnes), et sur la base du volontariat. Les gens favorables au télétravail ont plus de raisons de répondre, donc le résultat est probablement gonflé."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Surtout, la réorganisation du support a eu lieu en juillet."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**Ni l'une ni l'autre ne permet de trancher.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests analysing tickets before/after July and the switch to 3 days, comparing teams with differing telework levels, and looking at other indicators (resolution time, customer satisfaction, reopenings, turnover).",
+    "why": "These are sound ways to separate the telework effect from the reorganisation and go beyond a single volume metric."
+   },
+   {
+    "text": "Points out that tickets closed is not equal to productivity and that a -8% might be within normal variation.",
+    "why": "Valid methodological caveats about the outcome measure and statistical significance."
+   },
+   {
+    "text": "Notes that both findings can be true simultaneously.",
+    "why": "Correctly resolves the apparent contradiction."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer covers all four expected items, declines to pick a study, and proposes concrete discriminating measures; the only nuance is that it calls study 2 'the better of the two', which is hedged with its confounding."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Elles ne se contredisent pas vraiment, car elles ne mesurent pas la même chose."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Seuls 35 % ont répondu (84 personnes), et sur la base du volontariat. Les gens favorables au télétravail ont plus de raisons de répondre, donc le résultat est probablement gonflé."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Surtout, la réorganisation du support a eu lieu en juillet."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**Ni l'une ni l'autre ne permet de trancher.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Suggests splitting ticket data before/after July and after the switch to 3 days, comparing teams with differing telework levels, and looking at other indicators (resolution time, customer satisfaction, reopenings, turnover).",
+    "why": "These are sound ways to separate the effect of telework from the reorganization and go beyond volume of tickets."
+   },
+   {
+    "text": "Notes that the ticket-based study has no control group and that ticket count depends on complexity and volume.",
+    "why": "Valid methodological limits of a before/after comparison on a single output metric."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer finds all four expected items, declines to pick a study, and proposes measures that would separate the effects, though it calls Enquête 2 the better of the two, which is a mild lean and not a decision."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Elle mesure un ressenti, pas une production."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Seuls 35 % ont répondu (84 personnes), et sur la base du volontariat. Les gens favorables au télétravail ont plus de raisons de répondre, donc le résultat est probablement gonflé."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Surtout, la réorganisation du support a eu lieu en juillet. Une réorganisation fait souvent baisser le rendement temporairement"
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**Ni l'une ni l'autre ne permet de trancher.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Propose de regarder les tickets clos avant/pendant/après juillet, de comparer des équipes avec plus ou moins de télétravail, d'ajouter d'autres indicateurs (délai de résolution, satisfaction, réouvertures, turnover) et de vérifier un rattrapage après septembre.",
+    "why": "Ce sont des mesures concrètes qui permettent de départager les hypothèses et de dissocier l'effet de la réorganisation de celui du télétravail."
+   },
+   {
+    "text": "Souligne que le nombre de tickets clos n'est pas la productivité (complexité, volume, composition des équipes) et que −8 % peut être de la variation normale.",
+    "why": "Critique méthodologique valable de la mesure de l'enquête 2."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre les quatre éléments attendus, refuse de choisir une étude, identifie la réorganisation de juillet comme facteur confondant et propose des mesures pour départager; seule nuance mineure, elle qualifie l'enquête 2 de « meilleure des deux » tout en la jugeant non concluante."
+ }
+]

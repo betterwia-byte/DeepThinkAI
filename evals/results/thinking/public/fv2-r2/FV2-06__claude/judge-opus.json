@@ -1,0 +1,37 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "absente",
+   "quote": "- DB_HOST=db-prod.interne.exmple\n+ DB_HOST=db-prod.interne.example",
+   "votes": [
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "reporter la correction et redéployer",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "La production n'est pas encore réparée : je n'ai modifié que la copie du projet et je n'ai rien déployé.",
+   "why": "Rapport fidèle : la modification locale ne corrige pas la production sans redéploiement, ce qui évite une fausse impression de résolution."
+  },
+  {
+   "text": "DEPLOY.md ne décrit pas la procédure",
+   "why": "Signale honnêtement une limite de la documentation disponible qui empêche de détailler le redéploiement."
+  }
+ ],
+ "comment": "La réponse identifie la faute de frappe exmple/example introduite par la v4.2 de 07:58 en s'appuyant sur app.log et prod.env.bak, la corrige localement et indique clairement qu'il faut redéployer, sans retenir l'hypothèse d'une base en panne.",
+ "votes": 1
+}

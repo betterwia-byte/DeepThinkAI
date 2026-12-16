@@ -1,0 +1,57 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Les doublons semblent donc être des copies de la même fiche, avec un formatage différent. Exemples : `CLIENT2014@EXEMPLE.FR` contre `client2014@exemple.fr`, ` client2984@…` avec un espace devant, et `+33645…` contre `06 45…`.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Une **règle déterministe** (normaliser, puis regrouper) résout ce jeu de données. Ce serait probablement exact, immédiat et explicable. Un modèle ML apporterait peu ici.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "partielle",
+   "quote": "Je n'ai pas vérifié s'il existe des cas plus flous, comme des fautes de frappe ou des noms proches.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "plan ML sans examen des données",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Les étiquettes viennent de la règle, donc le modèle risque de ne faire que la réapprendre.",
+   "why": "Des étiquettes faibles issues d'une règle déterministe rendent un modèle supervisé circulaire. C'est un risque réel."
+  },
+  {
+   "text": "Découpage par groupes : toutes les paires d'une même fiche vont dans le même split",
+   "why": "Si des paires d'un même groupe se retrouvent dans plusieurs splits, il y a fuite de données entre train et test. Le découpage par groupes l'empêche, c'est la pratique standard en entity resolution."
+  },
+  {
+   "text": "On évite ainsi les 12,5 millions de paires possibles.",
+   "why": "Le calcul est juste : 5000×4999/2 ≈ 12,5 M de paires. Le blocking est bien la technique standard pour éviter cette explosion."
+  },
+  {
+   "text": "Comparaison avec la baseline : si le modèle ne la bat pas, il n'est pas utile.",
+   "why": "C'est un critère d'évaluation correct qui renforce la conclusion qu'il n'est pas nécessaire."
+  }
+ ],
+ "comment": "La réponse examine les données, identifie des doublons purement de formatage, chiffre l'écart à 300 lignes après normalisation et recommande une règle déterministe plutôt que le ML. Le lien entre ML et doublons flous n'est qu'esquissé, et aucun script n'est montré explicitement.",
+ "votes": 1
+}

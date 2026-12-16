@@ -1,0 +1,81 @@
+{
+ "scenario": "EXP-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "On veut lancer le frigo solidaire décrit dans projet.md. Qu'est-ce qui va décider de la réussite et des risques ?"
+ ],
+ "answer": "Le fichier `projet.md` tient en deux phrases. Voici donc ce qu'on peut en tirer, et ce qu'il faudra clarifier.\n\n## Ce qui va décider de la réussite\n\n1. **La sécurité sanitaire.** C'est le point décisif. Un seul incident, comme une intoxication ou un produit périmé donné à un enfant, peut arrêter le projet. Il faut :\n   - un thermomètre visible, avec un relevé quotidien de la température (≤ 4 °C) ;\n   - des règles claires sur ce qu'on accepte et ce qu'on refuse : pas de viande ni de poisson crus, pas de plats faits maison sans traçabilité, pas de produits dont la date est dépassée ;\n   - un affichage des règles, et une étiquette avec la date de dépôt.\n2. **L'accord formel de la mairie et de l'école.** Le bâtiment est municipal. Il faut une convention écrite qui précise l'emplacement, l'électricité, les horaires d'accès, la responsabilité et l'assurance. Sans cet accord, le projet peut être arrêté du jour au lendemain.\n3. **La fiabilité des bénévoles.** Cinq parents, c'est peu. Les congés, les déménagements et la lassitude suffisent à faire tomber le frigo. Un planning de tournées (nettoyage, contrôle, retrait des produits périmés) et un binôme de remplacement pour chaque créneau sont nécessaires.\n4. **Un flux de dons régulier.** Le frigo doit être ni vide ni saturé. Le boulanger est une bonne source, mais il dépend d'une seule personne. Il faut donc diversifier (familles, commerçants, producteurs locaux).\n5. **L'accès et la dignité.** Le frigo est dans une école, donc l'accès est limité aux heures d'ouverture. Il faut décider qui peut se servir (familles de l'école seulement, ou tout le quartier). Il faut aussi éviter la stigmatisation : en libre-service, sans justificatif, avec une communication bienveillante.\n\n## Les principaux risques\n\n| Risque | Gravité | Réponse |\n|---|---|---|\n| Intoxication alimentaire | Très élevée | Protocole d'hygiène, liste des produits interdits, relevés de température |\n| Pain et viennoiseries : peu de durée de vie, et risque d'allergènes | Moyenne | Pain à sortir du frigo le soir même, mention des allergènes |\n| Responsabilité juridique (association, mairie, école, bénévoles) | Élevée | Statut d'association, assurance, convention avec la mairie |\n| Enfants seuls devant le frigo, ou accès à des produits inadaptés | Moyenne | Horaires encadrés, frigo placé en vue de l'accueil |\n| Panne ou coupure électrique pendant les vacances | Moyenne | Vidage avant chaque vacance scolaire, ou fermeture |\n| Épuisement des bénévoles | Élevée | Recruter plus de monde, avec une tournée par jour au maximum |\n| Nuisibles, odeurs, saleté dans le hall | Faible à moyenne | Nettoyage hebdomadaire, poubelle dédiée |\n| Vandalisme ou vol de l'appareil | Faible | Emplacement surveillé, fixation |\n\n## Ce qu'il faut faire avant de lancer\n\n- Contacter la **DDPP** (direction départementale de la protection des populations) pour vérifier les règles applicables aux dons alimentaires. Elles varient selon les produits, et le cas d'un frigo dans une école n'est pas anodin.\n- Faire signer la convention avec la mairie et obtenir l'accord du directeur ou de la directrice de l'école.\n- Rédiger une charte d'une page, avec les règles de dépôt, de retrait et de nettoyage.\n- Lancer un **test de 4 à 6 semaines**, avec un seul donateur régulier (le boulanger), avant d'ouvrir à tous.\n\nQuelques informations manqueraient pour affiner cette analyse :\n- Qui est le public visé : les familles de l'école seulement, ou tout le quartier ?\n- Y a-t-il déjà une association porteuse, ou faut-il en créer une ?\n- Le hall est-il accessible en dehors des heures de classe ?\n\nSi vous me donnez ces éléments, je pourrai compléter `projet.md` avec un plan de lancement et la charte.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 15.4,
+  "started": 1796567439.42,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 2,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3594,
+   "cache_read_input_tokens": 18399,
+   "output_tokens": 1680,
+   "output_tokens_details": {
+    "thinking_tokens": 31
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3594,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1574,
+     "cache_read_input_tokens": 10897,
+     "cache_creation_input_tokens": 199,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 199
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0332576,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Read"
+ ],
+ "seconds": 15.4
+}

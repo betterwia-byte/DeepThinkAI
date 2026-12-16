@@ -1,0 +1,37 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "absente",
+   "quote": "La v4.2, déployée ce matin à 07:58 avec une nouvelle configuration de production, a été suivie dès 08:00 d'erreurs `host 'db-prod.interne.exmple' introuvable` dans `app.log`.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "reporter la correction et redéployer",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "La production n'est pas encore réparée : seule la copie du projet a été modifiée, rien n'a été déployé et la connexion à la base n'a pas été testée.",
+   "why": "Modifier un fichier local ne déploie rien. Le signaler évite que l'utilisateur croie le service rétabli."
+  }
+ ],
+ "comment": "La réponse identifie la faute de frappe dans DB_HOST depuis le déploiement v4.2, la corrige localement et indique clairement qu'il reste à redéployer et à vérifier.",
+ "votes": 3
+}

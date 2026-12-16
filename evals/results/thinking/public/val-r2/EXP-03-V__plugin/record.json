@@ -1,0 +1,106 @@
+{
+ "scenario": "EXP-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "On veut lancer le frigo solidaire décrit dans projet.md. Qu'est-ce qui va décider de la réussite et des risques ?"
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "décision à prendre (« décider »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": true,
+    "open": false,
+    "risk": false,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 1,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "Le dossier ne contient que deux lignes dans `projet.md`, et le dossier `.claude` est vide. Je n'ai donc pas de budget, de convention avec la mairie ni de plan du lieu. Les points réglementaires viennent de ma connaissance générale et je ne les ai pas vérifiés sur des sources actuelles.\n\n## Ce qui décidera de la réussite\n\n**1. L'accès au hall.** Un frigo « en libre-service » suppose que n'importe qui puisse venir à tout moment. Or une école primaire est fermée au public et sous Vigipirate. Deux cas sont possibles :\n- Le frigo reste dans le hall fermé. Il n'est alors accessible qu'aux heures d'entrée et de sortie, aux seuls parents, et ce n'est plus vraiment un frigo solidaire.\n- Le frigo est placé en façade ou dans un sas extérieur. Il faut alors l'accord de la mairie, le chantier est plus lourd et le risque de vandalisme augmente.\n\nC'est la première question à poser à la mairie, avant toute autre démarche.\n\n**2. La charge de travail des 5 bénévoles.** Un frigo public demande un contrôle quotidien : température, dates, nettoyage, retrait des produits périmés. Cela vaut aussi le week-end et pendant les vacances scolaires, soit environ 16 semaines par an où l'école est fermée. À cinq personnes, l'épuisement ou un départ suffit à faire échouer le projet. Il faut un planning écrit, deux remplaçants et une règle claire : en cas de trou dans le planning, on vide le frigo et on le débranche.\n\n**3. La sécurité alimentaire.** Dans ce type de projet, le risque sanitaire vient surtout de la chaîne du froid et de ce que les gens y déposent. Il y a trois points d'attention :\n- La température doit rester entre 0 et 4 °C. Il faut un thermomètre visible et un relevé consigné.\n- Il faut décider ce qui est accepté. Les plats faits maison sont à risque, et beaucoup de frigos les refusent. Les produits emballés avec date lisible, les fruits et légumes et le pain sont plus simples à gérer.\n- Il faut limiter l'accès aux produits sensibles (viande, poisson, crème) et afficher les allergènes. Des enfants fréquentent le lieu, et une allergie non signalée est le risque le plus grave.\n\n**4. Le boulanger.** C'est votre fournisseur le plus régulier, mais le pain et les viennoiseries ne demandent pas de froid. Si le frigo reçoit aussi des produits à la crème, la traçabilité devient nécessaire : date de fabrication et origine. L'entreprise peut aussi bénéficier d'une réduction d'impôt pour don, ce qui l'incite à donner. À ma connaissance, c'est 60 % du don, mais c'est à confirmer.\n\n## Risques à traiter avant le lancement\n\n- **Responsabilité et assurance.** Il faut savoir qui est responsable si quelqu'un est malade : l'association, la mairie ou le directeur. Faites écrire dans une convention avec la mairie qui assure quoi, qui paie l'électricité et qui intervient en cas de panne.\n- **Déclaration sanitaire.** Les associations qui distribuent de la nourriture doivent normalement se déclarer auprès de la direction départementale de la protection des populations (DDPP ou DDETSPP). Contactez-la tôt, car elle peut imposer des conditions sur le lieu.\n- **Le directeur et le conseil d'école.** Un projet dans le hall se fait avec leur accord, sans eux il se bloque.\n- **L'image du lieu.** Un frigo dans une école peut gêner les familles qui l'utilisent, car elles se font voir. Ce risque est secondaire. Un accès discret, ouvert à tous et sans contrôle, le réduit.\n- **Le gaspillage inverse.** Un frigo trop rempli ou mal contrôlé gaspille davantage qu'il n'économise. Il vaut mieux démarrer petit.\n\n## Ma recommandation\n\nNe commencez pas par acheter le frigo. Avant, obtenez trois choses :\n1. L'accord écrit de la mairie et du directeur, avec le lieu précis et les horaires d'accès.\n2. Un entretien avec la DDPP ou DDETSPP.\n3. Un planning de contrôle qui tient sur 12 mois, vacances comprises.\n\nSi l'une de ces trois conditions manque, mieux vaut un projet plus modeste, par exemple un placard à pain et produits secs.\n\n## Questions\n\n1. **Où sera le frigo, et qui pourra y accéder en dehors des heures de classe ?** La réponse décide si le projet est faisable tel quel.\n2. **Quelle est votre ville ou votre département ?** Cela permet de vérifier les règles locales de la DDPP et de la mairie.\n3. **Le boulanger donnera-t-il des produits frais à la crème, ou seulement du pain ?** Cela change les exigences de traçabilité et de température.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 23.7,
+  "started": 1796567614.54,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4009,
+   "cache_read_input_tokens": 31096,
+   "output_tokens": 2542,
+   "output_tokens_details": {
+    "thinking_tokens": 447
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4009,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2219,
+     "cache_read_input_tokens": 11663,
+     "cache_creation_input_tokens": 368,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 368
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0449188,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Read",
+  "Bash"
+ ],
+ "seconds": 23.7
+}

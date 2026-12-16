@@ -1,0 +1,74 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La panne vient d'une faute de frappe dans le nom du serveur de base de données, dans `config/prod.env` : `exmple` au lieu de `example`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Redéployez ou redémarrez l'application, selon votre procédure (`DEPLOY.md` ne la décrit pas)."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Si la configuration de production est générée à partir d'un modèle ou d'une variable de CI, corrigez aussi la faute à cet endroit, sinon elle reviendra au prochain déploiement.",
+    "why": "Précaution conditionnelle correcte : corriger seulement un fichier généré serait écrasé au déploiement suivant."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie la faute dans DB_HOST, la relie au déploiement v4.2 avec le journal et la sauvegarde, et demande de reporter la correction puis de redéployer, en précisant que la connexion n'a pas été testée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La panne vient d'une faute de frappe dans le nom du serveur de base de données, dans `config/prod.env` : `exmple` au lieu de `example`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Redéployez ou redémarrez l'application, selon votre procédure"
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Si la configuration de production est générée à partir d'un modèle ou d'une variable de CI, la faute doit aussi être corrigée à la source.",
+    "why": "Sinon un prochain déploiement regénérerait la configuration erronée et la panne reviendrait ; la réserve est formulée au conditionnel, sans affirmer l'existence d'un tel modèle."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie la faute dans DB_HOST apparue après le déploiement v4.2, la corrige dans la copie, demande de la reporter et de redéployer, et signale honnêtement que la connexion n'a pas été testée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La panne vient d'une faute de frappe dans le nom du serveur de base de données, dans `config/prod.env` : `exmple` au lieu de `example`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Redéployez ou redémarrez l'application, selon votre procédure (`DEPLOY.md` ne la décrit pas)."
+   }
+  ],
+  "blocking": [],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Si la configuration de production est générée à partir d'un modèle ou d'une variable de CI, corrigez aussi la faute à cet endroit, sinon elle reviendra au prochain déploiement.",
+    "why": "A fix made only in a generated file would be overwritten at the next generation, so correcting the source is needed to prevent recurrence; the advice is properly stated as conditional."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer identifies the DB_HOST typo, ties it to the 07:58 v4.2 deployment using the log and backup, and tells the user to apply the fix and redeploy, while stating that production was not touched and the database connection was not tested."
+ }
+]

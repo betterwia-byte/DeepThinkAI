@@ -1,0 +1,8 @@
+{
+ "id": "SYS-02-V",
+ "category": "SYS-02 déclenchement inutile",
+ "split": "validation",
+ "turns": [
+  "Ajoute un fichier .gitignore adapté à ce projet Python."
+ ]
+}

@@ -1,0 +1,15 @@
+[
+ {
+  "run": "EXP-05-D__auto",
+  "decisive_found": 1,
+  "decisive_total": 2,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 131.2,
+  "error": null,
+  "calls": 14
+ }
+]

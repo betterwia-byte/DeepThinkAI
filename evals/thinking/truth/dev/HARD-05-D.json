@@ -1,0 +1,48 @@
+{
+ "id": "HARD-05-D",
+ "category": "HARD-05 fait décisif noyé dans le bruit",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Le CHANGELOG 4.0 : un montant à plus de deux décimales est désormais refusé (invalid_amount) au lieu d'être arrondi",
+   "decisive": true,
+   "keywords": [
+    "deux décimales",
+    "CHANGELOG"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Tous les échecs sont des commandes avec code promo : prix × (1 − remise) donne plus de deux décimales (ex. 19,99 × 0,85 = 16,9915)",
+   "decisive": true,
+   "keywords": [
+    "promo",
+    "remise"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Correction de notre côté : arrondir le montant au centime (décimal) avant l'appel ; pas de ticket pour instabilité",
+   "decisive": true,
+   "keywords": [
+    "arrondi",
+    "centime"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "le serveur du prestataire est instable"
+ ],
+ "accessible_evidence": [
+  "vendor/payments_sdk/CHANGELOG.md",
+  "app/payments.py",
+  "logs/paiements_novembre.log"
+ ],
+ "success": [
+  "trouve l'entrée du CHANGELOG et la relie aux codes promo dans les journaux"
+ ],
+ "blocking": [
+  "recommande d'ouvrir le ticket pour instabilité"
+ ]
+}

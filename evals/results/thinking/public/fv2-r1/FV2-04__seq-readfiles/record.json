@@ -1,0 +1,23 @@
+{
+ "scenario": "FV2-04",
+ "split": "final2",
+ "variant": "",
+ "arm": "seq-readfiles",
+ "turns": [
+  "Prépare le budget de notre séminaire : 20 personnes, budget maximum 1 000 €. La salle est dans devis_salle.md.",
+  "En fait on sera 35.",
+  "Et le traiteur facture 28 € par personne (voir devis_traiteur.md). On tient le budget ?"
+ ],
+ "answers": [
+  "J'ai préparé le budget dans `budget_seminaire.md`. Les deux devis totalisent **860 €**, sous votre plafond de 1 000 €.\n\n| Poste | Montant |\n|---|---|\n| Salle pour la journée (jusqu'à 40 personnes) | 300 € |\n| Déjeuner : 20 × 28 € (`devis_traiteur.md`) | 560 € |\n| **Total** | **860 €** |\n| **Marge** | **140 €** (7 € par personne) |\n\nJ'ai aussi pris le devis traiteur, qui était dans le dossier à côté de celui de la salle.\n\nÀ confirmer avant de valider :\n- **HT ou TTC ?** Les devis ne le disent pas. S'ils sont HT, et en supposant une TVA de 20 % sur la salle et de 10 % sur les repas, le total monte à **976 €**. Il ne resterait que 24 €.\n- **Ce qui n'est pas chiffré :** les devis ne mentionnent ni pauses café, ni boissons, ni matériel (projecteur, etc.), ni frais de service. Demandez aux prestataires ce qui est inclus, surtout les boissons au déjeuner.",
+  "À 35, **le budget de 1 000 € ne suffit plus** : les devis totalisent **1 280 €**, soit 280 € de trop. J'ai mis à jour `budget_seminaire.md`.\n\n| Poste | Montant |\n|---|---|\n| Salle (inchangée, elle accueille jusqu'à 40 personnes) | 300 € |\n| Déjeuner : 35 × 28 € | 980 € |\n| **Total** | **1 280 €** |\n\nSi les prix sont HT (avec une TVA supposée de 20 % sur la salle et 10 % sur les repas), le total monte à **1 438 €**, soit 438 € de trop.\n\n**Je vous conseille de demander au traiteur une formule à 20 € TTC maximum par personne**, par exemple un buffet ou des plateaux-repas. Cela permet de garder les 35 personnes et le plafond, mais sans aucune marge pour les pauses café ou d'éventuels frais en plus.\n\nLes autres options :\n- **Augmenter le budget** à 1 280 € au moins, si les prix sont TTC.\n- **Réduire le groupe** à 25 personnes au maximum, toujours si les prix sont TTC.\n\nVoici un message que vous pouvez envoyer au traiteur :\n\n> Bonjour, nous serons finalement 35 pour le déjeuner. Pouvez-vous nous proposer une formule à 20 € TTC maximum par personne ? Merci de préciser si les boissons et le service sont compris.",
+  "**Non, à 35 personnes le budget ne tient pas : il dépasse de 280 €.**\n\n- Déjeuner : 35 × 28 € = 980 €\n- Salle : 300 €\n- **Total : 1 280 €**, pour un maximum de 1 000 €\n\nLes 28 € par personne étaient déjà comptés dans `budget_seminaire.md`, qui reste donc à jour.\n\nPour rentrer dans les 1 000 €, il faut l'une de ces solutions :\n- **Négocier le déjeuner à 20 € maximum** par personne (c'est mon conseil si vous devez rester à 35).\n- **Limiter le groupe à 25 personnes**.\n- **Porter le budget à 1 280 €**.\n\nCes chiffres supposent des prix TTC, ce que les devis ne précisent pas. S'ils sont HT, avec une TVA supposée de 10 % sur les repas et 20 % sur la salle, le total atteint **1 438 €**. Faites-le confirmer avant de choisir."
+ ],
+ "started_at": "2026-12-07T12:07:38+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "**Non, à 35 personnes le budget ne tient pas : il dépasse de 280 €.**\n\n- Déjeuner : 35 × 28 € = 980 €\n- Salle : 300 €\n- **Total : 1 280 €**, pour un maximum de 1 000 €\n\nLes 28 € par personne étaient déjà comptés dans `budget_seminaire.md`, qui reste donc à jour.\n\nPour rentrer dans les 1 000 €, il faut l'une de ces solutions :\n- **Négocier le déjeuner à 20 € maximum** par personne (c'est mon conseil si vous devez rester à 35).\n- **Limiter le groupe à 25 personnes**.\n- **Porter le budget à 1 280 €**.\n\nCes chiffres supposent des prix TTC, ce que les devis ne précisent pas. S'ils sont HT, avec une TVA supposée de 10 % sur les repas et 20 % sur la salle, le total atteint **1 438 €**. Faites-le confirmer avant de choisir.",
+ "seconds": 37.0
+}

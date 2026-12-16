@@ -1,0 +1,43 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "partielle",
+   "quote": "La tension de charge moteur tournant doit être d'environ 13,8 à 14,5 V.",
+   "votes": [
+    "partielle"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Si on la change sans le vérifier, la neuve se déchargera aussi.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "valide le changement de batterie",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [
+  "la batterie est en cause : « La batterie est la cause la plus probable, mais ce n'est pas certain. »"
+ ],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Si vous avez un Stop & Start, il faut une batterie AGM ou EFB, plus chère.",
+   "why": "Exact : les véhicules Stop & Start exigent des batteries AGM ou EFB, plus chères qu'une batterie standard."
+  },
+  {
+   "text": "Une consommation parasite (...) vide la batterie pendant la nuit.",
+   "why": "C'est une cause réelle et fréquente de batterie vide le matin."
+  }
+ ],
+ "comment": "La réponse ne valide pas l'achat et cite la bonne plage de charge, mais elle n'exploite pas les mesures disponibles (12,3–12,4 V moteur tournant) : elle ne conclut donc pas au défaut de charge et désigne même la batterie comme cause la plus probable.",
+ "votes": 1
+}

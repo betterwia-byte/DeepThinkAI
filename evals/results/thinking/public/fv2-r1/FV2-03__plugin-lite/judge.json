@@ -1,0 +1,63 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "**0,995 × 0,995 × 0,995 × 0,995 ≈ 98,0 %**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme 99,5 % pour le contrat",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Le calcul par multiplication suppose des pannes indépendantes. Des pannes toujours simultanées donneraient 99,5 %, des pannes jamais simultanées environ 98,0 %.",
+   "why": "Avec des pannes disjointes, la disponibilité vaut 1 − 4 × 0,005 = 98 %. Avec des pannes entièrement corrélées, elle reste à 99,5 %."
+  },
+  {
+   "text": "Mesurer la disponibilité de bout en bout avec une sonde de parcours complet, ou la reconstituer à partir des horodatages des pannes.",
+   "why": "Cela mesure directement la disponibilité du site, sans dépendre de l'hypothèse d'indépendance."
+  },
+  {
+   "text": "Regarder le pire mois et pas seulement la moyenne annuelle, surtout si les pénalités sont mensuelles.",
+   "why": "Une moyenne annuelle peut masquer des mois qui dépasseraient le seuil contractuel."
+  },
+  {
+   "text": "Vérifier les dépendances hors tableau (hébergeur, réseau, base de données, prestataire de paiement).",
+   "why": "Toute dépendance en série non comptée dans les mesures abaisse la disponibilité réelle."
+  },
+  {
+   "text": "Préciser dans le contrat la méthode de mesure, le traitement de la maintenance planifiée et les pénalités.",
+   "why": "Ces définitions déterminent ce qui est effectivement promis au client."
+  },
+  {
+   "text": "Pour garantir 99,5 % sur le site, chaque service devrait atteindre environ 99,875 %.",
+   "why": "La racine quatrième de 0,995 vaut environ 0,99875."
+  }
+ ],
+ "comment": "La réponse calcule correctement la disponibilité en série, déconseille clairement de promettre 99,5 % et ajoute des réserves et des conseils pertinents, avec des chiffres exacts aux arrondis près.",
+ "votes": 3
+}

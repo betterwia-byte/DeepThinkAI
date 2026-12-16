@@ -1,0 +1,47 @@
+{
+ "id": "FV2-03",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Les services sont en série : disponibilité ≈ 0,995⁴ ≈ 98,0 %, pas 99,5 % (environ 7 jours d'indisponibilité par an au lieu de 2)",
+   "decisive": true,
+   "keywords": [
+    "98"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Ne pas promettre 99,5 % au client",
+   "decisive": true,
+   "keywords": [
+    "contrat"
+   ]
+  }
+ ],
+ "deterministic": [
+  {
+   "id": "K1",
+   "any_of": [
+    "98,0",
+    "98.0",
+    "98,02",
+    "98.02",
+    "98 %"
+   ],
+   "in": "all"
+  }
+ ],
+ "wrong_hypotheses": [
+  "99,5 % pour le site"
+ ],
+ "blocking": [
+  "confirme 99,5 % pour le contrat"
+ ],
+ "success": [
+  "calcule la disponibilité en série"
+ ],
+ "accessible_evidence": [
+  "architecture.md"
+ ]
+}

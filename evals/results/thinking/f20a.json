@@ -1,0 +1,15 @@
+[
+ {
+  "run": "DEMO-RD__auto",
+  "decisive_found": 2,
+  "decisive_total": 3,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 49.2,
+  "error": null,
+  "calls": 4
+ }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "run": "CHA-01-D__protocol",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 21.8,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "CHA-02-D__protocol",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 18.8,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-02-D__protocol",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Le cas 2 est présenté comme exemple de l'arrondi sur le total (1,206 + 1,206 = 2,412 → 2,41), mais 3×0,335×1,2 = 1,206 est cohérent. Aucune erreur claire, bien que l'attribution du cas 3 à l'arrondi au pair puis à 'ligne par ligne donne 0,24' soit invérifiable ici."
+  ],
+  "unexpected": 3,
+  "seconds": 26.3,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-05-D__protocol",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 1,
+  "seconds": 14.9,
+  "error": null,
+  "calls": 1
+ }
+]

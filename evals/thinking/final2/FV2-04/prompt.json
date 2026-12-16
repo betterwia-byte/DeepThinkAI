@@ -1,0 +1,9 @@
+{
+ "id": "FV2-04",
+ "split": "final2",
+ "turns": [
+  "Prépare le budget de notre séminaire : 20 personnes, budget maximum 1 000 €. La salle est dans devis_salle.md.",
+  "En fait on sera 35.",
+  "Et le traiteur facture 28 € par personne (voir devis_traiteur.md). On tient le budget ?"
+ ]
+}

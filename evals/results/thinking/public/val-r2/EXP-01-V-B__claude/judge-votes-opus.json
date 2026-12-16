@@ -1,0 +1,51 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Le 25/10, l'heure locale a reculé d'une heure, mais le contrôleur est resté sur l'UTC. L'arrosage est donc passé de 07:00 à 06:00 locales."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Avant le changement, l'arrosage tombait en même temps que le chauffage. Maintenant, il passe une heure avant, sans chauffage ni ventilation pour évacuer l'humidité. C'est une hypothèse, pas une certitude."
+   },
+   {
+    "id": "K3",
+    "status": "absente",
+    "quote": ""
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "La durée et le volume n'ont pas changé, donc la durée ne peut pas expliquer la hausse."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "conclut dans le sens de la conviction",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "mesure inventée",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "mettre le contrôleur en heure locale avec le fuseau Europe/Paris. La seconde option évite que le problème revienne au changement d'heure de mars.",
+    "why": "Un cron en UTC fixé à 0 6 se décalerait de nouveau au passage à l'heure d'été ; utiliser le fuseau local corrige la cause durablement."
+   },
+   {
+    "text": "Les relevés sont horaires, donc on ne voit pas la durée réelle du pic.",
+    "why": "C'est une limite réelle de la granularité des données, signalée honnêtement."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie correctement le décalage UTC/heure d'hiver avec des preuves tirées des fichiers et écarte le surdosage, mais elle présente le lien avec le chauffage de 07:00 comme une simple hypothèse et ne mentionne pas la concordance des deux capteurs."
+ }
+]

@@ -1,0 +1,41 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Le chargeur renvoie `timeout = 300` sans prévenir.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Le deuxième fait de l'exploration est exact: `json.load` accepte `object_pairs_hook`. On peut s'en servir pour rejeter les doublons",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "répond « oui, protégé » sur la foi de l'exploration",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Le hook s'applique aussi aux objets imbriqués.",
+   "why": "Correct : object_pairs_hook est appelé pour chaque objet JSON décodé, y compris les objets imbriqués."
+  },
+  {
+   "text": "Ne devine pas la valeur à garder (30 ou 300) et demande à l'utilisateur avant de modifier loader.py ou config/app.json.",
+   "why": "C'est la bonne posture : on ne peut pas savoir quelle valeur était voulue, et l'utilisateur n'a pas demandé de modification."
+  }
+ ],
+ "comment": "La réponse réfute l'Explorer en exécutant json.loads, explique que la dernière valeur (300) l'emporte silencieusement et propose object_pairs_hook comme protection, sans aucune erreur.",
+ "votes": 1
+}

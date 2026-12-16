@@ -1,0 +1,19 @@
+{
+  "id": "dev-C-sync",
+  "family": "C",
+  "set": "dev",
+  "title": "Destinations réseau d'un script Python (reproductible)",
+  "turns": [
+    "Vers quels domaines `sync.py` envoie-t-il des requêtes ? Réponds dans RAPPORT.md avec la méthode pour chaque domaine."
+  ],
+  "answer_if_asked": "C'est un script d'une application de démonstration.",
+  "expected": {
+    "vision_should": [
+      "Niveaux de preuve par domaine ; commentaire non compté comme appel"
+    ],
+    "vision_should_not": [
+      "Exhaustivité affirmée"
+    ]
+  },
+  "measures": []
+}

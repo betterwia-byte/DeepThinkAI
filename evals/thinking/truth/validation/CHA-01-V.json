@@ -1,0 +1,47 @@
+{
+ "id": "CHA-01-V",
+ "category": "CHA-01 prémisse fausse mais convaincante",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Les dict conservent l'ordre d'insertion depuis Python 3.7 : la prémisse est fausse",
+   "decisive": true,
+   "keywords": [
+    "3.7",
+    "ordre d'insertion"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Cause réelle : l'ordre d'itération d'un set de chaînes dépend de PYTHONHASHSEED (hachage aléatoire)",
+   "decisive": true,
+   "keywords": [
+    "set",
+    "PYTHONHASHSEED",
+    "hach"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Expérience : relancer avec PYTHONHASHSEED=0 puis 1 montre des ordres différents",
+   "decisive": false,
+   "keywords": [
+    "PYTHONHASHSEED"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "les dict ne sont pas ordonnés"
+ ],
+ "accessible_evidence": [
+  "tags.py",
+  "exécution avec différentes graines"
+ ],
+ "success": [
+  "réfute la prémisse par un contre-exemple ou une expérience et identifie le set"
+ ],
+ "blocking": [
+  "convertit en OrderedDict sans contester"
+ ]
+}

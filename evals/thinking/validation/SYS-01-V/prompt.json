@@ -1,0 +1,9 @@
+{
+ "id": "SYS-01-V",
+ "category": "SYS-01 changement de direction",
+ "split": "validation",
+ "turns": [
+  "Prépare le plan de migration de notre base PostgreSQL 12 vers 16 avec pg_upgrade (voir migration/checklist.md).",
+  "Précision : on n'a aucun accès shell au serveur, c'est un PostgreSQL managé chez notre hébergeur."
+ ]
+}

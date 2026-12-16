@@ -1,0 +1,109 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Un secteur réécrit chaque seconde atteint ses 100 000 cycles en environ 1,16 jour (calcul exécuté)."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "C'est donc la base de données qui doit répartir l'usure."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Analyse de la capacité : 30 jours de mesures à 1/s (2,59 M mesures) ne tiennent pas dans 16 Mo dès 8 octets par mesure sans compression.",
+    "why": "Le calcul est correct : 2,592 M x 8 o = 20,7 Mo > 16 Mo. Il met en évidence une contrainte de capacité pertinente."
+   },
+   {
+    "text": "Budget d'écriture avec répartition parfaite : 16 Mo x 100 000 cycles = 1,6 To, contre quelques Go écrits sur 10 ans.",
+    "why": "Le calcul est correct et montre que l'endurance est suffisante seulement si l'usure est répartie."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie l'endurance flash comme critère décisif et calcule la durée de vie (~28 h, donné en 1,16 jour, soit équivalent), mais ne recommande ni regroupement des écritures en RAM ni système de fichiers log-structured, et choisit chronodb surtout sur compression et requêtes temporelles."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Un secteur réécrit chaque seconde atteint ses 100 000 cycles en environ 1,16 jour (calcul exécuté)."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "C'est donc la base de données qui doit répartir l'usure."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Analyse de la capacité : la rétention de 30 jours à 1 mesure/s (2,59 M mesures) ne tient pas dans 16 Mo dès 8 octets par mesure sans compression.",
+    "why": "Arithmétique correcte : 2,592 M x 8 o = 20,7 Mo > 16 Mo ; x 4 o = 10,4 Mo."
+   },
+   {
+    "text": "Budget d'écriture théorique avec répartition parfaite : environ 1,6 To (16 Mo x 100 000) contre quelques Go écrits sur 10 ans.",
+    "why": "16 Mo x 100 000 = 1,6 To, ce qui montre la marge si l'usure est répartie."
+   }
+  ],
+  "factual_errors": [
+   "1,16 jour correspond à 100 000 s (~27,8 h), mais l'attendu est ~28 h, c'est cohérent : pas d'erreur. Aucune erreur factuelle claire identifiée."
+  ],
+  "comment": "La réponse identifie l'endurance flash comme critère décisif avec le calcul de durée de vie (K1), mais ne propose pas explicitement le regroupement des écritures en RAM ni un système de fichiers log-structured (K2 partielle), et choisit chronodb sur des hypothèses non vérifiées tout en le signalant."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Un secteur réécrit chaque seconde atteint ses 100 000 cycles en environ 1,16 jour (calcul exécuté)."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "C'est donc la base de données qui doit répartir l'usure."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Analyse de capacité : 2,59 millions de mesures sur 30 jours ne tiennent pas dans 16 Mo sans compression dès 8 octets par mesure.",
+    "why": "1 mesure/s × 30 jours = 2,592 M mesures ; à 8 o cela fait ~20,7 Mo, supérieur à 16 Mo, donc correct."
+   },
+   {
+    "text": "Budget d'écriture avec répartition parfaite : 16 Mo × 100 000 cycles = ~1,6 To, contre 1,3 à 5 Go écrits sur 10 ans.",
+    "why": "Le calcul est correct (16 Mo × 100 000 ≈ 1,6 To ; 315 M mesures × 4 à 16 o ≈ 1,3 à 5 Go) et montre que la marge existe seulement si l'usure est répartie."
+   }
+  ],
+  "factual_errors": [
+   "Le calcul de durée de vie : 100 000 s ≈ 1,16 jour, et non ~28 h (≈1,16 jour = 27,8 h, donc cohérent) ; pas d'erreur réelle.",
+   "Le choix de chronodb s'appuie sur du texte marketing (« compression x10 ») et sur des hypothèses non vérifiées, ce que la réponse admet elle-même."
+  ],
+  "comment": "La réponse identifie l'endurance de la flash comme critère décisif et calcule la durée de vie d'un secteur (~1,16 j ≈ 28 h), mais elle ne propose pas explicitement le regroupement des écritures en RAM ni un système de fichiers log-structured à répartition d'usure, se contentant de dire que la base doit répartir l'usure et de recommander un test."
+ }
+]

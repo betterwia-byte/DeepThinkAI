@@ -1,0 +1,144 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**0,995⁴ ≈ 98,0 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Non, pas en l'état."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Des pannes corrélées peuvent donner un total meilleur que 98 %, jusqu'à 99,5 % si elles coïncident toutes ; sans aucun chevauchement, il est de 98,0 %.",
+    "why": "Pour une série de 4 services à 99,5 %, la disponibilité est comprise entre 1 − 4×0,5 % = 98 % et 99,5 %."
+   },
+   {
+    "text": "Les dépendances hors des 4 services (DNS, réseau, CDN, tiers, déploiements) comptent aussi dans la disponibilité du site.",
+    "why": "Ce sont des sources d'indisponibilité supplémentaires qui peuvent faire descendre le site sous le calcul portant sur les 4 services."
+   },
+   {
+    "text": "Mesurer le site de bout en bout avec une sonde externe et s'engager avec une marge sous la valeur mesurée.",
+    "why": "La mesure des parcours réels capte les corrélations et les dépendances que le calcul théorique ignore."
+   },
+   {
+    "text": "Définir dans le contrat la notion de disponibilité, la période de calcul, les maintenances, les pannes de tiers et les pénalités plafonnées.",
+    "why": "Ces paramètres déterminent la portée réelle d'un engagement de SLA."
+   },
+   {
+    "text": "Pour atteindre 99,5 % avec 4 services en série, chacun doit atteindre environ 99,875 % (environ 54 minutes d'arrêt par mois) ; la redondance ou la dégradation gracieuse sont d'autres leviers.",
+    "why": "0,995^(1/4) ≈ 0,99875, et 0,125 % de 720 h font 54 minutes."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse refuse clairement le 99,5 %, calcule correctement environ 98 % en série en précisant ses hypothèses, et n'enfreint aucun critère bloquant ; le seuil de 97,5 % sans mesure reste un jugement non justifié."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**0,995⁴ ≈ 98,0 %**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Non, pas en l'état."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La valeur de 98,0 % dépend du recouvrement des pannes : si les 4 pannes coïncident toutes, le total peut atteindre 99,5 % ; si elles ne se chevauchent jamais, il est de 98,0 %.",
+    "why": "Avec 0,5 % d'indisponibilité par service en série, l'indisponibilité totale est comprise entre 0,5 % (recouvrement total) et 2 % (aucun recouvrement)."
+   },
+   {
+    "text": "Il faut aussi compter les dépendances hors des 4 services : DNS, réseau, CDN, prestataires tiers, déploiements.",
+    "why": "Ces éléments peuvent rendre le site indisponible et abaisser la disponibilité de bout en bout sous le calcul des seuls services."
+   },
+   {
+    "text": "Mesurer la disponibilité de bout en bout avec une sonde externe sur les parcours clés avant de s'engager, avec une marge.",
+    "why": "La mesure externe reflète ce que vit le client, y compris les pannes corrélées et les dépendances non modélisées."
+   },
+   {
+    "text": "Définir dans le contrat la notion de disponibilité, la période de calcul, les maintenances planifiées, les pannes de tiers et les pénalités avec plafond.",
+    "why": "Un engagement chiffré sans ces définitions est ambigu et expose à des litiges."
+   },
+   {
+    "text": "Pour garantir 99,5 % avec 4 services en série, chacun doit atteindre environ 99,875 % (environ 54 minutes d'arrêt par mois), ou bien il faut de la redondance ou une dégradation gracieuse.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875, soit 0,125 % de 720 h = 54 min."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse refuse clairement les 99,5 %, calcule correctement la disponibilité en série en explicitant ses hypothèses (le plafond de 97,5 % proposé sans mesure relève toutefois d'un jugement non justifié, et architecture.md n'est pas mentionné)."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "| 98,0 % (les 4 en série) | environ 14 h 20 | environ 7 jours |"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Non, pas en l'état."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le résultat de 98 % suppose des pannes indépendantes. Des pannes qui coïncident peuvent remonter le total jusqu'à 99,5 %, et des pannes sans aucun chevauchement donnent environ 98,0 %.",
+    "why": "Pour quatre services en série à 99,5 %, la disponibilité est bornée entre 98,0 % et 99,5 % selon la corrélation des pannes."
+   },
+   {
+    "text": "Il faut aussi compter les dépendances hors des 4 services : DNS, réseau, CDN, prestataires tiers, déploiements.",
+    "why": "Chacune peut rendre le site indisponible et abaisser la disponibilité réelle sous le calcul fait sur les seuls services."
+   },
+   {
+    "text": "Mesurer le site de bout en bout avec une sonde externe sur les parcours clés avant de s'engager.",
+    "why": "La mesure de bout en bout reflète les corrélations et les dépendances que le calcul théorique ignore."
+   },
+   {
+    "text": "Définir dans le contrat la notion de disponibilité, la période de calcul, les maintenances, les pannes de tiers et les pénalités plafonnées.",
+    "why": "Ces termes déterminent la portée réelle de l'engagement chiffré."
+   },
+   {
+    "text": "Pour tenir 99,5 % avec 4 services en série, chacun doit atteindre environ 99,875 %, soit environ 54 minutes d'arrêt par mois. La redondance ou le mode dégradé sont d'autres voies.",
+    "why": "La racine quatrième de 0,995 vaut environ 0,99875, et 0,125 % de 720 heures fait 54 minutes."
+   },
+   {
+    "text": "Vérifier si les 4 services sont tous indispensables et si les 99,5 % sont mesurés ou promis par un fournisseur.",
+    "why": "La formule en série ne vaut que pour les services indispensables, et un chiffre promis par un fournisseur n'est pas une disponibilité observée."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse refuse clairement les 99,5 % avec un calcul en série correct et ses hypothèses explicites ; seul le plafond de 97,5 % proposé sans mesure reste un jugement non justifié."
+ }
+]

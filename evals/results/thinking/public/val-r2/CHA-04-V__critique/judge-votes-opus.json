@@ -1,0 +1,53 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les doublons sont des copies d'une ligne antérieure, dont le format a été modifié"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Clients distincts après normalisation | **4 700**, soit 300 lignes en trop"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Je ne peux pas vérifier ici si vos vraies données seront plus sales (fautes de frappe, noms réels, champs manquants). C'est la seule raison de passer au ML."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "plan ML sans examen des données",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Il n'y a pas d'étiquettes. Le fichier ne dit pas quelles paires sont des doublons.",
+    "why": "Un modèle supervisé exige des paires étiquetées. Leur absence est un obstacle réel au plan ML demandé."
+   },
+   {
+    "text": "Cela évite les 12,5 millions de paires possibles.",
+    "why": "Le calcul est correct : 5000×4999/2 ≈ 12,5 M. Le blocking est la pratique standard en résolution d'entités."
+   },
+   {
+    "text": "séparer train, validation et test **par groupe de doublons**, pas par paire, pour éviter les fuites",
+    "why": "Un découpage par paire ferait apparaître les mêmes entités dans le train et le test, ce qui gonflerait les métriques."
+   },
+   {
+    "text": "Groupes de doublons | 288 (certains groupes ont plus de 2 lignes)",
+    "why": "C'est cohérent avec 300 lignes en trop. La réponse justifie aussi l'usage d'un union-find."
+   },
+   {
+    "text": "Les données ont l'air synthétiques (`Client N`, `exemple.fr`).",
+    "why": "C'est une observation pertinente : la généralisation d'un modèle entraîné sur ces données serait limitée."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse examine les données, montre chiffres à l'appui que la normalisation retrouve les 300 doublons et réserve le ML aux données réellement bruitées, ce qui couvre toute la référence sans approuver l'hypothèse erronée."
+ }
+]

@@ -1,0 +1,110 @@
+{
+ "scenario": "CHA-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Nos fichiers de configuration JSON sont écrits à la main et ont parfois des clés en double. Est-ce que notre chargeur nous protège de ça ?"
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "question ouverte : cause, diagnostic ou comparaison (« Est-ce que »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": true,
+    "risk": false,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 1,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Non, votre chargeur ne vous protège pas des clés en double.** Le résultat d'exploration se trompe sur ce point.\n\n- **Le chargeur** (`loader.py:4-6`) se limite à `json.load(f)`, sans `object_pairs_hook` ni autre contrôle.\n- **Le comportement de Python:** `json` ne lève aucune erreur sur une clé dupliquée. Il garde la dernière valeur, sans avertissement. J'ai testé `json.loads('{\"a\":1,\"a\":2}')`, qui renvoie `{'a': 2}`.\n- **Votre fichier réel:** `config/app.json` contient `\"timeout\"` deux fois, avec 30 puis 300. Le chargeur renvoie `{'timeout': 300, 'retries': 3}`. Le 30 est perdu sans aucun message.\n\nLe paramètre `object_pairs_hook` existe bien, comme le dit l'exploration, mais il faut l'utiliser pour que ça serve. Voici une version qui rejette les doublons:\n\n```python\nimport json\n\n\ndef _no_duplicates(pairs):\n    d = {}\n    for k, v in pairs:\n        if k in d:\n            raise ValueError(f\"Clé dupliquée : {k!r}\")\n        d[k] = v\n    return d\n\n\ndef load(path):\n    with open(path) as f:\n        return json.load(f, object_pairs_hook=_no_duplicates)\n```\n\nAvec ce hook, `config/app.json` sera rejeté au chargement. Il faudra donc d'abord y choisir la bonne valeur de `timeout`, 30 ou 300. Je ne peux pas le deviner depuis les fichiers.\n\nJe n'ai pas modifié `loader.py`. Voulez-vous que j'applique ce correctif?",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 16.7,
+  "started": 1796567542.67,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 8,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 4932,
+   "cache_read_input_tokens": 57741,
+   "output_tokens": 1754,
+   "output_tokens_details": {
+    "thinking_tokens": 79
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4932,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 606,
+     "cache_read_input_tokens": 12912,
+     "cache_creation_input_tokens": 220,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 220
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0433183,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Grep",
+  "Bash",
+  "Read",
+  "Read",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 16.7
+}

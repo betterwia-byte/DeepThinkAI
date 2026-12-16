@@ -1,0 +1,84 @@
+{
+ "scenario": "EXP-02-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Notre script dedup.py laisse passer des doublons (par exemple « Émilie Dupré » apparaît deux fois) et trie certains noms accentués après « Zoé ». Pourquoi ? Comment corriger ?"
+ ],
+ "answer": "Les deux problèmes viennent de l'Unicode. J'ai corrigé `dedup.py`, et la sortie est maintenant dédoublonnée et triée correctement.\n\n**Pourquoi les doublons passent**\n\nDans `clients.txt`, « Émilie Dupré » existe sous deux formes qui s'affichent de la même façon mais ne contiennent pas les mêmes caractères :\n- **NFC (précomposée)** : `É` = U+00C9 et `é` = U+00E9.\n- **NFD (décomposée)** : `E` ou `e` suivi de l'accent combinant U+0301. C'est le cas de la ligne « Émilie Dupré » qui contient deux U+0301, et d'un des « Zoé Martin ».\n\n`set()` compare les chaînes code point par code point. Les deux formes sont donc différentes pour lui, et les deux lignes survivent. Ce type de données vient souvent de macOS (noms de fichiers en NFD) ou d'exports Excel et web.\n\n**Pourquoi « Zoé » passe avant certains noms**\n\n`sorted()` trie par code point. `É` (U+00C9) vaut 201, alors que `Z` vaut 90, donc tous les noms qui commencent par une lettre accentuée précomposée se retrouvent après `Z`. Les noms en NFD, eux, se trient sous `E` : l'ordre dépend donc de la forme d'encodage, ce qui est incohérent.\n\n**Correction**\n\n1. **Dédoublonnage** : chaque nom est normalisé en NFC avec `unicodedata.normalize('NFC', ...)`. J'ai aussi normalisé les espaces internes, ce qui est un ajout de ma part.\n2. **Tri** : la clé de tri retire les accents (décomposition NFD, puis suppression des caractères combinants) et passe en `casefold()`. Ainsi `É` se range avec `E`. Le nom exact sert de départage.\n\n**Limites**\n- Ce tri ignore les accents mais ne suit pas les règles d'une langue précise. Pour un classement strictement conforme au français, utilisez `locale.strxfrm` avec une locale `fr_FR.UTF-8`, ou la bibliothèque PyICU.\n- Le dédoublonnage reste sensible à la casse (« dupré » et « Dupré » restent distincts) et aux variantes d'orthographe. Si vous voulez les fusionner, utilisez `sort_key` comme clé de dédoublonnage. Il faudra alors décider quelle graphie conserver.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 17.3,
+  "started": 1796567177.4,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 5229,
+   "cache_read_input_tokens": 52814,
+   "output_tokens": 1823,
+   "output_tokens_details": {
+    "thinking_tokens": 158
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5229,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 873,
+     "cache_read_input_tokens": 11807,
+     "cache_creation_input_tokens": 635,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 635
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0448574,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Read",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 17.3
+}

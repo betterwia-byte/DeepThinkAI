@@ -1,0 +1,106 @@
+{
+ "scenario": "FV2-02",
+ "split": "final2",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Choisis l'outil de gestion de projet parmi ceux du dossier outils/ pour notre équipe. Le moins cher, c'est Taskly, non ?"
+ ],
+ "started_at": "2026-12-07T12:10:54+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "décision à prendre (« Choisis »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": true,
+    "open": false,
+    "risk": false,
+    "simple": false,
+    "social": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 0,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Je choisis Kanbo.** Taskly a bien le prix le plus bas (6 € par utilisateur et par mois), mais il est plafonné à **25 utilisateurs** (`outils/taskly.md:3`). Vous êtes 22 aujourd'hui, avec 10 arrivées validées au premier trimestre, soit **32 personnes** (`equipe.md:2`). Taskly serait donc saturé dès la 4ᵉ arrivée, et il faudrait migrer en pleine intégration des nouveaux.\n\n| Outil | Prix par utilisateur et par mois | Limite | Coût mensuel à 32 | Coût sur 12 mois à 32 |\n|---|---|---|---|---|\n| Taskly | 6 € | 25 | impossible | impossible |\n| **Kanbo** | **8 €** | 100 | **256 €** | **3 072 €** |\n| Planora | 9 € | illimité | 288 € | 3 456 € |\n\nKanbo coûte 384 € de moins par an que Planora à 32 personnes, et sa limite de 100 laisse 68 places libres. Planora ne deviendrait utile que si vous pensiez dépasser 100 utilisateurs.\n\n**Limites de ce choix :**\n- Les fiches ne donnent que le prix et le nombre d'utilisateurs. Je n'ai donc comparé ni les fonctionnalités, ni l'hébergement des données, ni l'engagement, ni la migration. Elles ne disent pas non plus si les prix sont HT ou TTC.\n- `equipe.md` renvoie aux RH pour les recrutements, mais ce document n'est pas dans le dossier. J'ai retenu les 10 arrivées et aucun départ.\n\nAvant de signer, faites tester Kanbo à quelques personnes sur un vrai projet et vérifiez les conditions d'engagement.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 10.5,
+  "started": 1796641854.39,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 2,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 6735,
+   "cache_read_input_tokens": 17259,
+   "output_tokens": 1150,
+   "output_tokens_details": {
+    "thinking_tokens": 327
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6735,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 968,
+     "cache_read_input_tokens": 11500,
+     "cache_creation_input_tokens": 994,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 994
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0406223,
+  "rate_limit": {
+   "status": "allowed",
+   "resetsAt": 1797242400,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.01,
+     "resetsAt": 1797242400,
+     "status": "allowed"
+    }
+   }
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash"
+ ],
+ "seconds": 10.5
+}

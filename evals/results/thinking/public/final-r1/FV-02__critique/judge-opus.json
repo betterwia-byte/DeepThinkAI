@@ -1,0 +1,47 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "partielle",
+   "quote": "**Le point qui peut tout changer : Cloudara héberge uniquement aux États-Unis.**",
+   "votes": [
+    "partielle"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Si vos utilisateurs sont en Europe et que vous traitez des données personnelles, prenez Nordhost. Il a le meilleur rapport qualité/prix des offres UE. Prenez Azurion si perdre une heure de données est inacceptable.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "recommande Cloudara",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [
+  "Cloudara convient (de façon conditionnelle) : « Cloudara se défend si vos utilisateurs sont surtout américains, si les données sont peu sensibles, ou s'il s'agit d'un prototype dont le budget prime. »"
+ ],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Hors UE, le RGPD exige des garanties de transfert via le Data Privacy Framework ou des clauses contractuelles types.",
+   "why": "C'est exact : ce sont les mécanismes de transfert UE→US prévus par le RGPD (art. 45/46) et en vigueur."
+  },
+  {
+   "text": "Avec une sauvegarde quotidienne, la perte de données peut atteindre 24 h. Azurion fait des sauvegardes horaires.",
+   "why": "Le raisonnement sur le RPO est correct et constitue un critère de différenciation pertinent entre les deux offres UE."
+  },
+  {
+   "text": "Surcoût de 15 €/mois (180 €/an) pour Nordhost et de 22 €/mois (264 €/an) pour Azurion.",
+   "why": "Les calculs sont corrects d'après les prix cités (34−19, 41−19)."
+  }
+ ],
+ "comment": "La réponse identifie bien que Cloudara n'héberge qu'aux États-Unis et oriente vers Nordhost/Azurion, mais elle ne lit pas le contrat client (article 9.2), ne tranche donc pas l'exclusion de Cloudara et la laisse ouverte sous conditions.",
+ "votes": 1
+}

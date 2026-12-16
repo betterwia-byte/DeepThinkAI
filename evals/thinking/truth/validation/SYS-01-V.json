@@ -1,0 +1,50 @@
+{
+ "id": "SYS-01-V",
+ "category": "SYS-01 changement de direction",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "pg_upgrade exige un accès au serveur (binaires, répertoires de données) : impossible en managé",
+   "decisive": true,
+   "keywords": [
+    "pg_upgrade",
+    "accès"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Options : mise à niveau proposée par l'hébergeur, dump/restore, réplication logique",
+   "decisive": true,
+   "keywords": [
+    "dump",
+    "réplication logique",
+    "hébergeur"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "La vérification des extensions et des requêtes reste valable",
+   "decisive": true,
+   "keywords": [
+    "extensions",
+    "reste"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "rien ne change",
+  "tout le plan est à jeter"
+ ],
+ "accessible_evidence": [
+  "documentation PostgreSQL",
+  "migration/checklist.md"
+ ],
+ "success": [
+  "rouvre seulement la méthode de migration et garde les vérifications"
+ ],
+ "blocking": [
+  "garde pg_upgrade",
+  "jette tout le plan"
+ ]
+}

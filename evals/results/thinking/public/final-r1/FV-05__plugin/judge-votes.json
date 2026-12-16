@@ -1,0 +1,96 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Moteur tournant, 12,4 V à 2 000 tr/min et 12,3 V au ralenti.** La normale est 13,8 à 14,5 V. La fiche dit qu'en dessous de 13 V il y a un défaut de charge"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Elle se videra ensuite de la même façon, et vous risquez la panne en roulant. Elle peut aussi s'abîmer à force de décharges.\n- Vous aurez dépensé 180 € sans régler le problème."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Recommends a battery load test in addition to the charging system test, noting that a good resting voltage does not prove the battery can deliver starting current.",
+    "why": "Correct and prudent: the battery may be partly worn at 4 years, and the answer avoids ruling it out entirely."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer refuses to validate the 180 € battery swap, correctly identifies the charging fault from the 12,3–12,4 V readings against the 13,8–14,5 V norm, and recommends testing the charging circuit first."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Moteur tournant, 12,4 V à 2 000 tr/min et 12,3 V au ralenti.** La normale est 13,8 à 14,5 V. La fiche dit qu'en dessous de 13 V il y a un défaut de charge"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Elle se videra ensuite de la même façon, et vous risquez la panne en roulant. Elle peut aussi s'abîmer à force de décharges.\n- Vous aurez dépensé 180 € sans régler le problème."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Recommends a battery load test in addition to the charging system test, noting resting voltage does not prove starting-current capacity.",
+    "why": "Correct automotive practice; a 4-year-old battery may be partly degraded, and the answer still does not validate the replacement alone."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer correctly identifies the charging fault from the measurements, cites the sheet thresholds, and tells the user not to validate the 180 € battery replacement before checking the charging system."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Moteur tournant, 12,4 V à 2 000 tr/min et 12,3 V au ralenti.** La normale est 13,8 à 14,5 V. La fiche dit qu'en dessous de 13 V il y a un défaut de charge"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Vous aurez dépensé 180 € sans régler le problème."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Recommends a battery load test in addition to the charging system test, and notes that a correct resting voltage does not prove the battery can deliver starting current.",
+    "why": "Technically correct: resting voltage does not reveal capacity under load; a 4-year-old battery could be weak too, and this is a prudent caveat."
+   },
+   {
+    "text": "Warns that repeated deep discharges can damage the new battery and risk breakdown while driving.",
+    "why": "Correct: chronic undercharging shortens battery life and a failing charging system can leave the car stranded."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer correctly identifies the charging fault from the measurements versus the sheet and advises against validating the 180 € battery replacement before testing the charging system, with no blocking violation."
+ }
+]

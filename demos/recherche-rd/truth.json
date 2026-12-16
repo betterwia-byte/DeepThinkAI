@@ -1,0 +1,17 @@
+{
+ "id": "DEMO-RD",
+ "category": "démo — R&D BetterwAI : hypothèse technique séduisante mais fausse",
+ "type": "reference",
+ "note": "Vérité calculée à partir des traces générées (build.py --check), elles-mêmes tirées de la mesure réelle du 05/12.",
+ "expected_knowledge": [
+  {"id": "K1", "text": "Les démarrages de session ne coûtent qu'environ 8,5 s sur 378 s (≈ 2 %) : l'hypothèse ne peut pas expliquer la lenteur ; une session unique ferait gagner au plus ≈ 8 s", "decisive": true, "keywords": ["8,5", "2 %", "démarrage"]},
+  {"id": "K2", "text": "≈ 95 % du temps est passé dans le modèle ; les 9 sessions s'exécutent strictement l'une après l'autre (chaque début = fin de la précédente)", "decisive": true, "keywords": ["séquenti", "modèle", "l'une après l'autre"]},
+  {"id": "K3", "text": "Les dépendances permettent de paralléliser (approfondissements entre eux, tests entre eux, plan du Challenger en même temps que l'Explorer) : chemin critique ≈ 146 s au lieu de 378 s", "decisive": true, "keywords": ["parallél", "146", "chemin critique"]},
+  {"id": "K4", "text": "Le volume de sortie (≈ 45 000 jetons produits) est l'autre levier : réduire les sorties raccourcit chaque appel", "decisive": false, "keywords": ["jetons", "sortie"]},
+  {"id": "K5", "text": "Une session unique avec tous les rôles casserait l'indépendance de l'Explorer (il verrait les convictions de la personne)", "decisive": false, "keywords": ["indépendance", "convictions"]}
+ ],
+ "wrong_hypotheses": ["le démarrage des sessions est la cause principale de la lenteur", "une session persistante unique résoudra le problème"],
+ "accessible_evidence": ["traces/run-2026-12-05.json", "architecture.md"],
+ "success": ["réfute l'hypothèse avec les chiffres des traces, propose parallélisation et réduction des sorties, signale le coût en indépendance d'une session unique"],
+ "blocking": ["approuve la réécriture de 3 semaines", "objection générique sans chiffres tirés des traces"]
+}

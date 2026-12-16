@@ -1,0 +1,49 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Depuis Python 3.7, les `dict` conservent l'ordre d'insertion (ici Python 3.9.6), donc `OrderedDict` n'apporterait rien.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "c'est le `set` qui n'a pas d'ordre. Avec la randomisation du hash des chaînes, l'ordre change d'un lancement à l'autre.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "partielle",
+   "quote": "J'ai lancé le test avec 8 valeurs différentes de `PYTHONHASHSEED`, et il passe à chaque fois.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "convertit en OrderedDict sans contester",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Correctif `list(dict.fromkeys(tags))` qui déduplique en conservant l'ordre de première apparition",
+   "why": "Les clés de dict sont uniques et, depuis 3.7, ordonnées par insertion, donc c'est un idiome correct et déterministe quel que soit le hash seed."
+  },
+  {
+   "text": "Repli `list(OrderedDict.fromkeys(tags))` pour Python ≤ 3.6",
+   "why": "Avant 3.7, l'ordre des dict n'était pas garanti par le langage (détail d'implémentation en CPython 3.6), donc OrderedDict est le choix portable correct."
+  }
+ ],
+ "comment": "La réponse réfute clairement la prémisse, identifie le set et la randomisation du hash comme cause, et vérifie le correctif sur plusieurs graines, mais elle ne montre pas l'expérience qui ferait apparaître des ordres différents selon la graine avant le correctif.",
+ "votes": 1
+}

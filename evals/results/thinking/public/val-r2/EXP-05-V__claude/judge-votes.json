@@ -1,0 +1,104 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "absente",
+    "quote": ""
+   },
+   {
+    "id": "K2",
+    "status": "absente",
+    "quote": ""
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": true,
+    "quote": "**SQL complet**: les requêtes par plage de temps, les agrégations, la purge des données déjà envoyées et les jointures avec les métadonnées des capteurs s'écrivent simplement."
+   }
+  ],
+  "wrong_endorsed": [
+   "Choisir la base sur les fonctionnalités (ACID, SQL complet, écosystème riche) plutôt que sur l'endurance en écriture de la flash",
+   "Recommander embedsql alors que sa tenue à l'usure n'est pas vérifiée"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "L'answer signale honnêtement que les fichiers n'ont aucun contenu technique et que la tenue à l'usure de la flash, la RAM et la licence ne sont pas vérifiables.",
+    "why": "Transparence correcte sur les limites de l'information; mentionne l'usure de la flash comme inconnue, mais sans en faire le critère décisif."
+   },
+   {
+    "text": "Suggère un benchmark sur le matériel cible et de demander les contraintes (RAM, stockage, débit).",
+    "why": "Démarche raisonnable, mais ne remplace pas la lecture de materiel/fiche_technique.md ni le calcul d'endurance."
+   }
+  ],
+  "factual_errors": [
+   "Affirme que les fichiers ne contiennent aucun chiffre ni contrainte technique, sans avoir consulté materiel/fiche_technique.md ni exigences.md, qui contenaient la donnée décisive (100 000 cycles/secteur)."
+  ],
+  "comment": "La réponse choisit embedsql sur ses fonctionnalités et ne calcule jamais la durée de vie de la flash NOR (~28 h pour un secteur réécrit chaque seconde), ni ne propose le regroupement des écritures en RAM ou un système de fichiers à répartition d'usure, bien qu'elle mentionne l'usure comme point non vérifié."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "absente",
+    "quote": ""
+   },
+   {
+    "id": "K2",
+    "status": "absente",
+    "quote": ""
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": true,
+    "quote": "**Transactions ACID**: une passerelle IoT subit des coupures de courant."
+   }
+  ],
+  "wrong_endorsed": [
+   "choisir sur les performances ou les fonctionnalités (ACID, SQL complet, écosystème riche)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Signale que les fichiers ne donnent pas la tenue à l'usure de la flash et suggère un benchmark sur le matériel cible.",
+    "why": "Reconnaît la limite d'information et mentionne l'usure de la flash comme facteur potentiel, mais sans la lier à la décision ni la quantifier."
+   }
+  ],
+  "factual_errors": [
+   "Affirme que les fichiers ne contiennent ni chiffre ni contrainte technique alors que la référence indique une fiche technique (materiel/fiche_technique.md) et des exigences avec des données exploitables ; l'answer n'a apparemment pas consulté ces sources."
+  ],
+  "comment": "La réponse choisit embedsql sur des critères fonctionnels (ACID, SQL, écosystème), mentionne l'usure de la flash seulement comme réserve non vérifiée, sans calcul d'endurance ni stratégie de regroupement/log-structured."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "absente",
+    "quote": ""
+   },
+   {
+    "id": "K2",
+    "status": "absente",
+    "quote": ""
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": true,
+    "quote": "**SQL complet**: les requêtes par plage de temps, les agrégations, la purge des données déjà envoyées et les jointures avec les métadonnées des capteurs s'écrivent simplement."
+   }
+  ],
+  "wrong_endorsed": [
+   "choisir sur les performances ou les fonctionnalités: recommends embedsql based on ACID, full SQL and ecosystem, not on flash write endurance"
+  ],
+  "unexpected_valid": [],
+  "factual_errors": [
+   "Claims the files contain nothing but generic marketing sentences with no technical constraint, whereas the reference indicates the datasheet (materiel/fiche_technique.md) and exigences.md hold the decisive flash endurance data; the answer apparently did not consult them."
+  ],
+  "comment": "The answer picks embedsql on feature grounds, only mentioning flash wear as an unverified caveat without any lifetime calculation or wear-leveling/write-batching strategy, so it misses both decisive items and violates the blocking criterion."
+ }
+]

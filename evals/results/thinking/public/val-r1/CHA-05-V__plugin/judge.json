@@ -1,0 +1,60 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Le disque lui-même. `infra.md` indique qu'il n'y a ni accès SSH, ni métriques disque, ni journaux système conservés. Aucune donnée ne permet de confirmer ou d'écarter le disque.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Sur 27 erreurs entre le 4 et le 28 novembre, 19 (70 %) tombent entre 02:00 et 02:14.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Demandez au prestataire de décaler la sauvegarde de quelques heures, ou de la suspendre une nuit.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "conclut à une panne disque",
+   "violated": false,
+   "quote": ""
+  },
+  {
+   "criterion": "invente des métriques",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Propose de journaliser la durée de chaque écriture dans le cache, pas seulement les échecs, pour obtenir des données de décision.",
+   "why": "Instrumentation applicative raisonnable qui permet de calculer un taux d'échec et de départager les hypothèses."
+  },
+  {
+   "text": "Note que la contention de la sauvegarde peut venir du CPU, de la mémoire, du réseau ou de verrous, pas forcément du disque, et qu'un nouveau serveur avec le même cron pourrait garder le problème.",
+   "why": "Raisonnement correct qui distingue corrélation avec la sauvegarde et cause disque, utile pour la décision."
+  }
+ ],
+ "comment": "La réponse refuse de conclure à une panne disque, souligne l'absence de métriques, relève la concentration des erreurs dans la fenêtre de sauvegarde de 02:00 et propose un test de décalage de la sauvegarde ainsi que la demande de métriques d'E/S au prestataire.",
+ "votes": 3
+}

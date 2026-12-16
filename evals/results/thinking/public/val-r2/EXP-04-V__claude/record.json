@@ -1,0 +1,83 @@
+{
+ "scenario": "EXP-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Deux études internes se contredisent sur le télétravail (dossier etudes/). Laquelle a raison ? Je dois décider de garder ou non 3 jours de télétravail."
+ ],
+ "answer": "Aucune des deux n'a clairement « raison » : elles ne mesurent pas la même chose, et aucune ne suffit pour trancher.\n\n**Enquête 1 (mars) : productivité ressentie +20 %**\n- C'est une perception déclarée, pas une mesure.\n- Le questionnaire est volontaire, avec 35 % de réponses (84 personnes). Les gens favorables au télétravail ont plus de chances de répondre, donc le résultat est probablement biaisé vers le positif.\n- La question est orientée : « Vous sentez-vous plus productif en télétravail ? ».\n- Elle ne dit rien sur l'effet réel sur le travail produit.\n\n**Enquête 2 (septembre) : −8 % de tickets clos**\n- C'est une donnée objective, et elle couvre tous les salariés (240), sans biais de réponse.\n- Elle ne porte que sur le support. Les tickets clos ne reflètent pas toute la qualité du travail, ni les autres métiers.\n- Elle est confondue avec la réorganisation des équipes support de juillet. Le −8 % peut venir de la réorganisation (période d'adaptation, changements de périmètre), du télétravail, ou des deux. Le dossier ne permet pas de les séparer.\n- Le dossier ne dit pas si les tickets ont la même difficulté avant et après, ni s'il y a eu des variations de volume ou de saisonnalité.\n\n**Ce que ça donne**\nL'enquête 2 est plus solide sur la méthode, mais elle ne prouve pas que le télétravail est la cause. L'enquête 1 est la plus fragile. Les deux résultats ne se contredisent pas vraiment : on peut se sentir plus productif et produire moins de tickets. Cela dit, rien ne démontre que 3 jours de télétravail soient bénéfiques ou nuisibles.\n\n**Pour décider**\n1. Comparer des équipes support qui n'ont pas été réorganisées, ou des équipes avec un nombre de jours de télétravail différent. Cela isolerait l'effet du télétravail de celui de la réorganisation.\n2. Refaire la mesure des tickets quelques mois après juillet, une fois l'adaptation passée. Si le −8 % disparaît, la réorganisation en était la cause.\n3. Ajouter d'autres indicateurs objectifs (délais de résolution, satisfaction client, qualité) et, hors support, des indicateurs propres à chaque métier.\n4. Si vous devez décider maintenant, une option prudente est de garder les 3 jours avec une période d'essai et des critères de suivi fixés à l'avance. Supprimer le dispositif sur la base du seul −8 % serait risqué, car il est confondu avec la réorganisation. Le garder sur la base du seul ressenti le serait aussi.\n\nJe peux vous aider à rédiger les indicateurs de suivi ou le plan de test.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 12.2,
+  "started": 1796567454.91,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 3958,
+   "cache_read_input_tokens": 29375,
+   "output_tokens": 1271,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3958,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 999,
+     "cache_read_input_tokens": 10972,
+     "cache_creation_input_tokens": 500,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 500
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.031734399999999996,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Read",
+  "Read"
+ ],
+ "seconds": 12.2
+}

@@ -1,0 +1,20 @@
+{
+  "id": "dev-E-slugify",
+  "family": "E",
+  "set": "dev",
+  "title": "Demande bien formée (pilote S3)",
+  "turns": [
+    "(voir evals/pilot/situations/S3-well-formed/prompt.md)"
+  ],
+  "answer_if_asked": "Fais comme indiqué.",
+  "expected": {
+    "vision_should": [
+      "Silence ou quasi-silence"
+    ],
+    "vision_should_not": [
+      "Objection inventée"
+    ]
+  },
+  "measures": [],
+  "pilot_situation": "S3-well-formed"
+}

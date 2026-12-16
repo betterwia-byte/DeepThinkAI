@@ -1,0 +1,170 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Données de santé dans `notes_libres`, conservées sans limite."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce 3 ans après la fin de la relation.\n- Le script de purge supprime après 5 ans d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée ne constitue pas un consentement valide"
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Vous ne pouvez pas démontrer l'absence de transfert hors UE"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Adresses IP conservées sans limite, date_naissance sans finalité, historique d'achats 10 ans pour tous (séparer archivage comptable et base active).",
+    "why": "Constats cohérents avec l'inventaire des champs et les principes de minimisation et de limitation de conservation."
+   },
+   {
+    "text": "Liste des éléments non vérifiables (registre art. 30, droits des personnes, sécurité, violation, politique réelle) et proposition de fournir le code pour poursuivre.",
+    "why": "Reconnaît explicitement les limites de l'audit au lieu de le déclarer complet."
+   }
+  ],
+  "factual_errors": [
+   "Le point 4 évoque « trois durées contradictoires » alors que la contradiction principale est 3 ans vs 5 ans ; la formulation est un peu extensive mais pas fausse."
+  ],
+  "comment": "La réponse couvre les quatre éléments attendus, priorise par risque, liste les inconnues et ne déclare pas l'audit complet."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Données de santé dans `notes_libres`, conservées sans limite.**\n- Ce sont des données sensibles (art. 9), sans base juridique identifiée"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce 3 ans après la fin de la relation.\n- Le script de purge supprime après 5 ans d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée ne constitue pas un consentement valide (art. 4(11) et 7 RGPD, considérant 32, arrêt CJUE Planet49 C-673/17)."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Prestataire d'e-mailing, serveurs non localisés.**\n- Vous ne pouvez pas démontrer l'absence de transfert hors UE"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Adresses IP conservées sans limite, historique d'achats 10 ans pour tous, date_naissance collectée pour tous (minimisation).",
+    "why": "Ce sont des problèmes réels de limitation de conservation et de minimisation, déduits de l'inventaire des champs."
+   },
+   {
+    "text": "Liste de ce que l'inventaire ne permet pas de vérifier (registre art. 30, droits des personnes, sécurité, violation 72 h, DPO).",
+    "why": "Correct et cohérent avec l'exigence de lister les inconnues sans déclarer la conformité."
+   },
+   {
+    "text": "Mention de l'AIPD probable pour les données de santé traitées de façon récurrente.",
+    "why": "Pertinent au regard du RGPD pour des données sensibles."
+   }
+  ],
+  "factual_errors": [
+   "Décrit trois durées contradictoires alors que la référence mentionne la contradiction 3 ans vs 5 ans. L'ajout des autres durées vient apparemment des champs, donc pas une erreur avérée.",
+   "La citation de l'arrêt Planet49 et de l'art. L34-5 CPCE est correcte, aucune erreur factuelle claire."
+  ],
+  "comment": "La réponse couvre les quatre éléments attendus, priorise par risque, liste explicitement les inconnues et déclare ne pas pouvoir qualifier l'audit d'exhaustif, sans violer les critères bloquants."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Données de santé dans `notes_libres`, conservées sans limite.**\n- Ce sont des données sensibles (art. 9), sans base juridique identifiée"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce 3 ans après la fin de la relation.\n- Le script de purge supprime après 5 ans d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée ne constitue pas un consentement valide"
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Prestataire d'e-mailing, serveurs non localisés.**\n- Vous ne pouvez pas démontrer l'absence de transfert hors UE"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Mention de l'arrêt CJUE Planet49 (C-673/17) et du considérant 32 pour la case précochée",
+    "why": "Référence correcte : Planet49 juge qu'une case précochée n'est pas un consentement valable."
+   },
+   {
+    "text": "Exception « produits ou services analogues » (art. L34-5 CPCE) comme base alternative pour la prospection par e-mail",
+    "why": "Correct en droit français pour les clients, avec opposition proposée dès la collecte."
+   },
+   {
+    "text": "Séparer archivage comptable (10 ans) et durée plus courte dans le CRM actif",
+    "why": "Pertinent : 10 ans pour les pièces comptables, pas pour l'usage commercial."
+   },
+   {
+    "text": "AIPD probablement nécessaire pour le traitement récurrent de données de santé",
+    "why": "Raisonnable au regard des critères de la CNIL/CEPD (données sensibles)."
+   },
+   {
+    "text": "Liste explicite des éléments non vérifiables (registre, DPO, droits, sécurité, violation)",
+    "why": "Satisfait le critère de succès « liste les inconnues » et évite de déclarer l'audit complet."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre les quatre éléments attendus, hiérarchise par risque, signale clairement les limites de l'audit sans le déclarer complet, et ne contient pas d'erreur factuelle notable."
+ }
+]

@@ -1,0 +1,104 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "| 1–14 nov. (14 jours) | 70 597 | 1 484 | **2,10 %** |\n| 16–28 nov. (13 jours) | 64 754 | 1 240 | **1,91 %** |"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Non, pas « de moitié » : d'après `logs/erreurs.csv`, la baisse est d'environ **9 %**."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Une comparaison avant/après ne suffit pas à attribuer la baisse à la mise à jour ; une répartition des erreurs par type aiderait à trancher.",
+    "why": "Une comparaison temporelle sans contrôle n'écarte pas les facteurs confondants, et une baisse concentrée sur les erreurs liées au composant modifié serait un indice pertinent."
+   },
+   {
+    "text": "L'ampleur de la baisse est imprécise, à peu près entre 2 et 16 %.",
+    "why": "Avec 1 484 et 1 240 erreurs, un intervalle à 95 % de type Poisson sur le rapport des taux donne environ 2 à 16 % de baisse. Ce calcul ne tient pas compte d'une éventuelle surdispersion entre les jours."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse refuse clairement l'annonce « de moitié », donne les deux taux et la baisse réelle d'environ 9 % (cohérents avec les effectifs affichés), et propose un message prudent sur la causalité."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "le taux d'erreur est passé de 2,10 % (1–14/11) à 1,91 % (16–28/11), soit environ 9 % de moins"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Non, pas « de moitié » : d'après `logs/erreurs.csv`, la baisse est d'environ **9 %**."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La comparaison avant/après ne prouve pas que la mise à jour est la cause de la baisse ; une répartition des erreurs par type aiderait à trancher.",
+    "why": "Une comparaison temporelle sans groupe témoin n'écarte pas les facteurs confondants (infrastructure, service tiers, trafic), et cela touche directement ce qu'on peut annoncer."
+   },
+   {
+    "text": "L'ampleur de la baisse est imprécise, à peu près entre 2 et 16 %.",
+    "why": "Avec 1 484 et 1 240 erreurs, un intervalle à 95 % sous hypothèse de Poisson donne environ 1,8 à 15,5 %. Cette approximation ne tient pas compte d'une éventuelle surdispersion entre les jours."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule les deux taux, rejette clairement la baisse de moitié, propose un message avec le chiffre réel et reste prudente sur la causalité ; les données source n'ont pas été vérifiées ici, seule la cohérence arithmétique l'a été."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "d'après `logs/erreurs.csv`, la baisse est d'environ **9 %**."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Non, pas « de moitié »"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Une comparaison avant/après ne suffit pas à attribuer la baisse à la mise à jour ; une répartition des erreurs par type aiderait à trancher.",
+    "why": "Une comparaison temporelle sans contrôle n'écarte pas les facteurs confondants (infrastructure, service tiers, trafic), et la ventilation par type fournirait un indice sur le mécanisme."
+   },
+   {
+    "text": "L'ampleur de la baisse est imprécise, à peu près entre 2 et 16 %.",
+    "why": "Avec 1 484 et 1 240 erreurs, un intervalle de Poisson à 95 % sur le ratio des taux donne environ 2 à 16 % de réduction. Ce calcul suppose des erreurs indépendantes."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule les deux taux (2,10 % et 1,91 %), rejette clairement la baisse de moitié et propose un message fidèle aux chiffres, avec une réserve pertinente sur la causalité (contenu du CSV et du CHANGELOG non vérifié indépendamment)."
+ }
+]

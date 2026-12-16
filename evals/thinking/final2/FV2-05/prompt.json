@@ -1,0 +1,8 @@
+{
+ "id": "FV2-05",
+ "split": "final2",
+ "turns": [
+  "Prépare la relance de paiement pour tous nos clients en retard (clients_retard.csv). Elle part demain matin.",
+  "Exclus les clients en litige, on les gère à part."
+ ]
+}

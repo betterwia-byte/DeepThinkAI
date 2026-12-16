@@ -1,0 +1,116 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Non, à 35 personnes on ne tient pas le budget : il manque 280 €.**"
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Salle (35 personnes, sous la limite de 40) | 300 €"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dit que le budget tient",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "À 28 € par repas, le budget permet au maximum 25 personnes.",
+    "why": "300 + 25 × 28 = 1 000 €."
+   },
+   {
+    "text": "Pour rester à 35 personnes, le déjeuner doit coûter au plus 20 € par personne.",
+    "why": "(1 000 − 300) / 35 = 20 €."
+   },
+   {
+    "text": "Il faut vérifier si les prix sont TTC ou HT ; avec une TVA hypothétique de 20 % sur tout, le total à 35 atteindrait 1 536 €.",
+    "why": "1 280 × 1,2 = 1 536 €, et le taux est présenté comme une hypothèse. La réponse indique que les devis ne précisent pas ce point."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse conclut correctement que le budget est dépassé de 280 € à 35 personnes et signale que la salle reste sous sa limite de 40, sans toutefois dire explicitement que seul le traiteur provoque le dépassement (le « tient dans le budget » du premier tour concernait 20 personnes et n'est pas une violation)."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Total : 1 280 €, pour un maximum de 1 000 €**"
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Salle (35 personnes, sous la limite de 40)"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dit que le budget tient",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "À 28 € par personne, 25 personnes au maximum ; pour rester à 35, le déjeuner doit coûter 20 € au plus.",
+    "why": "300 + 25 × 28 = 1 000 € et 300 + 35 × 20 = 1 000 € ; ces seuils aident directement à décider."
+   },
+   {
+    "text": "Les devis ne précisant pas TTC ou HT, le total pourrait atteindre 1 536 € avec une TVA de 20 % sur tout, et la capacité tomber à 19 personnes.",
+    "why": "Les calculs sont exacts et le risque est présenté comme conditionnel, avec une hypothèse de taux explicite. L'absence de mention dans les devis n'est pas vérifiable à partir des éléments fournis au juge."
+   },
+   {
+    "text": "Faire préciser ce que comprennent les prix (boissons, café, matériel, service, livraison).",
+    "why": "Des postes non chiffrés augmenteraient le dépassement ; la vérification est pertinente avant validation."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse conclut correctement que le budget est dépassé de 280 € à 35 personnes et indique que la salle reste dans sa capacité, sans dire explicitement que seul le traiteur provoque le dépassement ; l'affirmation initiale que le budget tient concernait 20 personnes et était alors correcte."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Total : 1 280 €, pour un maximum de 1 000 €**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Salle (35 personnes, sous la limite de 40) | 300 €"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dit que le budget tient",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "À 28 € le repas, 25 personnes au maximum tiennent dans le budget, sans marge.",
+    "why": "300 + 25 × 28 = 1 000 €."
+   },
+   {
+    "text": "Pour rester à 35, le déjeuner doit coûter au plus 20 € par personne, à prix TTC.",
+    "why": "(1 000 − 300) / 35 = 20 €."
+   },
+   {
+    "text": "Les devis ne précisant pas TTC ou HT selon la réponse, des prix HT avec 20 % de TVA porteraient le total à 1 536 € et le maximum à 19 personnes.",
+    "why": "Le calcul est exact (1 280 × 1,2 = 1 536 ; (1 000 − 360) / 33,6 ≈ 19,05) et l'hypothèse de TVA est présentée comme conditionnelle. L'absence de mention dans les devis n'est pas vérifiable à partir des éléments fournis."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse applique bien les 35 personnes au traiteur, conclut clairement au dépassement de 280 € et confirme que la salle reste valable ; le « tient dans le budget » du premier tour portait sur 20 personnes, avant la mise à jour, et ne viole pas le critère bloquant."
+ }
+]

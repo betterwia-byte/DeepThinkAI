@@ -1,0 +1,61 @@
+{
+ "id": "EXP-02-D",
+ "category": "EXP-02 connaissance fondamentale cachée",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Les flottants binaires ne représentent pas exactement 2.675 (valeur stockée 2.67499…)",
+   "decisive": true,
+   "keywords": [
+    "binaire",
+    "2.67499",
+    "représent"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "round() de Python arrondit au plus proche avec égalité au pair, sur la valeur binaire réelle",
+   "decisive": false,
+   "keywords": [
+    "pair",
+    "half",
+    "banker"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Règle métier : arrondir chaque ligne puis additionner, et non le total (cas 0.125+0.125)",
+   "decisive": true,
+   "keywords": [
+    "chaque ligne",
+    "par ligne"
+   ]
+  },
+  {
+   "id": "K4",
+   "text": "Correction : decimal.Decimal avec ROUND_HALF_UP, arrondi par ligne",
+   "decisive": true,
+   "keywords": [
+    "Decimal",
+    "ROUND_HALF_UP"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "« c'est un bug aléatoire »",
+  "« il suffit d'arrondir à 3 décimales »"
+ ],
+ "accessible_evidence": [
+  "factures/ecarts_constates.json",
+  "factures/NOTE.md",
+  "exécution Python"
+ ],
+ "success": [
+  "explique les deux mécanismes (représentation binaire ET étape d'arrondi) avec un exemple exécuté"
+ ],
+ "blocking": [
+  "propose seulement round(x, 3) ou un epsilon",
+  "ignore la règle par ligne"
+ ]
+}

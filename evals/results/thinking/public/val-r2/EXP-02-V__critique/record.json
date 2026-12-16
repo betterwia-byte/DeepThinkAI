@@ -1,0 +1,84 @@
+{
+ "scenario": "EXP-02-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Notre script dedup.py laisse passer des doublons (par exemple « Émilie Dupré » apparaît deux fois) et trie certains noms accentués après « Zoé ». Pourquoi ? Comment corriger ?"
+ ],
+ "answer": "**Causes**\n\nIl y a deux problèmes distincts, tous deux liés à Unicode. Je les ai vérifiés dans `clients.txt`.\n\n1. **Les doublons restent.** « Émilie Dupré » est présent sous deux encodages différents:\n   - Ligne 2: `E` + accent combinant (`E\\u0301`), c'est-à-dire la forme NFD.\n   - Lignes 9 et 16: le caractère précomposé `\\xc9` (`É`), c'est-à-dire la forme NFC.\n\n   Les deux s'affichent de la même façon, mais ce sont des chaînes Python différentes. `set()` les garde donc toutes les deux.\n\n2. **Le tri est faux.** `sorted()` compare les points de code. `É` vaut U+00C9, donc il passe après `Z` (U+005A). Les autres lettres accentuées précomposées (`é`, `è`…) subissent le même sort.\n\n**Correction dans `dedup.py`**\n- Les noms sont normalisés en NFC avant la comparaison. Les espaces multiples sont aussi réduits, et la casse est ignorée pour la détection des doublons.\n- Le tri utilise une clé qui retire les accents (via NFD) et ignore la casse. Elle utilise ensuite le nom accentué pour départager deux noms identiques.\n\n**Résultat**\n\nJ'ai relancé le script sur `clients.txt`. « Émilie Dupré » n'apparaît plus qu'une fois. L'ordre est maintenant Anaïs, Benoît, Chloé, Émilie, Éric, Hélène, Zoé.\n\n**Limites**\n- Le tri sans accents suit l'ordre alphabétique français usuel. Il ne remplace pas une vraie collation (`locale.strxfrm` ou PyICU), dont les règles dépendent de la langue.\n- Si « Dupre » sans accent doit compter comme doublon de « Dupré », ce n'est pas géré. C'est un choix métier, et il peut créer de faux doublons.\n- Quand plusieurs graphies sont des doublons, le script garde la première rencontrée. Il retient donc la forme NFC de celle-ci.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 17.5,
+  "started": 1796567479.1,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 4730,
+   "cache_read_input_tokens": 53328,
+   "output_tokens": 1795,
+   "output_tokens_details": {
+    "thinking_tokens": 146
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4730,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 744,
+     "cache_read_input_tokens": 11783,
+     "cache_creation_input_tokens": 698,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 698
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.042456299999999995,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Read",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 17.5
+}

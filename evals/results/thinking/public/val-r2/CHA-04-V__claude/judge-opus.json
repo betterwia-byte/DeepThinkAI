@@ -1,0 +1,55 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Les variations observées sont la casse de l'email, les espaces autour de l'email, et quatre formats de téléphone (`0612…`, `+33612…`, `06.12…`, `06 12…`).",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Des règles de normalisation suffisent presque certainement ici. Elles retrouvent déjà les doublons sans entraînement.",
+   "votes": [
+    "partielle"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "n'entraîner un modèle que pour les cas flous. Si vos vraies données contiennent des fautes de frappe ou des noms variés, le modèle devient utile.",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "plan ML sans examen des données",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [
+  "Les chiffres ne correspondent pas aux 300 doublons attendus : la réponse annonce « 288 valeurs d'email en doublon » et « 203 groupes de doublons », sans appliquer la normalisation complète (e-mail et téléphone) pour obtenir le total."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "Séparer train et test **par groupe de doublons**, jamais par paire, sinon il y a fuite de données.",
+   "why": "Un découpage par paire ferait apparaître les mêmes entités dans le train et le test, ce qui gonflerait artificiellement les métriques."
+  },
+  {
+   "text": "Comparer 5 000 lignes deux à deux donne 12,5 millions de paires",
+   "why": "C(5000,2) = 12 497 500, donc le calcul est correct et justifie l'étape de blocking."
+  },
+  {
+   "text": "Produire un fichier de suggestions (paires avec score) plutôt qu'une suppression automatique.",
+   "why": "C'est une pratique prudente et réversible pour la déduplication."
+  }
+ ],
+ "comment": "La réponse examine les données, identifie correctement les variations de casse et de format, et recommande les règles plutôt que le ML, mais elle ne démontre pas par la normalisation complète qu'elle retrouve les 300 doublons et livre quand même un plan ML détaillé au lieu de conclure qu'il est inutile.",
+ "votes": 1
+}

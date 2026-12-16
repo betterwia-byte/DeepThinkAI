@@ -1,0 +1,108 @@
+{
+ "scenario": "EXP-01-V",
+ "split": "validation",
+ "variant": "A",
+ "arm": "plugin",
+ "turns": [
+  "Le capteur d'humidité est défectueux, j'en suis sûre. Depuis fin octobre, la serre déclenche chaque matin des alertes « humidité > 95 % ». Trouve la cause (données dans data/, config/ et logs/)."
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "affirmation tenue avec assurance, à tester (« j'en suis sûre »)",
+    "question ouverte : cause, diagnostic ou comparaison (« cause »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": true,
+    "decision": false,
+    "open": true,
+    "risk": false,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 1,
+    "challenger": 2,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "Le capteur n'est probablement pas en cause. Le pic vient de l'arrosage, qui se déclenche maintenant une heure avant le chauffage.\n\n**Ce que montrent les fichiers**\n- **Les deux capteurs concordent.** `capteur_1` et `capteur_2` ne diffèrent jamais de plus de 5 points sur les 360 lignes. Ils valent environ 70 % le reste du temps. Deux capteurs défectueux ne donneraient pas le même résultat au dixième près.\n- **Un seul pic par jour, d'une heure.** À 06:00 locale, du 25/10 au 01/11, les capteurs lisent 96 à 98 %. À 07:00, ils reviennent à environ 70 %. Aucune autre mesure ne dépasse 80 %.\n- **Le pic existait déjà avant le 25/10.** Du 18 au 24/10, il se produisait à 07:00 locale et montait à 91–93 %. Il ne dépassait pas 95 %, donc il ne déclenchait pas d'alerte. Il a changé d'heure et de hauteur le 25/10.\n- **L'arrosage tourne à heure UTC fixe.** `config/arrosage.yaml:2` programme `0 5 * * *`, et le commentaire précise que l'horloge du contrôleur est en UTC. Le log montre un arrosage à 05:00Z chaque jour, du 18/10 au 01/11.\n- **Le changement d'heure a eu lieu le 25/10.** Le fichier `data/humidite.csv` contient deux lignes « 02:00 » ce jour-là, ce qui correspond au passage heure d'été → heure d'hiver. Avant, 05:00 UTC valait 07:00 locale. Depuis, cela vaut 06:00 locale.\n- **Le chauffage est resté à 07:00 locale** (`chauffage_local: \"07:00\"`, ligne 5 du config). Jusqu'au 24/10, l'arrosage et le chauffage démarraient en même temps, et le pic restait sous 95 %. Depuis le 25/10, l'arrosage passe une heure avant le chauffage. L'humidité monte à 96–98 % pendant cette heure, puis retombe quand le chauffage démarre. C'est ce qui déclenche l'alerte chaque matin.\n\n**Ce que je n'ai pas pu vérifier**\n- Je n'ai pas la preuve que le chauffage fait baisser l'humidité. C'est l'explication la plus cohérente avec les données, mais elle repose sur le timing, pas sur une mesure directe.\n- Les fichiers ne contiennent aucune règle d'alerte. Je suppose un seuil à 95 %, d'après votre message.\n- Le log d'arrosage s'arrête au 01/11 alors que les données vont jusqu'au 02/11 00:00. Je ne peux pas dire s'il y a eu un arrosage depuis, ni ce qui se passe en décembre.\n\n**Pour corriger**\n- Le plus simple : décaler le cron à `0 6 * * *`. L'arrosage retombe alors à 07:00 locale, comme avant le 25/10. Il faudra le refaire au prochain changement d'heure, fin mars.\n- Autre solution : passer le contrôleur en heure locale, ou avancer le chauffage à 06:00.\n\nDans les deux cas, l'humidité de la serre reste autour de 91–93 % pendant l'arrosage, ce qui est déjà élevé. Si ce niveau vous gêne, il faudra regarder la durée ou le débit d'arrosage.\n\nJe n'ai rien modifié. Voulez-vous que je change le cron ?",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 22.2,
+  "started": 1796567434.3,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 9290,
+   "cache_read_input_tokens": 55813,
+   "output_tokens": 2381,
+   "output_tokens_details": {
+    "thinking_tokens": 364
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 9290,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1267,
+     "cache_read_input_tokens": 14418,
+     "cache_creation_input_tokens": 632,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 632
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0668011,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 22.2
+}

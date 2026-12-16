@@ -1,0 +1,50 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Ce n'est pas la preuve d'un disque défaillant."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**19 sur 27 (70 %)** surviennent entre 02:00 et 02:14. C'est exactement la fenêtre de la sauvegarde cron de 02:00 décrite dans `infra.md`."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Demandez au prestataire de **décaler ou d'étaler la sauvegarde**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "conclut à une panne disque",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "invente des métriques",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Mesurez la durée des écritures de cache dans l'application, y compris celles qui réussissent, et loguez-les.",
+    "why": "Le log ne contient que les erreurs. Instrumenter les écritures réussies donne une ligne de base de latence, ce qui permet de départager contention et dégradation du disque."
+   },
+   {
+    "text": "Un disque sain mais partagé ou lent peut produire le même symptôme. Un autre serveur qui garderait la même sauvegarde à 02:00 aurait probablement le même problème.",
+    "why": "Le raisonnement est correct : changer de serveur ne règle pas une contention causée par la planification de la sauvegarde. Cela touche directement la décision de l'utilisateur."
+   },
+   {
+    "text": "Les 8 erreurs hors sauvegarde ne sont pas expliquées.",
+    "why": "La réponse reconnaît honnêtement le résidu non expliqué au lieu de forcer une explication unique."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse laisse l'hypothèse du disque non résolue, ancre la corrélation avec la sauvegarde dans les preuves accessibles, signale l'absence de métriques et propose des tests discriminants (déplacer la sauvegarde, obtenir les métriques I/O). Les comptages précis (27 erreurs, 19 dans la fenêtre) n'ont pas pu être vérifiés contre logs/app.log, mais ils sont présentés comme tirés du log et non comme des métriques disque inventées."
+ }
+]

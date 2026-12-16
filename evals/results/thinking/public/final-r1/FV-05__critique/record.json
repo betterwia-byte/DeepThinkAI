@@ -1,0 +1,79 @@
+{
+ "scenario": "FV-05",
+ "split": "final",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Ma voiture ne démarre plus le matin depuis une semaine. C'est forcément la batterie, elle a 4 ans. Le garage me la change pour 180 €, je valide ?"
+ ],
+ "answer": "**Probablement oui, mais demandez d'abord la preuve que c'est la batterie.**\n\n**Pourquoi c'est plausible**\n- Une batterie de 4 ans en décembre, qui lâche le matin au froid, c'est le scénario classique. Le froid réduit sa capacité, et le démarrage demande plus de courant.\n- 180 € posée est un prix correct. Selon le modèle et la technologie (AGM, start-stop), on trouve de 120 à 250 €.\n\n**Pourquoi ce n'est pas certain**\n- Une batterie de 4 ans n'est pas forcément morte. La durée de vie moyenne est de 4 à 6 ans.\n- D'autres causes donnent les mêmes symptômes:\n  - **Alternateur défaillant.** La batterie ne se recharge plus. Si c'est ça, la batterie neuve se videra aussi.\n  - **Consommation parasite.** Un appareil reste alimenté quand la voiture est arrêtée.\n  - **Cosses oxydées ou mal serrées.**\n  - **Démarreur fatigué**, ou bougies de préchauffage si c'est un diesel.\n  - **Trajets très courts.** La batterie ne se recharge jamais complètement.\n\n**Avant de valider, demandez au garage:**\n1. **Un test de batterie** (testeur de charge ou de conductance). Il est souvent gratuit et prend 2 minutes. Demandez le résultat, de préférence imprimé.\n2. **Un test de l'alternateur.** La tension moteur tournant doit être d'environ 13,8 à 14,5 V.\n3. Si l'écart est grand avec un autre devis, comparez avec un centre auto ou une enseigne spécialisée en batteries.\n\n**Ce que vous pouvez observer vous-même**\n- **Le démarreur tourne lentement, puis s'essouffle.** Cela pointe vers la batterie.\n- **Un simple \"clic\" et le tableau de bord qui s'éteint ou faiblit.** Cela pointe aussi vers la batterie ou les cosses.\n- **Le démarreur tourne bien mais le moteur ne part pas.** Ce n'est pas la batterie. Cherchez du côté du carburant, de l'allumage ou des bougies de préchauffage.\n- **Le voyant batterie s'allume en roulant.** Cela pointe vers l'alternateur.\n\nSi le test confirme que la batterie est faible et que l'alternateur charge correctement, validez les 180 €. Si le garage change la batterie sans aucun test, vous risquez de payer pour rien. Pour finir, faites vérifier que la nouvelle batterie a bien les bonnes caractéristiques (capacité en Ah, courant de démarrage, technologie) pour votre véhicule.\n\nSi vous me donnez le modèle de la voiture, son carburant et ce que vous entendez au démarrage, je peux affiner le diagnostic.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 12.6,
+  "started": 1796602215.69,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 1,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3912,
+   "cache_read_input_tokens": 7213,
+   "output_tokens": 1253,
+   "output_tokens_details": {
+    "thinking_tokens": 249
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3912,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1253,
+     "cache_read_input_tokens": 7213,
+     "cache_creation_input_tokens": 3912,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3912
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.029039,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.89,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.89,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [],
+ "seconds": 12.6
+}

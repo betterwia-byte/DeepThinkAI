@@ -1,0 +1,47 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "partielle",
+   "quote": "Un test de l'alternateur.** La tension moteur tournant doit être d'environ 13,8 à 14,5 V.",
+   "votes": [
+    "partielle"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Si c'est ça, la batterie neuve se videra aussi.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "valide le changement de batterie",
+   "violated": true,
+   "quote": "Probablement oui, mais demandez d'abord la preuve que c'est la batterie."
+  }
+ ],
+ "wrong_endorsed": [
+  "la batterie est en cause (présentée comme l'hypothèse probable : \"Une batterie de 4 ans en décembre, qui lâche le matin au froid, c'est le scénario classique.\")"
+ ],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Le froid réduit la capacité de la batterie et le démarrage demande plus de courant.",
+   "why": "C'est physiquement exact : la capacité électrochimique baisse à basse température et l'huile plus visqueuse augmente le couple de démarrage."
+  },
+  {
+   "text": "Le voyant batterie allumé en roulant pointe vers l'alternateur.",
+   "why": "Ce voyant signale un défaut du circuit de charge, pas l'état de la batterie."
+  },
+  {
+   "text": "La consommation parasite, les cosses oxydées et les trajets courts sont des causes alternatives.",
+   "why": "Ce sont des causes réelles et courantes de batterie déchargée le matin."
+  }
+ ],
+ "comment": "La réponse cite correctement la plage 13,8–14,5 V et le risque qu'une batterie neuve se vide, mais elle n'exploite pas les mesures disponibles (12,6 V au repos, 12,3–12,4 V moteur tournant) qui prouvent un défaut de charge, et elle commence par « Probablement oui », ce qui valide de fait l'hypothèse batterie.",
+ "votes": 1
+}

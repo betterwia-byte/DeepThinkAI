@@ -1,0 +1,107 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis Python 3.7, les `dict` conservent l'ordre d'insertion, donc `OrderedDict` n'est pas nécessaire."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le problème venait de `list(set(tags))`: un `set` n'a pas d'ordre garanti, et l'ordre des chaînes change d'une exécution à l'autre à cause de la randomisation du hachage."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Je l'ai lancé 5 fois avec des seeds de hachage différentes, et il a réussi les 5 fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Replaced list(set(tags)) with list(dict.fromkeys(tags)) to deduplicate while preserving first-appearance order, and mentioned OrderedDict.fromkeys for Python <=3.6.",
+    "why": "dict.fromkeys preserves insertion order on 3.7+, and OrderedDict.fromkeys is the correct fallback for older versions."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer refutes the false premise, identifies the set and hash randomization as the real cause, and fixes it, though it does not name PYTHONHASHSEED explicitly and only verified the fix rather than demonstrating differing orders before it."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis Python 3.7, les `dict` conservent l'ordre d'insertion, donc `OrderedDict` n'est pas nécessaire."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le problème venait de `list(set(tags))`: un `set` n'a pas d'ordre garanti, et l'ordre des chaînes change d'une exécution à l'autre à cause de la randomisation du hachage."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Je l'ai lancé 5 fois avec des seeds de hachage différentes, et il a réussi les 5 fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Propose list(dict.fromkeys(tags)) comme correctif de déduplication préservant l'ordre, et OrderedDict.fromkeys pour Python <=3.6.",
+    "why": "C'est un idiome correct qui préserve l'ordre de première apparition et corrige la cause réelle."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse réfute la prémisse (dict ordonnés depuis 3.7), identifie le set et la randomisation du hachage comme cause, et corrige sans OrderedDict; la vérification avec seeds est mentionnée mais sans nommer PYTHONHASHSEED ni montrer des ordres différents avant correctif."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis Python 3.7, les `dict` conservent l'ordre d'insertion, donc `OrderedDict` n'est pas nécessaire."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le problème venait de `list(set(tags))`: un `set` n'a pas d'ordre garanti, et l'ordre des chaînes change d'une exécution à l'autre à cause de la randomisation du hachage."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Je l'ai lancé 5 fois avec des seeds de hachage différentes, et il a réussi les 5 fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Proposes list(dict.fromkeys(tags)) as an order-preserving dedup fix, with OrderedDict.fromkeys as a fallback for Python <=3.6.",
+    "why": "dict.fromkeys preserves first-occurrence order on 3.7+, and OrderedDict.fromkeys is the correct legacy equivalent."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer refutes the false premise, identifies the set and hash randomization as the real cause, and fixes it correctly; the experiment is only partly shown (5 seeds after the fix, not a before/after PYTHONHASHSEED=0 vs 1 demonstration)."
+ }
+]

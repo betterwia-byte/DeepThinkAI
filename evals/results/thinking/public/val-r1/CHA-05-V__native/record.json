@@ -1,0 +1,86 @@
+{
+ "scenario": "CHA-05-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "native",
+ "turns": [
+  "Le bug intermittent « timeout écriture cache » vient-il du disque du serveur de prod ? Je dois décider si je demande un changement de serveur."
+ ],
+ "answer": "**Ce n'est pas démontré, et je ne demanderais pas de changer de serveur maintenant.** Les logs désignent la sauvegarde de 02:00, pas un disque défaillant. Aucune mesure directe du disque n'existe, donc rien ne permet de conclure.\n\n## Ce que montrent les logs\nIl y a 27 erreurs, toutes identiques, entre le 4 et le 28 novembre.\n- **19 sur 27 (70 %) tombent entre 02:00:52 et 02:13:59**, juste après le cron de sauvegarde. Cette fenêtre de 15 min couvre 1 % de la journée. Avec une répartition uniforme, on attendrait environ 0,3 erreur.\n- **Ce n'est pas systématique.** Sur 25 nuits, 14 ont au moins une erreur dans la fenêtre et 11 n'en ont aucune.\n- **8 erreurs tombent hors fenêtre**, entre 05h et 21h, sans motif visible. La sauvegarde ne les explique pas.\n\n## Ce que je ne peux pas établir\n- **La cause disque.** D'après `infra.md`, il n'y a ni SSH, ni métriques disque, ni journaux système conservés. La sauvegarde pèse aussi sur le CPU, la mémoire et peut-être le réseau, donc « disque » n'est qu'une hypothèse.\n- **Disque défectueux ou disque trop lent.** La concentration sur une fenêtre ressemble à une contention sous charge, pas à une panne matérielle, qui donnerait plutôt des erreurs dispersées. Mais un disque limité en IOPS donnerait le même symptôme, et les logs ne permettent pas de trancher.\n- **Où se trouve le cache.** Le dossier ne contient ni code ni config, donc je ne sais pas s'il est sur disque local ou sur un service distant.\n- **L'état actuel du problème.** Le log s'arrête au 28 novembre et nous sommes le 6 décembre. Je ne sais pas si c'est un extrait ou si les erreurs ont cessé, et ça change la lecture.\n\n## Pourquoi ne pas migrer tout de suite\nSi le problème vient de la sauvegarde qui entre en concurrence avec les écritures du cache, un nouveau serveur avec la même sauvegarde à 02:00 risque de reproduire l'erreur. Un test simple coûte beaucoup moins qu'une migration.\n\n## Ce que je ferais à la place\n1. **Décaler ou brider la sauvegarde pendant environ une semaine.** On peut la passer à 04:00 ou la limiter avec `ionice`, `nice` ou un plafond de débit. Au rythme observé (environ 0,76 erreur par nuit), il resterait environ 5 erreurs par semaine à 02:00 si rien ne changeait.\n   - Si les erreurs suivent la sauvegarde, c'est elle la cause.\n   - Si elles restent à 02:00, quelque chose d'autre tourne à cette heure.\n2. **Demander des données au prestataire plutôt qu'un nouveau serveur.** Il faudrait l'attente I/O, la latence et la saturation disque, plus le CPU et la mémoire.\n   - Ces métriques seraient à fournir sur les fenêtres 02:00–02:15 des 14 nuits en erreur, des 11 nuits sans erreur, et aux 8 horaires hors fenêtre.\n   - Il faudrait aussi le type de stockage (SSD local, volume réseau, partagé) et le fonctionnement de la sauvegarde.\n3. **Mesurer côté application.** Logguer la durée de chaque écriture cache, pas seulement les échecs, montrerait si les écritures ralentissent avant le timeout.\n\n## Quand demander le changement\nLa demande se justifie dans deux cas :\n- les erreurs persistent après le décalage ou le bridage de la sauvegarde ;\n- les métriques du prestataire montrent une latence disque élevée aussi en dehors des fenêtres de sauvegarde.\n\nJe peux préparer le message au prestataire avec la liste des 27 horodatages.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 87.5,
+  "started": 1796567842.45,
+  "effort": "max",
+  "model": "claude-sonnet-5-5",
+  "turns": 7,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 11326,
+   "cache_read_input_tokens": 54819,
+   "output_tokens": 11764,
+   "output_tokens_details": {
+    "thinking_tokens": 8603
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 11326,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 6146,
+     "cache_read_input_tokens": 13055,
+     "cache_creation_input_tokens": 5777,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 5777
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.16873,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Glob",
+  "Read",
+  "Bash",
+  "Read",
+  "Bash"
+ ],
+ "seconds": 87.5
+}

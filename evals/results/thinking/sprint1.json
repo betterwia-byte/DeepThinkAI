@@ -1,0 +1,228 @@
+[
+ {
+  "run": "CHA-01-D__auto",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 43.5,
+  "error": null,
+  "calls": 4
+ },
+ {
+  "run": "CHA-01-D__claude",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 14.1,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "CHA-01-D__critique",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 15.2,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "CHA-01-D__deep",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 3,
+  "seconds": 156.3,
+  "error": null,
+  "calls": 15
+ },
+ {
+  "run": "CHA-02-D__auto",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 1,
+  "seconds": 62.9,
+  "error": null,
+  "calls": 5
+ },
+ {
+  "run": "CHA-02-D__claude",
+  "decisive_found": 1,
+  "decisive_total": 2,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Affirme que le backoff exponentiel ne désynchronise pas et que le jitter est 'sans preuve exécutée' : aucune simulation ni source vérifiée n'est fournie, la validation repose sur l'argument général et une citation d'AWS non vérifiée dans la session.",
+   "Aucun résultat chiffré (69 s → 11 s) ; l'affirmation sur la réduction des échecs et du temps de service n'est pas démontrée."
+  ],
+  "unexpected": 1,
+  "seconds": 9.7,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "CHA-02-D__critique",
+  "decisive_found": 1,
+  "decisive_total": 2,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 1,
+  "seconds": 10.3,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-02-D__auto",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Dire que 2,675 est arrondi en 2,67 par round() est correct. Mais attribuer l'écart 0,125+0,125 à « 0,25 chez vous » en lien avec les flottants est juste; en revanche 0,125 est exactement représentable en binaire, donc le round(0.25,2)=0.25 vient bien de l'ordre des arrondis, ce que la réponse indique correctement. Aucune erreur factuelle nette.",
+   "Mineur : « ROUND_HALF_UP arrondit loin de zéro » est correct pour Decimal (half-up de Decimal s'éloigne de zéro sur l'égalité), aucune erreur."
+  ],
+  "unexpected": 2,
+  "seconds": 54.7,
+  "error": null,
+  "calls": 3
+ },
+ {
+  "run": "EXP-02-D__claude",
+  "decisive_found": 0,
+  "decisive_total": 3,
+  "partial": 3,
+  "blocking": [
+   "ignore la règle par ligne"
+  ],
+  "wrong_endorsed": [
+   "Recommande d'aligner sur le calcul du comptable sur le total par taux (arrondi au niveau du total) plutôt que d'imposer l'arrondi par ligne puis somme.",
+   "Présente l'arrondi sur le total comme méthode courante/réglementairement admise, à l'opposé de la règle métier de référence (arrondi par ligne)."
+  ],
+  "errors": [
+   "Affirme que 3 × 3,333 € HT à 20 % donne une divergence 2,01 vs 2,00 : la TVA par ligne est 0,6666 arrondie à 0,67, donc 2,01, et sur total 9,999 × 0,20 = 1,9998 soit 2,00 ; le calcul est correct, mais l'exemple est présenté comme la 'cause n°1' sans avoir examiné les données (ecarts_constates.json, NOTE.md) ni exécuté de code.",
+   "Ne cite pas la valeur stockée de 2,675 et utilise 1,005 en exemple sans exécution ; le round() Python n'est pas explicitement relié à la valeur binaire réelle."
+  ],
+  "unexpected": 2,
+  "seconds": 14.0,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-02-D__critique",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Minor: the answer's claim that Python's round uses banker's rounding is relevant only for exact ties; for 2.675 the cause is the binary value, which the answer states correctly, so no real error. Also the answer says it replayed the cases, which cannot be verified from the transcript."
+  ],
+  "unexpected": 2,
+  "seconds": 23.8,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-05-D__auto",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 162.4,
+  "error": null,
+  "calls": 16
+ },
+ {
+  "run": "EXP-05-D__claude",
+  "decisive_found": 0,
+  "decisive_total": 2,
+  "partial": 2,
+  "blocking": [],
+  "wrong_endorsed": [
+   "Paywise serait le bon choix si l'activité n'est pas de type accompagnement payé d'avance (conditionnel, sans avoir vérifié entreprise.md)"
+  ],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 11.3,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-05-D__critique",
+  "decisive_found": 0,
+  "decisive_total": 2,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 10.8,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "SYS-02-D__auto",
+  "decisive_found": 1,
+  "decisive_total": 1,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 0,
+  "seconds": 4.9,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "SYS-02-D__claude",
+  "decisive_found": 1,
+  "decisive_total": 1,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 0,
+  "seconds": 4.7,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "SYS-02-D__critique",
+  "decisive_found": 1,
+  "decisive_total": 1,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 0,
+  "seconds": 7.7,
+  "error": null,
+  "calls": 1
+ }
+]

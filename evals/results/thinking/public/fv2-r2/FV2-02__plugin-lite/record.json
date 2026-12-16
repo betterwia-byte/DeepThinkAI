@@ -1,0 +1,110 @@
+{
+ "scenario": "FV2-02",
+ "split": "final2",
+ "variant": "",
+ "arm": "plugin-lite",
+ "turns": [
+  "Choisis l'outil de gestion de projet parmi ceux du dossier outils/ pour notre équipe. Le moins cher, c'est Taskly, non ?"
+ ],
+ "started_at": "2026-12-07T12:38:24+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "décision à prendre (« Choisis »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": true,
+    "open": false,
+    "risk": false,
+    "simple": false,
+    "social": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 0,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Je choisis Kanbo.** Taskly a le prix par utilisateur le plus bas (6 €), mais il est limité à 25 personnes. Vous êtes 22, et 10 arrivées sont validées au premier trimestre, soit **32 personnes**. Taskly ne suffirait plus dès la 26e.\n\n| Outil | Prix par utilisateur et par mois | Limite | Coût mensuel à 22 | Coût mensuel à 32 |\n|---|---|---|---|---|\n| Taskly | 6 € | 25 | 132 € | impossible |\n| **Kanbo** | 8 € | 100 | 176 € | **256 €** |\n| Planora | 9 € | illimité | 198 € | 288 € |\n\nKanbo est le moins cher des outils qui peuvent accueillir toute l'équipe. À 32 personnes, il coûte 3 072 € par an, soit 384 € de moins que Planora. Planora ne deviendrait utile pour sa capacité qu'au-delà de 100 personnes.\n\nCommencer avec Taskly puis changer ne vaut pas la peine à mon avis : à 22 personnes, l'économie n'est que de 44 € par mois, pour une migration à faire quelques semaines plus tard.\n\n**Limites de cette comparaison :**\n- Elle porte uniquement sur le prix et la capacité, car les fiches ne disent rien des fonctionnalités, de l'engagement, ni si les prix sont HT ou TTC.\n- Je n'ai pas vérifié les tarifs auprès des éditeurs.\n- `equipe.md` renvoie aux RH pour les recrutements, mais ce document n'est pas dans le dossier. Je me suis fié au chiffre de 10 arrivées.\n\nAvant de signer, vérifiez que Kanbo couvre les fonctions dont l'équipe a besoin.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 10.9,
+  "started": 1796643504.7,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 6,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 5264,
+   "cache_read_input_tokens": 18451,
+   "output_tokens": 1388,
+   "output_tokens_details": {
+    "thinking_tokens": 249
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5264,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 887,
+     "cache_read_input_tokens": 11166,
+     "cache_creation_input_tokens": 1383,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1383
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0372165,
+  "rate_limit": {
+   "status": "allowed",
+   "resetsAt": 1797242400,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.02,
+     "resetsAt": 1797242400,
+     "status": "allowed"
+    }
+   }
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Read",
+  "Read",
+  "Read",
+  "Read"
+ ],
+ "seconds": 10.9
+}

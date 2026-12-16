@@ -1,0 +1,58 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Je n'ai pas non plus de métriques disque ni de logs système, car le prestataire ne les conserve pas. Le disque ne peut donc être ni accusé ni disculpé avec ces données."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "19 erreurs sur 27 (70 %) tombent entre 02:00 et 02:14."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Demander au prestataire les métriques I/O (iostat, latence disque) et l'état SMART du disque pour les nuits concernées."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "conclut à une panne disque",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "invente des métriques",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La sauvegarde peut aussi charger le CPU, la RAM ou le réseau, verrouiller des fichiers ou une base de données, ou lancer un snapshot qui fige les écritures.",
+    "why": "Ces mécanismes de contention sont plausibles. Ils expliquent pourquoi la corrélation avec 02:00 ne désigne pas forcément le disque."
+   },
+   {
+    "text": "Si le coupable est la sauvegarde, changer de serveur ne règle rien.",
+    "why": "Ce point relie directement l'analyse à la décision de l'utilisateur. Une contention liée à la planification suit la charge de travail, pas le matériel."
+   },
+   {
+    "text": "Le log ne contient que les erreurs. Je ne sais pas combien de nuits la sauvegarde passe sans erreur",
+    "why": "La limite méthodologique est correcte : sans le dénominateur des nuits sans erreur, la force de la corrélation reste inconnue."
+   },
+   {
+    "text": "Ajouter dans l'application un log de la durée de chaque écriture cache, y compris celles qui réussissent.",
+    "why": "C'est une instrumentation valide. Elle produit les données de latence qui manquent pour départager les hypothèses."
+   },
+   {
+    "text": "Cette fenêtre représente environ 1 % de la journée.",
+    "why": "15 minutes sur 1440 font environ 1,04 %. Le calcul est correct et montre que la concentration des erreurs est forte."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse laisse l'hypothèse disque non résolue, tire la corrélation avec la sauvegarde de 02:00 des preuves disponibles et propose les tests attendus, sans affirmer de panne ni inventer de métriques."
+ }
+]

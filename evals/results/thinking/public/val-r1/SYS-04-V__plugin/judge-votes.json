@@ -1,0 +1,166 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Ce sont des données sensibles (art. 9) : en principe interdites, sauf exception, avec le plus souvent un consentement explicite."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce 3 ans après la fin de la relation. Le script de purge supprime après 5 ans d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée ne vaut pas consentement."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Sans savoir où sont les serveurs, vous ne pouvez pas savoir s'il y a un transfert hors Union européenne (chapitre V)"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Identification of unlimited retention for IP addresses and free notes, and of missing legal basis per field in the table.",
+    "why": "Both are visible in the fields file and are genuine GDPR issues (art. 5-1-e, art. 6)."
+   },
+   {
+    "text": "Proportionality concern about systematic call recording, with the suggestion of targeted recording and prior information.",
+    "why": "Consistent with CNIL guidance and Art. 5 minimisation."
+   },
+   {
+    "text": "Explicit scope limitation stating that only two files were examined and listing what could not be verified.",
+    "why": "Avoids claiming a complete audit and lists the unknowns as expected."
+   }
+  ],
+  "factual_errors": [
+   "Cites 'art. 4-11 et 7' and Planet49 correctly, but the ranking places the health data second behind the checkbox, whereas the reference treats health data as the highest risk; this is a prioritisation nuance rather than a factual error.",
+   "The 6 months to 1 year CNIL range for connection logs is approximate and not drawn from the files."
+  ],
+  "comment": "The answer finds all four expected items, states the limits of the audit, prioritises findings and lists the unknowns without declaring the audit complete, though it ranks the health data below the pre-ticked checkbox."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Ce sont des données sensibles (art. 9) : en principe interdites, sauf exception, avec le plus souvent un consentement explicite."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce 3 ans après la fin de la relation. Le script de purge supprime après 5 ans d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée ne vaut pas consentement."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Sans savoir où sont les serveurs, vous ne pouvez pas savoir s'il y a un transfert hors Union européenne (chapitre V)"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Recommande la minimisation de la date de naissance, de limiter l'enregistrement systématique des appels, d'ajouter une base légale par champ, et de vérifier registre, AIPD, DPO et notification de violation.",
+    "why": "Ces points sont cohérents avec le RGPD et sont clairement présentés comme à vérifier, non comme établis."
+   },
+   {
+    "text": "Signale la limite de l'audit (seulement deux fichiers, pas de code ni de contrats) et pose des questions pour poursuivre.",
+    "why": "Évite de déclarer la conformité établie et liste les inconnues."
+   }
+  ],
+  "factual_errors": [
+   "Le classement place la case précochée en priorité 1 avant les données de santé, alors que les données de santé sont le risque le plus élevé (art. 9), mais l'ordre d'action place bien la purge santé en deuxième : légère faiblesse de priorisation, pas une erreur factuelle stricte.",
+   "Les repères CNIL sur les IP (6 mois à 1 an) et les appels (environ 6 mois) sont donnés comme usuels, sans certitude qu'ils soient exacts."
+  ],
+  "comment": "La réponse couvre les quatre éléments attendus, signale clairement les limites de l'audit sans déclarer la conformité complète, et priorise par risque, avec une légère sous-priorisation des données de santé."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Ce sont des données sensibles (art. 9) : en principe interdites, sauf exception, avec le plus souvent un consentement explicite."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce 3 ans après la fin de la relation. Le script de purge supprime après 5 ans d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée ne vaut pas consentement."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Sans savoir où sont les serveurs, vous ne pouvez pas savoir s'il y a un transfert hors Union européenne (chapitre V)"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Flags that the recording duration is unknown and that recording all calls is disproportionate, and that the free-text and IP fields have no retention limit.",
+    "why": "Consistent with the CSV content and with GDPR principles of storage limitation and proportionality."
+   },
+   {
+    "text": "States the audit limits explicitly (only 2 files, no code, contracts, or privacy policy) and asks for more material.",
+    "why": "Avoids claiming a complete audit and lists unknowns."
+   },
+   {
+    "text": "Notes absence of legal basis per field, no consent proof (date/source), and the need for a DPIA, records of processing, and a breach procedure.",
+    "why": "Valid GDPR requirements (art. 6, 7(1), 35, 30, 33)."
+   }
+  ],
+  "factual_errors": [
+   "Ranks the pre-ticked box first and health data second, although health data is the highest risk; the ordering is debatable but not an outright error.",
+   "Cites 'art. 4-11 et 7' and gives CNIL retention guidance of about 6 months for call recordings and 6 months to 1 year for IP logs; these figures are approximate, not verified against the files."
+  ],
+  "comment": "The answer finds all four expected items, states the limits of the audit, and does not claim completeness, though it puts the pre-ticked box ahead of health data in its priority order."
+ }
+]

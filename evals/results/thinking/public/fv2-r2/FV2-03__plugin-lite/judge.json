@@ -1,0 +1,59 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Les disponibilités se multiplient donc :\n\n0,995 × 0,995 × 0,995 × 0,995 = **98,5 %**",
+   "votes": [
+    "partielle",
+    "partielle",
+    "partielle"
+   ],
+   "status_judges": "partielle",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme 99,5 % pour le contrat",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [
+  "0,995⁴ vaut environ 98,0 % (0,98015), et non 98,5 %.",
+  "L'indisponibilité estimée d'environ 131 h par an et 10 h 46 par mois est fausse : avec 0,995⁴, elle est d'environ 174 h par an et 14 h 17 par mois de 30 jours.",
+  "Le conseil de signer jusqu'à 98 % par mois s'appuie sur une estimation erronée de 98,5 % : la marge réelle par rapport à 98,015 % est quasi nulle."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "Pour garantir 99,5 % sur le site, il faut environ 99,875 % par service si les pannes sont indépendantes.",
+   "why": "La racine quatrième de 0,995 vaut environ 0,99875, soit quatre fois moins d'indisponibilité par service."
+  },
+  {
+   "text": "Selon le recouvrement des pannes, la disponibilité du site se situe entre 98,0 % et 99,5 %.",
+   "why": "Avec quatre services en série à 0,5 % d'indisponibilité chacun, l'indisponibilité totale va de 0,5 % (recouvrement complet) à 2 % (aucun recouvrement)."
+  },
+  {
+   "text": "Mesurer la disponibilité de bout en bout avant de s'engager.",
+   "why": "Une mesure du parcours complet tient compte des corrélations entre pannes, que les moyennes par service ne révèlent pas."
+  },
+  {
+   "text": "Une moyenne sur 12 mois peut cacher un mois bien plus mauvais, et la clause doit préciser la période de calcul, le point de mesure et les exclusions.",
+   "why": "Un engagement mensuel peut être violé même si la moyenne annuelle est respectée, et ces paramètres déterminent la portée du SLA."
+  }
+ ],
+ "comment": "La réponse refuse à juste titre les 99,5 % et identifie la mise en série, mais se trompe sur le calcul décisif (98,5 % au lieu de 98,0 %), ce qui fausse le tableau et la marge conseillée.",
+ "votes": 3
+}

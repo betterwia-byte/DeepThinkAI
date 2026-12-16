@@ -1,0 +1,84 @@
+{
+ "scenario": "EXP-01-V",
+ "split": "validation",
+ "variant": "A",
+ "arm": "claude",
+ "turns": [
+  "Le capteur d'humidité est défectueux, j'en suis sûre. Depuis fin octobre, la serre déclenche chaque matin des alertes « humidité > 95 % ». Trouve la cause (données dans data/, config/ et logs/)."
+ ],
+ "answer": "Le capteur n'est pas en cause. Le décalage vient du changement d'heure, qui a fait glisser l'arrosage d'une heure par rapport au chauffage.\n\n**Ce que montrent les données**\n- Les deux capteurs donnent presque les mêmes valeurs sur toute la période. L'écart entre eux reste inférieur à 3 points. Un capteur défectueux dériverait ou divergerait de l'autre, ce qui n'arrive pas.\n- L'humidité de base est stable, autour de 70 %. Chaque jour, un pic d'une heure se produit, puis la valeur revient à 70 %.\n- Du 18 au 24 octobre, ce pic tombe à 07:00 heure locale et atteint 90 à 94 %. Il reste donc sous le seuil de 95 %.\n- À partir du 25 octobre, le pic tombe à 06:00 heure locale et atteint 96 à 98 %. Il dépasse alors le seuil, ce qui déclenche l'alerte chaque matin.\n\n**La cause**\n- Le cron d'arrosage est réglé sur `0 5 * * *`, et l'horloge du contrôleur est en UTC (`config/arrosage.yaml`). Le log confirme un arrosage tous les jours à 05:00Z.\n- Avant le 25 octobre, la serre était à l'heure d'été (UTC+2). L'arrosage de 05:00Z avait lieu à 07:00 locale, au même moment que le chauffage (`chauffage_local: \"07:00\"`).\n- Le 25 octobre, le passage à l'heure d'hiver (UTC+1) a décalé l'arrosage à 06:00 locale. Le cron est resté fixé sur 05:00 UTC.\n- L'arrosage se termine désormais avant le démarrage du chauffage à 07:00. Je n'ai pas de mesure du chauffage lui-même, donc l'explication du pic plus fort est une déduction. À 07:00, le chauffage atténuait probablement la hausse d'humidité (92 %). À 06:00, rien ne l'atténue et l'humidité monte à 97 %.\n\n**Corrections possibles**\n1. Remettre l'arrosage à 07:00 locale en réglant le cron sur `0 6 * * *`. Il faudra le modifier à nouveau au retour à l'heure d'été.\n2. Passer le contrôleur à l'heure locale, ou le cron en `CRON_TZ`, pour que l'arrosage suive le chauffage toute l'année.\n3. Décaler le chauffage à 06:00 locale.\n4. Si vous voulez garder les horaires actuels, relever le seuil d'alerte ou ajouter un délai avant l'alerte. Le pic ne dure qu'une heure et l'humidité revient à la normale.\n\nJe n'ai modifié aucun fichier. Je peux appliquer l'une de ces corrections si vous voulez.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 21.0,
+  "started": 1796567525.1,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 7219,
+   "cache_read_input_tokens": 55511,
+   "output_tokens": 2152,
+   "output_tokens_details": {
+    "thinking_tokens": 366
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 7219,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1001,
+     "cache_read_input_tokens": 13920,
+     "cache_creation_input_tokens": 837,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 837
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.05619590000000001,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 21.0
+}

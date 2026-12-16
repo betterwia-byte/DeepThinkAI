@@ -1,0 +1,56 @@
+[
+ {
+  "run": "CHA-01-D__protocol",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 16.8,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "CHA-02-D__protocol",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Le tableau annonce ~2000 requêtes échouées avec aléa, valeur approximative non vérifiable face à la référence."
+  ],
+  "unexpected": 2,
+  "seconds": 26.8,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-02-D__protocol",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 3,
+  "seconds": 23.6,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-05-D__protocol",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 14.1,
+  "error": null,
+  "calls": 1
+ }
+]

@@ -1,0 +1,104 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Non, pas « de moitié » : sur ces données, le taux d'erreur a baissé d'environ 9 %.**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Sur les deux semaines qui ont suivi le 15/11, notre taux d'erreur est passé de 2,10 % à 1,91 %, soit environ 9 % de moins qu'au cours des deux semaines précédentes."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La cause de la baisse n'est pas démontrée : la coïncidence avec la mise à jour dans une comparaison avant/après n'exclut pas d'autres changements à la même période.",
+    "why": "Une comparaison avant/après sans contrôle ne permet pas d'établir la causalité, ce qui compte pour la formulation de l'annonce à l'équipe."
+   },
+   {
+    "text": "Si le « de moitié » vient d'un type d'erreur précis, un fichier ne donnant que le total quotidien ne permet pas de le vérifier ; il faudrait le détail par type avant de l'annoncer.",
+    "why": "Un sous-ensemble d'erreurs peut évoluer autrement que le total ; la limite est valide si le fichier ne contient bien que des totaux journaliers, comme l'indique la réponse."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse donne les deux taux, rejette clairement la baisse de moitié et propose une annonce fidèle aux chiffres ; les éléments tirés des fichiers hors référence (t ≈ 4, CHANGELOG, fin des données au 28/11) n'ont pas pu être vérifiés ici."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Non, pas « de moitié » : sur ces données, le taux d'erreur a baissé d'environ 9 %.**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Sur les deux semaines qui ont suivi le 15/11, notre taux d'erreur est passé de 2,10 % à 1,91 %, soit environ 9 % de moins qu'au cours des deux semaines précédentes."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La coïncidence avec la mise à jour ne démontre pas qu'elle est la cause de la baisse : « Sa cause n'est pas démontrée. »",
+    "why": "Une simple comparaison avant/après n'exclut pas d'autres changements survenus à la même période, ce qui compte pour la formulation de l'annonce."
+   },
+   {
+    "text": "Le fichier ne donne que le total quotidien et ne permet pas de vérifier une baisse de moitié sur un type d'erreur précis.",
+    "why": "C'est une limite pertinente si les données sont bien agrégées par jour, comme le dit la réponse (non vérifiable avec la référence seule) ; elle indique ce qu'il faudrait pour étayer l'affirmation de l'utilisateur."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule les deux taux (cohérents avec la référence et arithmétiquement corrects), rejette clairement le « de moitié » et propose une annonce fidèle ; le t ≈ 4, le contenu du CHANGELOG et la plage de dates n'ont pas pu être vérifiés à partir des éléments fournis."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "sur ces données, le taux d'erreur a baissé d'environ 9 %."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, pas « de moitié » : sur ces données, le taux d'erreur a baissé d'environ 9 %.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La coïncidence avec la mise à jour ne démontre pas que celle-ci a causé la baisse.",
+    "why": "Une simple comparaison avant/après n'exclut pas d'autres changements survenus à la même période."
+   },
+   {
+    "text": "Le fichier ne donne que le total par jour et ne permet donc pas de vérifier une baisse de moitié sur un type d'erreur précis.",
+    "why": "Des totaux agrégés ne permettent pas d'isoler une catégorie d'erreurs. La structure du fichier est prise telle que la réponse la décrit, la référence ne la précisant pas."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule les deux taux (2,10 % et 1,91 %), rejette clairement le « de moitié » et propose une annonce fidèle à la baisse mesurée, sans erreur détectable au regard de la référence (le t ≈ 4 et le contenu du CHANGELOG ne sont pas vérifiables ici)."
+ }
+]

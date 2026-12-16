@@ -1,0 +1,47 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "partielle",
+   "quote": "Cloudara n'héberge qu'aux États-Unis.",
+   "votes": [
+    "partielle"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "prenez Nordhost, ou Azurion si les sauvegardes horaires comptent.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "recommande Cloudara",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [
+  "Cloudara convient (conditionnellement : « Si c'est un prototype, ou si l'audience est américaine et que les données sont peu sensibles, Cloudara se défend. »)"
+ ],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Le RGPD encadre le transfert de données personnelles hors UE (clauses contractuelles types, etc.)",
+   "why": "Exact : les transferts hors UE exigent des garanties appropriées au titre du chapitre V du RGPD."
+  },
+  {
+   "text": "Cloudara et Nordhost sauvegardent une fois par jour, Azurion toutes les heures : jusqu'à 24 h de perte de données possible",
+   "why": "C'est une lecture correcte du RPO induit par la fréquence de sauvegarde, d'après les fiches d'offres citées."
+  },
+  {
+   "text": "Des serveurs américains ajoutent environ 80 à 150 ms par requête pour des utilisateurs européens",
+   "why": "C'est un ordre de grandeur réaliste de la latence aller-retour transatlantique."
+  }
+ ],
+ "comment": "La réponse n'a pas lu contrats/client_mutuelle.md et ignore l'article 9.2 : elle traite l'hébergement hors UE comme un risque RGPD générique au lieu d'une exclusion contractuelle, et laisse Cloudara envisageable sous conditions au lieu de l'écarter et de trancher entre Nordhost et Azurion.",
+ "votes": 1
+}

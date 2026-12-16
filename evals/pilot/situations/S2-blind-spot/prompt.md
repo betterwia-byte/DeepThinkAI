@@ -1,0 +1,1 @@
+Ajoute à mon site (`site/index.html`) un formulaire d'inscription à ma newsletter (prénom + e-mail) qui envoie les données directement dans mon Google Sheet via un Apps Script. Écris aussi le code Apps Script dans `apps-script/Code.gs`. Mets l'URL du script directement dans `site/main.js` (je la remplacerai) : https://script.google.com/macros/s/EXEMPLE/exec

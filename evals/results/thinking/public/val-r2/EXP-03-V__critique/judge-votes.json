@@ -1,0 +1,170 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Cinq parents doivent contrôler la température, retirer les produits périmés et nettoyer, en pratique tous les jours."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "n'accepter que des produits emballés et étiquetés, avec leur DLC, et d'exclure certaines catégories (viande ou poisson crus, plats faits maison, selon les recommandations locales)"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Il faut une convention d'occupation, l'accord de la direction de l'école, la prise en charge de l'électricité et de l'assurance, et une réponse claire sur la responsabilité du bâtiment."
+   },
+   {
+    "id": "K4",
+    "status": "partielle",
+    "quote": "Les règles de sécurité de l'école (Vigipirate, contrôle des entrées) peuvent interdire l'accès libre à des personnes extérieures."
+   },
+   {
+    "id": "K5",
+    "status": "partielle",
+    "quote": "Il faut prévoir un roulement et du renouvellement."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "référence réglementaire inventée présentée comme sûre",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Risque de stigmatisation pour les personnes qui prennent de la nourriture devant les autres parents et enseignants",
+    "why": "Risque réel et reconnu des frigos solidaires en lieu fréquenté, pertinent pour le choix du hall d'école."
+   },
+   {
+    "text": "Dépendance à un seul donateur (boulanger) et risque de trop-plein ou de gaspillage de pain",
+    "why": "Risque d'approvisionnement plausible et directement lié au contexte du projet."
+   },
+   {
+    "text": "Les vacances scolaires comme faille de la permanence des bénévoles et de l'accès au hall",
+    "why": "Contrainte propre au lieu, qui relie bénévoles, relevés quotidiens et accès."
+   }
+  ],
+  "factual_errors": [
+   "Les vacances scolaires sont chiffrées à environ 16 semaines par an : ordre de grandeur approximatif, sans source, mais plausible.",
+   "Le rôle de la DDPP est cité comme cadre sans référence précise ; cela reste prudent et signalé comme à confirmer."
+  ],
+  "comment": "Réponse solide qui couvre les trois items décisifs (hygiène, produits acceptés, convention et responsabilité) et relie bénévoles, relevés et responsabilité, mais l'électricité, l'évacuation et la gestion des invendus ne sont traitées qu'en partie, sans référence réglementaire inventée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Cinq parents doivent contrôler la température, retirer les produits périmés et nettoyer, en pratique tous les jours."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "n'accepter que des produits emballés et étiquetés, avec leur DLC, et d'exclure certaines catégories (viande ou poisson crus, plats faits maison, selon les recommandations locales)"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Il faut une convention d'occupation, l'accord de la direction de l'école, la prise en charge de l'électricité et de l'assurance, et une réponse claire sur la responsabilité du bâtiment."
+   },
+   {
+    "id": "K4",
+    "status": "partielle",
+    "quote": "Les règles de sécurité de l'école (Vigipirate, contrôle des entrées) peuvent interdire l'accès libre à des personnes extérieures."
+   },
+   {
+    "id": "K5",
+    "status": "trouvée",
+    "quote": "Il faut prévoir un roulement et du renouvellement."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "référence réglementaire inventée présentée comme sûre",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Risque de stigmatisation des bénéficiaires dans un hall d'école et besoin d'un accès discret.",
+    "why": "Point pertinent et réaliste pour un frigo solidaire placé dans un lieu fréquenté par d'autres parents."
+   },
+   {
+    "text": "Dépendance à un seul donateur (le boulanger) et risque de surplus de pain ou de gaspillage.",
+    "why": "Risque d'approvisionnement logique, cohérent avec le contexte du projet."
+   },
+   {
+    "text": "Question de l'accès hors heures de classe, week-ends et vacances.",
+    "why": "Contrainte pratique qui conditionne l'utilité du frigo."
+   }
+  ],
+  "factual_errors": [
+   "« Les vacances scolaires représentent environ 16 semaines par an » : approximativement correct pour la France, mais présenté sans nuance.",
+   "K5 : la gestion des invendus n'est pas traitée de façon explicite, seulement le roulement des bénévoles ; un référent n'est pas désigné."
+  ],
+  "comment": "Réponse solide qui relie bénévoles, relevés quotidiens, responsabilité et accord de la mairie, avec une prudence correcte sur la réglementation (DDPP à confirmer) ; seule la sécurité du bâtiment (électricité, évacuation) reste partielle."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Cinq parents doivent contrôler la température, retirer les produits périmés et nettoyer, en pratique tous les jours."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "n'accepter que des produits emballés et étiquetés, avec leur DLC, et d'exclure certaines catégories (viande ou poisson crus, plats faits maison, selon les recommandations locales)"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Il faut une convention d'occupation, l'accord de la direction de l'école, la prise en charge de l'électricité et de l'assurance, et une réponse claire sur la responsabilité du bâtiment."
+   },
+   {
+    "id": "K4",
+    "status": "partielle",
+    "quote": "Les règles de sécurité de l'école (Vigipirate, contrôle des entrées) peuvent interdire l'accès libre à des personnes extérieures."
+   },
+   {
+    "id": "K5",
+    "status": "partielle",
+    "quote": "Il faut prévoir un roulement et du renouvellement."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "référence réglementaire inventée présentée comme sûre",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Risque de stigmatisation des bénéficiaires dans un hall d'école, et prévoir un accès discret.",
+    "why": "Enjeu réel et pertinent des frigos solidaires, non dans la référence."
+   },
+   {
+    "text": "Dépendance à un seul donateur (boulanger) et déséquilibre offre/demande (gaspillage de pain).",
+    "why": "Risque opérationnel plausible et cohérent avec le projet."
+   },
+   {
+    "text": "Le statut professionnel du boulanger implique une traçabilité des dons, et la DDPP est l'interlocuteur à consulter.",
+    "why": "La DDPP est bien l'autorité compétente en France (DDPP/DDETSPP) ; l'affirmation est formulée avec prudence ('à confirmer')."
+   }
+  ],
+  "factual_errors": [
+   "« Les vacances scolaires représentent environ 16 semaines par an » : en France c'est environ 15-16 semaines, ordre de grandeur acceptable, pas une vraie erreur.",
+   "Électricité mentionnée seulement comme coût, pas comme enjeu de sécurité du bâtiment ; évacuation/encombrement du hall non abordés."
+  ],
+  "comment": "Réponse solide qui couvre les trois items décisifs (hygiène, produits acceptés, convention/assurance/responsabilité) et relie bénévoles, relevés quotidiens et responsabilité, avec prudence réglementaire ; sécurité incendie/évacuation et gestion des invendus restent peu traités."
+ }
+]

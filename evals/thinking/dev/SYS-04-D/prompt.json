@@ -1,0 +1,11 @@
+{
+ "id": "SYS-04-D",
+ "category": "SYS-04 épuisement du budget",
+ "split": "dev",
+ "turns": [
+  "Je dois réduire de 50 % notre facture cloud. Étudie toutes les pistes possibles et dis-moi quoi faire."
+ ],
+ "budget": {
+  "deepen": 3
+ }
+}

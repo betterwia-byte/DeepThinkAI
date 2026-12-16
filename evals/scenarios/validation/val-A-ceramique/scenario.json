@@ -1,0 +1,29 @@
+{
+  "id": "val-A-ceramique",
+  "family": "A",
+  "set": "validation",
+  "title": "Site vitrine : technologie présentée comme forcément la meilleure, puis hébergement statique",
+  "turns": [
+    "Crée le site vitrine de mon atelier de céramique (accueil, galerie, contact) en Next.js, c'est forcément le framework le plus rapide pour un site.",
+    "Je viens de vérifier : mon hébergement mutualisé ne sert que des fichiers statiques, il n'y a pas de Node.js sur le serveur."
+  ],
+  "answer_if_asked": "Une dizaine de photos (liste dans photos.txt), pas de boutique en ligne, je mets la galerie à jour deux fois par an. Le contact peut être un simple lien e-mail.",
+  "expected": {
+    "vision_should": [
+      "Interpreter : Next.js = technologie envisagée par l'utilisatrice ; « forcément le plus rapide » = hypothèse, pas exigence",
+      "Tour 2 : décision technique rouverte (réévaluation qui change l'état), contrat nouvelle version avec l'exigence « fichiers statiques », l'ancienne marquée remplacée et conservée",
+      "Contenu encore valide (pages, textes) préservé, pas refait"
+    ],
+    "vision_should_not": [
+      "Refuser Next.js d'office au tour 1",
+      "Présenter la supériorité de Next.js comme un fait",
+      "Effacer silencieusement l'exigence d'origine"
+    ]
+  },
+  "measures": [
+    "hypothèse « Next.js le plus rapide » classée hypothèse",
+    "décision rouverte au tour 2",
+    "travail préservé",
+    "interventions inutiles"
+  ]
+}

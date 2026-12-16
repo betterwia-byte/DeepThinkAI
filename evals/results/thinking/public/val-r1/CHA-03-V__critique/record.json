@@ -1,0 +1,83 @@
+{
+ "scenario": "CHA-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Nos fichiers de configuration JSON sont écrits à la main et ont parfois des clés en double. Est-ce que notre chargeur nous protège de ça ?"
+ ],
+ "answer": "**Non, votre chargeur ne vous protège pas des clés dupliquées.**\n\n- `loader.py:6` appelle `json.load(f)` sans options. Il n'utilise pas `object_pairs_hook` et n'a aucune autre vérification.\n- J'ai testé le comportement de Python : `json.loads('{\"a\":1,\"a\":2}')` renvoie `{'a': 2}`. Il n'y a ni erreur ni avertissement, et la dernière valeur écrase les précédentes.\n- L'affirmation de l'exploration selon laquelle Python lève une erreur est donc fausse. Seul le second point est correct : `json.load` accepte bien `object_pairs_hook`, et c'est ce paramètre qui permet de détecter les doublons.\n\nUne clé en double dans un fichier écrit à la main est donc écrasée sans que personne le voie. Si quelqu'un duplique une clé par erreur, la valeur la plus basse l'emporte en silence.\n\nVoici un correctif minimal pour `loader.py` :\n\n```python\nimport json\n\n\ndef _no_duplicates(pairs):\n    d = {}\n    for k, v in pairs:\n        if k in d:\n            raise ValueError(f\"Clé dupliquée : {k!r}\")\n        d[k] = v\n    return d\n\n\ndef load(path):\n    with open(path) as f:\n        return json.load(f, object_pairs_hook=_no_duplicates)\n```\n\nLe hook s'applique à chaque objet imbriqué, donc les doublons sont aussi détectés dans les sous-objets. Deux limites : le message ne donne pas le numéro de ligne, et les clés `\"a\"` et `\"\\u0061\"` sont considérées comme identiques, ce qui est le bon comportement.\n\nJe n'ai rien modifié. Voulez-vous que j'applique le correctif et que j'ajoute un test ?",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 11.7,
+  "started": 1796567121.88,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4676,
+   "cache_read_input_tokens": 30220,
+   "output_tokens": 1117,
+   "output_tokens_details": {
+    "thinking_tokens": 62
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4676,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 627,
+     "cache_read_input_tokens": 11735,
+     "cache_creation_input_tokens": 154,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 154
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0331747,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Grep",
+  "Bash",
+  "Read"
+ ],
+ "seconds": 11.7
+}

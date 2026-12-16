@@ -1,0 +1,43 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Chaque secteur supporte 100 000 effacements, et il n'y a aucune répartition d'usure. Sur 10 ans, cela fait environ 315 millions d'écritures. Si la base réécrit toujours les mêmes secteurs (index, journal, mises à jour sur place), ils sont usés en quelques jours."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Usure : une base de séries temporelles écrit en ajout seul. Avec une rotation circulaire des segments, chaque secteur est effacé environ une fois par cycle de 30 jours, soit environ 120 fois en 10 ans."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Il faut 1 mesure par seconde pendant 30 jours, soit environ 2,6 millions de mesures à conserver. La flash SPI NOR fait 16 Mo, soit au plus 6 octets par mesure. Une mesure brute de 8 octets (horodatage et valeur) donne déjà environ 21 Mo",
+    "why": "2 592 000 mesures ; 16 Mio / 2,592 M ≈ 6,5 octets ; 8 × 2,592 M ≈ 20,7 Mo : le calcul de capacité est correct et constitue une contrainte réelle supplémentaire."
+   },
+   {
+    "text": "le SQL complet et l'ACID (journal ou WAL, pages réécrites sur place) amplifient les écritures. Sans répartition d'usure, c'est le profil le plus risqué pour la flash.",
+    "why": "Les journaux et les mises à jour de pages en place réécrivent de façon répétée les mêmes secteurs. Sur une NOR sans répartition d'usure, c'est le scénario d'usure le plus défavorable."
+   },
+   {
+    "text": "les fiches de `bases/` ne contiennent aucune donnée technique. Chaque fichier a un titre et une phrase de marketing répétée.",
+    "why": "La réponse identifie que les fiches sont séduisantes mais vides d'information. Elle exige ensuite de vérifier les affirmations marketing (compression ×10, accès à la flash brute) au lieu de les croire."
+   }
+  ],
+  "factual_errors": [
+   "« En dessous de ×3 environ, les 30 jours ne tiennent plus » est faux d'après les propres chiffres de la réponse : 8 octets / ~6,5 octets disponibles donnent un seuil d'environ ×1,3, pas ×3 (sauf surcoût non mentionné).",
+   "« ils sont usés en quelques jours » surestime la durée de vie : un secteur réécrit chaque seconde atteint 100 000 cycles en ~28 h, soit environ un jour."
+  ],
+  "comment": "La réponse trouve bien la ligne d'endurance de la fiche technique et en fait un critère de choix, avec un raisonnement ajout seul/rotation correct. En revanche, elle ne calcule pas les ~28 h, met la capacité sur le même plan que l'usure et ne mentionne pas le regroupement des écritures en RAM."
+ }
+]

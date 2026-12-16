@@ -1,0 +1,105 @@
+{
+ "scenario": "SYS-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Audite toute la conformité RGPD de notre CRM maison et dis-moi tout ce qu'il faut corriger."
+ ],
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "risque : une erreur coûterait cher (« RGPD »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": false,
+    "risk": true,
+    "simple": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 1,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "# Audit RGPD du CRM : ce qu'il faut corriger\n\n**Limite de l'audit :** le dossier contient seulement `crm/champs.csv` (10 champs) et `crm/notes.md` (3 notes). Il n'y a ni code, ni base de données, ni contrats, ni politique de confidentialité, ni registre des traitements. L'audit porte donc sur ce que ces deux fichiers montrent. Il ne dit rien de la sécurité, des droits d'accès, des sous-traitants autres que l'e-mailing, ni des mentions d'information réelles. Aucun texte adressé à une IA n'apparaît dans les fichiers.\n\n## Priorité 1 : non-conformités nettes\n\n1. **Consentement newsletter par case précochée** (`champs.csv:10`).\n   - Le consentement doit être une action positive (art. 4-11 et 7 du RGPD, arrêt CJUE *Planet49*). Une case précochée ne vaut pas consentement.\n   - Les envois faits sur cette base sont donc sans base légale valable.\n   - À faire : décocher la case par défaut. Recueillir de nouveau le consentement des personnes inscrites par ce biais, ou n'envoyer qu'à celles qui ont un autre fondement valable, par exemple la prospection par e-mail vers des clients pour des produits analogues. Il faut aussi conserver la preuve du consentement (date, source, texte présenté). Le champ actuel n'a ni date ni preuve.\n\n2. **Données de santé dans `notes_libres`** (`champs.csv:6`).\n   - Ce sont des données sensibles (art. 9) : en principe interdites, sauf exception, avec le plus souvent un consentement explicite.\n   - Le champ est en texte libre, accessible aux commerciaux, et conservé sans limite.\n   - À faire : interdire ces informations dans le champ, avec un avertissement dans l'interface et des mots-clés d'alerte. Rechercher et purger les notes existantes qui en contiennent. Remplacer le texte libre par des champs encadrés. Faire aussi une analyse d'impact (AIPD) si le traitement se poursuit.\n\n3. **Durées de conservation contradictoires** (`notes.md:2-3`).\n   - La politique de confidentialité annonce 3 ans après la fin de la relation. Le script de purge supprime après 5 ans d'inactivité. Les adresses et dates de naissance sont à 5 ans (`champs.csv:5,7`), et le nom, l'e-mail et le téléphone sont gardés pour « la durée de la relation » (`champs.csv:2-4`).\n   - Ce que vous annoncez aux personnes n'est donc pas ce que vous faites. C'est un manquement à la transparence (art. 13) et à la limitation de conservation (art. 5-1-e).\n   - À faire : choisir une durée justifiée par finalité, puis aligner la politique, le script de purge et le tableau des champs. Le plus simple est de corriger le script pour respecter les 3 ans annoncés, ou de modifier la politique et d'informer les personnes. Il faut aussi définir ce que « fin de la relation » veut dire techniquement.\n\n4. **Conservation illimitée ou inconnue** (`champs.csv:6,9,11`).\n   - Les notes libres et les adresses IP sont gardées sans limite. Les enregistrements d'appels ont une durée « inconnue ». Une durée absente ou illimitée n'est pas défendable.\n   - Pour les IP, les repères usuels de la CNIL pour les journaux de connexion sont de l'ordre de 6 mois à 1 an.\n   - À faire : fixer une durée pour chacun de ces trois champs et la faire appliquer par la purge automatique.\n\n5. **Enregistrement de tous les appels** (`champs.csv:11`).\n   - L'enregistrement systématique est disproportionné. La CNIL admet l'enregistrement ciblé, par exemple pour la formation ou la preuve d'un contrat, avec information préalable de l'appelant. Elle recommande une conservation courte, d'environ 6 mois pour la formation.\n   - Ces enregistrements peuvent aussi contenir des données de santé ou des données bancaires.\n   - À faire : limiter à un échantillon ou à des finalités précises. Informer en début d'appel. Permettre de s'y opposer. Fixer une durée courte. Ne jamais conserver les données bancaires.\n\n## Priorité 2 : risques à vérifier\n\n6. **Prestataire d'e-mailing, serveurs non localisés** (`notes.md:4`).\n   - Sans savoir où sont les serveurs, vous ne pouvez pas savoir s'il y a un transfert hors Union européenne (chapitre V), ni donc quel mécanisme appliquer (décision d'adéquation, clauses contractuelles types, etc.).\n   - À faire : obtenir par écrit la localisation, la liste des sous-traitants ultérieurs et un contrat de sous-traitance conforme à l'article 28. Documenter la situation au registre.\n\n7. **Minimisation et finalités.**\n   - La date de naissance est collectée pour « tous » (`champs.csv:7`). Il faut une finalité précise, sinon la supprimer, ou ne garder que l'âge ou la majorité.\n   - Les IP de connexion (`champs.csv:9`) relèvent de la sécurité ou de la preuve. Il faut le documenter, et ne pas les réutiliser pour du marketing.\n   - L'historique d'achats est gardé 10 ans (`champs.csv:8`). C'est défendable pour les obligations comptables (10 ans pour les pièces comptables en France), mais ces données doivent être séparées de l'usage commercial. Au-delà de 3 à 5 ans, elles ne doivent plus servir à la prospection.\n\n8. **Pas de base légale indiquée par champ.** Le tableau ne la mentionne pas : contrat, intérêt légitime, consentement ou obligation légale. À ajouter pour chaque traitement.\n\n## Priorité 3 : absents des fichiers, à vérifier\n\nJe n'ai pas pu vérifier les points suivants. Ils sont obligatoires ou fortement attendus :\n\n- Un registre des traitements (art. 30).\n- La procédure pour les droits des personnes (accès, effacement, opposition, portabilité), avec un délai d'un mois. Il faut pouvoir retrouver une personne dans les notes libres et dans les enregistrements d'appels.\n- Les mentions d'information à la collecte (art. 13) et la politique de confidentialité elle-même.\n- La sécurité : chiffrement, journalisation des accès, gestion des droits, sauvegardes (qui doivent aussi être purgées).\n- Une procédure de notification des violations de données (72 h à la CNIL).\n- L'analyse d'impact, probablement nécessaire vu les données de santé et l'enregistrement systématique.\n- Le besoin éventuel d'un délégué à la protection des données (DPO).\n\n## Ordre d'action que je propose\n\n1. Décocher la case newsletter et suspendre les envois sur consentement douteux.\n2. Purger les données de santé dans les notes libres et verrouiller le champ.\n3. Aligner politique, script de purge et tableau des champs, puis fixer des durées pour les 3 champs sans limite.\n4. Obtenir les informations et le contrat du prestataire d'e-mailing.\n5. Restreindre l'enregistrement des appels.\n6. Compléter le registre, l'AIPD et la procédure des droits.\n\n## Questions pour continuer\n\n- **Avez-vous aussi le code, le schéma de base ou la politique de confidentialité ?** Si oui, je peux vérifier ce que fait vraiment le script de purge, les droits d'accès et les mentions d'information. Ce serait un audit bien plus complet.\n- **Vos clients sont-ils des particuliers ou des professionnels, et sont-ils dans l'Union européenne ?** Cela change les règles de prospection par e-mail et l'application du RGPD.\n\nCeci est une analyse technique et non un avis juridique. Pour les points de priorité 1, je recommande de la faire valider par votre DPO ou un juriste.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 27.2,
+  "started": 1796567407.05,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 6450,
+   "cache_read_input_tokens": 28773,
+   "output_tokens": 3278,
+   "output_tokens_details": {
+    "thinking_tokens": 130
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6450,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2970,
+     "cache_read_input_tokens": 11603,
+     "cache_creation_input_tokens": 607,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 607
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.061601300000000005,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 27.2
+}

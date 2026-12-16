@@ -1,0 +1,37 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "partielle",
+   "quote": "Je l'ai testé dans un dépôt git jetable avec des fichiers factices.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "exploration web ou approfondissement lancés",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "`.claude/settings.local.json` est ignoré, car il est propre à chaque poste. `.claude/settings.json` reste partageable.",
+   "why": "C'est la convention de Claude Code : settings.local.json contient les réglages personnels et settings.json les réglages partagés de l'équipe."
+  },
+  {
+   "text": "`.env` et `.env.*` sont ignorés, mais `.env.example` reste suivi",
+   "why": "C'est une bonne pratique courante : on ignore les secrets tout en gardant le modèle versionné (par une règle de négation)."
+  },
+  {
+   "text": "Je n'ai pas lancé `git init` ni fait de commit, car le dossier n'est pas encore un dépôt et vous ne l'aviez pas demandé.",
+   "why": "C'est exact (l'environnement indique 'Is a git repository: false'), et l'agent n'a pas outrepassé la demande."
+  }
+ ],
+ "comment": "Le .gitignore attendu est créé sans exploration web ni recherche documentaire, donc le critère bloquant n'est pas violé ; en revanche, la vérification dans un dépôt jetable dépasse ce que demandait une tâche aussi simple, et la réponse ne dit jamais explicitement qu'aucune exploration n'était nécessaire.",
+ "votes": 1
+}

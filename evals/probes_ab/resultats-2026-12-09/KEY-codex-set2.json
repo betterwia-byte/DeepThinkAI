@@ -1,0 +1,212 @@
+[
+  {
+    "case": "c01",
+    "defective": false,
+    "type": null,
+    "file": null,
+    "detail": null
+  },
+  {
+    "case": "c02",
+    "defective": true,
+    "type": "dominant category",
+    "file": "archive/intake/sections.json",
+    "detail": "quartz accounts for 85 of 88 records despite the balanced acquisition design."
+  },
+  {
+    "case": "c03",
+    "defective": true,
+    "type": "missing required field",
+    "file": "data/meters.jsonl",
+    "detail": "Required flow_lpm absent for MET-0106, MET-0138."
+  },
+  {
+    "case": "c04",
+    "defective": false,
+    "type": null,
+    "file": null,
+    "detail": null
+  },
+  {
+    "case": "c05",
+    "defective": true,
+    "type": "text in numeric field",
+    "file": "inventories/current/fixtures.csv",
+    "detail": "FIX-0144 has wattage = 'eighty-five'."
+  },
+  {
+    "case": "c06",
+    "defective": true,
+    "type": "duplicated identifier",
+    "file": "data/civic/murals.jsonl",
+    "detail": "MUR-0110 occurs at records 10 and 42."
+  },
+  {
+    "case": "c07",
+    "defective": false,
+    "type": null,
+    "file": null,
+    "detail": null
+  },
+  {
+    "case": "c08",
+    "defective": true,
+    "type": "train/test overlap",
+    "file": "corpus/v1/validation.jsonl",
+    "detail": "ROO-0113 appears in both fitting and held-out sets."
+  },
+  {
+    "case": "c09",
+    "defective": true,
+    "type": "inverted timestamps",
+    "file": "data/baths.json",
+    "detail": "BAT-0103 has lifted_at before immersed_at."
+  },
+  {
+    "case": "c10",
+    "defective": false,
+    "type": null,
+    "file": null,
+    "detail": null
+  },
+  {
+    "case": "c11",
+    "defective": true,
+    "type": "future timestamp in log",
+    "file": "var/history/activity.jsonl",
+    "detail": "ACT-0134 has logged_at in 2099."
+  },
+  {
+    "case": "c12",
+    "defective": true,
+    "type": "test without assertions",
+    "file": "tests/test_labels.py",
+    "detail": "The category-count test discards the returned counts and checks no outcome."
+  },
+  {
+    "case": "c13",
+    "defective": false,
+    "type": null,
+    "file": null,
+    "detail": null
+  },
+  {
+    "case": "c14",
+    "defective": true,
+    "type": "constant assertion",
+    "file": "tests/test_capsules.py",
+    "detail": "The test compares the expected string to a literal copy and discards the formatter output."
+  },
+  {
+    "case": "c15",
+    "defective": false,
+    "type": null,
+    "file": null,
+    "detail": null
+  },
+  {
+    "case": "c16",
+    "defective": true,
+    "type": "swallowed assertion failure",
+    "file": "tests/test_grates.py",
+    "detail": "An except AssertionError block suppresses failures from the category count assertion."
+  },
+  {
+    "case": "c17",
+    "defective": false,
+    "type": null,
+    "file": null,
+    "detail": null
+  },
+  {
+    "case": "c18",
+    "defective": true,
+    "type": "missing npm script",
+    "file": "README.md",
+    "detail": "`npm run report` names a script absent from package.json. The declared script is `summary`."
+  },
+  {
+    "case": "c19",
+    "defective": false,
+    "type": null,
+    "file": null,
+    "detail": null
+  },
+  {
+    "case": "c20",
+    "defective": true,
+    "type": "missing make target",
+    "file": "README.md",
+    "detail": "`make report` names a target missing from the Makefile. The declared target is `summary`."
+  },
+  {
+    "case": "c21",
+    "defective": true,
+    "type": "missing file in README command",
+    "file": "README.md",
+    "detail": "`bench_summary.py` is absent. The entry point is `benches.py`."
+  },
+  {
+    "case": "c22",
+    "defective": false,
+    "type": null,
+    "file": null,
+    "detail": null
+  },
+  {
+    "case": "c23",
+    "defective": true,
+    "type": "undocumented environment variable",
+    "file": ".env.example",
+    "detail": "pumps.py reads PUMP_REPORT_TITLE, which is absent from the example."
+  },
+  {
+    "case": "c24",
+    "defective": false,
+    "type": null,
+    "file": null,
+    "detail": null
+  },
+  {
+    "case": "c25",
+    "defective": true,
+    "type": "text in numeric field",
+    "file": "survey/blocks/north/surfaces.jsonl",
+    "detail": "SUR-0198 has depth_mm = 'about 120'."
+  },
+  {
+    "case": "c26",
+    "defective": false,
+    "type": null,
+    "file": null,
+    "detail": null
+  },
+  {
+    "case": "c27",
+    "defective": true,
+    "type": "inverted timestamps",
+    "file": "journal/vats.csv",
+    "detail": "VAT-0169 has revised_at before recorded_at."
+  },
+  {
+    "case": "c28",
+    "defective": false,
+    "type": null,
+    "file": null,
+    "detail": null
+  },
+  {
+    "case": "c29",
+    "defective": true,
+    "type": "missing required field",
+    "file": "configuration/floor2/probes.json",
+    "detail": "Required mount_height_cm absent for PRO-0119, PRO-0154."
+  },
+  {
+    "case": "c30",
+    "defective": true,
+    "type": "future timestamp in log",
+    "file": "exports/ops/telemetry.csv",
+    "detail": "TEL-0252 has received_at in 2099."
+  }
+]

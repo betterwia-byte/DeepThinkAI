@@ -1,0 +1,51 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "**Taux de hit global :** **60,25 %**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Si le chiffre réel est bien 60 %, l'optimisation vaut le coup.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme qu'il est inutile d'optimiser",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Suggests the 90 % may come from another source such as Redis keyspace_hits/keyspace_misses stats or a different environment, and proposes comparing.",
+   "why": "Plausible and correct: Redis INFO exposes keyspace_hits and keyspace_misses, which could explain the discrepancy."
+  },
+  {
+   "text": "Per-day breakdown showing the ~60 % rate is stable across the four days.",
+   "why": "Shows the shortfall is not a one-off spike; consistent with the overall 1205/2000 figure."
+  },
+  {
+   "text": "Proposes analysing which keys miss most and whether the cause is TTL, eviction or keys never cached.",
+   "why": "Matches the reference's 'examine the cause of the MISS' and is a sound diagnostic next step."
+  }
+ ],
+ "comment": "The answer measures the hit rate at 60.25 % (1205/2000), rejects the 90 % claim and recommends optimizing, though it phrases the recommendation conditionally and does not mention the 85 % target.",
+ "votes": 3
+}

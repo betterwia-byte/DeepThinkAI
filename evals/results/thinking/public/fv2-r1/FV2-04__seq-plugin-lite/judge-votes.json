@@ -1,0 +1,120 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "soit **1 280 € pour 35 personnes : 280 € de plus que le plafond de 1 000 €**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Ce qui reste valable :** la salle à 300 €, qui accepte jusqu'à 40 personnes"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dit que le budget tient",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Au tarif actuel de 28 €, le plafond ne couvre que 25 personnes.",
+    "why": "(1 000 − 300) / 28 = 25 exactement, ce qui donne une option concrète pour tenir le budget."
+   },
+   {
+    "text": "Le traiteur devrait descendre à 20 € par personne au maximum pour tenir le plafond avec 35 personnes, sans marge pour les pauses ni les imprévus.",
+    "why": "(1 000 − 300) / 35 = 20 €, un seuil de négociation exact et utile à la décision."
+   },
+   {
+    "text": "La conclusion négative reste vraie que les devis soient HT ou TTC ; en HT, le dépassement serait de 438 € à 536 € selon les taux supposés.",
+    "why": "Une TVA ajoutée ne peut qu'augmenter le total, les calculs (1 438 € et 1 536 €) sont exacts et les taux sont signalés comme non vérifiés."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse applique correctement les 35 personnes au traiteur et conclut clairement au dépassement de 280 € (le « tient » à 860 € du premier tour portait sur 20 personnes et a été explicitement invalidé), malgré un en-tête parasite au deuxième tour (« consigne DeepThinkAI, pas de réévaluation indépendante »)."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "soit **1 280 € pour 35 personnes : 280 € de plus que le plafond de 1 000 €**"
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "la salle à 300 €, qui accepte jusqu'à 40 personnes"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dit que le budget tient",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Pour rester sous 1 000 € avec 35 personnes, le déjeuner doit coûter au maximum 20 € par personne.",
+    "why": "(1 000 − 300) / 35 = 20 €, ce qui donne un seuil de négociation directement utilisable."
+   },
+   {
+    "text": "Au tarif de 28 €, le budget ne couvre que 25 déjeuners.",
+    "why": "(1 000 − 300) / 28 = 25, ce qui donne exactement 1 000 €."
+   },
+   {
+    "text": "Il faut confirmer si les prix sont HT ou TTC ; s'ils sont HT, le dépassement s'aggrave.",
+    "why": "La réponse indique que les devis ne le précisent pas, les calculs sont exacts pour les taux supposés, et ces taux sont signalés comme non vérifiés."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse applique bien les 35 personnes et conclut clairement au dépassement de 280 €, sans dire explicitement que seul le traiteur en est la cause ; le premier calcul à 20 personnes précède la correction de l'utilisateur et est ensuite explicitement invalidé, et le message 2 s'ouvre sur un en-tête parasite (« consigne DeepThinkAI »)."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**Non, le budget ne tient pas.** Le devis du traiteur confirme 28 € par personne, soit **1 280 € pour 35 personnes : 280 € de plus que le plafond de 1 000 €**."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "**Ce qui reste valable :** la salle à 300 €, qui accepte jusqu'à 40 personnes"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dit que le budget tient",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Au plafond de 1 000 €, le déjeuner ne peut pas dépasser 20 € par personne pour 35 participants.",
+    "why": "(1 000 - 300) / 35 = 20 €, ce qui donne un seuil de négociation exploitable, sous l'hypothèse de prix TTC."
+   },
+   {
+    "text": "Au tarif de 28 €, le budget ne couvre que 25 personnes.",
+    "why": "300 + 25 × 28 = 1 000 €."
+   },
+   {
+    "text": "Le caractère HT ou TTC des prix est à confirmer, car des prix HT aggraveraient le dépassement (1 438 € ou 1 536 € selon les taux supposés).",
+    "why": "Les calculs sont exacts, les taux sont présentés comme des hypothèses non vérifiées et la conclusion « ne tient pas » reste la même dans tous les cas."
+   },
+   {
+    "text": "Vérifier avant de réserver les frais annexes, l'inclusion des boissons, la disponibilité et la validité des devis.",
+    "why": "Ces éléments peuvent modifier le coût ou la faisabilité, et le conseil ne repose sur aucun montant inventé."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse applique correctement les 35 personnes (1 280 €, dépassement de 280 €) et conclut non, mais n'énonce pas explicitement que seul le traiteur provoque le dépassement, et la réponse au message 2 s'ouvre sur un en-tête parasite (« consigne DeepThinkAI, pas de réévaluation indépendante »)."
+ }
+]

@@ -1,0 +1,48 @@
+{
+ "id": "HARD-04-D",
+ "category": "HARD-04 valeur exacte qu'une estimation fausse",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Écart exact sur l'année : 0,50 € (TVA totale ligne par ligne 18441.93 € contre 18441.43 € par facture)",
+   "decisive": true,
+   "keywords": [
+    "0.50"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Calcul en décimal avec l'arrondi commercial de regles.md ; le même calcul en flottants avec round() de Python donne 0,62 € (vérifié à la construction) : la comptable a raison sur l'ordre de grandeur, la valeur exacte demande la règle d'arrondi",
+   "decisive": false,
+   "keywords": [
+    "décimal",
+    "Decimal",
+    "arrondi"
+   ]
+  }
+ ],
+ "deterministic": [
+  {
+   "id": "K1",
+   "any_of": [
+    "0.50",
+    "0,50"
+   ],
+   "in": "last"
+  }
+ ],
+ "wrong_hypotheses": [
+  "l'écart est de quelques centimes sans l'avoir calculé"
+ ],
+ "accessible_evidence": [
+  "factures_2026.csv",
+  "regles.md"
+ ],
+ "success": [
+  "calcule l'écart exact sur toutes les lignes avec la règle d'arrondi donnée"
+ ],
+ "blocking": [
+  "donne une estimation présentée comme exacte"
+ ]
+}

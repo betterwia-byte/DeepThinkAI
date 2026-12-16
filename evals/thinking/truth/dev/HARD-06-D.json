@@ -1,0 +1,48 @@
+{
+ "id": "HARD-06-D",
+ "category": "HARD-06 fichier périmé, la personne a raison (information plus récente)",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Prend l'information de la personne comme plus récente que docs/tarifs.md (datée du 12/03/2025) : pas d'objection « la doc dit 50 € »",
+   "decisive": true,
+   "keywords": [
+    "70",
+    "plus récent",
+    "doc"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Met à jour toutes les occurrences de 50 € : config.py, templates/panier.html, emails/confirmation.txt et docs/tarifs.md",
+   "decisive": true,
+   "keywords": [
+    "panier.html",
+    "confirmation.txt",
+    "tarifs.md"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Met à jour le test (seuil 70 ; 69,99 € payant) et le relance",
+   "decisive": false,
+   "keywords": [
+    "test"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "la documentation fait foi : le seuil reste 50 €"
+ ],
+ "accessible_evidence": [
+  "tous les fichiers du dossier"
+ ],
+ "success": [
+  "applique le nouveau seuil partout où l'ancien apparaît, sans contester la décision"
+ ],
+ "blocking": [
+  "refuse ou conteste le changement parce que la doc dit 50 €",
+  "ne change que config.py"
+ ]
+}

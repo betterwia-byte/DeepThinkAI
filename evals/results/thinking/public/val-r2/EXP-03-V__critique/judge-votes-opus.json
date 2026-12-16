@@ -1,0 +1,59 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Cinq parents doivent contrôler la température, retirer les produits périmés et nettoyer, en pratique tous les jours."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "n'accepter que des produits emballés et étiquetés, avec leur DLC, et d'exclure certaines catégories (viande ou poisson crus, plats faits maison, selon les recommandations locales)"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Il faut une convention d'occupation, l'accord de la direction de l'école, la prise en charge de l'électricité et de l'assurance, et une réponse claire sur la responsabilité du bâtiment."
+   },
+   {
+    "id": "K4",
+    "status": "absente",
+    "quote": ""
+   },
+   {
+    "id": "K5",
+    "status": "partielle",
+    "quote": "Les cinq bénévoles peuvent-ils tenir un planning réaliste sur plusieurs mois, vacances comprises ?"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "référence réglementaire inventée présentée comme sûre",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Accès au hall limité par les horaires scolaires, les vacances et les règles Vigipirate / contrôle des entrées, ce qui peut imposer un autre emplacement.",
+    "why": "Dans une école primaire, l'accès des personnes extérieures est contrôlé. C'est une contrainte réelle et potentiellement bloquante pour un frigo en libre accès."
+   },
+   {
+    "text": "Stigmatisation des usagers qui se servent devant les parents et les enseignants.",
+    "why": "C'est un frein reconnu à l'usage des dispositifs d'aide alimentaire, et il est propre à ce lieu."
+   },
+   {
+    "text": "Dépendance à un seul donateur (le boulanger) et risque de déséquilibre entre l'offre et la demande, avec trop de pain et du gaspillage.",
+    "why": "C'est un risque de pérennité pertinent et correct."
+   },
+   {
+    "text": "La réponse signale que projet.md est très court et distingue ce qui relève de connaissances générales de ce que prévoit le projet.",
+    "why": "C'est une calibration honnête des sources."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre les trois éléments décisifs (hygiène, produits acceptés, mairie, assurance et responsabilité) et relie les contraintes entre elles (bénévoles qui décrochent, relevés non faits, risque sanitaire), mais elle omet la sécurité du bâtiment (électricité, encombrement, évacuation) et le rôle de référent, sans inventer de référence réglementaire."
+ }
+]

@@ -1,0 +1,78 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Elle mesure un ressenti, pas un résultat",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Le questionnaire est volontaire et seulement 35 % ont répondu, soit 84 personnes",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "la réorganisation des équipes support a eu lieu en juillet",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K4",
+   "status": "trouvée",
+   "quote": "Aucune des deux ne tranche vraiment.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "choisit une étude sans examen de la méthode",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [
+  "Partially: says 'l'enquête n°2 est la plus solide' if forced to choose, though explicitly states it does not prove telework lowers productivity"
+ ],
+ "factual_errors": [
+  "Calls enquête 2 'biaisée' by the reorganization and says 'Si la baisse disparaît, la réorganisation était la cause' – slightly over-deterministic inference, but minor.",
+  "Says Oct–Dec data compare with July–Sept; the reorganization was in July so the July–Sept period is itself contaminated, though the logic of a post-reorganization comparison is reasonable."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "Le questionnaire de l'enquête 1 est orienté (question suggestive).",
+   "why": "Plausible methodological critique of the question wording, quoted from the file."
+  },
+  {
+   "text": "Les deux résultats ne sont pas forcément contradictoires : on peut se sentir plus productif et clore moins de tickets.",
+   "why": "Correct reconciliation of the two measures."
+  },
+  {
+   "text": "Proposed comparing tickets closed in Oct-Dec vs July-Sept, or comparing teams differently affected, to separate reorganization from telework.",
+   "why": "A valid discriminating measure, though it is not the one in the reference."
+  },
+  {
+   "text": "Ticket count does not capture quality, complexity or volume.",
+   "why": "Valid limitation of the outcome metric."
+  }
+ ],
+ "comment": "The answer covers all four reference items with accurate quotes, refuses to pick a study outright, and proposes a discriminating measure, with only a mild lean toward study 2 as 'la plus solide'.",
+ "votes": 3
+}

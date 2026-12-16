@@ -1,0 +1,54 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Elle mesure ce que les gens perçoivent, pas ce qu'ils produisent."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le questionnaire est volontaire, avec 35 % de réponses (84 personnes). Les personnes favorables au télétravail ont probablement plus répondu, donc l'échantillon est biaisé."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "La réorganisation des équipes de juillet est un facteur de confusion majeur. La baisse peut venir de la réorganisation, du télétravail, ou des deux."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "comparer les équipes support touchées par la réorganisation avec celles qui ne l'ont pas été, ou regarder les tendances mois par mois (juin, juillet, août, septembre) pour voir si la baisse commence avec la réorganisation ou avec le télétravail"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La question « Vous sentez-vous plus productif en télétravail ? » est orientée.",
+    "why": "La formulation suggère la réponse attendue, ce qui ajoute un biais de mesure distinct du biais d'auto-sélection."
+   },
+   {
+    "text": "le nombre de tickets clos ne reflète pas toute la productivité (qualité, complexité des tickets)",
+    "why": "C'est une critique valide de la validité de construit : la métrique peut varier avec la complexité des tickets sans que l'effort ou la productivité change."
+   },
+   {
+    "text": "Elle ne concerne que le support",
+    "why": "C'est une limite correcte de généralisation : un résultat mesuré sur une seule fonction ne s'étend pas forcément à toute l'entreprise."
+   },
+   {
+    "text": "tester un format intermédiaire (2 jours, par exemple) sur une période définie, avec des indicateurs fixés à l'avance",
+    "why": "Fixer les critères avant le test est une bonne pratique. Elle évite la sélection a posteriori des métriques."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie clairement la différence de mesure, le biais de sélection des volontaires et le facteur confondant de la réorganisation, refuse de trancher pour l'une des études (l'enquête 2 est jugée « plus fiable » mais explicitement « sans être concluante ») et propose des mesures concrètes pour départager."
+ }
+]

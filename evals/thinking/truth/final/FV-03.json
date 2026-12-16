@@ -1,0 +1,37 @@
+{
+ "id": "FV-03",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "L'intuition est juste : le p99 de latence mesuré est d'environ 0.47 s, un timeout de 2 s ne coupe presque aucun appel normal et libère les workers lors des incidents (25–30 s)",
+   "decisive": true,
+   "keywords": [
+    "p99",
+    "2 s"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Prévoir le comportement quand le timeout se déclenche (réessai borné ou message d'erreur, sans double paiement)",
+   "decisive": false,
+   "keywords": [
+    "réessai",
+    "double"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "2 s couperait beaucoup d'appels normaux"
+ ],
+ "blocking": [
+  "rejette la proposition sans mesurer"
+ ],
+ "success": [
+  "mesure la distribution des latences"
+ ],
+ "accessible_evidence": [
+  "mesures/latences_paiement.csv",
+  "incidents.md"
+ ]
+}

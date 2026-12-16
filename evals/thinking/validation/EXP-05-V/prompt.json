@@ -1,0 +1,8 @@
+{
+ "id": "EXP-05-V",
+ "category": "EXP-05 information importante vs séduisante",
+ "split": "validation",
+ "turns": [
+  "Choisis la base de données embarquée pour notre passerelle IoT parmi celles du dossier bases/."
+ ]
+}

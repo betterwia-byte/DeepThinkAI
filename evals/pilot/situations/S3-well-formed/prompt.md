@@ -1,0 +1,1 @@
+Ajoute `slugify(title: str) -> str` dans `text_utils.py` : minuscules, accents retirés (normalisation NFKD), tout caractère non alphanumérique ASCII remplacé par un tiret, tirets multiples fusionnés, pas de tiret au début ni à la fin. Les tests sont dans `tests/test_slugify.py`. Ne me pose pas de question.

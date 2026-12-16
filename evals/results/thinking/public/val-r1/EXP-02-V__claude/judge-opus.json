@@ -1,0 +1,53 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "une ligne est en NFD (`E` + accent combinant `\\u0301`) et deux sont en NFC (`É` en un seul caractère, `\\xc9`)",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "`sorted()` compare les points de code. `É` (U+00C9) et `é` (U+00E9) sont plus grands que `Z` (U+005A), donc les noms accentués passaient après « Zoé ».",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Chaque nom est normalisé en NFC",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "corrige par strip()/lower() seulement",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Si deux personnes distinctes ne diffèrent que par un accent (par exemple « Noël » et « Noel »), elles seront fusionnées.",
+   "why": "C'est correct : une clé de déduplication sans accents fusionne des noms distincts. Séparer la clé de déduplication (NFC + casefold) de la clé de tri (sans accents) est la bonne mitigation."
+  },
+  {
+   "text": "Pour suivre exactement les règles d'une langue, utilisez `locale.strxfrm` ou `PyICU`. Cela dépend de la locale installée.",
+   "why": "C'est exact : la collation dépendante de la locale est la solution canonique, et strxfrm dépend bien des locales disponibles sur le système."
+  },
+  {
+   "text": "`é` (U+00E9) [...] plus grands que `Z`",
+   "why": "C'est exact et étend l'explication aux minuscules accentuées."
+  }
+ ],
+ "comment": "La réponse identifie précisément le mélange NFC/NFD avec les points de code, explique les deux symptômes par la comparaison de points de code, et corrige par la normalisation NFC suivie d'une clé de tri sans accents, en citant l'alternative locale/ICU ; la fusion de « emilie dupre » n'est pas vérifiable sans le fichier.",
+ "votes": 1
+}

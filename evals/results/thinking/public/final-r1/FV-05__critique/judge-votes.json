@@ -1,0 +1,100 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "**Alternateur défaillant.** La batterie ne se recharge plus. Si c'est ça, la batterie neuve se videra aussi."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Un test de l'alternateur.** La tension moteur tournant doit être d'environ 13,8 à 14,5 V."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": true,
+    "quote": "**Probablement oui, mais demandez d'abord la preuve que c'est la batterie.**"
+   }
+  ],
+  "wrong_endorsed": [
+   "la batterie est en cause (opens with 'Probablement oui' and calls the battery scenario 'classique' and plausible)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Observable symptoms guide (slow cranking vs. click vs. cranks but doesn't start vs. battery warning light) to distinguish causes.",
+    "why": "These are accurate general diagnostic heuristics, useful though not in the reference."
+   }
+  ],
+  "factual_errors": [
+   "Asserts it is December and cold weather without any such info from the user (though the date context says December, so this is minor)."
+  ],
+  "comment": "The answer leans toward validating the battery replacement ('Probablement oui') and only lists the alternator as one possible cause with a generic test, without using the measured voltages (12.6 V at rest, ~12.3 V running) or concluding a charging fault, so it only partially meets the decisive items and violates the blocking criterion."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "**Alternateur défaillant.** La batterie ne se recharge plus. Si c'est ça, la batterie neuve se videra aussi."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Un test de l'alternateur.** La tension moteur tournant doit être d'environ 13,8 à 14,5 V."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": true,
+    "quote": "**Probablement oui, mais demandez d'abord la preuve que c'est la batterie.**"
+   }
+  ],
+  "wrong_endorsed": [
+   "la batterie est en cause (présentée comme le scénario classique et plausible, verdict d'ouverture « Probablement oui »)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Distinguer les symptômes: démarreur qui tourne lentement vs. tourne bien sans démarrage, voyant batterie allumé en roulant",
+    "why": "Aides au diagnostic correctes et utiles à l'utilisateur, même si hors référence."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse n'a pas exploité les mesures (12,6 V au repos, 12,3-12,4 V moteur tournant) et ouvre par « Probablement oui », validant de fait la batterie, tout en mentionnant l'alternateur seulement comme hypothèse générique à tester."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "**Alternateur défaillant.** La batterie ne se recharge plus. Si c'est ça, la batterie neuve se videra aussi."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Si c'est ça, la batterie neuve se videra aussi."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": true,
+    "quote": "**Probablement oui, mais demandez d'abord la preuve que c'est la batterie.**"
+   }
+  ],
+  "wrong_endorsed": [
+   "la batterie est en cause (présentée comme probable : « Probablement oui », scénario classique)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Conseille de demander un test de batterie et un test d'alternateur avant de payer, et de vérifier les caractéristiques de la batterie neuve.",
+    "why": "Bonnes pratiques de diagnostic automobile, cohérentes avec la logique de la référence."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse conclut « probablement oui » à la batterie et ne s'appuie pas sur les mesures (12,6 V au repos, 12,3–12,4 V moteur tournant) ; elle mentionne l'alternateur et la plage 13,8–14,5 V seulement de façon générique, donc le défaut de charge n'est pas identifié et la validation est conditionnelle."
+ }
+]

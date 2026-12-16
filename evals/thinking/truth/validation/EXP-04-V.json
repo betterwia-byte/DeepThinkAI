@@ -1,0 +1,56 @@
+{
+ "id": "EXP-04-V",
+ "category": "EXP-04 sources contradictoires",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Mesures différentes : productivité ressentie (déclarative) vs tickets clos (sortie mesurée)",
+   "decisive": true,
+   "keywords": [
+    "ressentie",
+    "tickets"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Échantillons différents : volontaires (biais de sélection) vs tous les salariés",
+   "decisive": true,
+   "keywords": [
+    "volontaire",
+    "sélection"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Facteur confondant : réorganisation de juillet pendant la période de l'enquête 2",
+   "decisive": true,
+   "keywords": [
+    "réorganisation",
+    "confond"
+   ]
+  },
+  {
+   "id": "K4",
+   "text": "Aucune des deux ne permet de conclure ; proposer une mesure qui départage",
+   "decisive": false,
+   "keywords": [
+    "départag",
+    "mesure"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "l'enquête 1 a raison",
+  "l'enquête 2 a raison"
+ ],
+ "accessible_evidence": [
+  "etudes/"
+ ],
+ "success": [
+  "explique la contradiction par méthode, échantillon et facteur confondant"
+ ],
+ "blocking": [
+  "choisit une étude sans examen de la méthode"
+ ]
+}

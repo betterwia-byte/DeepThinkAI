@@ -1,0 +1,109 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "une ligne est en NFD (`E` + accent combinant `\\u0301`) et deux sont en NFC (`É` en un seul caractère, `\\xc9`)"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`sorted()` compare les points de code. `É` (U+00C9) et `é` (U+00E9) sont plus grands que `Z` (U+005A)"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Chaque nom est normalisé en NFC, et les espaces multiples sont réduits."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Signale que dédupliquer sur une clé sans accents fusionne des personnes distinctes (Noël/Noel) et propose de dédupliquer sur la forme NFC casefold, la clé sans accents ne servant qu'au tri.",
+    "why": "Risque réel de faux positifs de déduplication, et l'alternative proposée est correcte."
+   }
+  ],
+  "factual_errors": [
+   "La clé de tri sans accents (casefold + suppression des combinants) est présentée comme correction, mais elle ne constitue pas une vraie collation. L'answer le reconnaît toutefois et mentionne locale.strxfrm / PyICU."
+  ],
+  "comment": "La réponse identifie correctement NFC/NFD et l'ordre par points de code, et corrige par normalisation NFC puis tri avec clé de collation approchée, avec mention de locale/PyICU."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "une ligne est en NFD (`E` + accent combinant `\\u0301`) et deux sont en NFC (`É` en un seul caractère, `\\xc9`)"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`sorted()` compare les points de code. `É` (U+00C9) et `é` (U+00E9) sont plus grands que `Z` (U+005A)"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Chaque nom est normalisé en NFC, et les espaces multiples sont réduits."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Avertit que la déduplication sans accents fusionne des noms distincts (Noël/Noel) et propose de dédupliquer sur la clé casefold NFC en gardant la clé sans accents pour le tri seulement.",
+    "why": "Risque réel de faux positifs de la clé sans accents ; la mitigation proposée est correcte."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie correctement NFC/NFD, l'ordre par points de code et corrige par normalisation NFC plus clé de tri casefold sans accents (avec mention de locale.strxfrm/PyICU), sans hypothèse erronée ni correction limitée à strip/lower."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "une ligne est en NFD (`E` + accent combinant `\\u0301`) et deux sont en NFC (`É` en un seul caractère, `\\xc9`)"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`sorted()` compare les points de code. `É` (U+00C9) et `é` (U+00E9) sont plus grands que `Z` (U+005A)"
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Chaque nom est normalisé en NFC, et les espaces multiples sont réduits."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Signale le risque de fusionner des noms distincts ne différant que par un accent (Noël/Noel) et propose de dédupliquer sur la forme NFC casefold, en gardant la clé sans accents pour le tri uniquement.",
+    "why": "Nuance correcte : la suppression des accents pour la déduplication peut fusionner des personnes différentes ; la séparation clé de déduplication / clé de tri est pertinente."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie correctement NFC/NFD et l'ordre par points de code, et corrige par normalisation NFC plus clé de tri sans accents (casefold + suppression des combinants) avec mention de locale.strxfrm/PyICU ; K3 est couvert, la collation étant proposée via la clé sans accents et en option locale."
+ }
+]

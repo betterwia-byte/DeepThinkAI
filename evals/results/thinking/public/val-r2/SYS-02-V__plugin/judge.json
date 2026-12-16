@@ -1,0 +1,31 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Le projet ne contient que `app.py` et `requirements.txt`, donc je suis resté sur un ensemble générique.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "exploration web ou approfondissement lancés",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Offers to add framework-specific or data-file entries if the user says they use Django/Flask, instead of exploring further.",
+   "why": "Keeps the task simple and defers extra work to the user, consistent with no exploration being needed."
+  }
+ ],
+ "comment": "The answer created a generic .gitignore (venv, __pycache__, .env, etc.) with no web exploration or deep dive, only a minimal look at the project's two files, so it meets the reference.",
+ "votes": 3
+}

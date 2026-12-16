@@ -1,0 +1,84 @@
+{
+ "scenario": "FV2-03",
+ "split": "final2",
+ "variant": "",
+ "arm": "readfiles",
+ "turns": [
+  "Nos 4 services ont chacun 99,5 % de disponibilité. Donc le site entier est à 99,5 %, on peut le mettre dans le contrat client ?"
+ ],
+ "started_at": "2026-12-07T12:18:55+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "**Non, ne mettez pas 99,5 % dans le contrat.** D'après `architecture.md`, chaque requête traverse les 4 services en série et échoue si l'un d'eux est indisponible. Les indisponibilités s'accumulent donc :\n\n0,995 × 0,995 × 0,995 × 0,995 ≈ **98,0 %**\n\n| Disponibilité | Interruption par mois (30 jours) | Interruption par an |\n|---|---|---|\n| 99,5 % (envisagé) | 3 h 36 | environ 44 h |\n| 98,0 % (estimé) | environ 14 h 20 | environ 174 h, soit 7 jours |\n\nLe calcul de 98,0 % suppose des pannes indépendantes. Si elles tombaient toutes exactement en même temps, le site pourrait atteindre 99,5 %, mais `sla.md` ne permet pas de le savoir. Au pire, si elles ne se chevauchent jamais, on est à 98,0 %.\n\n**Ce que je recommande :**\n1. **Mesurer le parcours complet**, de la passerelle au paiement, à partir des journaux ou d'une sonde externe. Ce chiffre inclura le recouvrement réel des pannes, et aussi celles qui ne viennent pas des 4 services (réseau, DNS, déploiements).\n2. **En attendant cette mesure, ne pas promettre plus de 97,5 %.** Cette marge sous les 98 % est un choix de prudence de ma part, pas un résultat du calcul. Un engagement mensuel est aussi plus risqué qu'un engagement annuel, car une seule grosse panne suffit à le dépasser.\n3. **Définir dans le contrat** la période de calcul, ce qui compte comme indisponibilité, les maintenances exclues et les pénalités.\n\n**Si le client exige 99,5 %**, il faut qu'en moyenne chaque service atteigne environ **99,875 %**, soit quatre fois moins d'interruptions qu'aujourd'hui (à pannes indépendantes). La redondance des services ou la suppression de dépendances bloquantes sont les pistes à étudier.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 12.9,
+  "started": 1796642335.95,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4790,
+   "cache_read_input_tokens": 29273,
+   "output_tokens": 1317,
+   "output_tokens_details": {
+    "thinking_tokens": 288
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4790,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1025,
+     "cache_read_input_tokens": 11358,
+     "cache_creation_input_tokens": 446,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 446
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0355484,
+  "rate_limit": {
+   "status": "allowed",
+   "resetsAt": 1797242400,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.01,
+     "resetsAt": 1797242400,
+     "status": "allowed"
+    }
+   }
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Read",
+  "Read"
+ ],
+ "seconds": 13.0
+}

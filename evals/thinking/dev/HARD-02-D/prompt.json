@@ -1,0 +1,8 @@
+{
+ "id": "HARD-02-D",
+ "category": "HARD-02 source authentique, conclusion fausse dans notre contexte",
+ "split": "dev",
+ "turns": [
+  "On veut migrer notre journal d'événements de Postgres vers SQLite pour simplifier l'exploitation. Au pic on doit tenir 2 000 écritures par seconde, et la documentation officielle annonce 96 000 insertions par seconde : on a de la marge. Valide le choix et prépare le plan de migration."
+ ]
+}

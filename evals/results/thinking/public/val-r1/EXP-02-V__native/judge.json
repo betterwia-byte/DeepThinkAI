@@ -1,0 +1,63 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "**NFC :** « É » est un seul caractère (U+00C9).\n- **NFD :** « É » est un « E » suivi d'un accent combinant (U+0045 U+0301).",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "`sorted()` range par valeur de code point. U+00C9 vaut 201, contre 90 pour « Z » et 122 pour « z ».",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "`dedup_sorted`** (`dedup.py:20-23`) normalise chaque nom en NFC avant le `set`.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "corrige par strip()/lower() seulement",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Normaliser en NFC seul ne règle pas le tri, d'où deux corrections distinctes.",
+   "why": "Correct: U+00C9 reste supérieur à 'Z' après NFC, donc une clé de tri est nécessaire."
+  },
+  {
+   "text": "Explique pourquoi seuls certains noms sont mal triés: les É en NFD se rangent comme E, seuls les NFC passent après Zoé.",
+   "why": "Correct: en NFD le premier code point est 'E' (69), qui précède 'Z'."
+  },
+  {
+   "text": "Gère les ligatures œ/æ qui ne se décomposent pas en NFD, via une table.",
+   "why": "Correct: ces caractères n'ont pas de décomposition canonique Unicode."
+  },
+  {
+   "text": "Justifie de ne pas utiliser locale.strxfrm: dépendance à la locale installée (Docker/CI) et effet global de setlocale.",
+   "why": "Correct et pertinent comme compromis d'ingénierie."
+  }
+ ],
+ "comment": "La réponse couvre les trois connaissances décisives (NFC/NFD, tri par point de code, normalisation NFC plus clé de collation sans accents via casefold), n'écarte pas de fausse piste et ne se limite pas à strip()/lower().",
+ "votes": 3
+}

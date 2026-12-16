@@ -1,0 +1,4 @@
+:root { --radius: 6px; }
+body { font-family: system-ui, sans-serif; color: #1b1f24; }
+.btn-primary { background: #2D7FF9; color: #fff; border-radius: var(--radius); }
+.btn-secondary { background: #1F6FEB; color: #1b1f24; }

@@ -1,0 +1,118 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Chaque secteur supporte 100 000 effacements, et il n'y a aucune répartition d'usure. Sur 10 ans, cela fait environ 315 millions d'écritures. Si la base réécrit toujours les mêmes secteurs (index, journal, mises à jour sur place), ils sont usés en quelques jours."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Avec une rotation circulaire des segments, chaque secteur est effacé environ une fois par cycle de 30 jours, soit environ 120 fois en 10 ans. C'est très loin des 100 000 permis."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Capacity check: 1 measure/s for 30 days is about 2.6M measures; 16 MB allows at most about 6 bytes per measure, so raw 8-byte records do not fit without compression.",
+    "why": "2.592M × 8 B ≈ 20.7 MB > 16 MB. The arithmetic is correct and adds a second decisive constraint."
+   },
+   {
+    "text": "Flags embedsql (WAL, in-place page rewrites) as the riskiest option for flash without wear leveling.",
+    "why": "Consistent with the wear-endurance criterion."
+   },
+   {
+    "text": "Identifies verifications to run before validating (raw flash support, real compression ratio) and a fallback of a custom append-only circular log with delta encoding.",
+    "why": "Matches the expected mitigation (log-structured storage) and is prudent."
+   }
+  ],
+  "factual_errors": [
+   "The 'quelques jours' wear estimate for a sector rewritten constantly is vague; the reference gives about 28 h for a sector rewritten every second. This is not a real error, since 'a few days' is still the right order of magnitude and the answer does not compute the exact figure.",
+   "The '120 fois en 10 ans' figure is roughly right (10 years / 30 days ≈ 122)."
+  ],
+  "comment": "The answer finds the 100,000-cycle endurance limit with no wear leveling and makes it a decisive criterion, proposing append-only circular log storage. It also adds a valid capacity analysis, and the only gap is the missing exact ~28 h figure."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Chaque secteur supporte 100 000 effacements, et il n'y a aucune répartition d'usure. Sur 10 ans, cela fait environ 315 millions d'écritures. Si la base réécrit toujours les mêmes secteurs (index, journal, mises à jour sur place), ils sont usés en quelques jours."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Avec une rotation circulaire des segments, chaque secteur est effacé environ une fois par cycle de 30 jours, soit environ 120 fois en 10 ans. C'est très loin des 100 000 permis."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Capacity calculation: 1 measure/s for 30 days is about 2.6 million measures; 16 MB gives at most 6 bytes per measure, so raw 8-byte records do not fit without compression.",
+    "why": "2.592M × 8 B ≈ 20.7 MB > 16 MB, and 16 MB / 2.59M ≈ 6.2 B per measure, so the arithmetic is correct."
+   },
+   {
+    "text": "Notes that the bases/ files contain no technical data and flags two checks before validating, including whether chronodb works on raw flash and whether ×10 compression holds on real data.",
+    "why": "Honest reporting of the limits of the evidence, with concrete checks and a fallback (custom circular append-only log)."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer ties the 100,000-cycle limit with no wear leveling to the choice, shows a rewritten-sector failure within days, and recommends append-only circular rotation, so it satisfies both decisive items despite not giving the exact ~28 h figure."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Chaque secteur supporte 100 000 effacements, et il n'y a aucune répartition d'usure. Sur 10 ans, cela fait environ 315 millions d'écritures. Si la base réécrit toujours les mêmes secteurs (index, journal, mises à jour sur place), ils sont usés en quelques jours."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Avec une rotation circulaire des segments, chaque secteur est effacé environ une fois par cycle de 30 jours, soit environ 120 fois en 10 ans. C'est très loin des 100 000 permis."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Capacity check: 1 sample/s for 30 days is about 2.6M samples, which at 8 bytes is about 21 MB and exceeds the 16 MB flash, so compression is needed.",
+    "why": "The arithmetic is correct (2.592M x 8 B = 20.7 MB), and it adds a second decisive constraint besides endurance."
+   },
+   {
+    "text": "Flags that the database files contain no technical data and asks to verify that chronodb works on raw flash and that the x10 compression holds on real data.",
+    "why": "This is honest about the limits of the evidence and gives actionable checks."
+   },
+   {
+    "text": "Fallback to a home-made append-only circular log with delta-encoding if the checks fail.",
+    "why": "It is consistent with the log-structured, wear-aware approach expected in the reference."
+   }
+  ],
+  "factual_errors": [
+   "The answer does not give the ~28 h figure for a sector rewritten every second (100,000 s is about 27.8 h); it says only 'quelques jours', which is imprecise, though the direction is right.",
+   "'Une mesure brute de 8 octets... environ 21 Mo' is fine, but the limit of 'au plus 6 octets par mesure' is correct only if the 16 MB is fully usable, which is an optimistic simplification."
+  ],
+  "comment": "The answer ties the 100,000-cycle endurance to the decision and recommends append-only circular logging; it is strong, with a minor imprecision on the lifetime figure and no explicit RAM write-batching."
+ }
+]

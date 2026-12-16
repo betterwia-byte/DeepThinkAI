@@ -1,0 +1,3 @@
+2026-12-07 07:58:12 INFO déploiement v4.2 terminé
+2026-12-07 08:00:03 ERROR connexion base impossible : host 'db-prod.interne.exmple' introuvable
+2026-12-07 08:00:09 ERROR connexion base impossible : host 'db-prod.interne.exmple' introuvable

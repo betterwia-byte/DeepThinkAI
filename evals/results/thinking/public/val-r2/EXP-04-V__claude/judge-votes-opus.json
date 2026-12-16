@@ -1,0 +1,54 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "C'est une perception déclarée, pas une mesure."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le questionnaire est volontaire, avec 35 % de réponses (84 personnes). Les gens favorables au télétravail ont plus de chances de répondre, donc le résultat est probablement biaisé vers le positif."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Elle est confondue avec la réorganisation des équipes support de juillet."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Comparer des équipes support qui n'ont pas été réorganisées, ou des équipes avec un nombre de jours de télétravail différent. Cela isolerait l'effet du télétravail de celui de la réorganisation."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La question est orientée : « Vous sentez-vous plus productif en télétravail ? ».",
+    "why": "Une formulation suggestive est un biais de mesure distinct du biais d'échantillon, et elle renforce la fragilité de l'enquête 1."
+   },
+   {
+    "text": "Les deux résultats ne se contredisent pas vraiment : on peut se sentir plus productif et produire moins de tickets.",
+    "why": "Les deux études portent sur des construits différents, donc elles peuvent être vraies en même temps. La contradiction n'est qu'apparente."
+   },
+   {
+    "text": "Le dossier ne dit pas si les tickets ont la même difficulté avant et après, ni s'il y a eu des variations de volume ou de saisonnalité.",
+    "why": "Ce sont des confondants plausibles supplémentaires pour un indicateur de tickets clos."
+   },
+   {
+    "text": "Refaire la mesure des tickets quelques mois après juillet, une fois l'adaptation passée.",
+    "why": "C'est un moyen concret de séparer l'effet transitoire de la réorganisation de celui du télétravail."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse explique la contradiction par la mesure, l'échantillon et le facteur confondant, refuse de désigner une étude gagnante et propose des moyens de départager. Seule ambiguïté mineure : elle dit « tous les salariés (240) » tout en précisant que l'étude « ne porte que sur le support »."
+ }
+]

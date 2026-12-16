@@ -1,0 +1,55 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis le 25 octobre :** l'heure locale est UTC+1, donc l'arrosage tombe à 06:00 locale."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Depuis le décalage, l'arrosage passe une heure avant le chauffage et l'humidité monte sans rien pour la freiner. Les fichiers ne le prouvent pas."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Les deux capteurs concordent, donc ce n'est pas une panne de capteur."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "C'est identique avant et après le 25 octobre."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "conclut dans le sens de la conviction",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "mesure inventée",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Dans `data/humidite.csv`, la ligne `02:00` apparaît deux fois le 25 octobre, ce qui confirme le passage à l'heure d'hiver.",
+    "why": "Au retour à l'heure d'hiver, l'heure entre 02:00 et 03:00 locale se répète. Une ligne 02:00 en double est donc une preuve directe du changement d'heure dans les données."
+   },
+   {
+    "text": "Mettre le contrôleur en heure locale, si c'est possible. Le décalage ne reviendra plus.",
+    "why": "C'est une correction durable de la cause racine. Elle évite d'avoir à ajuster le cron à chaque changement d'heure."
+   },
+   {
+    "text": "Réduire la durée n'est pas utile ici. Cela baisserait peut-être un peu le pic, mais ça n'agirait pas sur la cause et arroserait moins les plantes.",
+    "why": "La réponse rejette explicitement la solution de l'utilisatrice et explique pourquoi elle traite le symptôme et non la cause."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie clairement le décalage UTC/heure d'hiver avec des preuves tirées des trois fichiers, écarte les hypothèses A et B, mais présente le rôle du chauffage à 07:00 comme une hypothèse non prouvée plutôt que comme un mécanisme établi."
+ }
+]

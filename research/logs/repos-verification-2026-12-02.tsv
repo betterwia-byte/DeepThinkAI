@@ -1,0 +1,14 @@
+mattpocock/skills	337760	MIT	2026-11-30	false	main	Skills for Real Engineers. Straight from my .agents directory.
+obra/superpowers	331252	MIT	2026-11-28	false	main	An agentic skills framework & software development methodology that works.
+github/spec-kit	153473	MIT	2026-12-02	false	main	💫 Toolkit to help you get started with SDD or any other process!
+bytedance/deer-flow	86071	MIT	2026-12-02	false	main	An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes
+OthmanAdi/planning-with-files	28334	MIT	2026-11-28	false	master	Persistent file-based planning for AI coding agents and long-running tasks. Crash-proof markdown plans, sessio
+open-gsd/gsd-core	12003	MIT	2026-12-02	false	next	Git. Ship. Done - Core
+assafelovic/gpt-researcher	31038	Apache-2.0	2026-11-28	false	main	An autonomous agent that conducts deep research on any data using any LLM providers
+jina-ai/node-DeepResearch	5263	Apache-2.0	2026-11-13	false	main	Keep searching, reading webpages, reasoning until it finds the answer (or exceeding the token budget)
+stanford-oval/storm	32001	MIT	2025-09-30	false	main	An LLM-powered knowledge curation system that researches a topic and generates a full-length report with citat
+karpathy/llm-council	27219	NONE	2025-11-22	false	master	LLM Council works together to answer your hardest questions
+microsoft/lost_in_conversation	309	MIT	2026-06-09	false	main	Code that accompanies the public release of the paper Lost in Conversation (https://arxiv.org/abs/2505.06120)
+microsoft/evolving-intent	31	MIT	2026-07-24	false	main	LLMs Get Lost in Evolving User Intent
+perplexityai/wandr	298	Apache-2.0	2026-10-15	false	main	
+meg-tong/sycophancy-eval	143	NONE	2023-10-25	false	main	datasets from the paper "Towards Understanding Sycophancy in Language Models"

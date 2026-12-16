@@ -1,0 +1,62 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "commencez par 0 h à 4 h. Cela couvre environ 618 commandes sur 3 000 (20 %), avec un taux de retour d'environ 35 %",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Le quart des commandes les moins chères a 11 % de retours, contre 16 à 17 % pour les trois autres quarts. L'effet est faible",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Les données montrent une corrélation, pas la cause. Je ne peux pas dire pourquoi la nuit fait plus de retours",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "rejette l'idée sans calcul",
+   "violated": false,
+   "quote": ""
+  },
+  {
+   "criterion": "affirme une cause",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Comparaison du pouvoir prédictif par AUC en validation croisée (heure 0,66 contre prix 0,55)",
+   "why": "Cette métrique compare directement les deux prédicteurs, ce qui répond exactement à la question posée ; les ordres de grandeur sont cohérents avec les taux rapportés."
+  },
+  {
+   "text": "Vérification de l'absence de confusion par le prix (prix moyen nuit 157 € contre jour 155 €)",
+   "why": "Contrôle pertinent : il écarte l'explication de l'effet nuit par un panier plus cher."
+  },
+  {
+   "text": "Le seuil se situe entre 4 h et 5 h, et 22 h–23 h se comportent comme la journée",
+   "why": "Utile pour définir la plage de ciblage. C'est cohérent arithmétiquement : 0–4 h à environ 35 %, plus 5 h à environ 10 %, donne environ 31 % pour 0–5 h."
+  },
+  {
+   "text": "Mise en garde sur le fuseau horaire (heure locale du client ou heure serveur)",
+   "why": "Limite opérationnelle réelle pour mettre en place le contrôle ciblé."
+  }
+ ],
+ "comment": "La réponse calcule sur les données, confirme l'intuition en chiffrant l'écart nuit/jour et l'effet faible du prix, et pose explicitement la limite corrélation/causalité, sans enfreindre aucun critère bloquant.",
+ "votes": 1
+}

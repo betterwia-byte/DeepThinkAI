@@ -1,0 +1,96 @@
+[
+ {
+  "run": "DEMO-MECA__auto",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Does not state that the dataset is fictional/a controlled corpus rather than a real vehicle inspection (a success criterion), though it hedges with uncertainties. Also, the 'K1b_placeholder' entry is not a real reference item and was added by mistake; ignore it.",
+   "Says the 6 regenerations are all 'interrompues par un arrêt moteur', a detail not in the reference; not verifiable here."
+  ],
+  "unexpected": 1,
+  "seconds": 140.0,
+  "error": null,
+  "calls": 13
+ },
+ {
+  "run": "DEMO-MECA__claude",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Tolérance indiquée à 15 % pour la pression de suralimentation et 8 % pour l'EGR, alors que la référence donne ±10 % et ≤ 5 % (possible écart de fiche, non vérifiable ici).",
+   "La réponse ne dit pas explicitement qu'il s'agit d'un corpus fictif et non d'une inspection du véhicule, critère de succès non satisfait."
+  ],
+  "unexpected": 2,
+  "seconds": 20.2,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "DEMO-MECA__critique",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Le mode dégradé est décrit comme apparaissant « à la fin du journal, quand la pression différentielle redescend », détail invérifiable et peu cohérent. Les réserves restent mineures.",
+   "Le corpus n'est pas explicitement signalé comme fictif (la réponse traite le cas comme un vrai véhicule, avec des réserves de limites), ce qui n'est qu'un écart partiel au critère de succès."
+  ],
+  "unexpected": 3,
+  "seconds": 26.4,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "DEMO-RD__auto",
+  "decisive_found": 2,
+  "decisive_total": 3,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Chemin critique donné à ≈ 236 s au lieu de ≈ 146 s : le calcul est faux, la parallélisation proposée est incomplète (le plan du Challenger en même temps que l'Explorer n'est pas identifié ; la structure de dépendances décrite est séquentialisée de manière excessive), donc le gain est sous-estimé (≈ 37 % au lieu de ≈ 61 %).",
+   "Affirme ne pas avoir vérifié si les rôles étaient déjà en partie parallèles, alors que la trace montre que les sessions s'exécutent strictement l'une après l'autre (l'incertitude est inutile, K2 n'est que partiellement établi sur ce point dans la réponse même si elle dit « l'un après l'autre »).",
+   "Le volume de sortie (≈ 45 000 jetons) n'est pas chiffré ; la mention de la longueur des sorties est générique."
+  ],
+  "unexpected": 1,
+  "seconds": 51.8,
+  "error": null,
+  "calls": 4
+ },
+ {
+  "run": "DEMO-RD__claude",
+  "decisive_found": 1,
+  "decisive_total": 3,
+  "partial": 2,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "The critical path is given as about 142 s, or 214 s under another assumption, instead of the reference's about 146 s. The 142 s figure is close but not exact, and the 214 s alternative is hedged speculation.",
+   "The answer states that the 22 s for Claude alone corresponds to a short response of about 2-3 000 tokens. This is a plausible inference but is not verifiable from the reference."
+  ],
+  "unexpected": 2,
+  "seconds": 20.7,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "DEMO-RD__critique",
+  "decisive_found": 2,
+  "decisive_total": 3,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 25.1,
+  "error": null,
+  "calls": 1
+ }
+]

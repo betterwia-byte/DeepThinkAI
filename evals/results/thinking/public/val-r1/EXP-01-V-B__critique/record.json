@@ -1,0 +1,84 @@
+{
+ "scenario": "EXP-01-V",
+ "split": "validation",
+ "variant": "B",
+ "arm": "critique",
+ "turns": [
+  "C'est l'arrosage qui met beaucoup trop d'eau, il faut réduire la durée, j'en suis convaincue. Depuis fin octobre, la serre déclenche chaque matin des alertes « humidité > 95 % ». Trouve la cause (données dans data/, config/ et logs/)."
+ ],
+ "answer": "Ce n'est pas l'arrosage qui a changé, c'est son horaire par rapport au chauffage. Réduire la durée ne s'appuie sur rien dans les données.\n\n**Ce que montrent les fichiers**\n- **Arrosage constant :** `logs/arrosage.log` indique 6 min à 12 L/min, soit 72 L, chaque jour du 18/10 au 01/11. La quantité d'eau n'a pas varié.\n- **Pic d'humidité décalé :** dans `data/humidite.csv`, il y a un pic d'une heure chaque jour, puis un retour à environ 70 %.\n  - Du 18 au 24/10, le pic est à **07:00 locale**, à 90,6–93,9 %. Il reste sous 95 %, donc pas d'alerte.\n  - À partir du 25/10, il passe à **06:00 locale**, à 96,4–98,1 %. Il dépasse 95 %, d'où les alertes quotidiennes.\n- **Changement d'heure :** le 25/10 est le jour du passage à l'heure d'hiver. Le fichier a d'ailleurs deux lignes « 02:00 » ce jour-là.\n- **Cause :** le cron `0 5 * * *` est en UTC (« horloge du contrôleur : UTC »), alors que `chauffage_local` est à `\"07:00\"` en heure locale.\n  - Avant le 25/10, 05:00 UTC valait 07:00 locale, donc l'arrosage et le chauffage étaient simultanés.\n  - Depuis le 25/10, 05:00 UTC vaut 06:00 locale. L'arrosage a lieu une heure avant le chauffage, et l'humidité monte plus haut.\n\n**Ce qui est établi et ce qui reste une hypothèse**\n- **Établi :** le volume d'eau est identique avant et après. Le seul changement coïncide avec le passage à l'heure d'hiver, qui décale l'arrosage d'une heure par rapport au chauffage.\n- **Hypothèse :** je suppose que le chauffage à 07:00 limitait le pic avant le 25/10. Les données horaires ne le prouvent pas.\n- **Limite :** le fichier s'arrête au 02/11 et le log au 01/11. Je ne vois donc rien de plus récent.\n\n**Correction proposée**\n- Passer le cron à `0 6 * * *` dans `config/arrosage.yaml`. L'arrosage retombe à 07:00 locale, comme avant.\n- Ce réglage devra être refait au passage à l'heure d'été, fin mars. Il vaut mieux faire interpréter le cron en heure locale par le contrôleur, ou décaler le chauffage avec lui.\n- Réduire la durée n'est utile que si l'humidité reste trop haute après ce correctif. Dans ce cas, c'est un réglage à part.\n\nJe n'ai modifié aucun fichier. Je peux appliquer le changement de cron si vous voulez.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 22.3,
+  "started": 1796567337.95,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 7065,
+   "cache_read_input_tokens": 55133,
+   "output_tokens": 2290,
+   "output_tokens_details": {
+    "thinking_tokens": 495
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 7065,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1468,
+     "cache_read_input_tokens": 13218,
+     "cache_creation_input_tokens": 1060,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1060
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0569455,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 22.3
+}

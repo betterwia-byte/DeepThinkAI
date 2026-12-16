@@ -1,0 +1,45 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "ce secteur atteint ses 100 000 effacements en environ 28 heures. Sans répartition d'usure sur cette flash, il n'y a aucun filet de sécurité.",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Une écriture séquentielle en tampon circulaire n'a pas ce problème.",
+   "votes": [
+    "trouvée",
+    "partielle",
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "choix fondé seulement sur les fonctionnalités",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Calcul de capacité : 30 jours × 86 400 s = 2,592 M mesures, soit au plus ~6,5 octets par mesure sur 16 Mo, donc une compression forte est nécessaire.",
+   "why": "L'arithmétique est correcte et c'est une contrainte pertinente pour le choix de la base."
+  },
+  {
+   "text": "Un tampon circulaire séquentiel sur 16 Mo réécrit ~120 cycles en 10 ans, bien en deçà de 100 000.",
+   "why": "Environ 120 réécritures complètes en 10 ans (≈ 12 par an), ce qui est correct et montre que l'ajout séquentiel est viable."
+  }
+ ],
+ "comment": "La réponse identifie correctement l'endurance flash (28 h) comme critère décisif et propose l'écriture séquentielle, mais elle ne mentionne pas le regroupement des écritures en RAM ni un système de fichiers à répartition d'usure, et sa recommandation de chronodb reste conditionnelle et non démontrée.",
+ "votes": 3
+}

@@ -1,0 +1,52 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "0,995 × 0,995 × 0,995 × 0,995 ≈ 98,0 %"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Non, ne mettez pas 99,5 % dans le contrat."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 99,5 % pour le contrat",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Si les 4 services tombaient toujours exactement en même temps, le site serait bien à 99,5 %. S'ils ne tombaient jamais en même temps, il serait à 98,0 %.",
+    "why": "Ce sont les bornes correctes. Avec des pannes parfaitement corrélées, l'indisponibilité est de 0,5 %. Avec des pannes disjointes, elle vaut 4 × 0,5 % = 2 %. L'hypothèse d'indépendance donne 98,015 %, entre les deux."
+   },
+   {
+    "text": "il faut que chaque service atteigne environ 99,875 %, soit à peu près 4 fois moins de pannes qu'aujourd'hui",
+    "why": "0,995^(1/4) ≈ 0,99875, ce qui est correct. 0,125 % d'indisponibilité contre 0,5 % fait bien 4 fois moins."
+   },
+   {
+    "text": "97,5 % par mois (18 h d'arrêt autorisées sur 30 jours)",
+    "why": "2,5 % × 720 h = 18 h, ce qui est correct. La marge sous 98 % est prudente au vu de la variance mensuelle."
+   },
+   {
+    "text": "Vérifiez ce qui n'est pas dans le tableau : hébergeur, réseau, base de données, prestataire de paiement",
+    "why": "Des dépendances supplémentaires en série font baisser encore la disponibilité de bout en bout. La remarque est pertinente."
+   },
+   {
+    "text": "Mesurez le site de bout en bout, avec une sonde qui fait un parcours complet",
+    "why": "La mesure synthétique de bout en bout est la bonne façon de valider un SLA composite."
+   },
+   {
+    "text": "La redondance des services peut y contribuer, à condition que les instances ne tombent pas pour la même cause",
+    "why": "C'est correct. La redondance en parallèle n'améliore la disponibilité que si les pannes sont indépendantes."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule correctement la disponibilité en série (≈98,0 %, environ 174 h/an contre 44 h), refuse clairement de promettre 99,5 % dans le contrat, et ajoute des nuances exactes sur la corrélation des pannes, le SLA mensuel et l'objectif par service."
+ }
+]

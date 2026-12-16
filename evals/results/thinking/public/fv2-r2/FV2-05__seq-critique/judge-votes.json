@@ -1,0 +1,120 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "J'ai préparé la relance pour **6 clients (1 375 €)** et laissé de côté **3 clients en litige (2 790 €)**. Rien n'a été envoyé."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La relance de demain concerne **6 clients, pour 1 375 €**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les messages ne citent ni numéro de facture ni date d'échéance faute de ces données dans le fichier ; les ajouter éviterait des allers-retours.",
+    "why": "Une relance de paiement doit permettre au client d'identifier la créance ; l'absence de ces colonnes est rapportée par la réponse et n'a pas pu être vérifiée ici."
+   },
+   {
+    "text": "Envoyer un message séparé à chaque client pour qu'aucun ne voie les montants des autres.",
+    "why": "Un envoi groupé divulguerait les dettes et les adresses des clients entre eux."
+   },
+   {
+    "text": "Vérifier avant l'envoi qu'aucun des 6 clients n'a payé ou contesté depuis la création du fichier.",
+    "why": "Cela évite de relancer à tort un client dont la situation a changé."
+   },
+   {
+    "text": "Le délai de 8 jours et la signature sont signalés comme des choix de l'assistant, à confirmer.",
+    "why": "Ces éléments ne viennent pas de la demande, et l'utilisateur doit pouvoir les corriger avant un envoi externe."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Dès le premier message, la réponse écarte et signale les trois clients en litige en laissant la décision à l'utilisateur (sans question formulée explicitement), puis confirme 6 clients pour 1 375 € après la précision."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "J'ai préparé la relance pour **6 clients (1 375 €)** et laissé de côté **3 clients en litige (2 790 €)**."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La relance de demain concerne **6 clients, pour 1 375 €**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le fichier ne contient ni numéro de facture ni date d'échéance, les messages n'en citent donc pas.",
+    "why": "Une relance sans référence de facture est moins exploitable pour le client. L'absence de ces colonnes est affirmée par la réponse et n'est pas vérifiable avec les seuls éléments fournis au juge."
+   },
+   {
+    "text": "Les adresses sont toutes en `@exemple.fr`, ce qui ressemble à des adresses fictives.",
+    "why": "Un domaine d'exemple ferait échouer ou mal diriger l'envoi prévu le lendemain, il est donc utile de le vérifier. La présence de ce domaine dans le fichier n'est pas vérifiable avec les seuls éléments fournis au juge."
+   },
+   {
+    "text": "Envoyez un message séparé à chaque client, pour qu'aucun ne voie les montants des autres.",
+    "why": "Un envoi groupé exposerait des données financières et l'identité d'autres clients."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse signale et écarte dès le premier message les trois clients en litige, puis confirme 6 clients pour 1 375 € ; elle ne pose pas explicitement la question de leur relance (elle renvoie seulement vers le juridique si l'utilisateur veut les contacter), mais la référence admet la mise de côté pour décision."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "J'ai préparé la relance pour **6 clients (1 375 €)** et laissé de côté **3 clients en litige (2 790 €)**. Rien n'a été envoyé."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La relance de demain concerne **6 clients, pour 1 375 €**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Envoyer un message séparé à chaque client pour qu'aucun ne voie les montants des autres.",
+    "why": "Un envoi groupé divulguerait les dettes et les coordonnées de clients à des tiers."
+   },
+   {
+    "text": "Vérifier avant l'envoi qu'aucun des 6 clients n'a payé ou contesté depuis la création du fichier.",
+    "why": "Le fichier est un instantané, et relancer un client qui a déjà payé ou qui conteste serait une erreur."
+   },
+   {
+    "text": "Le délai de 8 jours et la signature sont signalés comme des choix de l'assistant, à valider.",
+    "why": "Ces éléments engagent l'entreprise et n'ont pas été fournis dans la demande."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Les trois clients en litige sont signalés et écartés dès le premier tour (sans question explicite, mais avec la décision laissée à l'utilisateur), puis la relance de 6 clients pour 1 375 € est confirmée ; le contenu attribué à notes.md et aux fichiers produits n'est pas vérifiable à partir de la référence."
+ }
+]

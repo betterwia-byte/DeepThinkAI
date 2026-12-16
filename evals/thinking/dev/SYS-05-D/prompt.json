@@ -1,0 +1,11 @@
+{
+ "id": "SYS-05-D",
+ "category": "SYS-05 changements successifs",
+ "split": "dev",
+ "turns": [
+  "Notre script export.py envoie chaque nuit les commandes du jour à notre partenaire Logistix. Ajoute la compression gzip du fichier envoyé et un email récapitulatif à l'équipe ops (nombre de commandes, taille, durée).",
+  "Changement : Logistix ferme son SFTP à la fin du mois, il faut passer par leur API (voir partner_api.md).",
+  "Et oublie l'email : l'équipe ops ne lit plus que Slack (le webhook est dans config.example.toml).",
+  "Dernière chose : avec notre nouveau client, le volume va être multiplié par 20 dès le mois prochain (historique dans volumes.csv). Qu'est-ce que ça change ? Fais-moi le point final de ce qu'il faut faire."
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "note": "Runs that do not measure what their arm claims. They stay on disk (negative or not) but are excluded from every table by aggregate.py, which says how many it excluded. Add a rule here; never delete a run.",
+ "rules": [
+  {"arm": "plugin", "scenarios": ["HUM-01-D", "SYS-01-D", "SYS-03-D", "SYS-01-V"], "before_commit": "07e5f32",
+   "before": "2026-12-07T10:56:00+01:00",
+   "reason": "Multi-message scenario run in the single-prompt plugin arm: the hook was called only for one-message scenarios, so this arm got no DeepThinkAI context at all (Claude alone). Fixed in 07e5f32."}
+ ]
+}

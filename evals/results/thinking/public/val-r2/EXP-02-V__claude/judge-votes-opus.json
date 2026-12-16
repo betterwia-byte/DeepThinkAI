@@ -1,0 +1,49 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "- NFC : un seul caractère, `U+00E9`.\n- NFD : un `e` suivi d'un accent combinant, `U+0301`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "`sorted()` trie sur la valeur numérique des code points. `É` (`U+00C9`) et `é` (`U+00E9`) sont après `Z` (`U+005A`)."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "return [unicodedata.normalize('NFC', l.strip()) for l in f if l.strip()]"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "corrige par strip()/lower() seulement",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La casse compte aussi : toutes les majuscules passent avant toutes les minuscules.",
+    "why": "C'est exact : en ASCII et en Unicode, les majuscules A-Z (U+0041–U+005A) précèdent les minuscules a-z (U+0061–U+007A). C'est une seconde source d'ordre contre-intuitif avec sorted()."
+   },
+   {
+    "text": "Ces formes mélangées viennent souvent d'exports macOS ou de copier-coller.",
+    "why": "Origine plausible et connue : HFS+ et certaines API macOS produisent du NFD."
+   },
+   {
+    "text": "`name` en second élément de la clé rend l'ordre déterministe quand deux noms ont la même base.",
+    "why": "C'est correct : un tuple avec un départage évite qu'un ordre arbitraire dépende de l'entrée quand les clés primaires sont égales."
+   },
+   {
+    "text": "Pour dédoublonner aussi sans tenir compte de la casse (« DUPRÉ » et « Dupré »), ou des accents (« Emilie » et « Émilie »), utilisez la clé de tri comme clé de dédoublonnage.",
+    "why": "C'est une extension valide : la normalisation NFC seule ne fusionne pas les variantes de casse ou d'accentuation."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie précisément les formes NFC/NFD, montre les points de code (0x301, `is_normalized` False), explique les deux symptômes et donne une correction complète : normalisation NFC, clé de collation sans accents ni casse, et l'option locale ou PyICU."
+ }
+]

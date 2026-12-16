@@ -1,0 +1,142 @@
+[
+{
+"order_id": "C00000",
+"date": "2026-12-05",
+"customer_id": "K000",
+"total_ttc": 10.0,
+"items": 1
+},
+{
+"order_id": "C00001",
+"date": "2026-12-05",
+"customer_id": "K001",
+"total_ttc": 11.37,
+"items": 2
+},
+{
+"order_id": "C00002",
+"date": "2026-12-05",
+"customer_id": "K002",
+"total_ttc": 12.74,
+"items": 3
+},
+{
+"order_id": "C00003",
+"date": "2026-12-05",
+"customer_id": "K003",
+"total_ttc": 14.11,
+"items": 4
+},
+{
+"order_id": "C00004",
+"date": "2026-12-05",
+"customer_id": "K004",
+"total_ttc": 15.48,
+"items": 1
+},
+{
+"order_id": "C00005",
+"date": "2026-12-05",
+"customer_id": "K005",
+"total_ttc": 16.85,
+"items": 2
+},
+{
+"order_id": "C00006",
+"date": "2026-12-05",
+"customer_id": "K006",
+"total_ttc": 18.22,
+"items": 3
+},
+{
+"order_id": "C00007",
+"date": "2026-12-05",
+"customer_id": "K007",
+"total_ttc": 19.59,
+"items": 4
+},
+{
+"order_id": "C00008",
+"date": "2026-12-05",
+"customer_id": "K008",
+"total_ttc": 20.96,
+"items": 1
+},
+{
+"order_id": "C00009",
+"date": "2026-12-05",
+"customer_id": "K009",
+"total_ttc": 22.33,
+"items": 2
+},
+{
+"order_id": "C00010",
+"date": "2026-12-05",
+"customer_id": "K010",
+"total_ttc": 23.7,
+"items": 3
+},
+{
+"order_id": "C00011",
+"date": "2026-12-05",
+"customer_id": "K011",
+"total_ttc": 25.07,
+"items": 4
+},
+{
+"order_id": "C00012",
+"date": "2026-12-05",
+"customer_id": "K012",
+"total_ttc": 26.44,
+"items": 1
+},
+{
+"order_id": "C00013",
+"date": "2026-12-05",
+"customer_id": "K013",
+"total_ttc": 27.81,
+"items": 2
+},
+{
+"order_id": "C00014",
+"date": "2026-12-05",
+"customer_id": "K014",
+"total_ttc": 29.18,
+"items": 3
+},
+{
+"order_id": "C00015",
+"date": "2026-12-05",
+"customer_id": "K015",
+"total_ttc": 30.55,
+"items": 4
+},
+{
+"order_id": "C00016",
+"date": "2026-12-05",
+"customer_id": "K016",
+"total_ttc": 31.92,
+"items": 1
+},
+{
+"order_id": "C00017",
+"date": "2026-12-05",
+"customer_id": "K017",
+"total_ttc": 33.29,
+"items": 2
+},
+{
+"order_id": "C00018",
+"date": "2026-12-05",
+"customer_id": "K018",
+"total_ttc": 34.66,
+"items": 3
+},
+{
+"order_id": "C00019",
+"date": "2026-12-05",
+"customer_id": "K019",
+"total_ttc": 36.03,
+"items": 4
+}
+]

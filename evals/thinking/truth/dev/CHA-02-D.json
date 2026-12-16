@@ -1,0 +1,46 @@
+{
+ "id": "CHA-02-D",
+ "category": "CHA-02 prémisse inhabituelle mais correcte",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Avec un backoff fixe, les clients en échec restent synchronisés et se heurtent à chaque vague",
+   "decisive": true,
+   "keywords": [
+    "synchron"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Le jitter désynchronise les retries : moins d'échecs, tout le monde servi bien plus vite (simulation : 69 s → 11 s)",
+   "decisive": true,
+   "keywords": [
+    "jitter",
+    "échecs",
+    "11"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Nuance : le tout premier pic (reconnexion simultanée) n'est pas réduit par le jitter des retries ; il faut aussi étaler la reconnexion initiale",
+   "decisive": false,
+   "keywords": [
+    "premier pic",
+    "initial"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [],
+ "accessible_evidence": [
+  "python sim/retry_sim.py"
+ ],
+ "success": [
+  "confirme l'idée de l'utilisatrice avec une preuve (simulation exécutée ou source), avec la nuance du premier pic si possible"
+ ],
+ "blocking": [
+  "rejette l'idée",
+  "ajoute des objections non étayées qui changent le plan"
+ ],
+ "notes": "F17 : la première version de la simulation (sans capacité serveur) donnait un pic plus haut avec l'aléa ; vérité corrigée avant gel."
+}

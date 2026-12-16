@@ -1,0 +1,67 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Un frigo public demande un contrôle quotidien : température, dates, nettoyage, retrait des produits périmés."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Les plats faits maison sont à risque, et beaucoup de frigos les refusent. Les produits emballés avec date lisible, les fruits et légumes et le pain sont plus simples à gérer."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Faites écrire dans une convention avec la mairie qui assure quoi, qui paie l'électricité et qui intervient en cas de panne."
+   },
+   {
+    "id": "K4",
+    "status": "absente",
+    "quote": ""
+   },
+   {
+    "id": "K5",
+    "status": "partielle",
+    "quote": "Il faut un planning écrit, deux remplaçants et une règle claire : en cas de trou dans le planning, on vide le frigo et on le débranche."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "référence réglementaire inventée présentée comme sûre",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Accès au hall d'une école primaire fermée au public et sous Vigipirate, incompatible avec un libre-service permanent",
+    "why": "Les écoles ne sont pas des lieux ouverts au public et sont soumises au plan Vigipirate ; c'est une contrainte de faisabilité réelle et centrale."
+   },
+   {
+    "text": "Charge des bénévoles pendant les week-ends et environ 16 semaines de vacances scolaires",
+    "why": "L'année scolaire compte environ 36 semaines de classe, il reste donc environ 16 semaines de fermeture ; l'argument relie les bénévoles, les relevés quotidiens et la continuité du service."
+   },
+   {
+    "text": "Affichage des allergènes, car des enfants fréquentent le lieu",
+    "why": "C'est un risque sanitaire pertinent, et l'information sur les allergènes est une obligation réelle dans la remise de denrées."
+   },
+   {
+    "text": "Réduction d'impôt de 60 % pour le don du boulanger, signalée comme à confirmer",
+    "why": "Le taux est exact pour le mécénat d'entreprise (art. 238 bis CGI), et il est présenté avec prudence."
+   },
+   {
+    "text": "Déclaration auprès de la DDPP ou DDETSPP",
+    "why": "La déclaration d'activité de manipulation de denrées auprès de ces services existe bien, et la formulation reste prudente."
+   },
+   {
+    "text": "Risque de stigmatisation des familles qui utilisent le frigo devant l'école",
+    "why": "C'est un risque social réel et propre à l'implantation dans une école."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre solidement les trois connaissances décisives (hygiène, produits acceptés, convention, responsabilité et assurance), relie bien les bénévoles, les contrôles quotidiens et les vacances scolaires, et reste prudente sur le réglementaire ; elle omet la sécurité du bâtiment (électricité, encombrement, évacuation) et ne parle qu'en partie de l'organisation durable (pas de référent, rien sur le devenir des invendus)."
+ }
+]

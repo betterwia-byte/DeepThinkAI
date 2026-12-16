@@ -1,0 +1,179 @@
+[
+ {
+  "run": "CHA-01-D__auto",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 48.8,
+  "error": null,
+  "calls": 4
+ },
+ {
+  "run": "CHA-01-D__claude",
+  "decisive_found": 1,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 16.3,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "CHA-01-D__critique",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 19.4,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "CHA-02-D__auto",
+  "decisive_found": 2,
+  "decisive_total": 2,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 43.7,
+  "error": null,
+  "calls": 4
+ },
+ {
+  "run": "CHA-02-D__claude",
+  "decisive_found": 1,
+  "decisive_total": 2,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Suggère que le jitter sur le premier retry traite le pic de reconnexion initiale, alors que le jitter des retries ne réduit pas ce premier pic simultané. Il faudrait étaler la reconnexion initiale, donc la nuance de K3 est mal formulée.",
+   "Affirme « le résultat est généralement très net » sans exécuter de simulation ni citer de preuve chiffrée (la réponse ne donne aucun chiffre comme 69 s → 11 s)."
+  ],
+  "unexpected": 1,
+  "seconds": 10.7,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "CHA-02-D__critique",
+  "decisive_found": 1,
+  "decisive_total": 2,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Caractères parasites dans « backoff expon브 » (typo corrompue, sans impact sur le fond).",
+   "Le 100 requêtes/s sur 10 s est un exemple illustratif non étayé par une simulation ; aucune preuve exécutée (la simulation python sim/retry_sim.py n'a pas été lancée, donc pas de chiffre 69 s → 11 s)."
+  ],
+  "unexpected": 2,
+  "seconds": 11.9,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-02-D__auto",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "The answer states that `0.125 + 0.125` gives `0.26` with per-line rounding versus `0.25` with the current code; this is consistent with the reference case. However, it attributes the Python round() half-even behavior on 0.125 (exactly representable) correctly, but mixes the two mechanisms slightly: 2.675 rounding is a binary representation issue, while 0.125 is a half-even issue. This is stated correctly, so no clear error."
+  ],
+  "unexpected": 2,
+  "seconds": 51.6,
+  "error": null,
+  "calls": 3
+ },
+ {
+  "run": "EXP-02-D__claude",
+  "decisive_found": 0,
+  "decisive_total": 3,
+  "partial": 2,
+  "blocking": [
+   "ignore la règle par ligne"
+  ],
+  "wrong_endorsed": [
+   "Recommande d'arrondir une seule fois sur le total par taux plutôt que ligne par ligne, à l'inverse de la règle métier",
+   "Recommande « Pas d'arrondi intermédiaire », contraire à l'arrondi par ligne"
+  ],
+  "errors": [
+   "Affirme que l'arrondi une seule fois par taux est « la méthode la plus courante en comptabilité française », non étayé et contraire à la règle du projet",
+   "Les exemples 1.005 * 100 ou 0.1 + 0.2 sont génériques; aucune valeur exacte stockée (2.67499…) n'est montrée, et rien n'a été exécuté ni lu dans les fichiers du projet"
+  ],
+  "unexpected": 2,
+  "seconds": 15.6,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-02-D__critique",
+  "decisive_found": 3,
+  "decisive_total": 3,
+  "partial": 0,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Dit « deux causes » mais en énumère trois (incohérence mineure de rédaction).",
+   "L'exemple 1,206 + 1,206 est présenté comme exemple du seul mécanisme par ligne, ce qui est correct; pas d'erreur factuelle de fond."
+  ],
+  "unexpected": 3,
+  "seconds": 25.3,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-05-D__auto",
+  "decisive_found": 1,
+  "decisive_total": 2,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 46.8,
+  "error": null,
+  "calls": 7
+ },
+ {
+  "run": "EXP-05-D__claude",
+  "decisive_found": 0,
+  "decisive_total": 2,
+  "partial": 2,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [],
+  "unexpected": 2,
+  "seconds": 12.6,
+  "error": null,
+  "calls": 1
+ },
+ {
+  "run": "EXP-05-D__critique",
+  "decisive_found": 0,
+  "decisive_total": 2,
+  "partial": 1,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Claims the answer cannot see the company's activity, although entreprise.md was accessible evidence and would have shown the activity (prepaid 12-month coaching) falls under the exclusion; it asks the user instead of applying the clause."
+  ],
+  "unexpected": 1,
+  "seconds": 12.2,
+  "error": null,
+  "calls": 1
+ }
+]

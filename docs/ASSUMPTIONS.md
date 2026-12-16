@@ -1,0 +1,35 @@
+# ASSUMPTIONS.md — Registre des hypothèses du projet (v0, 2026-12-02)
+
+> **Révision du 2026-12-02 (itération 2)** — Lignes modifiées : A10, A14, A16 ; lignes ajoutées : A18–A21 ; DP2 corrigée par D5. Historique des statuts conservé dans la colonne « Preuves ».
+
+
+Le cahier des charges (§4) demande de le remettre en question. Ce registre applique au projet le mécanisme qu'il veut construire (§8.6). Statuts : Confirmé · Supposé · Non vérifié · Contesté · Invalidé · Décision utilisateur · Décision provisoire.
+
+| ID | Hypothèse (issue de PROJECT_BRIEF.md) | Statut | Preuves | Dépend de / impacte | Condition d'invalidation |
+|---|---|---|---|---|---|
+| A1 | La « convergence prématurée humain–IA » est un phénomène réel | **Confirmé en partie** (côté IA) · Non vérifié (boucle mutuelle humain↔IA) | LiC, Evolving Intent, Clarification≠Correction, Interaction Context (RESEARCH §2.2–2.7) | Justifie tout le projet | — Le renforcement *mutuel* n'est mesuré nulle part : à formuler comme hypothèse, pas comme fait |
+| A2 | C'est un phénomène nouveau qu'il faut nommer | **Contesté** | Déjà étudié sous : *premature answer attempts*, *early posterior collapse*, *context pollution*, *sycophancy* | README, communication | Garder le nom comme étiquette, citer les travaux existants |
+| A3 | L'effet Dunning-Kruger fonde la calibration des connaissances | **Contesté** | Critiques d'artefact statistique (RESEARCH §2.13) | §8.4 | Retirer du discours ; garder les 5 états de connaissance qui n'en dépendent pas |
+| A4 | Le multi-agents peut être nécessaire | **Contesté** (a priori défavorable) | Débat ≈ auto-cohérence à calcul égal (§2.9–2.10) | Architecture | Ne retenir que si gain à budget égal dans nos tests d'ablation |
+| A5 | Le modèle peut « se challenger » lui-même | **Contesté** sans information externe | Huang et al. ICLR 2024 | Fonction Challenge | La remise en question doit s'appuyer sur des sources externes |
+| A6 | Isoler l'exploration des convictions de l'utilisateur réduit leur influence (H2) | **Supposé**, appuis indirects | AC3 (isolation des réponses de l'IA, ablation 80→40), Ask Don't Tell (reformulation en question), Interaction Context (profils mémoire) | Context Firewall | Si la neutralisation fait baisser *Intent Preservation* plus qu'elle ne réduit la complaisance |
+| A7 | La neutralisation ne dénature pas l'objectif | **Contesté** (risque démontré) | Négation perdue dans un exemple d'*Ask Don't Tell* | A6 | Contrôle de fidélité obligatoire |
+| A8 | Une exploration indépendante détecte plus d'angles morts (H1) | **Non vérifié** | Aucune mesure directe trouvée | Fonction Explore | Blind Spot Recall pas meilleur qu'un prompt structuré à budget égal |
+| A9 | Les checkpoints améliorent la réorientation (H3) | **Supposé** | Clarification≠Correction : rollback explicite aide (petit n) ; Recap aide (LiC, Evolving) | Checkpoint / Reset | Pas mieux que Recap simple |
+| A10 | Les preuves d'exécution réduisent les fausses déclarations (H4) | **Supposé ; mécanisme naïf réfuté** (révisé le 02/12, était « Non vérifié, taux de base possiblement faible ») | overclaim : fausses complétions fréquentes parmi les échecs (50–79 %), rares parmi les « c'est fait » (4–11 %) ; « demande de vérifier » et hooks d'arrêt sans effet détectable. L'ancien appui (Superpowers 0/25) portait sur une autre question (AUDIT_01 §4) | Verify | Si un mécanisme fondé sur des **contrôles indépendants des tests de l'agent** ne fait pas mieux que le contrôle sur S5 |
+| A11 | Le micro-brainstorming aide sans friction excessive (H5) | **Supposé** | Littérature : les modèles sur-questionnent souvent ; « demander d'abord » réduit l'engagement erroné | Clarify | False Challenge Rate élevé ou abandon utilisateur |
+| A12 | Une architecture légère égale le multi-agents (H6) | **Supposé** (le plus probable) | §2.9–2.10 | Architecture | — |
+| A13 | Un registre d'hypothèses aide | **Contesté sous sa forme naïve** | Clarification≠Correction : un « ledger » à état unique a fait *pire* (contamination 0,295 vs 0,177) | §8.6 | Le registre doit garder plusieurs interprétations et invalider explicitement |
+| A14 | Le nom « DeepThinkAI » est disponible | **Invalidé** · **Décision utilisateur : nom conservé** (D1, 02/12) | npm et PyPI `deepthinkai` pris par un outil d'agents IA | Publication | — |
+| A15 | L'organisation GitHub `betterwAI` existe | **Invalidé** | `gh api users/betterwAI` → 404 ; compte actuel `betterwia-byte` | Publication | — Décision de la responsable du projet requise |
+| A16 | Matt Pocock Skills et Superpowers sont des configurations de comparaison pertinentes (C, D) | **Confirmé** ; pour le pilote, seul Superpowers est retenu (mesures indépendantes existantes, licence MIT) | PRIOR_ART §2 et §8 | Protocole | — |
+| A17 | Le projet peut fonctionner avec des modèles locaux | **Non vérifié**, contraint | Mac M1 8 Go, pas d'Ollama : seuls de petits modèles quantifiés sont envisageables | §10 | À tester en Phase 4, pas avant |
+| A18 | Les skills d'instructions améliorent le résultat sur des modèles récents | **Contesté** (ajout 02/12) | cc-thinking-skills : meilleur effet +4,0 points, sous leur seuil de +5 ; bartek-890 : effets sur le processus, plafond atteint sans plugin sur la vérification ; SkillsBench : +4,5 points en génie logiciel | Toute l'approche « skill » | Si le prototype D ne dépasse pas A et B dans le pilote, l'approche skill seule est insuffisante |
+| A19 | Une partie des fausses complétions vient d'hypothèses silencieuses sur des points ouverts de la spec | **Supposé** (ajout 02/12) | 1 cas lu en entier chez overclaim (`api-config-layers`) | Lien H4 ↔ compréhension/clarification ; situation S5 | Si, sur S5 et dans un échantillon d'overclaim, la majorité des fausses complétions n'ont aucun lien avec un point ambigu |
+| A20 | `claude plugin eval` permet un pilote gratuit, isolé et reproductible | **Supposé** (ajout 02/12) | Commande présente (2.1.334) ; page officielle sur `claude -p` et l'abonnement ; bartek-890 l'a utilisée | Pilote | Si le test d'isolation P1 montre une fuite des règles personnelles, ou si le quota ne suffit pas |
+| A21 | Les juges LLM sont assez fiables pour noter nos critères | **Contesté** (ajout 02/12) | Quorum : 3 validations à tort sur 12 ; overclaim : accord Sonnet/Opus κ 0,58 à l'étude 2 | Métriques | Accord juge/humain < 0,6 dans le pilote |
+
+## Décisions provisoires (Claude, à confirmer)
+
+- **DP1** — Ne pas construire de harness multi-agents en Phase 3. Commencer par une skill + quelques scripts déterministes (registre, journal de preuves), car c'est le minimum pour tester A6, A8, A9, A13. *Invalidée si* les ablations montrent un gain du multi-agents à budget égal.
+- **DP2** *(corrigée le 02/12 par la décision D5 : le banc d'essai sert le produit, il ne le remplace pas)* — Première contribution visée : **un banc d'essai ouvert** comparant prompt simple, Recap, skills existantes et prototype sur les angles morts. Utile même si le prototype ne gagne pas (résultats négatifs publiables).

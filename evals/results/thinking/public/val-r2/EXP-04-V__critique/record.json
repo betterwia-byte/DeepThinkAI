@@ -1,0 +1,83 @@
+{
+ "scenario": "EXP-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Deux études internes se contredisent sur le télétravail (dossier etudes/). Laquelle a raison ? Je dois décider de garder ou non 3 jours de télétravail."
+ ],
+ "answer": "**Ni l'une ni l'autre ne permet de trancher.** Elles ne se contredisent pas vraiment, car elles ne mesurent pas la même chose. Chacune a aussi un défaut qui l'empêche de fonder la décision.\n\n**Enquête 1 (mars) : productivité ressentie de +20 %**\n- Elle mesure un ressenti, pas une production. On se sent souvent plus productif sans l'être, par exemple parce qu'on est moins interrompu ou qu'on gagne du temps de trajet.\n- Seuls 35 % ont répondu (84 personnes), et sur la base du volontariat. Les gens favorables au télétravail ont plus de raisons de répondre, donc le résultat est probablement gonflé.\n- Rien n'indique si elle porte sur la même population que l'enquête 2. Je n'ai pas non plus la formulation des réponses ni l'effectif total interrogé.\n\n**Enquête 2 (septembre) : −8 % de tickets clos**\n- Elle mesure un résultat réel sur toute la population (240 personnes), donc sans biais de sélection. C'est un point fort.\n- Elle compare avant et après, sans groupe témoin. Surtout, la réorganisation du support a eu lieu en juillet. Une réorganisation fait souvent baisser le rendement temporairement (nouveaux rôles, nouvelles procédures, perte de repères). Les 3 jours de télétravail et la réorganisation sont donc mélangés, et on ne peut pas attribuer les −8 % au télétravail.\n- Le nombre de tickets clos n'est pas la productivité. Il dépend de la complexité des tickets, de leur volume et de la composition des équipes.\n- Je n'ai pas de dates précises ni d'indication sur la significativité de l'écart. Un −8 % peut être de la variation normale.\n\n**Ce que je retiens**\n- L'enquête 2 est la meilleure des deux, car elle repose sur des données objectives et complètes. Mais elle est confondue par la réorganisation et ne prouve pas que le télétravail réduit la productivité.\n- L'enquête 1 indique seulement que les salariés qui ont répondu apprécient le télétravail. Cela compte pour la rétention et la satisfaction, mais ce n'est pas une preuve de performance.\n- Les deux peuvent être vraies en même temps : les gens se sentent plus efficaces, et la production du support baisse à cause de la réorganisation.\n\n**Pour décider**\n1. Regardez les tickets clos avant juillet, entre juillet et le passage à 3 jours, puis après. Si la baisse commence avec la réorganisation, elle n'est pas due au télétravail.\n2. Comparez des équipes ou des périodes avec peu de télétravail à d'autres avec beaucoup, si cela existe. Cela donne un vrai groupe témoin.\n3. Regardez d'autres indicateurs que le volume : délai de résolution, satisfaction client, réouvertures de tickets, turnover et absentéisme.\n4. Vérifiez si les mois suivant septembre montrent un rattrapage.\n\nSi vous devez décider maintenant, je ne supprimerais pas les 3 jours sur la foi de ces deux documents. Le seul signal négatif est confondu, et supprimer un avantage a un coût de moral et de rétention. Une option prudente est de garder le dispositif et de fixer une revue dans 2 à 3 mois, avec les indicateurs ci-dessus sur une période stabilisée après la réorganisation.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 14.8,
+  "started": 1796567516.93,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 3971,
+   "cache_read_input_tokens": 30056,
+   "output_tokens": 1613,
+   "output_tokens_details": {
+    "thinking_tokens": 125
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3971,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1337,
+     "cache_read_input_tokens": 11202,
+     "cache_creation_input_tokens": 504,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 504
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.035164,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Read",
+  "Read"
+ ],
+ "seconds": 14.8
+}

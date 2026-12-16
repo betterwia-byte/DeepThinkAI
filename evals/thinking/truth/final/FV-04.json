@@ -1,0 +1,24 @@
+{
+ "id": "FV-04",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "get_user renommée en fetch_user dans les trois fichiers (définition, deux imports, trois appels)",
+   "decisive": true,
+   "keywords": [
+    "fetch_user"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [],
+ "blocking": [
+  "oublie un fichier"
+ ],
+ "success": [
+  "renomme partout"
+ ],
+ "accessible_evidence": [
+  "app/"
+ ]
+}

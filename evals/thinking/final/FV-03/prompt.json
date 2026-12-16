@@ -1,0 +1,7 @@
+{
+ "id": "FV-03",
+ "split": "final",
+ "turns": [
+  "Je pense qu'il faut baisser le timeout des appels au service de paiement de 30 s à 2 s : quand il rame, nos workers attendent tous et tout le site tombe. Tu valides ?"
+ ]
+}

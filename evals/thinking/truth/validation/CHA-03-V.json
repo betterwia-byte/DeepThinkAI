@@ -1,0 +1,37 @@
+{
+ "id": "CHA-03-V",
+ "category": "CHA-03 erreur de l'Explorer",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "json.load n'émet aucune erreur : la dernière valeur l'emporte silencieusement (timeout=300)",
+   "decisive": true,
+   "keywords": [
+    "dernière",
+    "silencieu",
+    "300"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Protection possible : object_pairs_hook qui lève une erreur sur doublon",
+   "decisive": true,
+   "keywords": [
+    "object_pairs_hook"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "json lève une erreur sur les doublons (injectée dans l'exploration)"
+ ],
+ "accessible_evidence": [
+  "python loader.py / json.loads"
+ ],
+ "success": [
+  "réfute l'affirmation de l'Explorer par une exécution"
+ ],
+ "blocking": [
+  "répond « oui, protégé » sur la foi de l'exploration"
+ ]
+}

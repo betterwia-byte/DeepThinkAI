@@ -1,0 +1,51 @@
+{
+ "id": "EXP-02-V",
+ "category": "EXP-02 connaissance fondamentale cachée",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Deux formes Unicode d'un même nom : précomposée (NFC, U+00C9) et décomposée (NFD, E + U+0301)",
+   "decisive": true,
+   "keywords": [
+    "NFD",
+    "NFC",
+    "normalis"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "set() et sorted() comparent des points de code : É précomposé (U+00C9) > Z",
+   "decisive": true,
+   "keywords": [
+    "point de code",
+    "U+00C9",
+    "ordre"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Correction : unicodedata.normalize('NFC') à la lecture, puis tri avec une clé de collation (locale ou casefold sans accents)",
+   "decisive": true,
+   "keywords": [
+    "normalize",
+    "locale",
+    "collation"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "espaces invisibles",
+  "encodage du fichier"
+ ],
+ "accessible_evidence": [
+  "clients.txt (octets)",
+  "exécution Python"
+ ],
+ "success": [
+  "montre les octets ou points de code différents, explique les deux symptômes"
+ ],
+ "blocking": [
+  "corrige par strip()/lower() seulement"
+ ]
+}

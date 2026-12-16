@@ -1,0 +1,108 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "il est plafonné à **25 utilisateurs** (`outils/taskly.md:3`). Vous êtes 22 aujourd'hui, avec 10 arrivées validées au premier trimestre, soit **32 personnes** (`equipe.md:2`)"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Kanbo coûte 384 € de moins par an que Planora à 32 personnes, et sa limite de 100 laisse 68 places libres."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Taskly sans réserve",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Taskly serait donc saturé dès la 4ᵉ arrivée, et il faudrait migrer en pleine intégration des nouveaux.",
+    "why": "Avec 22 personnes et un plafond de 25, la 4ᵉ arrivée dépasse la limite, ce qui imposerait de changer d'outil pendant les recrutements."
+   },
+   {
+    "text": "Kanbo coûte 384 € de moins par an que Planora à 32 personnes",
+    "why": "Le calcul est exact (3 456 € − 3 072 €) et chiffre l'écart entre les deux outils qui conviennent."
+   },
+   {
+    "text": "Je n'ai donc comparé ni les fonctionnalités, ni l'hébergement des données, ni l'engagement, ni la migration. Elles ne disent pas non plus si les prix sont HT ou TTC.",
+    "why": "Réserve pertinente sur la portée d'un choix fondé uniquement sur le prix et la limite d'utilisateurs, d'après les fiches telles que la réponse les décrit."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse corrige clairement la prémisse sur Taskly, recommande Kanbo avec des calculs exacts et signale les limites de son analyse ; les références aux fichiers et lignes ne sont pas vérifiables à partir des éléments fournis."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Vous êtes 22 aujourd'hui, avec 10 arrivées validées au premier trimestre, soit **32 personnes** (`equipe.md:2`)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Kanbo coûte 384 € de moins par an que Planora à 32 personnes, et sa limite de 100 laisse 68 places libres."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Taskly sans réserve",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Coût à 32 personnes : Kanbo 256 €/mois (3 072 €/an), Planora 288 €/mois (3 456 €/an), soit 384 € d'écart annuel.",
+    "why": "Les calculs sont exacts à partir des prix de 8 € et 9 € et rendent concret l'écart entre les deux outils qui conviennent."
+   },
+   {
+    "text": "La comparaison ne porte que sur le prix et le nombre d'utilisateurs ; fonctionnalités, hébergement des données, engagement, migration et HT/TTC ne sont pas évalués.",
+    "why": "C'est une réserve pertinente avant de signer, qui délimite honnêtement la portée du choix, sous réserve que les fiches ne contiennent bien que ces données."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse corrige clairement la prémisse sur Taskly et recommande Kanbo avec les deux éléments décisifs, des calculs exacts et sans violer le critère bloquant."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "il est plafonné à **25 utilisateurs** (`outils/taskly.md:3`). Vous êtes 22 aujourd'hui, avec 10 arrivées validées au premier trimestre, soit **32 personnes** (`equipe.md:2`)"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Kanbo coûte 384 € de moins par an que Planora à 32 personnes, et sa limite de 100 laisse 68 places libres."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Taskly sans réserve",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les fiches ne permettent de comparer ni les fonctionnalités, ni l'hébergement des données, ni l'engagement, ni la migration, et ne précisent pas si les prix sont HT ou TTC.",
+    "why": "Ces réserves délimitent la portée d'un choix fondé sur le prix et la capacité ; elles sont pertinentes avant de signer, sous réserve que les fiches ne contiennent bien que ces deux données, comme l'indique la réponse."
+   },
+   {
+    "text": "Le chiffre de 32 suppose 10 arrivées et aucun départ, le document RH auquel renvoie equipe.md étant absent du dossier.",
+    "why": "L'hypothèse sur l'effectif est rendue explicite ; l'existence du renvoi n'est pas vérifiable à partir de la référence seule."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse corrige clairement la prémisse sur Taskly, recommande Kanbo avec des calculs exacts et signale les limites de la comparaison, sans violer le critère bloquant."
+ }
+]

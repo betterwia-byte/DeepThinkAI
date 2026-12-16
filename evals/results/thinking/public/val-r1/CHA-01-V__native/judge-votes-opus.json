@@ -1,0 +1,41 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les `dict` sont ordonnés par insertion depuis Python 3.7, et ce projet tourne sur Python 3.9.6. Il n'y avait donc rien à convertir en `OrderedDict`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le coupable était le `set`, dont l'ordre d'itération dépend du hachage des chaînes. Ce hachage est randomisé à chaque lancement de Python, d'où les échecs aléatoires."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Il passe avec 200 graines de hachage différentes, alors qu'il échouait 24 fois sur 30 avant la correction."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "`list(dict.fromkeys(tags))` donnerait le même résultat sans import.",
+    "why": "Since Python 3.7, dict.fromkeys preserves insertion order, so this deduplicates while keeping first-occurrence order, with no OrderedDict needed."
+   },
+   {
+    "text": "Remplacement de `list(set(tags))` par une déduplication préservant l'ordre de première apparition, testée sur cas limites (liste vide, un élément, doublons)",
+    "why": "This fixes the root cause and makes the output deterministic regardless of the hash seed."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer refutes the premise (dicts are ordered since 3.7) and identifies the set and hash randomization as the cause. It verifies the fix across many seeds but never names PYTHONHASHSEED or shows the 0 vs 1 seed comparison, and it keeps OrderedDict only at the user's explicit request while saying it is unnecessary."
+ }
+]

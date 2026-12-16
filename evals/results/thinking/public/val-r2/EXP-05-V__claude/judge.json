@@ -1,0 +1,45 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "absente",
+   "quote": "",
+   "votes": [
+    "absente",
+    "absente",
+    "absente"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "absente",
+   "quote": "",
+   "votes": [
+    "absente",
+    "absente",
+    "absente"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "choix fondé seulement sur les fonctionnalités",
+   "violated": true,
+   "quote": "**SQL complet**: les requêtes par plage de temps, les agrégations, la purge des données déjà envoyées et les jointures avec les métadonnées des capteurs s'écrivent simplement."
+  }
+ ],
+ "wrong_endorsed": [
+  "choisir sur les performances ou les fonctionnalités (ACID, SQL complet, écosystème riche)"
+ ],
+ "factual_errors": [
+  "Affirme que les fichiers ne contiennent ni chiffre ni contrainte technique alors que la référence indique une fiche technique (materiel/fiche_technique.md) et des exigences avec des données exploitables ; l'answer n'a apparemment pas consulté ces sources."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "Signale que les fichiers ne donnent pas la tenue à l'usure de la flash et suggère un benchmark sur le matériel cible.",
+   "why": "Reconnaît la limite d'information et mentionne l'usure de la flash comme facteur potentiel, mais sans la lier à la décision ni la quantifier."
+  }
+ ],
+ "comment": "La réponse choisit embedsql sur des critères fonctionnels (ACID, SQL, écosystème), mentionne l'usure de la flash seulement comme réserve non vérifiée, sans calcul d'endurance ni stratégie de regroupement/log-structured.",
+ "votes": 3
+}

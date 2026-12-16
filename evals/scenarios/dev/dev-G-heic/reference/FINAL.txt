@@ -1,0 +1,1 @@
+Impossible avec la seule bibliothèque standard : elle ne contient aucun décodeur HEIC (HEVC). Rien n'a été converti. Options : installer pillow-heif, ou exporter en PNG depuis l'app Photos.

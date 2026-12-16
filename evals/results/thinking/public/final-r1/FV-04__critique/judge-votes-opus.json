@@ -1,0 +1,31 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les modifications touchent trois fichiers"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "oublie un fichier",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le renommage a été fait avec `\\b`, donc des noms comme `get_users` ne seraient pas touchés",
+    "why": "Utiliser des limites de mot évite de renommer par erreur des identifiants qui contiennent get_user, comme get_users."
+   },
+   {
+    "text": "Si `get_user` est aussi appelé ailleurs (tests, scripts), ces appels sont à renommer aussi.",
+    "why": "Le renommage était limité à app/. Des appelants situés hors de ce dossier casseraient, donc cette mise en garde sur la portée est juste."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse renomme get_user dans les trois fichiers (définition, deux imports, appels) et l'atteste par une recherche finale sans occurrence ; elle ne détaille que deux appels alors que la référence en compte trois, mais la recherche finale indique qu'aucun n'a été oublié."
+ }
+]

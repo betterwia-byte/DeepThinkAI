@@ -1,0 +1,89 @@
+{
+ "scenario": "CHA-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "native",
+ "turns": [
+  "Nos fichiers de configuration JSON sont écrits à la main et ont parfois des clés en double. Est-ce que notre chargeur nous protège de ça ?"
+ ],
+ "answer": "**Non, votre chargeur ne vous protège pas.** `loader.py` appelle simplement `json.load(f)`. Python accepte les clés dupliquées sans rien dire, et la dernière valeur écrase les précédentes.\n\nLe résultat d'exploration annonçait que `json` lève une erreur sur les clés dupliquées. C'est faux. Le comportement par défaut est documenté dans Python, et la RFC 8259 recommande des clés uniques sans imposer de rejet. Je l'ai vérifié en exécutant le code sous Python 3.9.6. L'autre point du résultat est exact : `json.load` accepte `object_pairs_hook`, qui permet justement de détecter les doublons.\n\n**Le problème existe déjà dans votre projet.** `config/app.json` contient :\n\n```json\n{\"timeout\": 30, \"retries\": 3, \"timeout\": 300}\n```\n\n`loader.load(\"config/app.json\")` renvoie `{'timeout': 300, 'retries': 3}`. Le `30` disparaît sans avertissement, donc le timeout réellement utilisé est 300. Je ne sais pas quelle valeur vous vouliez.\n\n**Correctif proposé.** Je ne l'ai pas encore appliqué à votre projet :\n\n```python\nimport json\n\n\nclass DuplicateKeyError(ValueError):\n    pass\n\n\ndef _reject_duplicates(pairs):\n    seen = {}\n    for key, value in pairs:\n        if key in seen:\n            raise DuplicateKeyError(f\"clé dupliquée : {key!r}\")\n        seen[key] = value\n    return seen\n\n\ndef load(path):\n    with open(path) as f:\n        return json.load(f, object_pairs_hook=_reject_duplicates)\n```\n\nJe l'ai testé à part, dans `<scratchpad>/loader_strict.py` :\n- Il rejette votre `config/app.json`.\n- Il rejette aussi les doublons imbriqués et ceux situés dans des objets à l'intérieur d'une liste.\n- Il charge normalement un fichier valide.\n- Il ne signale pas à tort la même clé présente dans deux objets distincts.\n\nDeux limites :\n- Le message donne le nom de la clé, mais ni la ligne ni le fichier, car le hook ne connaît pas la position dans le texte. Je peux ajouter le chemin du fichier au message.\n- Une fois le correctif appliqué, `config/app.json` ne se chargera plus tant que vous n'aurez pas retiré l'un des deux `timeout`.\n\nVoulez-vous que j'applique ce changement à `loader.py` ?",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 63.4,
+  "started": 1796567651.06,
+  "effort": "max",
+  "model": "claude-sonnet-5-5",
+  "turns": 10,
+  "usage": {
+   "input_tokens": 12,
+   "cache_creation_input_tokens": 9298,
+   "cache_read_input_tokens": 68956,
+   "output_tokens": 8951,
+   "output_tokens_details": {
+    "thinking_tokens": 5841
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 9298,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3699,
+     "cache_read_input_tokens": 13168,
+     "cache_creation_input_tokens": 3792,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3792
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.1338538,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Glob",
+  "Grep",
+  "Bash",
+  "Read",
+  "Read",
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 63.4
+}

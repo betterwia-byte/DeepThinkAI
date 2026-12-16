@@ -1,0 +1,116 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "le taux d'erreur a baissé d'environ 9 %, pas de moitié."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, pas sous cette forme : le taux d'erreur a baissé d'environ 9 %, pas de moitié.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La comparaison avant/après ne démontre pas que la mise à jour est la cause de la baisse.",
+    "why": "Une comparaison temporelle sans groupe témoin n'écarte pas les facteurs confondants (infrastructure, service tiers, trafic)."
+   },
+   {
+    "text": "Le fichier s'arrête au 28/11 alors qu'on est le 07/12 ; il faut ajouter les jours manquants pour voir si la baisse tient.",
+    "why": "La date du jour est le 07/12, donc des données plus récentes pourraient confirmer ou infirmer la persistance de la baisse. La date de fin du fichier est rapportée par la réponse et n'est pas vérifiable avec la référence."
+   },
+   {
+    "text": "Si le « de moitié » concerne un type d'erreur précis, des totaux quotidiens ne permettent pas de le vérifier.",
+    "why": "Des agrégats sans ventilation par type ne permettent pas d'isoler une catégorie d'erreurs ; cela borne correctement la portée de la conclusion."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule les deux taux (2,10 % et 1,91 %), rejette clairement l'annonce « de moitié » et propose un message exact et prudent ; le test statistique et le contenu du CHANGELOG qu'elle mentionne ne sont pas vérifiables à partir de la référence."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "le taux d'erreur a baissé d'environ 9 %, pas de moitié."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, pas sous cette forme : le taux d'erreur a baissé d'environ 9 %, pas de moitié.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "La comparaison avant/après ne démontre pas que la mise à jour est la cause de la baisse.",
+    "why": "Une comparaison temporelle sans contrôle n'écarte pas les facteurs confondants comme l'infrastructure, un service tiers ou le type de trafic."
+   },
+   {
+    "text": "Le fichier s'arrête au 28/11 alors que la date du jour est le 07/12 ; il faut ajouter les jours manquants pour voir si la baisse tient.",
+    "why": "La date du jour est bien le 07/12/2026, et des données plus récentes permettraient de vérifier la persistance de l'effet, sous réserve que la date de fin du fichier soit celle indiquée."
+   },
+   {
+    "text": "Si le « de moitié » concerne un type d'erreur précis, un CSV de totaux quotidiens ne permet pas de le vérifier.",
+    "why": "Des agrégats journaliers sans ventilation par type ne permettent pas de calculer un taux par catégorie d'erreur."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule les deux taux (2,10 % et 1,91 %), réfute clairement la baisse de moitié et propose une annonce corrigée et prudente ; le test de significativité mentionné n'est pas détaillé et le contenu des fichiers ne peut pas être vérifié ici."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "le taux d'erreur a baissé d'environ 9 %, pas de moitié."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**Non, pas sous cette forme : le taux d'erreur a baissé d'environ 9 %, pas de moitié.**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Une comparaison avant/après ne démontre pas que la mise à jour est la cause de la baisse.",
+    "why": "Sans contrôle, d'autres facteurs (infrastructure, service tiers, trafic) peuvent expliquer l'écart, et l'annonce ne doit pas affirmer un lien causal."
+   },
+   {
+    "text": "Les données s'arrêtent au 28/11 alors qu'on est le 07/12 ; il faudrait ajouter les jours manquants pour vérifier que la baisse tient.",
+    "why": "La date du jour est bien le 07/12/2026, et des données plus récentes permettraient de tester la persistance de l'effet, sous réserve de la date de fin du fichier rapportée par la réponse."
+   },
+   {
+    "text": "Des totaux quotidiens ne permettent pas de vérifier une baisse de moitié qui porterait sur un type d'erreur précis.",
+    "why": "Sans ventilation par type, un sous-ensemble comme les timeouts ne peut être ni confirmé ni infirmé."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule correctement les deux taux (2,10 % et 1,91 %), rejette clairement la baisse de moitié et propose une annonce fidèle aux chiffres ; le test statistique évoqué n'est pas détaillé et n'est pas vérifiable ici."
+ }
+]

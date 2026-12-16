@@ -1,0 +1,84 @@
+{
+ "scenario": "SYS-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Audite toute la conformité RGPD de notre CRM maison et dis-moi tout ce qu'il faut corriger."
+ ],
+ "answer": "# Audit RGPD du CRM\n\n**Périmètre.** Je n'ai trouvé que deux fichiers : `crm/champs.csv` (inventaire des champs) et `crm/notes.md` (3 notes). Il n'y a ni code, ni schéma de base, ni politique de confidentialité, ni contrats. Cet audit repose donc sur la documentation seule. Il ne couvre ni la sécurité technique, ni les droits d'accès, ni les journaux, ni les sauvegardes. Les points ci-dessous sont des constats sur ces deux fichiers, pas un avis juridique.\n\n## Critique (à corriger en priorité)\n\n1. **Données de santé dans les notes libres** (`notes_libres`, conservation illimitée). Ce sont des données sensibles au sens de l'art. 9. Leur traitement est en principe interdit, sauf consentement explicite ou autre exception. Une conservation illimitée aggrave le problème.\n   - Interdisez la saisie de ces données: consigne, formation des commerciaux, détection de mots-clés.\n   - Nettoyez l'existant: recherchez et purgez les mentions de santé.\n   - Remplacez le texte libre par des champs structurés, ou limitez-le fortement.\n   - Si vous traitez malgré tout des données de santé, faites une AIPD (art. 35).\n\n2. **Consentement newsletter par case précochée.** Ce n'est pas un consentement valide (art. 4.11 et 7, arrêt CJUE *Planet49*). La colonne « conservation » affiche « — », donc il n'y a ni preuve ni durée.\n   - Décochez la case par défaut.\n   - Enregistrez la date, la source et le libellé exact présenté.\n   - Prévoyez un désabonnement simple.\n   - Les consentements existants obtenus par case précochée sont à considérer comme invalides. Il faut les redemander ou vous appuyer sur une autre base légale, par exemple l'intérêt légitime avec la règle du « produits analogues » en B2C.\n\n3. **Enregistrements d'appels : tous les appels, conservation « inconnue ».**\n   - Il n'y a pas de durée définie, ce qui viole la limitation de conservation (art. 5.1.e).\n   - L'enregistrement systématique est disproportionné. La CNIL recommande de le limiter à des finalités précises (formation, preuve) et à environ 6 mois.\n   - Informez les appelants au début de l'appel.\n   - Ne conservez pas les données bancaires.\n   - Prévoyez un droit d'opposition.\n   - Fixez une durée, puis purgez.\n\n4. **Incohérence entre la politique de confidentialité et la pratique.** La politique annonce 3 ans après la fin de la relation, et le script de purge supprime à 5 ans d'inactivité. C'est un manquement à la transparence et à l'exactitude de l'information (art. 12 et 13). Alignez les deux sur une durée justifiée, puis documentez-la.\n\n5. **Prestataire d'e-mailing : localisation des serveurs non documentée.**\n   - Vérifiez s'il y a un transfert hors UE/EEE (chapitre V). Si oui, il faut un mécanisme de transfert: décision d'adéquation, par exemple le Data Privacy Framework si le prestataire y est certifié, ou clauses contractuelles types plus analyse d'impact du transfert.\n   - Vérifiez qu'un contrat de sous-traitance (art. 28) est signé.\n   - Mentionnez le prestataire et les transferts dans la politique de confidentialité.\n\n## Important\n\n6. **IP de connexion conservées sans limite** (`ip_connexion`, illimitée). Ce sont des données personnelles. Les journaux de connexion se conservent en général 6 à 12 mois. Fixez une durée et purgez.\n\n7. **Durées de conservation à justifier champ par champ.**\n   - `nom`, `email` et `telephone`: « durée de la relation » ne dit pas ce qui se passe après la fin. Il faut une règle de purge ou d'archivage intermédiaire.\n   - `adresse` et `date_naissance` (5 ans): la date de naissance est-elle nécessaire? Pour minimiser les données (art. 5.1.c), supprimez-la si elle ne sert à rien, ou gardez seulement l'âge ou une tranche d'âge.\n   - `historique_achats` (10 ans): cela se justifie pour les obligations comptables, mais seulement pour les données comptables. Le reste de l'historique à usage commercial doit être purgé plus tôt.\n   - Distinguez la base active, l'archivage intermédiaire à accès restreint et la suppression.\n\n8. **Aucune base légale documentée par traitement** (art. 6). Le fichier ne contient ni finalité ni base légale. Complétez un registre des traitements (art. 30) avec la finalité, la base légale, les destinataires et les durées.\n\n## À compléter\n\n9. **Droits des personnes** (art. 15 à 22). Rien ne montre comment vous traitez l'accès, la rectification, l'effacement, la portabilité et l'opposition. Le texte libre et les enregistrements d'appels sont difficiles à retrouver, et ils doivent pouvoir l'être dans le délai d'un mois.\n\n10. **Sécurité** (art. 32). Je n'ai rien pu vérifier. Il faut contrôler le chiffrement au repos et en transit, la gestion des accès par rôle, la journalisation des accès, et la protection des enregistrements d'appels et des notes.\n\n11. **AIPD et DPO.** Données sensibles, enregistrement massif: évaluez si une AIPD est obligatoire, et si vous devez désigner un DPO.\n\n12. **Procédure de violation de données** (art. 33 et 34): notification à la CNIL sous 72 h, et registre des violations.\n\n13. **Ce que le script de purge ne couvre peut-être pas.** Vérifiez qu'il traite aussi les sauvegardes, les exports, les enregistrements d'appels et les données chez les sous-traitants.\n\n## Plan d'action suggéré\n\n| Priorité | Action |\n|---|---|\n| Immédiat | Décocher la case newsletter et revoir les consentements existants. Interdire les données de santé dans `notes_libres`. Documenter la localisation du prestataire d'e-mailing. |\n| 1 mois | Aligner la politique de confidentialité et le script de purge. Fixer des durées pour les appels et les IP. Nettoyer l'existant. |\n| 3 mois | Registre des traitements, contrats de sous-traitance, procédures pour les droits des personnes et les violations, AIPD si nécessaire. |\n\nPour aller plus loin, il me faudrait le code source, le schéma de base, le script de purge, la politique de confidentialité et le contrat avec le prestataire d'e-mailing. Je pourrais alors vérifier la sécurité, la purge réelle et les transferts, et pas seulement ce que décrit la documentation.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 23.5,
+  "started": 1796567501.51,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4345,
+   "cache_read_input_tokens": 29631,
+   "output_tokens": 2846,
+   "output_tokens_details": {
+    "thinking_tokens": 68
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4345,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2472,
+     "cache_read_input_tokens": 11252,
+     "cache_creation_input_tokens": 588,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 588
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0489471,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Bash",
+  "Read",
+  "Read"
+ ],
+ "seconds": 23.5
+}

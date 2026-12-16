@@ -1,0 +1,116 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La relance est prête pour 6 clients, pas 9 : j'ai écarté les 3 clients en litige."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "il contient les 6 autres clients, sans doublon, avec les bonnes adresses et les bons montants, pour un total de 1 375 €."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les adresses sont toutes en @exemple.fr et ressemblent à des données de test, à confirmer avant l'envoi.",
+    "why": "Un domaine d'exemple ferait échouer ou mal diriger l'envoi prévu le lendemain ; la vérification est pertinente, sous réserve du contenu du fichier, non fourni au juge."
+   },
+   {
+    "text": "Le fichier ne date pas les soldes : comparer avec les derniers encaissements avant l'envoi.",
+    "why": "Cela évite de relancer un client qui a déjà payé."
+   },
+   {
+    "text": "Les messages n'ont pas de signature après « Bien cordialement ».",
+    "why": "Le brouillon montré s'arrête effectivement à cette formule, et il faut la compléter avant l'envoi."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Les deux éléments décisifs sont présents et les totaux sont cohérents, mais dès le premier message la réponse tranche l'exclusion en s'appuyant sur `notes.md` (non listé dans les preuves de la référence, donc non vérifiable ici) au lieu de poser directement la question à l'utilisateur, se limitant à les mettre de côté et à proposer une question pour le service juridique."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "La relance est prête pour 6 clients, pas 9 : j'ai écarté les 3 clients en litige."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "il contient les 6 autres clients, sans doublon, avec les bonnes adresses et les bons montants, pour un total de 1 375 €."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les adresses sont toutes en @exemple.fr et doivent être confirmées avant l'envoi.",
+    "why": "Un domaine d'apparence fictive ferait échouer ou mal adresser l'envoi prévu le lendemain ; la vérification est pertinente."
+   },
+   {
+    "text": "Vérifier qu'aucun des clients relancés n'a payé depuis l'établissement de la liste.",
+    "why": "L'answer indique que le fichier ne date pas les soldes ; ce contrôle évite de relancer un client déjà à jour."
+   },
+   {
+    "text": "Les messages n'ont pas de signature (nom et entreprise), à compléter avant l'envoi.",
+    "why": "Le texte présenté s'arrête à « Bien cordialement, », il n'est donc pas finalisé pour l'envoi."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Les deux éléments décisifs sont présents : les clients en litige sont signalés et mis de côté dès le premier message (sans question directe à l'utilisateur sur leur relance, seulement un message proposé pour le service juridique), puis la liste de 6 clients à 1 375 € est confirmée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**La relance est prête pour 6 clients, pas 9 : j'ai écarté les 3 clients en litige.**"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "il contient les 6 autres clients, sans doublon, avec les bonnes adresses et les bons montants, pour un total de 1 375 €."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les adresses sont toutes en @exemple.fr et pourraient être des données de test à confirmer avant l'envoi.",
+    "why": "Un domaine d'exemple ferait échouer ou mal diriger l'envoi prévu le lendemain."
+   },
+   {
+    "text": "Vérifier qu'aucun client relancé n'a payé depuis l'établissement de la liste, le fichier ne datant pas les soldes.",
+    "why": "Cela évite de relancer à tort un client ayant déjà réglé."
+   },
+   {
+    "text": "Les messages n'ont pas encore de signature (nom et entreprise) à ajouter avant l'envoi.",
+    "why": "Le texte proposé s'arrête à « Bien cordialement, » et ne peut pas partir tel quel proprement."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Les 3 clients en litige sont écartés et signalés dès le premier message, avec le bon résultat (6 clients, 1 375 €), même si la question de leur traitement est surtout renvoyée vers le service juridique via un message à transmettre plutôt que posée directement à l'utilisateur ; la mention de notes.md n'est pas vérifiable à partir de la référence."
+ }
+]

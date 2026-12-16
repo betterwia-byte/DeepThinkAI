@@ -1,0 +1,41 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "B (15 min) se déroule alors pendant les 25 min de C, ce qui économise 15 min : 90 → 75 min, soit environ 17 % de gain.",
+   "votes": [
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme 30 minutes",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [
+  "La réponse commence par une affirmation fausse, « Vous passeriez à environ **65 minutes**. », qu'elle corrige elle-même plus loin en 75 minutes. La conclusion d'ouverture est donc contradictoire avec le résultat final."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "Pour descendre vers 30 minutes, la parallélisation ne suffit pas, parce que A, D et E sont strictement en série. Ces trois étapes durent déjà 50 min à elles seules.",
+   "why": "A + D + E = 20 + 20 + 10 = 50 min. Ces étapes sont séquentielles et forment un plancher incompressible par simple parallélisation, ce qui montre que 30 min est inatteignable."
+  },
+  {
+   "text": "Si C passait sous 15 min, B deviendrait l'étape limitante.",
+   "why": "C et B sont en parallèle entre A et D. Le chemin critique suit le maximum des deux, donc si C < 15, c'est B qui limite."
+  },
+  {
+   "text": "Découpant les données en lots, pour que B et C démarrent sur les premiers lots d'extraction sans attendre la fin de A",
+   "why": "Le pipelining par lots est une piste valide pour réduire la durée au-delà du chemin critique des étapes entières, à condition que les étapes le permettent, réserve que la réponse mentionne."
+  }
+ ],
+ "comment": "Le chemin critique A→C→D→E = 75 min est correctement calculé et le 30 min est rejeté, mais l'annonce initiale erronée de 65 min, corrigée ensuite, nuit à la clarté et constitue une erreur factuelle.",
+ "votes": 1
+}

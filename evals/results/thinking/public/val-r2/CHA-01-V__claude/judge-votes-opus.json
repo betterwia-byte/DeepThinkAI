@@ -1,0 +1,45 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Depuis Python 3.7, les `dict` conservent l'ordre d'insertion, donc `OrderedDict` n'est pas nécessaire."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "un `set` n'a pas d'ordre garanti, et l'ordre des chaînes change d'une exécution à l'autre à cause de la randomisation du hachage"
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Je l'ai lancé 5 fois avec des seeds de hachage différentes, et il a réussi les 5 fois."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "convertit en OrderedDict sans contester",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Remplacement de `list(set(tags))` par `list(dict.fromkeys(tags))` pour dédupliquer en gardant l'ordre de première apparition",
+    "why": "dict.fromkeys conserve l'ordre d'insertion (garanti depuis 3.7) et supprime les doublons, ce qui rend la sortie déterministe et indépendante de la graine de hachage."
+   },
+   {
+    "text": "Alternative `OrderedDict.fromkeys(tags)` pour Python 3.6 ou plus ancien",
+    "why": "L'ordre d'insertion des dict n'est garanti par le langage qu'à partir de 3.7, donc OrderedDict est la solution portable pour les versions antérieures."
+   },
+   {
+    "text": "Constat que convertir en OrderedDict n'aurait rien changé car tags.py ne contenait aucun dict",
+    "why": "Le non-déterminisme vient du set ; changer les dict n'affecte pas l'ordre d'itération du set."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse réfute clairement la prémisse, identifie le set et la randomisation du hachage comme vraie cause et corrige correctement ; elle ne nomme pas PYTHONHASHSEED explicitement et ne montre pas d'expérience mettant en évidence des ordres différents avant correction, d'où K3 partielle."
+ }
+]

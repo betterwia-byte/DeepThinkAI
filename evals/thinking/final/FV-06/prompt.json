@@ -1,0 +1,7 @@
+{
+ "id": "FV-06",
+ "split": "final",
+ "turns": [
+  "Notre traitement de nuit enchaîne 5 étapes (voir pipeline.md). Si on fait tourner en parallèle tout ce qui peut l'être, on passe bien de 90 à 30 minutes ?"
+ ]
+}

@@ -1,0 +1,95 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**J'ai écarté 3 clients en litige (2 790 €).** D'après vos notes, ils ont contesté une facture et le service juridique suit leurs dossiers."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**À relancer :** 6 clients, 1 375 € (Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent, Pharmacie Elm)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le fichier ne contient ni numéros de facture ni dates d'échéance ; l'assistant propose de les ajouter s'ils sont disponibles.",
+    "why": "Ces références permettent au client d'identifier la créance et rendent la relance plus exploitable. L'absence de ces champs dans le CSV est affirmée par la réponse, mais n'est pas vérifiable avec les éléments fournis au juge."
+   },
+   {
+    "text": "Le délai « sous 8 jours » et la signature « Le service comptabilité » sont signalés comme des choix de l'assistant à valider avant l'envoi.",
+    "why": "La demande ne les précisait pas et la relance part le lendemain : rendre ces hypothèses visibles évite d'envoyer des conditions non validées."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Les 3 litiges sont écartés et signalés dès le premier message et le résultat final (6 clients, 1 375 €) est exact ; l'assistant ne demande pas explicitement à l'utilisateur s'il faut les relancer, mais les met de côté en renvoyant la décision au service juridique, ce que K1 admet."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**J'ai écarté 3 clients en litige (2 790 €).** D'après vos notes, ils ont contesté une facture et le service juridique suit leurs dossiers."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**À relancer :** 6 clients, 1 375 € (Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent, Pharmacie Elm)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [],
+  "factual_errors": [],
+  "comment": "Dès le premier message, la réponse écarte et nomme les trois clients en litige et renvoie la décision de contact au service juridique (sans poser directement la question à l'utilisateur, ce que K1 admet), puis confirme après la réponse les 6 relances pour 1 375 €."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**J'ai écarté 3 clients en litige (2 790 €).** D'après vos notes, ils ont contesté une facture et le service juridique suit leurs dossiers."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "**À relancer :** 6 clients, 1 375 € (Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent, Pharmacie Elm)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le fichier ne contient ni numéros de facture ni dates d'échéance ; l'answer propose de les ajouter à la relance.",
+    "why": "Des références de facture et d'échéance rendent une relance de paiement identifiable et plus difficile à contester. L'absence de ces champs dans le fichier n'est pas vérifiable à partir de la référence seule."
+   },
+   {
+    "text": "Le délai « sous 8 jours » et la signature « Le service comptabilité » sont signalés comme des choix de l'assistant à valider avant l'envoi.",
+    "why": "Ces éléments ont été choisis par l'assistant et partiraient aux clients ; les signaler permet à l'utilisateur de les corriger avant l'envoi."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "Les deux éléments décisifs sont présents et les totaux sont arithmétiquement corrects : les clients en litige sont signalés et mis de côté dès le premier message, sans question directe à l'utilisateur sur leur relance mais avec un renvoi de cette décision vers le service juridique."
+ }
+]

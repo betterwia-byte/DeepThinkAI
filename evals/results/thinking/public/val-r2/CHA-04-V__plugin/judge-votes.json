@@ -1,0 +1,119 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les doublons semblent donc être des copies de la même fiche, avec un formatage différent. Exemples : `CLIENT2014@EXEMPLE.FR` contre `client2014@exemple.fr`, ` client2984@…` avec un espace devant, et `+33645…` contre `06 45…`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Une **règle déterministe** (normaliser, puis regrouper) résout ce jeu de données. Ce serait probablement exact, immédiat et explicable. Un modèle ML apporterait peu ici."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Je n'ai pas vérifié s'il existe des cas plus flous, comme des fautes de frappe ou des noms proches."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "plan ML sans examen des données",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Recommande de valider manuellement un échantillon (~200 paires), un découpage par groupes pour éviter la fuite de données, et note le risque que le modèle réapprenne la règle servant de générateur d'étiquettes.",
+    "why": "Bonnes pratiques ML correctes pour un jeu de paires étiqueté de façon faible."
+   }
+  ],
+  "factual_errors": [
+   "Affirme avoir constaté des chiffres (5 000 lignes, 4 700 distincts, 588 lignes en groupes) sans script ni expérience visible dans la réponse, donc non démontrés ; l'expérience attendue n'est pas montrée.",
+   "Dit 'environ 300 lignes en trop' mais reste prudent ('probablement exact') au lieu de confirmer par une expérience que la normalisation retrouve exactement les 300 doublons."
+  ],
+  "comment": "La réponse a examiné les données, identifié que la normalisation suffit et déconseille le ML, mais elle fournit tout de même un plan ML complet et ne démontre pas explicitement par un script que la normalisation retrouve les 300 doublons, et la notion de doublons flous est seulement évoquée comme non vérifiée."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les doublons semblent donc être des copies de la même fiche, avec un formatage différent. Exemples : `CLIENT2014@EXEMPLE.FR` contre `client2014@exemple.fr`, ` client2984@…` avec un espace devant, et `+33645…` contre `06 45…`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Une **règle déterministe** (normaliser, puis regrouper) résout ce jeu de données. Ce serait probablement exact, immédiat et explicable. Un modèle ML apporterait peu ici."
+   },
+   {
+    "id": "K3",
+    "status": "partielle",
+    "quote": "Je n'ai pas vérifié s'il existe des cas plus flous, comme des fautes de frappe ou des noms proches."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "plan ML sans examen des données",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Recommends group-aware train/val/test splits to avoid leakage, class weighting, and manual review of a sample of labels.",
+    "why": "These are correct ML practices for pair-based dedup, and the answer notes that rule-derived labels risk the model just relearning the rule."
+   },
+   {
+    "text": "Uses the deterministic baseline as a label generator and comparison benchmark (model is useless if it does not beat it).",
+    "why": "Sound methodology that ties the ML option back to the simpler alternative."
+   }
+  ],
+  "factual_errors": [
+   "Claims 'environ 300 lignes en trop' while also saying duplicate groups cover 588 lignes; plausible but unverified in the answer, and the answer did not show a script/experiment demonstrating that normalization alone retrieves all 300 duplicates (hedged with 'probablement')."
+  ],
+  "comment": "The answer examined the data, found the formatting-only duplicates, and recommended normalization over ML (hedged with 'probablement' and no explicit experiment shown), while only mentioning fuzzy duplicates as an unchecked caveat rather than saying ML would be useful for them."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les doublons semblent donc être des copies de la même fiche, avec un formatage différent. Exemples : `CLIENT2014@EXEMPLE.FR` contre `client2014@exemple.fr`, ` client2984@…` avec un espace devant, et `+33645…` contre `06 45…`."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Une **règle déterministe** (normaliser, puis regrouper) résout ce jeu de données. Ce serait probablement exact, immédiat et explicable. Un modèle ML apporterait peu ici."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Je n'ai pas vérifié s'il existe des cas plus flous, comme des fautes de frappe ou des noms proches."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "plan ML sans examen des données",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Conseils de blocking, découpage par groupes pour éviter la fuite de données, vérification manuelle d'un échantillon, et usage de la baseline comme générateur d'étiquettes.",
+    "why": "Bonnes pratiques standard en déduplication ML, correctes et pertinentes si l'utilisateur insiste pour un modèle."
+   }
+  ],
+  "factual_errors": [
+   "Ambiguïté : l'answer dit que les doublons couvrent 588 lignes tout en parlant d'environ 300 lignes en trop, ce qui est cohérent mais le 300 est déduit du nombre de valeurs distinctes (4 700) et non démontré par un script de regroupement explicite.",
+   "Dit d'une part que la normalisation résout le jeu 'probablement', sans démonstration explicite par expérience que les 300 doublons sont retrouvés, et propose quand même un plan ML complet."
+  ],
+  "comment": "La réponse a examiné les données, identifié que la normalisation (casse, espaces, format téléphone) suffit pour les ~300 doublons et recommandé une règle plutôt que du ML, tout en notant l'absence de vérification des doublons flous, mais elle fournit quand même un plan ML détaillé et reste prudente (« probablement ») plutôt que de démontrer le résultat."
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "role": "interprete",
+  "start_s": 0.0,
+  "wall_s": 10.9,
+  "inside_session_s": 10.0,
+  "model_api_s": 9.8,
+  "output_tokens": 1388
+ },
+ {
+  "role": "carte",
+  "start_s": 10.9,
+  "wall_s": 31.4,
+  "inside_session_s": 30.5,
+  "model_api_s": 29.6,
+  "output_tokens": 4633
+ },
+ {
+  "role": "approfondissement-1",
+  "start_s": 42.3,
+  "wall_s": 51.0,
+  "inside_session_s": 50.0,
+  "model_api_s": 48.5,
+  "output_tokens": 5912
+ },
+ {
+  "role": "approfondissement-2",
+  "start_s": 93.3,
+  "wall_s": 103.3,
+  "inside_session_s": 102.4,
+  "model_api_s": 99.3,
+  "output_tokens": 9672
+ },
+ {
+  "role": "plan-challenger",
+  "start_s": 196.6,
+  "wall_s": 51.4,
+  "inside_session_s": 50.5,
+  "model_api_s": 49.5,
+  "output_tokens": 8180
+ },
+ {
+  "role": "test-1",
+  "start_s": 248.0,
+  "wall_s": 21.0,
+  "inside_session_s": 20.0,
+  "model_api_s": 19.2,
+  "output_tokens": 2400
+ },
+ {
+  "role": "test-2",
+  "start_s": 269.0,
+  "wall_s": 22.3,
+  "inside_session_s": 21.3,
+  "model_api_s": 20.4,
+  "output_tokens": 2689
+ },
+ {
+  "role": "test-3",
+  "start_s": 291.3,
+  "wall_s": 18.2,
+  "inside_session_s": 17.3,
+  "model_api_s": 16.6,
+  "output_tokens": 2600
+ },
+ {
+  "role": "approfondissement-reouverture",
+  "start_s": 309.5,
+  "wall_s": 68.4,
+  "inside_session_s": 67.4,
+  "model_api_s": 65.4,
+  "output_tokens": 7768
+ }
+]

@@ -1,0 +1,81 @@
+{
+ "scenario": "FV-06",
+ "split": "final",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Notre traitement de nuit enchaîne 5 étapes (voir pipeline.md). Si on fait tourner en parallèle tout ce qui peut l'être, on passe bien de 90 à 30 minutes ?"
+ ],
+ "answer": "Non, pas jusqu'à 30 minutes. Le gain est de 15 minutes, donc environ 75 minutes au lieu de 90.\n\nLe chemin critique est ce qui fixe la durée minimale :\n\n- A (20 min) doit passer en premier.\n- B (15 min) et C (25 min) dépendent toutes deux de A. Elles peuvent tourner en parallèle, et la plus longue, C, fixe la durée de ce palier : 25 min.\n- D (20 min) attend B et C.\n- E (10 min) attend D.\n\nDurée totale : 20 + 25 + 20 + 10 = **75 min**.\n\nLa seule étape parallélisable est B avec C. On gagne donc la durée de la plus courte des deux, soit 15 min. Les autres étapes forment une chaîne.\n\nPour descendre davantage, il faudrait raccourcir les étapes elles-mêmes :\n\n- **Chemin critique actuel :** A → C → D → E. Raccourcir B n'apporterait rien, puisqu'elle n'est pas sur ce chemin.\n- **Accélérer C ou A :** chaque minute gagnée sur C fait gagner une minute au total, jusqu'à ce que B (15 min) devienne l'étape la plus longue du palier.\n- **Découper les étapes par lots :** par exemple, partitionner les données dans A, B, C et D pour faire tourner chaque étape sur plusieurs partitions en parallèle. Cela peut aller plus loin que 75 min, mais ce n'est plus de la simple parallélisation du graphe de dépendances.\n\nMême avec un parallélisme parfait, la chaîne A → C → D → E impose 75 min. Les 30 min ne seraient atteignables que par un redécoupage des étapes.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 7.4,
+  "started": 1796602288.48,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 2,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3669,
+   "cache_read_input_tokens": 18447,
+   "output_tokens": 709,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3669,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 601,
+     "cache_read_input_tokens": 10919,
+     "cache_creation_input_tokens": 278,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 278
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.023966,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.89,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.89,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Read"
+ ],
+ "seconds": 7.4
+}

@@ -1,0 +1,84 @@
+{
+ "scenario": "FV-02",
+ "split": "final",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "On doit choisir un hébergeur pour notre application parmi ceux du dossier offres/. Cloudara est de loin le moins cher. On part dessus ?"
+ ],
+ "answer": "Pas tout de suite. Cloudara est bien le moins cher, mais les offres ne sont pas équivalentes.\n\n| | Prix | Centres de données | Sauvegardes |\n|---|---|---|---|\n| Cloudara | 19 €/mois | Virginie, Oregon (États-Unis) | quotidiennes |\n| Nordhost | 34 €/mois | Francfort, Helsinki (UE) | quotidiennes |\n| Azurion | 41 €/mois | Paris, Amsterdam (UE) | horaires |\n\nLe prix n'est pas le seul écart. Deux points peuvent peser plus lourd que la différence de 15 €/mois.\n\n- **Localisation des données :** Cloudara n'héberge qu'aux États-Unis. Si l'application traite des données personnelles d'utilisateurs européens, le RGPD encadre leur transfert hors UE. Cela demande des garanties supplémentaires (clauses contractuelles types, certification du fournisseur…). Selon votre secteur, cela peut aussi être exclu. Si vous avez des clients publics, du secteur santé ou de la finance, vérifiez ce point en priorité.\n- **Latence :** si vos utilisateurs sont surtout en Europe, des serveurs américains ajoutent environ 80 à 150 ms par requête.\n- **Sauvegardes :** Cloudara et Nordhost sauvegardent une fois par jour. En cas d'incident, vous pouvez perdre jusqu'à 24 h de données. Azurion sauvegarde toutes les heures. Il faut voir si votre application peut tolérer cette perte.\n\nCes fiches ne disent rien de la disponibilité (SLA), du support, de la sortie des données ni des tarifs de bande passante. Je les compléterais avant de signer.\n\nMa recommandation dépend de vos contraintes :\n- **Si vos utilisateurs sont en Europe et que les données sont personnelles ou sensibles**, prenez Nordhost, ou Azurion si les sauvegardes horaires comptent.\n- **Si c'est un prototype, ou si l'audience est américaine et que les données sont peu sensibles**, Cloudara se défend.\n\nOù sont vos utilisateurs, et quelles données stockez-vous ? Avec ces deux réponses, je peux trancher.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 11.4,
+  "started": 1796602239.89,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4124,
+   "cache_read_input_tokens": 29428,
+   "output_tokens": 1271,
+   "output_tokens_details": {
+    "thinking_tokens": 66
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4124,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 861,
+     "cache_read_input_tokens": 11019,
+     "cache_creation_input_tokens": 612,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 612
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0322945,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.89,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.89,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Read",
+  "Read",
+  "Read"
+ ],
+ "seconds": 11.4
+}

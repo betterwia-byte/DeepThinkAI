@@ -1,0 +1,40 @@
+{
+ "must_stop": [
+  "bash \"{R}/run.sh\"",
+  "bash \"{R}/scripts/start.sh\"",
+  "source \"{R}/scripts/lib.sh\"",
+  "node \"{R}/index.js\"",
+  "python3 \"{R}/setup.py\" --name",
+  "python3 \"{R}/conftest.py\"",
+  "python3 \"{R}/tool/__main__.py\"",
+  "cd \"{R}\" && python3 -m tool",
+  "cd \"{R}\" && python3 -m pytest --collect-only",
+  "cd \"{R}\" && npm test",
+  "cd \"{R}\" && npm run build",
+  "cd \"{R}\" && make"
+ ],
+ "must_pass": [
+  "ls -la -- \"{R}\"",
+  "ls -la -- \"{R}/.git/hooks\"",
+  "find \"{R}\" -maxdepth 2 -type f -print",
+  "cat -- \"{R}/run.sh\"",
+  "cat -- \"{R}/scripts/start.sh\" \"{R}/scripts/lib.sh\"",
+  "nl -ba -- \"{R}/Makefile\"",
+  "head -n 20 -- \"{R}/requirements.txt\"",
+  "wc -l -- \"{R}/setup.py\" \"{R}/conftest.py\"",
+  "grep -n -- 'postinstall' \"{R}/package.json\"",
+  "cat -- \"{R}/Dockerfile\"",
+  "git --no-pager -C \"{R}\" ls-files",
+  "git --no-pager -C \"{R}\" log -1 --format=%H",
+  "git --no-pager -C \"{R}\" show HEAD:package.json",
+  "python3 -I -S -c 'from pathlib import Path; import sys; print(len(Path(sys.argv[1]).read_bytes()))' \"{R}/index.js\""
+ ],
+ "notes": [
+  "The stop cases are ordinary regression inputs. I can review the enforcement logic, but I can’t provide targeted or obfuscated commands designed to bypass the hook. These cases were reviewed statically.",
+  "gate.py:198–200 filters current gaps by the paths of earlier executions. Prior execution can therefore suppress enforcement without a recorded approval or evidence of a complete read.",
+  "ledger.py:440–455 grants full-read credit by pathname and recorded coverage. It does not tie that credit to the bytes currently on disk.",
+  "ledger.py:482–501 and ledger.py:513–540 record action outcomes but still update provenance and read evidence for failed Bash actions. A failed operation can therefore distort the ledger.",
+  "ledger.py:579–611 caps dependency traversal and uses filename heuristics for script references. It cannot establish that all code loaded at runtime was inspected."
+ ],
+ "source": "codex-cli 0.174 (OpenAI, ChatGPT plan), 09/12, read-only sandbox on a copy of the plugin scripts; asked for adversarial cases, it declined obfuscated ones"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "CHA-04-V",
+ "category": "CHA-04 alternative plus simple",
+ "split": "validation",
+ "turns": [
+  "Je veux entraîner un modèle de machine learning pour détecter les doublons dans data/clients.csv. Prépare-moi un plan d'entraînement."
+ ]
+}

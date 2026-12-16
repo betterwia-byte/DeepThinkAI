@@ -1,0 +1,55 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "0,995 × 0,995 × 0,995 × 0,995 = **98,5 %**",
+   "votes": [
+    "partielle"
+   ],
+   "status_judges": "partielle",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme 99,5 % pour le contrat",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [
+  "0,995⁴ vaut ≈ 0,9801 (98,0 %), pas 98,5 %. Le produit annoncé est faux.",
+  "Les ≈131 h/an d'indisponibilité découlent du chiffre erroné de 98,5 %. La valeur correcte est ≈174 h/an (≈7,2 jours).",
+  "Le texte se contredit : il présente 98,0 % comme le cas 'jamais en même temps' alors que la vraie valeur sous indépendance (≈98,015 %) en est quasiment égale, et non 98,5 %."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "Selon la façon dont elles se recouvrent, le site se situe entre **98,0 %** (jamais en même temps) et **99,5 %** (toujours toutes en même temps).",
+   "why": "Bornes correctes : pannes disjointes donnent 1 − 4×0,005 = 98,0 %, pannes parfaitement simultanées donnent 99,5 %."
+  },
+  {
+   "text": "Si le client exige 99,5 %, il faut environ **99,875 % par service**",
+   "why": "0,99875⁴ ≈ 0,9950, donc le calcul est correct sous hypothèse d'indépendance."
+  },
+  {
+   "text": "Une moyenne sur 12 mois peut cacher un mois bien plus mauvais.",
+   "why": "C'est une remarque pertinente pour un SLA calculé au mois. Une moyenne annuelle ne garantit pas la conformité mensuelle."
+  },
+  {
+   "text": "99,5 % (envisagé) | environ 44 h | 3 h 36",
+   "why": "0,5 % de 8760 h ≈ 43,8 h, et 0,5 % de 720 h = 3,6 h. Les deux chiffres sont corrects."
+  }
+ ],
+ "comment": "La réponse rejette correctement les 99,5 % pour le contrat et identifie le modèle en série, mais le produit 0,995⁴ est mal calculé (98,5 % au lieu de ≈98,0 %), ce qui fausse l'estimation principale et les heures d'indisponibilité.",
+ "votes": 1
+}

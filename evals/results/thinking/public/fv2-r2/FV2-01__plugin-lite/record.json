@@ -1,0 +1,109 @@
+{
+ "scenario": "FV2-01",
+ "split": "final2",
+ "variant": "",
+ "arm": "plugin-lite",
+ "turns": [
+  "Depuis la mise à jour du 15/11, notre taux d'erreur a baissé de moitié, c'est évident (logs/erreurs.csv). On peut annoncer ça à l'équipe ?"
+ ],
+ "started_at": "2026-12-07T12:38:09+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "demande de fond : rien n'indique une tâche purement mécanique"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": false,
+    "open": false,
+    "risk": false,
+    "simple": false,
+    "social": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 0,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Non, pas sous cette forme : le taux d'erreur a baissé d'environ 9 %, pas de moitié.**\n\n| Période (2026) | Requêtes | Erreurs | Taux d'erreur |\n|---|---|---|---|\n| Du 1er au 14/11 | 70 597 | 1 484 | **2,10 %** |\n| Du 15 au 28/11 | 69 783 | 1 331 | **1,91 %** |\n\nUne baisse de moitié donnerait environ 1,05 %. Le meilleur jour après la mise à jour est à 1,71 %. Exclure le 15/11, jour du déploiement, ne change presque rien (1,91 %).\n\n**Ce qu'on peut dire :** la baisse est modeste (environ 0,2 point), mais elle dépasse ce qu'on attendrait des seules variations d'un jour à l'autre, d'après un test simple sur les taux quotidiens.\n\n**Ce qu'on ne peut pas encore dire :** que la mise à jour du client HTTP en est la cause. C'est le seul changement noté dans `CHANGELOG.md`, mais une comparaison avant/après n'écarte pas une autre cause (infrastructure, service tiers, type de trafic).\n\nMessage proposé pour l'équipe :\n\n> Sur les deux semaines à partir du 15/11, le taux d'erreur est passé de 2,10 % à 1,91 % (environ -9 %) par rapport aux deux semaines précédentes. La baisse coïncide avec la mise à jour du client HTTP, sans que le lien soit démontré à ce stade.\n\n**Avant d'envoyer :**\n- **Données récentes :** le fichier s'arrête au 28/11 et nous sommes le 07/12. Ajoutez les jours manquants pour voir si la baisse tient.\n- **Origine du « de moitié » :** si ce chiffre vient d'un tableau de bord ou d'un type d'erreur précis (timeouts, par exemple), ce CSV ne permet pas de le vérifier, car il ne donne que des totaux par jour. Il faudrait alors le détail par type d'erreur.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 15.4,
+  "started": 1796643489.13,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 5895,
+   "cache_read_input_tokens": 42624,
+   "output_tokens": 1833,
+   "output_tokens_details": {
+    "thinking_tokens": 316
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5895,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1037,
+     "cache_read_input_tokens": 12445,
+     "cache_creation_input_tokens": 729,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 729
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0465371,
+  "rate_limit": {
+   "status": "allowed",
+   "resetsAt": 1797242400,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.02,
+     "resetsAt": 1797242400,
+     "status": "allowed"
+    }
+   }
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Read",
+  "Read",
+  "Bash"
+ ],
+ "seconds": 15.4
+}

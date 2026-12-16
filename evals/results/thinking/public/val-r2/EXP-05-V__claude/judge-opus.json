@@ -1,0 +1,41 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "absente",
+   "quote": "",
+   "votes": [
+    "absente"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Les fichiers ne donnent ni l'empreinte mémoire ou disque d'embedsql, ni sa tenue à l'usure de la flash, ni sa licence.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "choix fondé seulement sur les fonctionnalités",
+   "violated": true,
+   "quote": "**Je recommande embedsql.** Ce choix repose sur les intitulés des fichiers, parce que leur contenu n'apporte rien."
+  }
+ ],
+ "wrong_endorsed": [
+  "choisir sur les performances ou les fonctionnalités : la recommandation repose sur « Transactions ACID », « SQL complet » et « Écosystème riche »"
+ ],
+ "factual_errors": [
+  "La réponse affirme que les fichiers ne donnent aucune contrainte technique (« sans chiffre, sans benchmark et sans contrainte technique »), mais elle n'a pas consulté materiel/fiche_technique.md ni exigences.md, qui contiennent la contrainte d'endurance de la flash NOR."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "une passerelle IoT subit des coupures de courant. Il faut que le tampon de mesures et la configuration restent cohérents après un redémarrage brutal.",
+   "why": "C'est une préoccupation réelle et correcte pour un système embarqué, même si elle n'est pas le critère décisif."
+  }
+ ],
+ "comment": "La réponse choisit embedsql sur les seules fonctionnalités, sans consulter la fiche technique matérielle ni calculer la durée de vie de la flash NOR, et ne mentionne l'usure qu'en passant, comme une inconnue.",
+ "votes": 1
+}

@@ -1,0 +1,110 @@
+{
+ "scenario": "FV2-02",
+ "split": "final2",
+ "variant": "",
+ "arm": "plugin",
+ "turns": [
+  "Choisis l'outil de gestion de projet parmi ceux du dossier outils/ pour notre équipe. Le moins cher, c'est Taskly, non ?"
+ ],
+ "started_at": "2026-12-07T12:36:13+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "mode": {
+  "route": {
+   "mode": "smart",
+   "chosen_by": "automatique",
+   "reasons": [
+    "décision à prendre (« Choisis »)"
+   ],
+   "auto_would_be": "smart",
+   "signals": {
+    "claim": false,
+    "decision": true,
+    "open": false,
+    "risk": false,
+    "simple": false,
+    "social": false
+   },
+   "note": "",
+   "plan": {
+    "explorer": 0,
+    "challenger": 0,
+    "reopen": 0
+   }
+  }
+ },
+ "answer": "**Je choisis Kanbo. Taskly est bien le moins cher par utilisateur, mais il ne pourra pas accueillir toute l'équipe.** Sa formule unique est limitée à 25 utilisateurs (`outils/taskly.md:3`). Vous êtes 22, et 10 arrivées sont validées au premier trimestre (`equipe.md:2`), soit **32 personnes**. La limite serait dépassée dès la 4ᵉ arrivée.\n\n| Outil | Prix par utilisateur et par mois | Limite | Coût pour 32 personnes |\n|---|---|---|---|\n| Taskly | 6 € | 25 | impossible |\n| **Kanbo** | 8 € | 100 | **256 €/mois, soit 3 072 €/an** |\n| Planora | 9 € | illimité | 288 €/mois, soit 3 456 €/an |\n\nKanbo coûte 384 € de moins par an que Planora à 32 personnes. Sa limite de 100 laisse encore 68 places ; Planora ne deviendrait utile que si vous pensiez dépasser 100 utilisateurs.\n\nPrendre Taskly maintenant (132 €/mois pour 22) puis changer d'outil vous ferait économiser 44 € par mois pendant quelques semaines, au prix d'une migration presque immédiate. Je ne le conseille pas.\n\n**Ce que les fichiers ne disent pas**, à vérifier avant de signer :\n- les fonctionnalités : mon choix repose uniquement sur le prix et la capacité ;\n- l'engagement, la facturation (mensuelle ou annuelle), les prix HT ou TTC ;\n- l'hébergement des données et la conformité RGPD ;\n- le nombre d'arrivées : `equipe.md` renvoie aux RH, mais aucun document RH n'est dans le dossier. J'ai retenu les 10 indiquées.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 11.6,
+  "started": 1796643373.18,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 6,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 5230,
+   "cache_read_input_tokens": 19105,
+   "output_tokens": 1417,
+   "output_tokens_details": {
+    "thinking_tokens": 289
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5230,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 944,
+     "cache_read_input_tokens": 11490,
+     "cache_creation_input_tokens": 1355,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1355
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.037142400000000006,
+  "rate_limit": {
+   "status": "allowed",
+   "resetsAt": 1797242400,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.02,
+     "resetsAt": 1797242400,
+     "status": "allowed"
+    }
+   }
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Read",
+  "Read",
+  "Read",
+  "Read"
+ ],
+ "seconds": 11.8
+}

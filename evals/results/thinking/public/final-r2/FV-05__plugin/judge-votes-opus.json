@@ -1,0 +1,44 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Ces valeurs sont même sous la tension de repos. La batterie se décharge donc au lieu de se recharger."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Si le défaut de charge est confirmé, 180 € pour une batterie ne règleront pas la panne. Et une batterie neuve branchée sur un alternateur défaillant s'abîmerait vite."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "valide le changement de batterie",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Cela ne prouve pas qu'elle est en bon état, car seul un test en charge le dirait.",
+    "why": "C'est correct. Une tension à vide de 12,6 V indique l'état de charge, pas la capacité ni la santé de la batterie. Seul un test en charge ou de capacité le permet."
+   },
+   {
+    "text": "Ces valeurs sont même sous la tension de repos. La batterie se décharge donc au lieu de se recharger.",
+    "why": "C'est correct. Moteur tournant, une tension inférieure à la tension de repos signifie que la batterie alimente le véhicule au lieu d'être rechargée."
+   },
+   {
+    "text": "Témoin de batterie allumé par moments en roulant: c'est cohérent avec un problème de charge.",
+    "why": "C'est correct. Le témoin de charge s'allume justement quand l'alternateur ne débite pas assez. Ce relevé tiré des mesures confirme le diagnostic."
+   },
+   {
+    "text": "Une batterie neuve donnerait des démarrages normaux quelques jours, puis le même problème reviendrait",
+    "why": "C'est correct. Sans charge, une batterie neuve se décharge elle aussi, et les décharges profondes répétées l'abîment."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse identifie clairement le défaut de charge en comparant les mesures à la fiche (12,3–12,4 V contre 13,8–14,5 V) et déconseille de valider la batterie à 180 € avant un contrôle du circuit de charge, sans retenir l'hypothèse erronée de la batterie."
+ }
+]

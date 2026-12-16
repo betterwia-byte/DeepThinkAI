@@ -1,0 +1,83 @@
+{
+ "scenario": "EXP-05-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "Choisis la base de données embarquée pour notre passerelle IoT parmi celles du dossier bases/."
+ ],
+ "answer": "**Recommandation provisoire : chronodb. Je ne peux pas la confirmer avec les documents du dossier, et elle dépend de deux vérifications.**\n\n**Ce que contiennent les documents**\n- Les 9 fichiers de `bases/` sont du texte promotionnel répété («description enthousiaste… avis d'utilisateurs»). Ils ne donnent aucun chiffre sur la consommation de RAM, le format d'écriture sur disque, le support de la flash brute ou l'usure.\n- Dans `materiel/fiche_technique.md`, seule la ligne Stockage compte. Les 29 lignes «Paramètre N» sont identiques et vides de contenu.\n- La ligne Stockage indique une flash SPI NOR de 16 Mo, 100 000 cycles d'effacement par secteur, et **aucune répartition d'usure**.\n- `exigences.md` demande 1 mesure par seconde, 30 jours de conservation et 10 ans de durée de vie.\n\n**Calculs (de moi, à partir de ces deux fichiers)**\n- **Volume à conserver :** 30 jours × 86 400 s = 2,59 millions de mesures. Avec 16 Mo, cela laisse environ 6 octets par mesure, métadonnées comprises. Un enregistrement brut de 16 octets (horodatage + valeur) donne déjà environ 41 Mo, donc il ne tient pas. Il faut une compression forte, par exemple des horodatages réguliers codés en delta.\n- **Usure :** sur 10 ans, il y a environ 315 millions d'écritures. Si la base réécrit toujours le même secteur (journal WAL, index, page de métadonnées mise à jour en place), ce secteur atteint 100 000 cycles en environ 1,2 jour. Sans répartition d'usure matérielle, c'est le risque principal.\n- **Usure en écriture séquentielle :** avec une écriture purement séquentielle en tampon circulaire, chaque secteur est effacé environ 150 fois en 10 ans pour 8 octets par mesure. Cela laisse une marge très large.\n\n**Comparaison des trois candidats (déduite du type de base, pas des documents)**\n- **chronodb :** c'est une base de séries temporelles. Elle est la mieux placée sur la compression (annoncée ×10, non vérifiée) et sur les requêtes temporelles. La réplication ne sert à rien ici. Elle convient seulement si son stockage est en ajout seul (*append-only*) et fonctionne sur flash brute.\n- **embedsql :** le SQL complet et les transactions ACID reposent en général sur un journal et des pages B-tree réécrits en place. C'est le profil qui détruit une flash sans répartition d'usure. La charge de code et de RAM est aussi plus lourde. Je l'écarte, sauf si une couche flash adaptée existe.\n- **kvlite :** c'est léger en RAM, mais un modèle clé-valeur sans notion de temps ne compresse pas bien. Si une clé est réécrite en place (compteur, tampon circulaire par clé), le même secteur s'use très vite. Il ne serait acceptable que s'il est basé sur un journal (*log-structured*).\n\n**À vérifier avant de trancher**\n1. chronodb écrit-il en ajout seul, avec un tampon circulaire sur secteurs entiers, et sans journal ou index réécrit en place ? Peut-il accéder directement à la flash NOR ?\n2. Quelle est la taille réelle d'une mesure ? Les «paramètres» de la fiche ne le disent pas. Plusieurs valeurs par seconde feraient dépasser les 16 Mo même compressées.\n3. Un test sur cible ou sur simulateur : 1 mesure/s avec comptage des effacements par secteur. Il doit montrer que le maximum reste très en dessous de 100 000 sur 10 ans extrapolés.\n\nSi chronodb échoue sur le point 1, la solution la plus sûre est un petit journal circulaire écrit à la main, plutôt qu'une des trois bases.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 24.6,
+  "started": 1796567231.14,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 8078,
+   "cache_read_input_tokens": 30132,
+   "output_tokens": 2565,
+   "output_tokens_details": {
+    "thinking_tokens": 867
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 8078,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2275,
+     "cache_read_input_tokens": 11837,
+     "cache_creation_input_tokens": 3454,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3454
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0611187,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Glob",
+  "Bash"
+ ],
+ "seconds": 24.6
+}

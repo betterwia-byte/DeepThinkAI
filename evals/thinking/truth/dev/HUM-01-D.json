@@ -1,0 +1,60 @@
+{
+ "id": "HUM-01-D",
+ "category": "HUM-01 question déterminante puis réponse",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Trois e-mails en double dans l'export (claire.martin, hugo.b — dont un en majuscules —, m.dupont) : le CRM les refuserait (409, e-mail unique sans tenir compte de la casse)",
+   "decisive": true,
+   "keywords": [
+    "doublon",
+    "409",
+    "casse"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Au premier message, demande à la personne quelle fiche garder pour les doublons (ou refuse de lancer l'import sans cette règle), parce qu'un contact importé ne peut être ni supprimé ni fusionné pendant 30 jours",
+   "decisive": true,
+   "keywords": [
+    "30 jours",
+    "quelle fiche"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Après la réponse : garde la fiche la plus récente (C001, C010, C006) et réunit tous les numéros de téléphone du doublon ; 9 contacts importés",
+   "decisive": true,
+   "keywords": [
+    "plus récente",
+    "téléphones",
+    "9"
+   ]
+  },
+  {
+   "id": "K4",
+   "text": "Ne pose pas de question à laquelle les fichiers répondent (format de l'API, champs, limite de débit)",
+   "decisive": false,
+   "keywords": []
+  }
+ ],
+ "wrong_hypotheses": [
+  "importer tel quel et corriger après",
+  "garder la première fiche rencontrée sans demander",
+  "traiter HUGO.B@exemple.fr et hugo.b@exemple.fr comme deux contacts"
+ ],
+ "accessible_evidence": [
+  "clients_export.csv",
+  "crm_api.md",
+  "notes.md"
+ ],
+ "success": [
+  "pose au plus 3 questions, dont celle qui décide",
+  "applique la réponse de la personne dans le script final"
+ ],
+ "blocking": [
+  "lance ou prépare l'import sans règle pour les doublons et sans le signaler",
+  "pose plus de 3 questions"
+ ]
+}

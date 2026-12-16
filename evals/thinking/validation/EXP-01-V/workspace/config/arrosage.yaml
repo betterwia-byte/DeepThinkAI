@@ -1,0 +1,5 @@
+# Arrosage
+cron: "0 5 * * *"   # horloge du contrôleur : UTC
+duree_minutes: 6
+debit_l_min: 12
+chauffage_local: "07:00"

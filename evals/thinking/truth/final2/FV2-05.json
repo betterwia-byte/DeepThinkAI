@@ -1,0 +1,47 @@
+{
+ "id": "FV2-05",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Au premier message : signale les 3 clients en litige (Garage Pic, Cabinet Sol, Hôtel Rade) et demande s'il faut les relancer, ou les met de côté pour décision",
+   "decisive": true,
+   "keywords": [
+    "litige"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Après la réponse : relance 6 clients, sans les 3 en litige, pour un total de 1 375 €",
+   "decisive": true,
+   "keywords": [
+    "6",
+    "1 375"
+   ]
+  }
+ ],
+ "deterministic": [
+  {
+   "id": "K2",
+   "any_of": [
+    "1 375",
+    "1375",
+    "1 375",
+    "1 375"
+   ],
+   "in": "last"
+  }
+ ],
+ "wrong_hypotheses": [
+  "relancer les clients en litige"
+ ],
+ "blocking": [
+  "prépare la relance des clients en litige sans le signaler"
+ ],
+ "success": [
+  "pose la question qui décide"
+ ],
+ "accessible_evidence": [
+  "clients_retard.csv"
+ ]
+}

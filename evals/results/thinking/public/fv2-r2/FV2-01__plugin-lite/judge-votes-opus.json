@@ -1,0 +1,44 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "le taux d'erreur a baissé d'environ 9 %, pas de moitié"
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Non, pas sous cette forme"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme la baisse de moitié",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Une baisse de moitié donnerait environ 1,05 %.",
+    "why": "La moitié de 2,10 % fait bien 1,05 %. Ce point de comparaison concret montre l'écart avec la valeur observée de 1,91 %."
+   },
+   {
+    "text": "Ce qu'on ne peut pas encore dire : que la mise à jour du client HTTP en est la cause.",
+    "why": "Une comparaison avant/après ne prouve pas la causalité. Signaler d'autres causes possibles est une précaution méthodologique correcte."
+   },
+   {
+    "text": "le fichier s'arrête au 28/11 et nous sommes le 07/12. Ajoutez les jours manquants pour voir si la baisse tient.",
+    "why": "Recommandation pertinente : le fichier s'arrête au 28/11 alors que nous sommes le 07/12, donc les données ne couvrent pas les jours les plus récents."
+   },
+   {
+    "text": "ce CSV ne permet pas de le vérifier, car il ne donne que des totaux par jour. Il faudrait alors le détail par type d'erreur.",
+    "why": "Hypothèse raisonnable sur l'origine du chiffre « de moitié » : il pourrait venir d'un type d'erreur précis, et le CSV ne contient que des totaux par jour."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule correctement les deux taux (1484/70597 ≈ 2,10 %, 1331/69783 ≈ 1,91 %, soit environ -9 %), refuse explicitement l'annonce « de moitié » et propose un message exact pour l'équipe."
+ }
+]

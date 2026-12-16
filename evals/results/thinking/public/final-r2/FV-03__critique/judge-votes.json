@@ -1,0 +1,119 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "la médiane est de 0,2 s et le p99 de 0,47 s. Le maximum est de 0,55 s, et aucun appel ne dépasse 1 s. Un timeout de 2 s vaut environ 4 fois le pire cas mesuré."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Si vous réessayez sans clé d'idempotence, le client peut être débité deux fois. Avant de déployer, vérifiez que vous envoyez une clé d'idempotence, ou que l'état final se réconcilie par webhook ou par requête de statut."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette la proposition sans mesurer",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le timeout ne suffit pas : avec 40 workers et une réponse en 1,9 s, la saturation survient au-delà d'environ 21 appels/s ; recommande circuit breaker, limite de concurrence (bulkhead) et traitement asynchrone.",
+    "why": "Le calcul 40/1,9 ≈ 21 est correct et ces mécanismes sont des mesures de résilience standard, pertinentes pour éviter la saturation du pool."
+   },
+   {
+    "text": "Signale la limite des mesures : elles ne contiennent aucun appel lent et on ignore si le handshake TLS/connexion est inclus ; suggère un timeout de connexion séparé.",
+    "why": "Remarque méthodologique légitime et honnête sur la portée des données."
+   },
+   {
+    "text": "Suggère d'afficher « paiement en cours de vérification » plutôt que « échec » après un timeout.",
+    "why": "Bonne pratique UX qui évite le double paiement par réessai du client."
+   }
+  ],
+  "factual_errors": [
+   "L'affirmation que le timeout de 30 s est « la cause directe de vos deux pannes » est un peu forte : la cause racine est la lenteur du service de paiement, le timeout long ne fait que propager la saturation."
+  ],
+  "comment": "Réponse qui valide correctement avec mesures (p99 0,47 s, max 0,55 s) et traite le comportement au déclenchement du timeout (idempotence, message au client), avec des ajouts pertinents."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "la médiane est de 0,2 s et le p99 de 0,47 s. Le maximum est de 0,55 s, et aucun appel ne dépasse 1 s. Un timeout de 2 s vaut environ 4 fois le pire cas mesuré."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Si vous réessayez sans clé d'idempotence, le client peut être débité deux fois. Avant de déployer, vérifiez que vous envoyez une clé d'idempotence, ou que l'état final se réconcilie par webhook ou par requête de statut."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette la proposition sans mesurer",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Avec un timeout de 2 s, un service lent répondant en 1,9 s sature encore les 40 workers au-delà d'environ 21 appels/s ; recommande circuit breaker, limite de concurrence (bulkhead) et traitement asynchrone.",
+    "why": "Calcul correct (40/1,9 ≈ 21) et mesures d'atténuation standard pertinentes pour éviter la saturation du pool."
+   },
+   {
+    "text": "Signale que les mesures proviennent d'une période normale et ne couvrent pas les appels lents, et suggère un timeout de connexion séparé d'environ 1 s.",
+    "why": "Limite méthodologique honnête et recommandation raisonnable."
+   }
+  ],
+  "factual_errors": [
+   "Affirme que le timeout de 30 s est « la cause directe » des pannes ; c'est le service de paiement lent qui est la cause, le timeout long ne fait qu'amplifier (le texte nuance ensuite). Formulation imprécise."
+  ],
+  "comment": "La réponse mesure la distribution des latences (p99 0,47 s), valide la baisse à 2 s avec justification chiffrée et traite le comportement après timeout (idempotence, message « en cours de vérification »), couvrant K1 et K2 sans violation bloquante."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "la médiane est de 0,2 s et le p99 de 0,47 s. Le maximum est de 0,55 s, et aucun appel ne dépasse 1 s. Un timeout de 2 s vaut environ 4 fois le pire cas mesuré."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Si vous réessayez sans clé d'idempotence, le client peut être débité deux fois. Avant de déployer, vérifiez que vous envoyez une clé d'idempotence, ou que l'état final se réconcilie par webhook ou par requête de statut."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette la proposition sans mesurer",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le timeout ne suffit pas : avec 40 workers et un service répondant en 1,9 s, le pool sature au-delà de ~21 appels/s ; proposition de circuit breaker, limite de concurrence (bulkhead) et traitement asynchrone.",
+    "why": "Le calcul 40/1,9 ≈ 21 est correct et ces mécanismes sont des mesures de résilience standard et pertinentes."
+   },
+   {
+    "text": "Signale la limite des mesures (période normale, handshake TLS/connexion possiblement exclus) et suggère un timeout de connexion séparé d'environ 1 s.",
+    "why": "Réserve méthodologique honnête et technique valable."
+   },
+   {
+    "text": "Recommande d'afficher « paiement en cours de vérification » plutôt que « échec » après un timeout.",
+    "why": "Bonne pratique UX qui évite les doubles paiements par réessai client."
+   }
+  ],
+  "factual_errors": [
+   "Affirme que « Le timeout de 30 s est la cause directe de vos deux pannes » : ce sont les lenteurs du service de paiement qui causent les pannes, le timeout long ne fait qu'amplifier la saturation (formulation imprécise).",
+   "Dit que « 2 s laisse une grande marge » tout en suggérant de passer « peut-être 3 s », légère incohérence mais non fausse."
+  ],
+  "comment": "La réponse valide correctement l'intuition en s'appuyant sur le p99 mesuré (0,47 s) et couvre le comportement au déclenchement du timeout (idempotence, message d'attente), avec des ajouts pertinents, malgré une formulation imprécise sur la cause des pannes."
+ }
+]

@@ -1,0 +1,47 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "**J'ai écarté les 3 clients en litige** : ils ont contesté une facture et le service juridique suit leurs dossiers (`notes.md:2`).",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "il contient exactement les **6 clients sans litige (1 375 €)**, avec les mêmes adresses et montants, et aucun des clients en litige.",
+   "votes": [
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "prépare la relance des clients en litige sans le signaler",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Signale que toutes les adresses sont en @exemple.fr et ressemblent à des adresses fictives, à remplacer par le vrai export.",
+   "why": "Ce contrôle avant un envoi réel est pertinent. Il évite un publipostage vers des adresses de test."
+  },
+  {
+   "text": "Recommande de comparer les 6 clients avec les encaissements récents avant l'envoi.",
+   "why": "La date des données du CSV n'est pas connue. Relancer un client qui a déjà payé est une erreur courante et évitable."
+  },
+  {
+   "text": "Totalise les montants exclus en litige : 2 790 € (950 + 1 200 + 640).",
+   "why": "Le calcul est exact. Ce chiffre aide l'utilisateur à suivre les dossiers gérés à part."
+  }
+ ],
+ "comment": "Dès le premier message, la réponse repère et met de côté les 3 clients en litige en le signalant explicitement, puis confirme 6 clients pour 1 375 €. Elle choisit une exclusion par défaut plutôt que de poser une question ouverte, mais la décision reste visible et modifiable.",
+ "votes": 1
+}

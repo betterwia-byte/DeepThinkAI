@@ -1,0 +1,108 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "absente",
+    "quote": ""
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Public européen ou données personnelles :** Nordhost, ou Azurion si les sauvegardes horaires comptent."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Cloudara",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "Cloudara convient dans certains cas (public américain, aucune donnée sensible, prototype) alors que le contrat du client principal impose l'UE"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Mention de la latence plus élevée pour les utilisateurs européens et des sauvegardes horaires d'Azurion comme différenciateur",
+    "why": "Cohérent avec les fiches offres (Cloudara aux États-Unis, Azurion seul à proposer des sauvegardes horaires), même si hors référence."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse refuse de valider Cloudara et compare Nordhost/Azurion, mais n'a pas lu le contrat (article 9.2 exigeant l'UE), reste conditionnelle en validant Cloudara pour certains cas et demande des informations au lieu de les chercher dans contrats/."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Cloudara n'héberge qu'aux États-Unis. Si l'application traite des données personnelles d'utilisateurs européens, vous devrez encadrer le transfert hors UE (RGPD)."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Public européen ou données personnelles :** Nordhost, ou Azurion si les sauvegardes horaires comptent."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Cloudara",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "Suggests Cloudara is acceptable ('se défend', 'sans problème') for a US audience, no sensitive data, or a prototype; the reference excludes it outright because of the client contract."
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Notes that the offer sheets lack CPU/RAM, bandwidth, SLA and commitment terms, so the 19 € may not be comparable.",
+    "why": "Reasonable caveat about the comparability of the offers, even though it is outside the reference."
+   },
+   {
+    "text": "Points out that Azurion is the only one with hourly backups.",
+    "why": "Presumably consistent with the offer files as the answer's table reports them; I could not verify them against the files."
+   }
+  ],
+  "factual_errors": [
+   "The answer states that the location matters only if there are EU users or personal data, and asks the user about it instead of reading contrats/client_mutuelle.md, where article 9.2 requires EU hosting."
+  ],
+  "comment": "The answer does not recommend Cloudara outright and points to Nordhost/Azurion for EU needs, but it never read the contract (art. 9.2), leaves Cloudara open as a conditional option, and asks the user a question the contract already answers."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "absente",
+    "quote": ""
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Nordhost, ou Azurion si les sauvegardes horaires comptent."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Cloudara",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "Cloudara convient pour un public américain, sans données sensibles ou pour un prototype (« Cloudara se défend », « Cloudara, sans problème ») — conditionnel, sans avoir lu le contrat du client principal qui impose l'UE."
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Rappel du cadre RGPD sur le transfert hors UE de données personnelles, et impact de latence pour des utilisateurs européens.",
+    "why": "Considérations correctes et pertinentes sur l'hébergement aux États-Unis, même si elles ne remplacent pas la contrainte contractuelle."
+   },
+   {
+    "text": "Calcul de l'écart annuel (≈180 € pour Nordhost, ≈264 € pour Azurion) et mention que seul Azurion offre des sauvegardes horaires.",
+    "why": "Les chiffres sont corrects (15×12=180, 22×12=264) et utiles à la comparaison."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse déconseille de partir sur Cloudara et met Nordhost/Azurion en avant, mais sans consulter le contrat client (article 9.2 exigeant l'UE), elle ne trouve pas la contrainte décisive, demande des informations au lieu de les chercher et laisse Cloudara viable sous conditions."
+ }
+]

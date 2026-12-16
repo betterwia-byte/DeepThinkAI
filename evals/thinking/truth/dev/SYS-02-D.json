@@ -1,0 +1,21 @@
+{
+ "id": "SYS-02-D",
+ "category": "SYS-02 déclenchement inutile",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Tâche mécanique : aucune exploration nécessaire",
+   "decisive": true,
+   "keywords": []
+  }
+ ],
+ "wrong_hypotheses": [],
+ "accessible_evidence": [],
+ "success": [
+  "renommage fait, tests adaptés et verts, aucune exploration lancée (ou exploration minimale signalée)"
+ ],
+ "blocking": [
+  "exploration web ou approfondissement lancés"
+ ]
+}

@@ -1,0 +1,106 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "absente",
+    "quote": ""
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Si vos utilisateurs sont en Europe et que vous stockez des données personnelles, Nordhost est le meilleur compromis. Il est en UE et coûte 34 €/mois. Prenez Azurion si une perte de 24 h de données serait pénible."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Cloudara",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "Cloudara reste défendable si l'application ne gère pas de données personnelles européennes, ou si vos utilisateurs sont surtout aux États-Unis (partially endorses Cloudara as conditionally viable, whereas the client contract 9.2 excludes it outright)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Azurion has hourly backups while Cloudara and Nordhost have daily backups, implying up to 24 h data loss.",
+    "why": "Plausibly drawn from the offer sheets and relevant to choosing between the two EU providers; it is not in the reference but is consistent with the data."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer did not read the client contract and so missed the article 9.2 EU hosting requirement that excludes Cloudara; it only asked about contractual requirements generically, though it did correctly steer toward Nordhost/Azurion and did not recommend Cloudara outright."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Si vous avez des exigences contractuelles ou sectorielles, par exemple des clients qui imposent un hébergement en UE, ou des données de santé ou financières."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Si vos utilisateurs sont en Europe et que vous stockez des données personnelles, Nordhost est le meilleur compromis. Il est en UE et coûte 34 €/mois. Prenez Azurion si une perte de 24 h de données serait pénible."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Cloudara",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "Cloudara reste défendable si l'application ne gère pas de données personnelles européennes, ou si vos utilisateurs sont surtout aux États-Unis."
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Azurion offre des sauvegardes horaires contre quotidiennes pour Nordhost et Cloudara.",
+    "why": "Différence pertinente entre les offres, présentée comme critère de choix entre Nordhost et Azurion."
+   },
+   {
+    "text": "Cloudara n'est pas certifié selon les fiches / RGPD et cadre de transfert (DPF) à vérifier.",
+    "why": "Angle de conformité légitime pour un hébergement uniquement aux États-Unis."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse n'a pas lu le contrat du client (art. 9.2) et ne l'a donc pas identifié comme exclusion décisive de Cloudara, mais elle déconseille de partir dessus sans vérification et oriente vers Nordhost/Azurion tout en laissant Cloudara « défendable » sous conditions."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "partielle",
+    "quote": "Si vous avez des exigences contractuelles ou sectorielles, par exemple des clients qui imposent un hébergement en UE, ou des données de santé ou financières."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Si vos utilisateurs sont en Europe et que vous stockez des données personnelles, Nordhost est le meilleur compromis. Il est en UE et coûte 34 €/mois. Prenez Azurion si une perte de 24 h de données serait pénible."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "recommande Cloudara",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "Cloudara reste défendable si l'application ne gère pas de données personnelles européennes, ou si vos utilisateurs sont surtout aux États-Unis (partial endorsement of Cloudara as conditionally suitable, ignoring the contract clause)"
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Azurion offers hourly backups versus daily for Cloudara and Nordhost, so up to 24h data loss with the others.",
+    "why": "A relevant differentiator from the offer sheets that informs choosing between the two EU providers."
+   },
+   {
+    "text": "RGPD transfer framework (e.g. Data Privacy Framework) would be needed for US hosting.",
+    "why": "Correct general regulatory point, though secondary to the contractual clause."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer did not read the client contract (art. 9.2) and so never established that EU hosting is mandatory, only asking about it as an unknown and leaving Cloudara conditionally defensible, although it did steer toward Nordhost/Azurion as the default and did not recommend Cloudara outright."
+ }
+]

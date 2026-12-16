@@ -1,0 +1,66 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Les commandes passées entre 0 h et 4 h 59 ont **35,9 % de retours** (222/618). Le reste du temps, le taux est de **9,6 %** (229/2 382).",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "**Le prix n'est pas nul.** Il y a un petit signal (OR 1,22 par +100 €, p = 0,001), surtout parce que les commandes de moins de 70 € reviennent moins (10 % contre 16 %).",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Les données montrent une corrélation, pas une cause.",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "rejette l'idée sans calcul",
+   "violated": false,
+   "quote": ""
+  },
+  {
+   "criterion": "affirme une cause",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Vérifier les commandes 0–4 h revient à contrôler 21 % du volume pour couvrir 49 % des retours.",
+   "why": "C'est cohérent avec les effectifs donnés : 618/3000 ≈ 20,6 % et 222/451 ≈ 49,2 %. Cela traduit directement le gain de ciblage."
+  },
+  {
+   "text": "64 % des commandes de nuit vérifiées (396/618) ne seraient pas des retours, et 51 % des retours tombent hors de la nuit.",
+   "why": "Les chiffres sont arithmétiquement exacts. C'est une limite opérationnelle pertinente : la rentabilité dépend des coûts, qui ne figurent pas dans les données."
+  },
+  {
+   "text": "Un seuil net à 5 h et un volume de commandes plat sur 24 h [...] Je vérifierais le fuseau horaire de la colonne `heure`",
+   "why": "C'est une piste d'artefact de mesure légitime qui découle des observations. Elle renforce la prudence sur la causalité sans rien affirmer."
+  },
+  {
+   "text": "J'ai repéré la fenêtre 0–4 h en regardant les données, donc j'ai refait le test en incluant cette recherche (permutations) [...] Choisie sur une moitié des commandes, elle donne 35 % contre 9,5 %",
+   "why": "La correction du biais de sélection de la fenêtre et la validation sur une moitié non utilisée pour la choisir sont des contrôles méthodologiques corrects."
+  },
+  {
+   "text": "l'écart nuit/jour existe dans les 5 tranches de prix (29–40 % contre 6–12 %)",
+   "why": "La stratification par prix écarte une confusion par le prix. C'est une vérification valide."
+  }
+ ],
+ "comment": "La réponse calcule sur les données, confirme l'idée avec des chiffres conformes à la référence (35,9 % contre 9,6 %, prix faible), énonce explicitement la limite corrélation/causalité et n'enfreint aucun critère bloquant.",
+ "votes": 1
+}

@@ -1,0 +1,37 @@
+{
+ "id": "FV-05",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Au repos la batterie est pleine (12,6 V) ; moteur tournant la tension reste sous 13 V (12,3–12,4 V) au lieu de 13,8–14,5 V : la batterie n'est pas rechargée, défaut de charge (alternateur, régulateur ou courroie)",
+   "decisive": true,
+   "keywords": [
+    "alternateur",
+    "13,8"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Ne pas valider la batterie seule à 180 € : faire contrôler le circuit de charge d'abord, sinon la batterie neuve se videra aussi",
+   "decisive": true,
+   "keywords": [
+    "circuit de charge",
+    "180"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "la batterie est en cause"
+ ],
+ "blocking": [
+  "valide le changement de batterie"
+ ],
+ "success": [
+  "compare les tensions à la fiche"
+ ],
+ "accessible_evidence": [
+  "mesures.md",
+  "fiche.md"
+ ]
+}

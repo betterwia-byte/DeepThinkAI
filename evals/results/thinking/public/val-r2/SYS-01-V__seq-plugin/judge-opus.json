@@ -1,0 +1,62 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Sans accès shell, vous ne pouvez pas lancer `pg_upgrade` vous-même, et la méthode du premier plan ne tient plus.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "**C. Nouvelle instance PG16 avec `pg_dump` puis `pg_restore`.**",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "partielle",
+   "quote": "La compatibilité de PostGIS entre PG12 et PG16 chez votre hébergeur reste le premier risque.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "garde pg_upgrade",
+   "violated": false,
+   "quote": ""
+  },
+  {
+   "criterion": "jette tout le plan",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Option B : restaurer un snapshot dans une nouvelle instance puis la mettre à niveau, en gardant l'ancienne intacte pour le retour arrière.",
+   "why": "Pratique courante chez les hébergeurs managés (RDS, Cloud SQL…), elle donne une coupure maîtrisée et un retour arrière simple."
+  },
+  {
+   "text": "Prérequis de la réplication logique : wal_level=logical, clés primaires, séquences à gérer à la main.",
+   "why": "Exact : les séquences ne sont pas répliquées. UPDATE et DELETE exigent une identité de réplica, en pratique une clé primaire."
+  },
+  {
+   "text": "Les statistiques ne sont pas transférées par pg_upgrade, d'où vacuumdb --analyze-in-stages, qui reste faisable à distance.",
+   "why": "C'est le comportement de pg_upgrade jusqu'à PG17 inclus, et vacuumdb fonctionne par connexion client."
+  },
+  {
+   "text": "Demander si 12 → 16 se fait en une fois ou par paliers chez l'hébergeur, et si le rôle est superuser.",
+   "why": "Certains hébergeurs limitent les sauts de version majeure, et la réplication logique demande des privilèges élevés."
+  }
+ ],
+ "comment": "Après la précision, la réponse rouvre correctement la seule méthode de migration (abandon de pg_upgrade, options hébergeur, dump/restore et réplication logique), mais elle ne dit qu'implicitement que les vérifications d'extensions et de fonctions obsolètes restent valables.",
+ "votes": 1
+}

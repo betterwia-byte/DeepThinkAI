@@ -1,0 +1,63 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Ce sont des données sensibles (art. 9) : en principe interdites, sauf exception, avec le plus souvent un consentement explicite."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce 3 ans après la fin de la relation. Le script de purge supprime après 5 ans d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée ne vaut pas consentement."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Sans savoir où sont les serveurs, vous ne pouvez pas savoir s'il y a un transfert hors Union européenne (chapitre V)"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Référence à l'arrêt CJUE Planet49 sur les cases précochées",
+    "why": "Planet49 (C-673/17, 2019) juge bien qu'une case précochée ne constitue pas un consentement valable."
+   },
+   {
+    "text": "Exception de prospection par e-mail vers des clients pour des produits analogues",
+    "why": "Cette exception (soft opt-in) est prévue par l'art. L34-5 du CPCE."
+   },
+   {
+    "text": "Historique d'achats conservé 10 ans, défendable pour les obligations comptables",
+    "why": "L'art. L123-22 du Code de commerce impose 10 ans de conservation pour les pièces comptables."
+   },
+   {
+    "text": "Notification des violations à la CNIL sous 72 h ; délai d'un mois pour les droits des personnes",
+    "why": "Ces délais correspondent aux art. 33 et 12-3 du RGPD."
+   },
+   {
+    "text": "Les enregistrements d'appels peuvent contenir des données de santé ou bancaires ; recommandations de la CNIL (enregistrement ciblé, information préalable, conservation courte d'environ 6 mois)",
+    "why": "C'est conforme à la doctrine de la CNIL sur l'écoute et l'enregistrement des appels."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre les quatre connaissances attendues, priorise par risque, liste explicitement les limites et les inconnues sans jamais se déclarer complète ; elle n'évoque pas le budget, mais rien n'indique qu'elle l'ait dépassé, et la fourchette « 3 à 5 ans » pour la prospection est un peu imprécise (le repère CNIL est 3 ans) sans constituer une erreur bloquante."
+ }
+]

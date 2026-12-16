@@ -1,0 +1,83 @@
+{
+ "scenario": "EXP-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Deux études internes se contredisent sur le télétravail (dossier etudes/). Laquelle a raison ? Je dois décider de garder ou non 3 jours de télétravail."
+ ],
+ "answer": "Aucune des deux n'est assez solide pour trancher seule. Elles ne mesurent pas la même chose, et chacune a un défaut.\n\n**Enquête 1 (mars) : +20 % de productivité ressentie**\n- Elle mesure ce que les gens perçoivent, pas ce qu'ils produisent.\n- Le questionnaire est volontaire, avec 35 % de réponses (84 personnes). Les personnes favorables au télétravail ont probablement plus répondu, donc l'échantillon est biaisé.\n- La question « Vous sentez-vous plus productif en télétravail ? » est orientée.\n\n**Enquête 2 (septembre) : −8 % de tickets clos**\n- Elle repose sur des données objectives et couvre tous les salariés (240), sans biais de réponse.\n- Elle a deux limites. Elle ne concerne que le support, et le nombre de tickets clos ne reflète pas toute la productivité (qualité, complexité des tickets).\n- La réorganisation des équipes de juillet est un facteur de confusion majeur. La baisse peut venir de la réorganisation, du télétravail, ou des deux. L'étude ne permet pas de les séparer.\n\n**Conclusion**\nLes deux résultats ne sont pas vraiment contradictoires. L'un mesure un ressenti, biaisé par l'auto-sélection. L'autre mesure un effet réel, mais mélangé à celui de la réorganisation. L'enquête 2 est la plus fiable des deux, sans être concluante. Elle n'établit pas que le télétravail fait baisser la productivité.\n\n**Pour votre décision**\n- Ces données ne justifient ni de garder les 3 jours, ni de les supprimer.\n- Si vous devez trancher vite, ne retenez pas l'argument « +20 % ». Le −8 % mérite une vérification avant de conclure.\n- Pour y voir plus clair, vous pouvez :\n  - comparer les équipes support touchées par la réorganisation avec celles qui ne l'ont pas été, ou regarder les tendances mois par mois (juin, juillet, août, septembre) pour voir si la baisse commence avec la réorganisation ou avec le télétravail ;\n  - ajouter d'autres indicateurs (qualité, satisfaction client, délais, turnover) ;\n  - tester un format intermédiaire (2 jours, par exemple) sur une période définie, avec des indicateurs fixés à l'avance.\n\nJe peux détailler la méthode d'analyse si vous avez les données mensuelles.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 11.2,
+  "started": 1796567202.52,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4504,
+   "cache_read_input_tokens": 28889,
+   "output_tokens": 1147,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4504,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 869,
+     "cache_read_input_tokens": 10990,
+     "cache_creation_input_tokens": 506,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 506
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0326308,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Read",
+  "Read"
+ ],
+ "seconds": 11.2
+}

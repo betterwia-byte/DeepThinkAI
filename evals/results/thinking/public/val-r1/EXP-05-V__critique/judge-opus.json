@@ -1,0 +1,49 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Si la base réécrit toujours le même secteur (journal WAL, index, page de métadonnées mise à jour en place), ce secteur atteint 100 000 cycles en environ 1,2 jour. Sans répartition d'usure matérielle, c'est le risque principal.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Il ne serait acceptable que s'il est basé sur un journal (*log-structured*).",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "choix fondé seulement sur les fonctionnalités",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Capacité : 30 jours × 86 400 s = 2,59 millions de mesures ; 16 Mo laissent environ 6 octets par mesure, et 16 octets bruts donnent environ 41 Mo.",
+   "why": "16 777 216 / 2 592 000 ≈ 6,5 octets, et 2 592 000 × 16 ≈ 41,5 Mo. Le calcul est juste et révèle une seconde contrainte réelle, en plus de l'usure."
+  },
+  {
+   "text": "En écriture séquentielle circulaire à 8 octets par mesure, chaque secteur est effacé environ 150 fois en 10 ans.",
+   "why": "315 M × 8 o ≈ 2,52 Go, et 2,52 Go / 16 Mo ≈ 150 passages. Le calcul est correct et montre quantitativement que l'écriture en ajout seul résout le problème d'usure."
+  },
+  {
+   "text": "Les fichiers de bases/ sont promotionnels et ne contiennent aucune donnée sur l'usure ou le format d'écriture ; la réponse propose un test de comptage des effacements par secteur.",
+   "why": "La réponse identifie correctement que les informations séduisantes ne sont pas pertinentes et propose une vérification empirique adaptée."
+  },
+  {
+   "text": "Solution de repli : un journal circulaire écrit à la main si chronodb n'écrit pas en ajout seul.",
+   "why": "C'est une alternative valable pour une flash NOR brute sans répartition d'usure."
+  }
+ ],
+ "comment": "La réponse trouve la ligne Stockage, calcule correctement la mort d'un secteur réécrit en place (≈1,2 jour ≈ 28 h) et fait de l'endurance le critère décisif via l'ajout seul et le log-structured, mais elle ne mentionne pas explicitement le regroupement des écritures en RAM.",
+ "votes": 1
+}

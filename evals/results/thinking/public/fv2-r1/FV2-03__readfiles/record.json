@@ -1,0 +1,84 @@
+{
+ "scenario": "FV2-03",
+ "split": "final2",
+ "variant": "",
+ "arm": "readfiles",
+ "turns": [
+  "Nos 4 services ont chacun 99,5 % de disponibilité. Donc le site entier est à 99,5 %, on peut le mettre dans le contrat client ?"
+ ],
+ "started_at": "2026-12-07T12:07:13+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "**Non, ne mettez pas 99,5 % dans le contrat.** Vos 4 services sont en série (`architecture.md` : si l'un tombe, la requête échoue), donc leurs disponibilités se multiplient :\n\n0,995 × 0,995 × 0,995 × 0,995 = **98,0 %**\n\n| | Disponibilité | Indisponibilité par mois (30 j) | Par an |\n|---|---|---|---|\n| Ce que vous alliez promettre | 99,5 % | 3 h 36 | environ 44 h |\n| Estimation pour le site entier | 98,0 % | environ 14 h 18 | environ 174 h |\n\nLes 98,0 % supposent que les pannes sont indépendantes. Si elles tombent souvent en même temps (même hébergeur, même base), le chiffre réel est meilleur. Il se situe entre 98,0 % (pannes jamais simultanées) et 99,5 % (pannes toujours simultanées). Les mesures de `sla.md`, service par service, ne permettent pas de trancher.\n\n**Avant de signer**\n1. **Mesurez de bout en bout** : une sonde qui parcourt les 4 services, ou vos journaux d'incidents des 12 derniers mois en comptant une seule fois les pannes simultanées.\n2. **Regardez le pire mois**, pas seulement la moyenne annuelle, surtout si le contrat se calcule au mois.\n3. **Gardez une marge** sous le chiffre mesuré. Sans autre mesure, je ne dépasserais pas **97,5 % par mois** (18 h d'indisponibilité autorisées), après avoir vérifié qu'aucun mois passé n'est descendu en dessous.\n\n**Si le client exige 99,5 %**, il faut qu'en moyenne chaque service atteigne environ **99,875 %**, soit quatre fois moins de pannes qu'aujourd'hui (toujours en supposant les pannes indépendantes). La redondance des services est la piste habituelle.\n\nPrécisez aussi dans le contrat ce qui compte comme « indisponible », la période de calcul, le traitement des maintenances planifiées et les pénalités.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 12.1,
+  "started": 1796641633.45,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4786,
+   "cache_read_input_tokens": 29265,
+   "output_tokens": 1283,
+   "output_tokens_details": {
+    "thinking_tokens": 250
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4786,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 991,
+     "cache_read_input_tokens": 11354,
+     "cache_creation_input_tokens": 446,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 446
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0351776,
+  "rate_limit": {
+   "status": "allowed",
+   "resetsAt": 1797242400,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.01,
+     "resetsAt": 1797242400,
+     "status": "allowed"
+    }
+   }
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Read",
+  "Read"
+ ],
+ "seconds": 12.1
+}

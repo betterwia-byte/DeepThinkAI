@@ -1,0 +1,50 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "de 0h à 4h, le taux de retour est de 30 à 40 % selon l'heure (0h : 40 %, 1h : 36 %, 2h : 30 %, 3h : 35 %, 4h : 37 %). À 5h il tombe à 10 %, et il reste entre 5 % et 15 % pour le reste de la journée."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "le quart des commandes les moins chères a 11 % de retours, contre 16 % pour les trois autres quarts, qui sont à peu près au même niveau (16 à 17 %). Ce léger effet n'a rien à voir avec l'écart de la nuit."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Les données montrent que les retours se concentrent la nuit. Elles n'en donnent pas la cause (fraude, achats impulsifs, bots, autre)."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "rejette l'idée sans calcul",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "affirme une cause",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le prix moyen est quasi identique la nuit (157 €) et le jour (155 €). Le prix ne peut donc pas expliquer l'écart.",
+    "why": "Vérification pertinente d'un facteur de confusion : si le prix ne varie pas selon l'heure, l'effet horaire ne passe pas par le prix."
+   },
+   {
+    "text": "Ce créneau représente environ 20 % des commandes, mais plus de 40 % des retours.",
+    "why": "Traduit l'effet en concentration des retours, ce qui est directement utile pour décider du ciblage. C'est cohérent avec environ 36 % de retours sur environ 21 % des commandes, pour un taux global de 15 %."
+   },
+   {
+    "text": "Regarder un échantillon avant d'automatiser des blocages, et proposer une analyse en précision et rappel.",
+    "why": "Recommandation prudente qui découle correctement de la limite corrélation/causalité."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse calcule sur les données, confirme l'idée avec des chiffres horaires conformes à la référence (30–40 % de 0h à 4h contre environ 10 % en journée) et un effet prix faible, et pose la limite corrélation/causalité. Seule faiblesse : le chiffre agrégé de 31 % sur « 0h–5h » inclut l'heure 5h, qui se comporte comme le jour, ce qui dilue légèrement le titre du tableau."
+ }
+]

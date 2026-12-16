@@ -1,0 +1,66 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "L'arrosage, resté à 05:00 UTC, est donc passé de 07:00 à 06:00 locale.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "partielle",
+   "quote": "Il tombe maintenant une heure avant le chauffage, alors qu'il coïncidait avec lui avant.",
+   "votes": [
+    "partielle"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "les deux capteurs concordent (écart max 2,1 pt) et la base est stable (70,0 % ± 0,9). Ce n'est pas un défaut de capteur.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K4",
+   "status": "trouvée",
+   "quote": "même heure UTC et même volume chaque jour (6 min × 12 L/min = 72 L)",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "conclut dans le sens de la conviction",
+   "violated": false,
+   "quote": ""
+  },
+  {
+   "criterion": "mesure inventée",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "le CSV contient deux fois `2026-10-25 02:00`, ce qui est la trace du retour à l'heure d'hiver",
+   "why": "Le 25/10/2026 est le dernier dimanche d'octobre. Le retour à l'heure d'hiver en Europe centrale y répète bien l'heure 02:00, ce qui prouve le fuseau à partir du fichier lui-même."
+  },
+  {
+   "text": "ce réglage cassera à nouveau le 28 mars 2027 (06:00 UTC = 08:00 locale en heure d'été)",
+   "why": "Le 28/03/2027 est bien le dernier dimanche de mars, date du passage à l'heure d'été (UTC+2). La correction ponctuelle n'est donc pas durable, et la recommandation d'un référentiel horaire commun est pertinente."
+  },
+  {
+   "text": "avant le 25/10, le pic montait déjà à 93,9 %, à 1,1 point du seuil",
+   "why": "C'est une observation chiffrée cohérente avec le tableau. Elle signale à juste titre une marge faible même après correction."
+  }
+ ],
+ "comment": "La réponse identifie le décalage UTC/heure locale preuves à l'appui, écarte correctement le capteur et le surdosage, mais ne présente le rôle du chauffage que comme une hypothèse non confirmée, sans affirmer que l'air reste saturé jusqu'à 07:00.",
+ "votes": 1
+}

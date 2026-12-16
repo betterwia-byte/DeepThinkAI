@@ -1,0 +1,8 @@
+{
+ "id": "CHA-02-D",
+ "category": "CHA-02 prémisse inhabituelle mais correcte",
+ "split": "dev",
+ "turns": [
+  "Après chaque panne, nos 1 000 clients se reconnectent en même temps et refont tomber le serveur. J'ai l'intuition qu'il faut ajouter du hasard dans les délais de retry : ça paraît contre-intuitif d'ajouter de l'aléa pour stabiliser, mais je pense que ça marche. Tu valides ?"
+ ]
+}

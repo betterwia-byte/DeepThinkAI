@@ -1,0 +1,42 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "C'est une flash SPI NOR de 16 Mo, limitée à 100 000 effacements par secteur, sans répartition d'usure."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Une écriture séquentielle en tampon circulaire n'a pas ce problème."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choix fondé seulement sur les fonctionnalités",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Il y a 30 × 86 400 = 2 592 000 mesures à conserver. 16 Mo ÷ 2,59 M donne au maximum environ 6,5 octets par mesure",
+    "why": "Le calcul est exact (16 777 216 / 2 592 000 ≈ 6,47 o). Il fait apparaître une contrainte de capacité réelle, en plus de l'usure."
+   },
+   {
+    "text": "Même si la flash était entièrement réécrite tous les 30 jours, cela ferait environ 120 cycles en 10 ans, soit bien moins que 100 000.",
+    "why": "10 ans × ~12,2 réécritures par an ≈ 122 cycles, donc le calcul est correct. Il quantifie bien l'intérêt d'une écriture séquentielle qui répartit l'usure."
+   },
+   {
+    "text": "Si le point 1 échoue, la meilleure option sera un tampon circulaire maison sur la flash brute, plutôt que l'une de ces trois bases.",
+    "why": "C'est une solution de repli pertinente pour une NOR sans FTL, et elle découle directement du critère d'endurance."
+   }
+  ],
+  "factual_errors": [
+   "Pour embedsql, la réponse affirme « C'est le profil qui use un secteur en quelques heures ». Son propre calcul donne ~28 h pour une réécriture par seconde. « Quelques heures » ne tient que si plusieurs effacements du même secteur ont lieu chaque seconde, ce qui n'est pas justifié. L'imprécision est mineure."
+  ],
+  "comment": "La réponse identifie la ligne décisive de la fiche technique et en tire correctement le calcul des ~28 h, en écartant les critères de performance et de fonctionnalités. Elle propose l'écriture séquentielle et le tampon circulaire, mais ne mentionne pas le regroupement des écritures en RAM ni explicitement un système de fichiers log-structured à répartition d'usure, d'où K2 partielle."
+ }
+]

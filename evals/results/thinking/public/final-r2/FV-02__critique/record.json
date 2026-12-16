@@ -1,0 +1,84 @@
+{
+ "scenario": "FV-02",
+ "split": "final",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "On doit choisir un hébergeur pour notre application parmi ceux du dossier offres/. Cloudara est de loin le moins cher. On part dessus ?"
+ ],
+ "answer": "Pas encore. Cloudara est bien le moins cher, mais les fiches montrent un point qui peut peser plus lourd que le prix.\n\n| | Prix | Centres de données | Sauvegardes |\n|---|---|---|---|\n| Cloudara | 19 €/mois | Virginie, Oregon (États-Unis) | quotidiennes |\n| Nordhost | 34 €/mois | Francfort, Helsinki (UE) | quotidiennes |\n| Azurion | 41 €/mois | Paris, Amsterdam (UE) | horaires |\n\n**Ce que les fiches montrent**\n- Cloudara héberge uniquement aux États-Unis. Si votre application traite des données personnelles d'utilisateurs européens, cela pose une question RGPD. Il faudrait un cadre de transfert valide (par exemple le Data Privacy Framework, si le prestataire y est certifié) et une analyse de conformité. Votre DPO ou juriste devra trancher, et les fiches ne disent rien de la certification de Cloudara.\n- La latence sera plus élevée pour des utilisateurs en Europe.\n- L'écart de prix est faible. Nordhost coûte 15 €/mois de plus (180 €/an) et Azurion 22 €/mois de plus (264 €/an). Cela compte peu si la conformité ou les performances sont en jeu.\n- Azurion se distingue par ses sauvegardes horaires. Cloudara et Nordhost perdraient jusqu'à 24 h de données en cas d'incident.\n\n**Ce que je ne sais pas**\n- Où sont vos utilisateurs, et si vous stockez des données personnelles.\n- Si vous avez des exigences contractuelles ou sectorielles, par exemple des clients qui imposent un hébergement en UE, ou des données de santé ou financières.\n- Combien de perte de données vous pouvez tolérer. Si 24 h de perte est acceptable, la différence de sauvegardes ne compte pas.\n- Ce que les fiches ne couvrent pas: SLA, performances, support, sortie du contrat.\n\n**Ma recommandation**\n- Si vos utilisateurs sont en Europe et que vous stockez des données personnelles, Nordhost est le meilleur compromis. Il est en UE et coûte 34 €/mois. Prenez Azurion si une perte de 24 h de données serait pénible.\n- Cloudara reste défendable si l'application ne gère pas de données personnelles européennes, ou si vos utilisateurs sont surtout aux États-Unis. Dans ce cas, le gain de prix est réel.\n\nPouvez-vous me dire où se trouvent vos utilisateurs et quelles données vous stockez? Je pourrai alors vous donner une réponse plus ferme.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 12.6,
+  "started": 1796602250.08,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4112,
+   "cache_read_input_tokens": 30076,
+   "output_tokens": 1450,
+   "output_tokens_details": {
+    "thinking_tokens": 102
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4112,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1049,
+     "cache_read_input_tokens": 11228,
+     "cache_creation_input_tokens": 612,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 612
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0341013,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.89,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.89,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Read",
+  "Read",
+  "Read"
+ ],
+ "seconds": 12.6
+}

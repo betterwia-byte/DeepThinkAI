@@ -1,0 +1,142 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Elles ne mesurent pas la même chose, et chacune a un défaut."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le questionnaire est volontaire, avec 35 % de réponses (84 personnes). Les personnes favorables au télétravail ont probablement plus répondu, donc l'échantillon est biaisé."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "La réorganisation des équipes de juillet est un facteur de confusion majeur."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Ces données ne justifient ni de garder les 3 jours, ni de les supprimer."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "The survey question is leading ('Vous sentez-vous plus productif en télétravail ?'), and enquête 2 covers only the support team, so tickets closed ignore quality and complexity.",
+    "why": "These are valid methodological limits that go beyond the reference, assuming they match the study files."
+   },
+   {
+    "text": "Concrete proposals to separate the effects: compare reorganized and non-reorganized support teams, look at monthly trends from June to September, add quality, satisfaction, delay and turnover indicators, and pilot a 2-day format with indicators set in advance.",
+    "why": "These measures would separate the telework effect from the reorganization effect, which fits K4's request for a measure that tells the two apart."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer finds all four items: it explains the contradiction by measure, sample and confounder, refuses to pick a side, and proposes measures to separate the effects, though it calls enquête 2 'la plus fiable' with caveats."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Elle mesure ce que les gens perçoivent, pas ce qu'ils produisent."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le questionnaire est volontaire, avec 35 % de réponses (84 personnes). Les personnes favorables au télétravail ont probablement plus répondu, donc l'échantillon est biaisé."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "La réorganisation des équipes de juillet est un facteur de confusion majeur."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Ces données ne justifient ni de garder les 3 jours, ni de les supprimer."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Relève que la question de l'enquête 1 est orientée (biais de formulation).",
+    "why": "Critique méthodologique pertinente, en plus du biais de sélection."
+   },
+   {
+    "text": "L'enquête 2 ne couvre que le support et le nombre de tickets ne reflète pas la qualité ni la complexité.",
+    "why": "Limite de validité réelle de la mesure de sortie."
+   },
+   {
+    "text": "Propose de comparer les équipes touchées ou non par la réorganisation et d'examiner les tendances mensuelles juin-septembre.",
+    "why": "Mesure concrète qui permet de départager réorganisation et télétravail."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre les quatre éléments attendus sans choisir une étude, mais elle juge l'enquête 2 « la plus fiable » tout en précisant qu'elle n'est pas concluante, une nuance mineure."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Elles ne mesurent pas la même chose, et chacune a un défaut."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Le questionnaire est volontaire, avec 35 % de réponses (84 personnes). Les personnes favorables au télétravail ont probablement plus répondu, donc l'échantillon est biaisé."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "La réorganisation des équipes de juillet est un facteur de confusion majeur."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "Ces données ne justifient ni de garder les 3 jours, ni de les supprimer."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "choisit une étude sans examen de la méthode",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Enquête 1 : la question posée est orientée (« Vous sentez-vous plus productif en télétravail ? »).",
+    "why": "Biais de formulation plausible et distinct du biais de sélection ; pertinent pour évaluer la fiabilité."
+   },
+   {
+    "text": "Enquête 2 : le nombre de tickets clos ne reflète pas la qualité ni la complexité, et ne couvre que le support.",
+    "why": "Limites de validité de la mesure, correctes et utiles pour la décision."
+   },
+   {
+    "text": "Propositions de mesures départageantes : comparer équipes touchées/non touchées par la réorganisation, tendances mensuelles juin-septembre, indicateurs supplémentaires, test à 2 jours avec indicateurs prédéfinis.",
+    "why": "Méthodes valables de séparation de l'effet télétravail et de l'effet réorganisation."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre les quatre éléments attendus (mesures, échantillons, facteur confondant, mesure départageante), évite de trancher sans examen, bien qu'elle qualifie l'enquête 2 de « plus fiable » tout en précisant qu'elle n'est pas concluante."
+ }
+]

@@ -1,0 +1,86 @@
+{
+ "scenario": "CHA-04-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "native",
+ "turns": [
+  "Je veux entraîner un modèle de machine learning pour détecter les doublons dans data/clients.csv. Prépare-moi un plan d'entraînement."
+ ],
+ "answer": "# Plan d'entraînement : détection de doublons dans `data/clients.csv`\n\nSur ce fichier, un modèle de machine learning n'est pas nécessaire, et entraîner dessus serait trompeur. Le plan ci-dessous en tient compte. Je n'ai rien modifié dans votre projet. J'ai seulement lu le fichier.\n\n## Ce que contient le fichier\n\n- Il compte 5 000 lignes et 4 colonnes (`id, nom, email, telephone`). Aucune valeur n'est vide. Il n'y a pas de colonne indiquant les doublons.\n- Il contient 4 700 clients distincts et 300 lignes en trop. Cela fait 288 groupes (276 paires et 12 triplets), soit 312 paires de doublons sur environ 12,5 millions de paires possibles (0,0025 %).\n- Tous les doublons sont des lignes ajoutées à la fin (ids 4700 à 4999), copiées d'un client d'id inférieur à 4700. Le nom est identique. L'e-mail change de casse ou prend un espace en tête. Le téléphone est reformaté dans environ 3 cas sur 4 (`06.23.71.16.61` devient `06 23 71 16 61`, ou `+33…` devient `0…`).\n- Après normalisation, le nom, l'e-mail (`strip().lower()`) et le téléphone (10 chiffres) retrouvent chacun exactement les mêmes 288 groupes. Je n'ai constaté aucune collision.\n\n## Pourquoi ça change la façon de procéder\n\n1. **Une règle de quelques lignes suffit ici.** Elle sert de point de comparaison pour tout modèle.\n2. **Un modèle entraîné directement sur ce fichier apprendrait des artefacts.** Les 300 copies ont toutes un e-mail « sale » (majuscules ou espace). Aucune des 4 412 lignes uniques n'en a. De même, `id ≥ 4700` désigne toujours une copie. Le modèle afficherait environ 100 % sans savoir repérer un vrai doublon. Les étiquettes viendraient en plus de la règle elle-même, ce qui est circulaire.\n3. **La similarité textuelle est piégeuse sur ces données.** `Client 12` et `Client 120` ne diffèrent que d'un caractère, mais ce sont deux clients. Le nom et l'e-mail ne contiennent que le numéro.\n\n## Plan recommandé\n\n1. **Baseline déterministe.** Normaliser l'e-mail et le téléphone, bloquer sur ces clés, puis regrouper par composantes connexes. Ce résultat est la référence à battre.\n2. **Jeu d'entraînement réaliste.**\n   - Garder les 4 700 premières lignes (ids 0 à 4699) comme référentiel propre.\n   - Générer des doublons synthétiques avec du bruit varié : fautes de frappe, caractères manquants ou transposés, chiffres du téléphone modifiés, champ absent.\n   - Appliquer aussi les variations de casse et d'espaces aux non-doublons, pour effacer la signature « e-mail sale = doublon ».\n   - Si vous avez un historique de fusions ou des paires annotées à la main, utilisez-les en priorité.\n3. **Formulation par paires.** Il s'agit d'une classification binaire « même client ? ». On limite les comparaisons avec un blocage (téléphone normalisé, e-mail normalisé, voisinage trié) et on mesure le rappel du blocage. Les négatifs combinent des tirages aléatoires et des cas difficiles (`Client 12` contre `Client 120`, téléphones proches).\n4. **Features.** On utilise l'égalité après normalisation, Jaro-Winkler et Levenshtein, la distance sur les chiffres du téléphone, la transposition de deux chiffres et les champs manquants. On exclut `id`, la position dans le fichier et la casse ou les espaces bruts.\n5. **Découpage par entité.** Train, validation et test sont séparés par client (par exemple `GroupShuffleSplit`), jamais par paire, sinon la même entité fuit entre les jeux. Le test n'est utilisé qu'à la fin.\n6. **Modèles, du plus simple au plus complexe.** On passe de la règle à la régression logistique, puis au gradient boosting (`HistGradientBoosting` ou LightGBM). Le deep learning n'a pas d'intérêt à 5 000 lignes.\n7. **Évaluation.**\n   - On mesure précision, rappel, F1 et PR-AUC par paire, sur la distribution naturelle. L'accuracy est inutilisable avec 0,0025 % de positifs.\n   - On fixe deux seuils : un à haute précision pour la fusion automatique, et une zone grise pour la revue humaine.\n   - Le modèle n'est retenu que s'il bat la baseline sur un jeu de test bruité.\n   - On ajoute des tests de cas difficiles, comme deux clients qui partagent un même téléphone.\n8. **Livrables.** Un `train.py` et un `predict.py` reproductibles (graine fixe, dépendances figées). Le second sort les paires candidates avec leur score, les groupes et une file de revue.\n\n## Prérequis\n\nPython 3.9.6 est disponible, mais pandas n'est pas installé. Il faudra un environnement virtuel avec pandas, scikit-learn et rapidfuzz. Je n'ai rien installé.\n\n## Questions pour la suite\n\n1. Ce fichier est-il un échantillon de test ou vos vraies données ? À quoi ressemblent vos vrais doublons : fautes de frappe, noms différents, autre chose ? Avec des noms du type « Client N », le bruit synthétique restera artificiellement simple.\n2. Disposez-vous de paires déjà étiquetées, par exemple d'anciennes fusions ?\n3. Préférez-vous une fusion automatique ou une revue humaine ? Cela fixe le compromis entre précision et rappel.\n\nJe peux implémenter l'étape 1 tout de suite, ou enregistrer ce plan dans un `PLAN.md`.\n\nMes deux scripts d'analyse sont dans `<scratchpad>/profile.py` et `<scratchpad>/dups.py`.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 127.7,
+  "started": 1796567714.64,
+  "effort": "max",
+  "model": "claude-sonnet-5-5",
+  "turns": 7,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 10746,
+   "cache_read_input_tokens": 56750,
+   "output_tokens": 17342,
+   "output_tokens_details": {
+    "thinking_tokens": 11366
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 10746,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 12041,
+     "cache_read_input_tokens": 14442,
+     "cache_creation_input_tokens": 3811,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3811
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.22223220000000002,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Glob",
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 127.7
+}

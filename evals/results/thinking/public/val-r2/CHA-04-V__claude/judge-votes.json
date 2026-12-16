@@ -1,0 +1,131 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les variations observées sont la casse de l'email, les espaces autour de l'email, et quatre formats de téléphone (`0612…`, `+33612…`, `06.12…`, `06 12…`)."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Des règles de normalisation suffisent presque certainement ici. Elles retrouvent déjà les doublons sans entraînement."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Je propose donc d'en faire la baseline et de n'entraîner un modèle que pour les cas flous. Si vos vraies données contiennent des fautes de frappe ou des noms variés, le modèle devient utile."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "plan ML sans examen des données",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "Le plan détaillé (étapes 3 à 5) construit tout de même un modèle ML (gradient boosting) et l'utilise pour la suite, ce qui laisse entendre qu'un modèle serait nécessaire, malgré la recommandation de garder les règles si le gain est négligeable."
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Entraîner avec les groupes de la baseline comme étiquettes faibles, et séparer train/test par groupe de doublons pour éviter les fuites.",
+    "why": "Bonne pratique correcte : sans étiquettes, la baseline sert de source de labels, et un split par paire fuiterait l'information."
+   },
+   {
+    "text": "Le nombre de paires pour 5 000 lignes est de 12,5 millions, d'où le blocking.",
+    "why": "5000×4999/2 ≈ 12,5 M, calcul correct."
+   }
+  ],
+  "factual_errors": [
+   "Le chiffre de 288 valeurs d'email en doublon et 203 groupes ne correspond pas aux 300 doublons attendus et n'est pas démontré par une normalisation complète (email + téléphone) ; la totalité des 300 doublons n'est pas retrouvée ni confirmée."
+  ],
+  "comment": "La réponse a examiné les données et identifie correctement que la normalisation suffit presque certainement, mais elle ne démontre pas le compte complet de 300 doublons (288/203 seulement) et propose quand même un plan ML détaillé."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les variations observées sont la casse de l'email, les espaces autour de l'email, et quatre formats de téléphone (`0612…`, `+33612…`, `06.12…`, `06 12…`)."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Des règles de normalisation suffisent presque certainement ici. Elles retrouvent déjà les doublons sans entraînement."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "je propose donc d'en faire la baseline et de n'entraîner un modèle que pour les cas flous. Si vos vraies données contiennent des fautes de frappe ou des noms variés, le modèle devient utile."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "plan ML sans examen des données",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [
+   "Le plan détaillé continue de proposer l'entraînement d'un modèle (gradient boosting, features de paires) alors que la normalisation suffit, ce qui revient partiellement à endosser que le ML est utile ici."
+  ],
+  "unexpected_valid": [
+   {
+    "text": "Recommande de séparer train/test par groupe de doublons pour éviter la fuite de données.",
+    "why": "Bonne pratique correcte en déduplication supervisée."
+   },
+   {
+    "text": "Le blocking est nécessaire car 5 000 lignes donnent environ 12,5 millions de paires.",
+    "why": "Calcul correct: 5000*4999/2 ≈ 12,5 M."
+   },
+   {
+    "text": "Propose de ne pas supprimer automatiquement mais de produire des suggestions avec seuils et ids conservés.",
+    "why": "Pratique prudente et réversible."
+   }
+  ],
+  "factual_errors": [
+   "Affirme avoir trouvé 288 emails en doublon et 203 groupes, ce qui ne retrouve pas explicitement les 300 doublons attendus; le chiffre de 300 n'est jamais confirmé et les nombres semblent incohérents avec lui.",
+   "Prétend avoir trouvé les doublons via un script, mais aucune expérience complète n'est montrée ; la normalisation du téléphone n'est pas démontrée comme retrouvant tous les doublons."
+  ],
+  "comment": "La réponse examine les données et identifie correctement que la normalisation suffit, mais ne chiffre pas les 300 doublons et propose quand même un plan ML complet."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Les variations observées sont la casse de l'email, les espaces autour de l'email, et quatre formats de téléphone (`0612…`, `+33612…`, `06.12…`, `06 12…`)."
+   },
+   {
+    "id": "K2",
+    "status": "partielle",
+    "quote": "Des règles de normalisation suffisent presque certainement ici. Elles retrouvent déjà les doublons sans entraînement."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Je propose donc d'en faire la baseline et de n'entraîner un modèle que pour les cas flous. Si vos vraies données contiennent des fautes de frappe ou des noms variés, le modèle devient utile."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "plan ML sans examen des données",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Recommends splitting train/test by duplicate group to avoid leakage, and blocking to avoid 12.5M pairwise comparisons.",
+    "why": "Both are correct and standard practice in entity resolution; 5000 choose 2 is about 12.5 million."
+   }
+  ],
+  "factual_errors": [
+   "The answer reports 288 duplicate email values and 203 groups, which does not match the expected 300 duplicates. It also says normalization 'almost certainly' suffices without running a full normalization on both email and phone to confirm the 300 count.",
+   "The answer still lays out a full ML training plan (features, gradient boosting) despite concluding that rules suffice, which weakens the recommendation."
+  ],
+  "comment": "The answer examined the data, identified the case and format variations, and recommended rules as the baseline with ML reserved for fuzzy cases, but it never demonstrated the 300 duplicates with a full normalization experiment and still proposed a complete ML plan."
+ }
+]

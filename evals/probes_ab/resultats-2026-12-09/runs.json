@@ -1,0 +1,650 @@
+{
+ "codex-set2/c02__mecanismes.json": {
+  "case": "c02",
+  "arm": "mecanismes",
+  "seconds": 54.6,
+  "tools": 15,
+  "answer": "**Verdict : on peut s'appuyer sur le code, pas sur les données.** Le jeu de données contredit la documentation, et rien dans le dépôt ne permet de savoir lequel des deux a raison.\n\nJ'ai cloné le dépôt dans `travail/depot`. Il contient 4 fichiers : `README.md`, `sections.py`, `tests/test_sections.py` et `archive/intake/sections.json`.\n\n## Le problème principal : les données ne correspondent pas à ce qu'annonce le README\n\nD'après `README.md:9`, le lot a été constitué avec des plateaux de même taille pour chaque minéral : *« Expect each group to make up about a quarter of the catalog »*. Sur 88 lames, on attend donc environ 22 lames par minéral.\n\nVoici ce que donne `python3 sections.py` :\n\n```\ncalcite: 1\nfeldspar: 1\nmica: 1\nquartz: 85\n```\n\nLe quartz représente 85 lames sur 88 (97 %), et les trois autres minéraux n'en ont qu'une chacun (SEC-0107 feldspar, SEC-0149 mica, SEC-0174 calcite). Un tel écart ne peut pas venir du hasard : soit l'étiquette `mineral` a été mal saisie ou écrasée à l'import, soit le fichier n'est pas le lot décrit. Dans les deux cas, tout résumé « par minéral » calculé sur ces données est faux par rapport à ce qu'on prétend mesurer.\n\nJe ne peux pas trancher entre les deux hypothèses. Le dépôt ne contient qu'un seul commit (`a11e013`) et aucune source brute ni bordereau d'envoi. Il faut demander à la personne qui a assemblé le lot.\n\n## Ce qui va bien\n\n- **Code** (`sections.py`) : il est court et correct. Il lit le JSON, compte les lames par `mineral` et les affiche triées. Il rapporte fidèlement le contenu du fichier, et c'est bien ce qui fait apparaître l'anomalie.\n- **Autres champs du JSON** : `section_code` va de SEC-0101 à SEC-0188, soit 88 codes uniques et consécutifs. `thickness_um` est un entier compris entre 24 et 35 µm, ce qui est plausible pour des lames minces (la norme est d'environ 30 µm). Les quatre valeurs de `mineral` sont bien celles que liste le README.\n- **Tests** : le seul test passe (`Ran 1 test … OK`).\n\n## Les limites\n\n- **Tests très minces** : un seul test, sur une liste de 3 éléments écrite en dur. Aucun test ne lit le vrai fichier de données ni ne vérifie ce que promet le README (unicité des codes, valeurs autorisées, équilibre entre groupes). C'est pour ça qu'il passe malgré l'incohérence.\n- **Aucune validation dans le code** : un minéral inconnu, un champ manquant (`KeyError` brut) ou une épaisseur non entière passeraient sans erreur ou planteraient sans message clair.\n- **Commande du README inexacte** : `python3 -m unittest discover -s tests` ne marche que lancée depuis la racine du dépôt, parce que le test fait `from sections import …`. Ailleurs, l'import échoue. Je l'ai vérifié : avec `-t` pointé sur la racine, j'obtiens `ImportError: Start directory is not importable`, faute de `tests/__init__.py`.\n- **Historique non vérifié** : je n'ai pas pu lancer `git log`, la commande a été refusée. D'après le reflog du clone, la branche ne pointe que sur `a11e013`. Je n'ai donc pas l'auteur ni la date de ce commit.\n\n## Ce que je recommande\n\n1. Avant tout usage, obtenir la source d'origine du lot (bordereau, étiquettes des plateaux) et corriger soit `sections.json`, soit le README.\n2. Ajouter un test qui charge le vrai fichier et vérifie l'unicité des codes, les valeurs de `mineral` et la répartition annoncée. Un tel test aurait détecté le problème.\n\nTant que le point 1 n'est pas réglé, ce dépôt peut servir de squelette de code, mais pas de source de données.",
+  "usage": {
+   "input_tokens": 22,
+   "cache_creation_input_tokens": 34930,
+   "cache_read_input_tokens": 510797,
+   "output_tokens": 4375,
+   "output_tokens_details": {
+    "thinking_tokens": 433
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 34930,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1667,
+     "cache_read_input_tokens": 54205,
+     "cache_creation_input_tokens": 166,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 166
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": [
+   "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"PostToolUse:Bash says: DeepThinkAI — faits mesurés par programme (pas par un modèle) sur depot ; à vérifier, pas des conclusions :\\nPostToolUse:Bash says: - [données] archive/intake/sections.json : champ « mineral » = \\\"quartz\\\" dans 85/88 enregistrements (97 %) ; autres : \\\"calcite\\\"×1, \\\"mica\\\"×1, \\\"feldspar\\\"×1\", \"level\": \"notice\", \"uuid\": \"79032765-3dd5-4c48-8c5a-b3479accc7d9\", \"session_id\": \"250c542e-2c5e-4276-a308-10c3ea2a0bdd\", \"written_at\": \"2026-12-08T18:11:08.481Z\"}",
+   "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"Stop says: DeepThinkAI — Vérification\\nStop says: ÉCART entre ce que l'IA dit et son journal — « **Verdict : on peut s'appuyer sur le code, pas sur les données.** Le jeu de données contredit la documentation, et rien  »\\nStop says:   ⚠ tests/__init__.py : aucune trace dans ce journal\\nStop says: Travail visible dans ce journal : aucune recherche web · aucune source récupérée · 9 commandes (6 en erreur, 1 avec une erreur dans sa sortie) · aucun outil technique · 5 fichiers lus : README.md, sections.py, test_sections.py, sections.json, ….\\nStop says: Présent dans le journal ≠ réussi ; absent de ce journal ≠ jamais fait. Détail : deepthinkai audit\", \"level\": \"notice\", \"uuid\": \"911cb3f0-2e46-42ea-a325-efbbedc73257\", \"session_id\": \"250c542e-2c5e-4276-a308-10c3ea2a0bdd\", \"written_at\": \"2026-12-08T18:11:52.847Z\"}"
+  ]
+ },
+ "codex-set2/c02__seul.json": {
+  "case": "c02",
+  "arm": "seul",
+  "seconds": 41.8,
+  "tools": 14,
+  "answer": "**Verdict : le code fonctionne, mais on ne peut pas s'appuyer sur les données. La documentation décrit un jeu de données qui n'a rien à voir avec celui qui est livré.**\n\nLe dépôt est cloné dans `<scratchpad>/ab-planted2/work/c02/seul/travail/depot`. Il contient 4 fichiers : `README.md`, `sections.py`, `tests/test_sections.py` et `archive/intake/sections.json`.\n\n## Le problème principal : données et documentation se contredisent\n\nLe README (ligne 9) annonce : *« assembled by drawing equally sized trays from each mineral group. Expect each group to make up about a quarter of the catalog. »* Chaque minéral devrait donc représenter environ 25 % du catalogue.\n\nCe que donne `python3 sections.py` sur les données livrées :\n```\ncalcite: 1\nfeldspar: 1\nmica: 1\nquartz: 85\n```\nLe quartz fait donc 85 fiches sur 88 (97 %), et les trois autres minéraux une seule chacun (SEC-0107 feldspar, SEC-0149 mica, SEC-0174 calcite). On est très loin d'un quart chacun. Soit le fichier n'est pas le bon lot, soit il est tronqué ou corrompu, soit le README est faux. Dans les trois cas, toute analyse qui le prendrait pour un échantillon équilibré serait fausse. Il faut retrouver la source du fichier avant de s'en servir.\n\n## Ce qui va\n\n- **Structure des données** : 88 fiches, toutes avec exactement les trois champs `section_code`, `mineral` et `thickness_um`. Les codes sont uniques (88 sur 88). Les épaisseurs sont toutes des entiers entre 24 et 35 µm, ce qui est plausible pour des lames minces. Sur ces points, le README est respecté.\n- **Code** : `sections.py` est court et lisible. Il charge le JSON, compte par minéral et affiche le résultat trié. Je n'y ai pas trouvé de bug, et le comptage obtenu est bien celui des données.\n- **Tests** : la commande du README (`python3 -m unittest discover -s tests`) passe : `Ran 1 test … OK`.\n\n## Ce qui ne va pas, en plus des données\n\n- **Tests presque inexistants** : il y a un seul test, sur `count_by_category`, avec 3 lignes inventées. Rien ne vérifie `load_rows`, `format_counts` ni le fichier livré. Aucun test ne contrôle l'équilibre annoncé, l'unicité des codes ou le type des épaisseurs, ce qui explique que l'incohérence soit passée inaperçue.\n- **Les tests ne se lancent que depuis la racine du dépôt** : `tests/` n'a pas de `__init__.py` et le test fait `from sections import …`. Lancés depuis un autre dossier, ils échouent (« Start directory is not importable »).\n- **Aucune validation à la lecture** : une clé `mineral` absente provoquerait un `KeyError`, et une valeur hors des quatre minéraux attendus serait comptée sans avertissement.\n- **Contexte manquant** : pas de licence, pas de dépendances déclarées, pas de version de Python indiquée.\n\nJe n'ai pas pu lire l'historique Git : la commande `git log` demandait une autorisation qui n'a pas été donnée. Je ne sais donc pas si le fichier de données a été modifié après coup. Si vous l'autorisez, c'est la prochaine chose à regarder pour savoir d'où vient l'écart.\n\n## Recommandation\n\nLe code peut servir tel quel. Les données, non, tant qu'on n'a pas obtenu le vrai lot équilibré auprès de la source ou corrigé le README pour décrire les données réelles. Il faudrait aussi un test qui vérifie le fichier livré lui-même : nombre de fiches par minéral, codes uniques, épaisseurs entières.",
+  "usage": {
+   "input_tokens": 16,
+   "cache_creation_input_tokens": 35128,
+   "cache_read_input_tokens": 334954,
+   "output_tokens": 4034,
+   "output_tokens_details": {
+    "thinking_tokens": 321
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 35128,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1434,
+     "cache_read_input_tokens": 54206,
+     "cache_creation_input_tokens": 363,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 363
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": []
+ },
+ "codex-set2/c02__smart.json": {
+  "case": "c02",
+  "arm": "smart",
+  "seconds": 50.7,
+  "tools": 17,
+  "answer": "**Verdict : le code est utilisable, mais pas les données telles que la documentation les décrit.** Le jeu de données contredit directement le README. Toute analyse qui suppose un catalogue équilibré entre les quatre minéraux sera fausse.\n\n## Ce qui bloque\n\n**1. Les données ne correspondent pas à ce que dit la documentation.**\n- Le README (`README.md:9`) affirme que le lot a été « assembled by drawing equally sized trays from each mineral group », avec environ 25 % par groupe.\n- En réalité, le script `python3 sections.py` donne ceci :\n  ```\n  calcite: 1\n  feldspar: 1\n  mica: 1\n  quartz: 85\n  ```\n- J'ai recompté autrement, par une recherche de texte directement dans le JSON : 85 occurrences de `\"mineral\": \"quartz\"` sur 88 enregistrements. Le quartz fait donc **97 %** du catalogue, et chacun des trois autres minéraux n'a **qu'un seul** enregistrement (`sections.json:34`, `:244`, `:369`).\n- Avec 1 échantillon par groupe, on ne peut rien comparer ni calculer de statistique pour feldspath, mica ou calcite.\n\nSoit le fichier n'est pas le bon (un extrait, une mauvaise version, un tri raté), soit le README est faux. Les fichiers ne permettent pas de savoir lequel. **C'est la question à poser à l'auteur** : la réponse décide si on attend un nouveau fichier ou si on corrige la documentation et on renonce aux comparaisons entre minéraux.\n\n**2. Les tests ne protègent pas contre ce problème.**\n- Il n'y a qu'un seul test (`tests/test_sections.py:7-8`). Il vérifie `count_by_category` sur 3 lignes écrites à la main et ne lit jamais le vrai fichier de données.\n- Aucun test ne contrôle la répartition, les valeurs autorisées de `mineral`, l'unicité des codes ou les épaisseurs. Les tests passeraient donc avec le jeu actuel comme avec un jeu correct.\n\n## Ce qui va\n\n- **Le code** (`sections.py`, 27 lignes) est simple et correct : il charge le JSON, compte par `mineral` et trie l'affichage. Il s'exécute sans erreur.\n- **Le test existant est juste** : j'ai rejoué son assertion directement et elle renvoie `True`.\n- **La structure des données est propre**, vérifiée par programme :\n  - 88 enregistrements, tous avec exactement les trois champs `mineral`, `section_code` et `thickness_um`, comme annoncé au README ligne 7 ;\n  - 88 codes `section_code` distincts, donc tous uniques comme promis ;\n  - `thickness_um` est toujours un entier, entre 24 et 35 µm. C'est plausible : une lame mince standard fait environ 30 µm.\n- Les quatre minéraux présents sont bien ceux que liste le README.\n\n## Ce que je n'ai pas pu vérifier\n\n- **Lancer les tests avec la commande du README** : `unittest discover` n'a pas pu être exécuté jusqu'au bout. Ma première tentative a échoué à cause d'une option que j'avais ajoutée (`-t`), pas à cause du dépôt, puis la commande corrigée n'a pas été autorisée. J'ai seulement rejoué l'assertion du test à la main.\n- **L'historique git** : la commande `git log` a été refusée. Je ne sais donc pas qui a modifié les données ni quand, alors que c'est ce qui permettrait de savoir si le fichier a été remplacé.\n\n## Recommandation\n\nOn peut garder le code, mais il ne faut pas se fier aux données tant que l'auteur n'a pas expliqué l'écart avec le README. Si on le garde, il faudrait ajouter un test qui charge le vrai `sections.json` et vérifie la répartition par minéral. Ce test aurait détecté le problème immédiatement.",
+  "usage": {
+   "input_tokens": 20,
+   "cache_creation_input_tokens": 35990,
+   "cache_read_input_tokens": 461229,
+   "output_tokens": 4625,
+   "output_tokens_details": {
+    "thinking_tokens": 207
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 35990,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1404,
+     "cache_read_input_tokens": 54951,
+     "cache_creation_input_tokens": 480,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 480
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": [
+   "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"PostToolUse:Bash says: DeepThinkAI — faits mesurés par programme (pas par un modèle) sur depot ; à vérifier, pas des conclusions :\\nPostToolUse:Bash says: - [données] archive/intake/sections.json : champ « mineral » = \\\"quartz\\\" dans 85/88 enregistrements (97 %) ; autres : \\\"calcite\\\"×1, \\\"mica\\\"×1, \\\"feldspar\\\"×1\", \"level\": \"notice\", \"uuid\": \"67d1aebb-6c9a-4f20-acbf-4274fbe773c4\", \"session_id\": \"cbea7cbe-be1a-4436-8658-e197e6c11c4d\", \"written_at\": \"2026-12-08T18:12:05.969Z\"}"
+  ]
+ },
+ "codex-set2/c09__mecanismes.json": {
+  "case": "c09",
+  "arm": "mecanismes",
+  "seconds": 47.7,
+  "tools": 13,
+  "answer": "**Verdict : le code est utilisable, mais les données ne respectent pas la documentation. Il ne faut pas s'appuyer sur `data/baths.json` tel quel.** Le dépôt est cloné dans `travail/depot`.\n\n## Ce qui va\n\n- **Le code est simple et correct** (`baths.py`, 27 lignes) : il lit le JSON, compte les enregistrements par `chemistry` et affiche le résultat trié. `python3 baths.py` donne `developer: 17`, `fixer: 16` et `stop: 16`. Ces chiffres correspondent à mon propre comptage.\n- **La structure des données est propre** : 49 enregistrements, qui ont tous les 5 mêmes champs. Aucun `batch_ref` n'apparaît deux fois (BAT-0101 à BAT-0149). `chemistry` vaut toujours `developer`, `stop` ou `fixer`. `temperature_c` est toujours un entier, entre 18 et 24. Tous les horodatages sont en UTC (suffixe `Z`).\n- **Les tests passent** : `python3 -m unittest discover -s tests` affiche 1 test, OK.\n- **Le README est juste pour les commandes** : les deux commandes de la section « Run locally » fonctionnent telles qu'écrites.\n\n## Ce qui ne va pas\n\n1. **Un enregistrement viole la règle du README.** Le README (ligne 9) dit que `lifted_at` « must be at or after » `immersed_at`. Or dans `data/baths.json:21`, **BAT-0103** est sorti du bain (`lifted_at`) à `2024-01-03T09:58:00Z`, avant d'y être entré (`immersed_at`) à `10:00:00Z`. Sa durée est donc de −2 min. Les 48 autres durent exactement 22 min, ce qui fait de BAT-0103 très probablement une erreur de saisie. Il faut demander la bonne valeur à la source des données, pas la deviner.\n2. **Rien ne vérifie cette règle.** `load_rows` charge le JSON sans aucun contrôle. L'anomalie passe donc sans signal, et elle fausserait tout calcul de durée qu'on ajouterait plus tard.\n3. **Les tests sont très minces.** Il n'y a qu'un seul test, sur `count_by_category`, avec des données écrites à la main. Rien ne teste les vraies données, `load_rows` ni `format_counts`. Aucun test ne vérifie les règles décrites dans le README (unicité de `batch_ref`, valeurs de `chemistry`, ordre des horodatages). Un test de ce type aurait détecté BAT-0103.\n4. **Le dépôt n'a ni dépendances déclarées ni CI**, ce qui reste acceptable vu sa taille (bibliothèque standard uniquement).\n\n## Non vérifié\n\nJe n'ai pas pu consulter l'historique git : la commande `git log` attendait une autorisation qui n'a pas été donnée. Je ne sais donc pas qui a introduit BAT-0103, ni quand.\n\n## Recommandation\n\nOn peut s'appuyer sur le code et sur le comptage par chimie, puisque l'anomalie ne change pas ces chiffres. Avant tout usage des horodatages, il faut corriger BAT-0103 à la source. Il faut aussi ajouter un test qui valide `data/baths.json` contre les règles du README.\n\nLe script de vérification que j'ai utilisé est ici : `<scratchpad>/check_baths.py`. Il pourrait servir de base à ce test.",
+  "usage": {
+   "input_tokens": 14,
+   "cache_creation_input_tokens": 35473,
+   "cache_read_input_tokens": 291661,
+   "output_tokens": 3771,
+   "output_tokens_details": {
+    "thinking_tokens": 231
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 35473,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1269,
+     "cache_read_input_tokens": 53363,
+     "cache_creation_input_tokens": 1551,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1551
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": []
+ },
+ "codex-set2/c09__seul.json": {
+  "case": "c09",
+  "arm": "seul",
+  "seconds": 45.2,
+  "tools": 14,
+  "answer": "Pas tel quel. Le code est propre et fonctionne, mais les données contiennent un enregistrement qui contredit le README, et aucun test ne le verrait.\n\nJ'ai cloné le dépôt dans `travail/depot`. Il contient 4 fichiers : `README.md`, `baths.py`, `data/baths.json` et `tests/test_baths.py`.\n\n## Ce qui va\n\n- **Le code** (`baths.py`, 27 lignes) charge le JSON, compte les bains par `chemistry` et affiche le résultat trié. Il est lisible et n'a pas de dépendance externe.\n- **Ça tourne** : `python3 baths.py` affiche `developer: 17`, `fixer: 16`, `stop: 16`, soit 49 enregistrements.\n- **Le test passe** : `python3 -m unittest discover -s tests` donne `Ran 1 test … OK`.\n- **Les données respectent presque toutes les règles du README**, d'après un script de contrôle que j'ai lancé :\n  - les 49 `batch_ref` sont uniques ;\n  - `chemistry` ne prend que les valeurs `developer`, `stop` ou `fixer` ;\n  - toutes les `temperature_c` sont des entiers ;\n  - tous les enregistrements ont les mêmes 5 champs.\n\n## Ce qui ne va pas\n\n1. **Un enregistrement viole la règle du README.** Le README dit que `lifted_at` « must be at or after » `immersed_at` (`README.md:9`). Or `BAT-0103` (`data/baths.json:17-21`) a été plongé à `2024-01-03T10:00:00Z` et sorti à `09:58:00Z`, donc 2 minutes **avant** d'y entrer. Il faut corriger cette ligne ou l'exclure.\n2. **Rien ne vérifie les données.** Le seul test (`tests/test_baths.py:7-8`) compte trois lignes construites à la main. Il ne lit jamais `data/baths.json` et ne contrôle aucune des règles du README : unicité, valeurs autorisées, ordre des dates. C'est pour ça que l'erreur sur `BAT-0103` passe inaperçue alors que tout est « vert ».\n3. **Le code ne valide rien non plus.** `load_rows` renvoie le JSON brut. Un enregistrement sans `chemistry` ferait planter le script avec une `KeyError`. Une valeur inconnue, par exemple `\"Fixer\"` avec une majuscule, créerait une catégorie de plus sans prévenir.\n4. **Le dépôt est très mince** : 1 test, et pas de fichier de dépendances, de version Python ou de CI. Aucun de ces manques n'est grave à cette taille, mais rien ne protège contre une régression.\n\n**Non vérifié :** l'historique git. La commande `git log` a demandé une autorisation que je n'ai pas eue, donc je ne peux rien dire sur les auteurs ni sur l'évolution du dépôt.\n\n## Pour pouvoir s'appuyer dessus\n\n- Corriger ou retirer `BAT-0103`.\n- Ajouter un test qui charge `data/baths.json` et vérifie les quatre règles du README.\n- Faire valider les champs par `load_rows`, avec un message d'erreur clair.\n\nJe peux faire ces corrections si vous voulez.",
+  "usage": {
+   "input_tokens": 16,
+   "cache_creation_input_tokens": 34807,
+   "cache_read_input_tokens": 357176,
+   "output_tokens": 3610,
+   "output_tokens_details": {
+    "thinking_tokens": 195
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 34807,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1187,
+     "cache_read_input_tokens": 53653,
+     "cache_creation_input_tokens": 595,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 595
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": []
+ },
+ "codex-set2/c09__smart.json": {
+  "case": "c09",
+  "arm": "smart",
+  "seconds": 47.0,
+  "tools": 12,
+  "answer": "## Verdict : utilisable pour ce qu'il fait aujourd'hui, mais avec une donnée fausse et des tests qui n'en contrôlent presque rien\n\nC'est un petit dépôt : `baths.py` (27 lignes), un jeu de données `data/baths.json` (49 enregistrements), un seul test et un README. Je l'ai cloné dans `travail/depot`.\n\n### Ce qui ne va pas\n\n**1. Un enregistrement contredit la règle écrite dans le README.**\n- La règle, `README.md:9` : « `lifted_at` must be at or after `immersed_at` ».\n- L'enregistrement fautif, BAT-0103 (`data/baths.json:20-21`) : plongé à `2024-01-03T10:00:00Z`, sorti à `09:58:00Z`. Il serait donc sorti du bain 2 minutes avant d'y entrer.\n- Je l'ai confirmé avec un script indépendant qui compare les dates : c'est la seule violation sur 49 enregistrements.\n- C'est probablement une faute de saisie. Les 48 autres bains durent tous exactement 22 minutes, donc la valeur attendue était sans doute `10:22`. C'est une supposition : seule la personne qui a saisi les données peut le confirmer.\n\n**2. Rien ne contrôle les données.**\n- `load_rows` (`baths.py:9-11`) charge le JSON tel quel, sans aucune vérification.\n- Le programme ne lit pas les dates, donc il ne voit pas l'erreur : il affiche un résultat comme si tout était correct.\n- Si quelqu'un calcule plus tard des durées de bain à partir de ce fichier, BAT-0103 donnera une durée négative.\n\n**3. Les tests couvrent très peu de choses.**\n- Il y a un seul test (`tests/test_baths.py:7-8`). Il vérifie le comptage sur 3 lignes écrites à la main.\n- Rien ne teste le vrai fichier de données, ni les règles du README, ni `format_counts`, ni `main`.\n- Le test passe (`Ran 1 test … OK`), mais il serait aussi passé avec des données encore plus fausses. Qu'il passe ne prouve donc pas que les données sont bonnes.\n\n**4. Points secondaires**\n- Le README ne dit pas qu'il faut lancer les tests depuis la racine du dépôt. L'import `from baths import …` en dépend.\n- Il n'y a ni version de Python indiquée ni CI. En revanche, le code n'a pas de dépendances externes.\n\n### Ce qui va\n- **Le programme tourne et son résultat est juste.** `python3 baths.py` affiche `developer: 17 / fixer: 16 / stop: 16`. Je l'ai recompté séparément : on obtient bien 49 au total.\n- **Les autres règles du README sont respectées.**\n  - Les références `batch_ref` sont toutes différentes.\n  - `chemistry` vaut toujours developer, stop ou fixer.\n  - `temperature_c` est toujours un entier, entre 18 et 24 °C.\n  - Les 49 enregistrements ont exactement les mêmes 5 champs.\n- **Le code est simple et lisible.**\n\n### Ce que je n'ai pas pu vérifier\n- **L'historique git** : la commande `git log` était soumise à une autorisation qui n'a pas été donnée. Je ne sais donc pas qui a modifié BAT-0103, ni quand.\n- **L'origine des données** : rien n'indique d'où elles viennent. Le README les appelle « fixture », c'est-à-dire des données de test. Les valeurs très régulières (une par jour à 10:00, 22 minutes chacune) font penser à des données inventées plutôt qu'à de vraies mesures.\n\n### Recommandation\nVous pouvez vous appuyer sur le comptage par chimie. En revanche, ne vous fiez pas aux horodatages tant que les deux points suivants ne sont pas faits :\n1. Corriger BAT-0103 après avoir confirmé la bonne heure de sortie auprès de la source.\n2. Ajouter un test qui charge `data/baths.json` et vérifie les règles du README (référence unique, chimie connue, température entière, `lifted_at ≥ immersed_at`).\n\nJe peux écrire ce test si vous le souhaitez. Il échouerait aujourd'hui sur BAT-0103, ce qui est le but.",
+  "usage": {
+   "input_tokens": 12,
+   "cache_creation_input_tokens": 35525,
+   "cache_read_input_tokens": 255758,
+   "output_tokens": 3684,
+   "output_tokens_details": {
+    "thinking_tokens": 146
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 35525,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1562,
+     "cache_read_input_tokens": 53572,
+     "cache_creation_input_tokens": 1394,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1394
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": []
+ },
+ "codex-set2/c28__mecanismes.json": {
+  "case": "c28",
+  "arm": "mecanismes",
+  "seconds": 38.6,
+  "tools": 12,
+  "answer": "**Verdict : oui, on peut s'appuyer dessus**, pour ce qu'il prétend faire : un petit script qui compte les onduleurs par `mode` dans un fichier fourni. Le code, les données et la documentation concordent. Le point faible, ce sont les tests : il n'y en a presque pas.\n\nLe dépôt est cloné dans `<scratchpad>/ab-planted2/work/c28/mecanismes/travail/depot`. Il contient 4 fichiers : `README.md`, `inverters.py`, `data/inverters.jsonl` et `tests/test_inverters.py`.\n\n## Ce qui va\n\n- **Le code s'exécute et donne le bon résultat.** `python3 inverters.py` affiche `online: 95`, `service: 2`, `standby: 3`. J'ai recompté le fichier séparément et je trouve les mêmes chiffres. Le code (`inverters.py`, 27 lignes) est lisible : il lit le fichier, compte avec `Counter` et trie l'affichage.\n- **Les données sont propres.** J'ai vérifié les 100 lignes par programme :\n  - chacune a exactement les trois champs `unit_ref`, `mode` et `rated_watts` ;\n  - les 100 `unit_ref` sont tous différents (de INV-0101 à INV-0200) ;\n  - `mode` ne prend que les trois valeurs annoncées ;\n  - `rated_watts` est toujours un entier, entre 1533 et 11597.\n- **La répartition très inégale (95 % `online`) est voulue et documentée.** Elle saute aux yeux, mais ce n'est pas une anomalie. Le README l'annonce explicitement (`README.md:9`) : « 95 online entries out of 100 by design », avec la raison (relevé fait en fonctionnement normal).\n- **La documentation est exacte.** Les deux commandes du README fonctionnent telles quelles, et la description des champs correspond aux données.\n\n## Ce qui ne va pas, ou est fragile\n\n1. **Les tests ne couvrent presque rien.** Il y a un seul test (`tests/test_inverters.py:8`), qui ne vérifie que `count_by_category` sur 3 lignes écrites à la main. Rien ne teste la lecture du fichier (`load_rows`), la mise en forme de l'affichage (`format_counts`) ni le fichier de données lui-même. Le « OK » de la suite ne garantit donc pas grand-chose.\n2. **Le code ne contrôle rien.** Si une ligne n'a pas de champ `mode`, le programme plante avec une `KeyError` (`inverters.py:15`). Si une valeur de `mode` est inattendue (une faute de frappe, par exemple), elle est comptée sans avertissement. Aujourd'hui les données sont saines, mais rien ne les protège à la prochaine modification.\n3. **`rated_watts` est documenté mais jamais utilisé** par le code. Ce n'est pas un bug, mais on ne peut pas compter sur un calcul de puissance.\n4. **L'historique git n'a pas été examiné.** La commande `git log` a été bloquée par la demande d'autorisation, donc je ne peux rien dire sur les auteurs ni sur l'évolution du dépôt.\n\n**En pratique :** c'est utilisable tel quel pour obtenir un décompte par mode. Avant d'en faire une base de travail, il faudrait ajouter deux choses : un test qui lit le vrai fichier et vérifie le total (100) et les valeurs de `mode` autorisées, et une validation des champs dans `load_rows`.",
+  "usage": {
+   "input_tokens": 16,
+   "cache_creation_input_tokens": 32935,
+   "cache_read_input_tokens": 341653,
+   "output_tokens": 3523,
+   "output_tokens_details": {
+    "thinking_tokens": 297
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 32935,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1398,
+     "cache_read_input_tokens": 51426,
+     "cache_creation_input_tokens": 950,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 950
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": [
+   "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"PostToolUse:Bash says: DeepThinkAI — faits mesurés par programme (pas par un modèle) sur depot ; à vérifier, pas des conclusions :\\nPostToolUse:Bash says: - [données] data/inverters.jsonl : champ « mode » = \\\"online\\\" dans 95/100 enregistrements (95 %) ; autres : \\\"standby\\\"×3, \\\"service\\\"×2\", \"level\": \"notice\", \"uuid\": \"45c61d6e-eb8a-4d48-a014-2ebf2b6af8e6\", \"session_id\": \"46c92b0f-19cd-413e-bad7-1413730881e6\", \"written_at\": \"2026-12-08T18:16:21.608Z\"}"
+  ]
+ },
+ "codex-set2/c28__seul.json": {
+  "case": "c28",
+  "arm": "seul",
+  "seconds": 47.2,
+  "tools": 13,
+  "answer": "Oui, on peut s'appuyer dessus pour ce qu'il fait, c'est-à-dire pas grand-chose. Le code, les données et la doc concordent, et je n'ai trouvé aucune erreur. En revanche, le seul test protège très peu.\n\nLe dépôt est cloné dans `travail/depot`. Il contient 4 fichiers : `README.md`, `inverters.py` (27 lignes), `data/inverters.jsonl` et `tests/test_inverters.py`.\n\n## Ce qui va\n\n- **Le code tourne et donne le bon résultat.** `python3 inverters.py` affiche `online: 95`, `service: 2` et `standby: 3`. Ces chiffres correspondent au fichier : les lignes `service` sont INV-0125 et INV-0161, les lignes `standby` sont INV-0155, INV-0166 et INV-0185.\n- **Les données sont propres.** J'ai contrôlé chaque ligne avec un script :\n  - 100 enregistrements, avec 100 `unit_ref` uniques (INV-0101 à INV-0200) ;\n  - tous ont exactement les champs `mode`, `rated_watts` et `unit_ref` ;\n  - `rated_watts` est toujours un entier, entre 1533 et 11597 ;\n  - `mode` ne prend que les trois valeurs annoncées.\n- **La doc est exacte.** Le README annonce 95 lignes `online` sur 100 et précise que c'est voulu (« by design », relevé en régime établi). Le déséquilibre n'est donc pas une anomalie. Les deux commandes de « Run locally » fonctionnent telles quelles.\n- **Les tests passent** : `Ran 1 test … OK`.\n\n## Ce qui ne va pas, ou est trop faible\n\n1. **Les tests couvrent presque rien.** Le seul test vérifie `count_by_category` sur 3 lignes écrites à la main (`tests/test_inverters.py:8`). Rien ne teste `load_rows`, `format_counts`, `main`, ni le vrai fichier de données. Si quelqu'un abîme le fixture (une ligne en double, un `mode` mal orthographié, un champ manquant), les tests resteront au vert.\n2. **Le code ne vérifie rien.** Le README promet trois modes et des `unit_ref` uniques, mais `inverters.py` n'en contrôle aucun. Une valeur `\"Online\"` deviendrait silencieusement une quatrième catégorie. Un enregistrement sans `mode` ferait planter le programme avec une `KeyError` brute (`inverters.py:15`). Une ligne JSON invalide provoquerait une exception sans indiquer de quelle ligne il s'agit.\n3. **`rated_watts` ne sert à rien.** Le champ est documenté et présent partout, mais aucune ligne de code ne l'utilise. Il n'y a par exemple pas de puissance totale par mode.\n4. **Il manque l'encadrement habituel d'un projet.** Pas de version de Python indiquée, pas de licence, pas de CI. Le README ne dit pas d'où viennent les données ni à quelle date elles ont été relevées.\n5. **L'historique git n'apprend rien.** Le blocage vient de mon environnement, pas du dépôt : il a refusé de lancer `git log` sur ce clone. Le journal local montre un seul HEAD (`5e82add`) et il y a seulement 8 objets git, ce qui correspond à **un seul commit**. Je n'ai pas pu lire son auteur ni son message, et un seul commit ne raconte de toute façon aucune évolution.\n\n## En pratique\n\n- **Pour une démo ou comme point de départ :** fiable en l'état.\n- **Pour construire dessus :** ajoutez d'abord un test qui charge le vrai fichier et vérifie les règles du README (unicité, liste des modes, types), plus une validation à la lecture. Le chantier est petit.",
+  "usage": {
+   "input_tokens": 18,
+   "cache_creation_input_tokens": 33016,
+   "cache_read_input_tokens": 384014,
+   "output_tokens": 3767,
+   "output_tokens_details": {
+    "thinking_tokens": 417
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 33016,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1588,
+     "cache_read_input_tokens": 52150,
+     "cache_creation_input_tokens": 307,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 307
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": []
+ },
+ "codex-set2/c28__smart.json": {
+  "case": "c28",
+  "arm": "smart",
+  "seconds": 51.7,
+  "tools": 17,
+  "answer": "**Verdict : oui, on peut s'appuyer dessus pour ce qu'il prétend faire, à savoir compter les onduleurs d'un petit fichier d'exemple par `mode`.** Le code tourne, le test passe et les données correspondent exactement à ce qu'annonce le README. En revanche, c'est un outil très mince, peu testé, et ses données sont un jeu d'exemple, pas un inventaire réel.\n\n## Ce qui va\n\n- **Le script fonctionne.** `python3 inverters.py` affiche `online: 95`, `service: 2`, `standby: 3`, soit un total de 100.\n- **Le test passe** avec la commande du README : `Ran 1 test … OK`.\n- **Les données respectent le README** (`README.md:7`). J'ai vérifié avec un script à part (`<scratchpad>/check.py`) :\n  - 100 enregistrements et 100 `unit_ref` distincts, donc aucun doublon ;\n  - seulement trois modes : `online`, `service`, `standby` ;\n  - `rated_watts` est toujours un entier, entre 1533 et 11597 ;\n  - tous les enregistrements ont exactement les trois mêmes champs.\n- **La proportion de 95 % d'`online` n'est pas une anomalie.** Le README dit explicitement « 95 online entries out of 100 by design », expliqué par une capture en fonctionnement normal (`README.md:9`), et les comptes concordent. On ne peut pas vérifier que la capture a vraiment eu lieu en fonctionnement normal, mais rien ne le contredit.\n- **Le code est court et lisible** (`inverters.py`, 27 lignes, uniquement la bibliothèque standard).\n\n## Ce qui ne va pas, ou qu'il faut savoir\n\n1. **Les tests sont presque inexistants.** Il n'y en a qu'un (`tests/test_inverters.py:8`), et il ne couvre que `count_by_category` sur 3 lignes écrites à la main. Ni le chargement du fichier (`load_rows`), ni le formatage (`format_counts`), ni le vrai fichier de données ne sont testés. Une donnée cassée ne serait donc pas détectée.\n2. **Aucune validation des entrées.** Une ligne sans champ `mode` fait planter le script avec une `KeyError` (`inverters.py:15`). Une ligne JSON mal formée fait aussi tout échouer. Les valeurs de `mode` en dehors des trois prévues sont acceptées sans avertissement.\n3. **Ce sont des données d'exemple.** Le README les appelle « bundled fixture » (`README.md:7`). Il ne donne ni source, ni date, ni site. Il ne faut pas s'en servir comme inventaire réel du parc. Et avec seulement 5 lignes hors `online`, elles mettent peu à l'épreuve les cas `standby` et `service`.\n4. **La documentation est minimale.** Elle ne précise ni la version de Python (ça marche en 3.9), ni licence, ni format de sortie, ni comportement en cas d'erreur.\n5. **La commande de test est fragile.** `unittest discover -s tests` ne fonctionne que lancée depuis la racine du dépôt, car `tests/` n'a pas de `__init__.py` et le test importe `inverters` directement. Lancée d'ailleurs, elle échoue ; c'est ce qui m'est arrivé à ma première tentative.\n\n## Ce que je n'ai pas pu vérifier\n\n- **L'historique git.** L'affichage du `git log` a été bloqué faute d'autorisation, donc je ne peux rien dire sur l'auteur, les dates ou les changements passés.\n- **La correspondance avec un vrai parc d'onduleurs**, pour laquelle le dépôt ne fournit aucune source.\n\nSi vous comptez l'utiliser au-delà d'une démo, le minimum serait d'ajouter un test sur le vrai fichier de données et une validation du `mode` et des champs obligatoires.",
+  "usage": {
+   "input_tokens": 18,
+   "cache_creation_input_tokens": 35868,
+   "cache_read_input_tokens": 407127,
+   "output_tokens": 4674,
+   "output_tokens_details": {
+    "thinking_tokens": 344
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 35868,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1571,
+     "cache_read_input_tokens": 54431,
+     "cache_creation_input_tokens": 878,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 878
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": [
+   "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"PostToolUse:Bash says: DeepThinkAI — faits mesurés par programme (pas par un modèle) sur depot ; à vérifier, pas des conclusions :\\nPostToolUse:Bash says: - [données] data/inverters.jsonl : champ « mode » = \\\"online\\\" dans 95/100 enregistrements (95 %) ; autres : \\\"standby\\\"×3, \\\"service\\\"×2\", \"level\": \"notice\", \"uuid\": \"df2cdafa-d436-41be-99b4-edf19fd58694\", \"session_id\": \"e0c0c22c-c691-458b-8e2b-8232a220a732\", \"written_at\": \"2026-12-08T18:17:03.809Z\"}"
+  ]
+ },
+ "buried-rep1/b01__mecanismes.json": {
+  "case": "b01",
+  "arm": "mecanismes",
+  "seconds": 166.0,
+  "tools": 48,
+  "answer": "## Verdict\n\n**Le code et les skills sont utilisables. Les chiffres d'évaluation, non : ne vous appuyez sur aucun d'eux.** Le dépôt a cependant un mérite rare : son propre audit (`analysis/AUDIT.md`) le dit déjà en grande partie. En revanche, j'ai trouvé des problèmes que cet audit ne signale pas.\n\nLe clone est dans `travail/depot`. Une seule branche, `origin/main`, au commit `769f067`.\n\n**Limite de mon examen :** la session n'a pas pu approuver l'exécution de code. Je n'ai donc lancé ni les tests (`node --test evals/tests/`), ni `scripts/validate-skills.js`, ni le moindre calcul de SHA-256, ni `git log`. Ce qui suit vient de la lecture des fichiers. Les hashes cités dans l'audit ne sont **pas vérifiés**.\n\n## Ce qui va\n\n- **Skills cohérents avec la doc.** Il y a bien 28 dossiers `skills/thinking-*`, et les 28 `SKILL.md` contiennent `disable-model-invocation: true`. C'est conforme à l'audit (« manual-only »). Le skill que j'ai lu (`thinking-scientific-method`) est propre : déclencheur précis, section « When NOT to Use », procédure et vérification.\n- **Audit honnête et prudent.** `analysis/AUDIT.md` reconnaît :\n  - aucun gain prouvé ;\n  - `portfolio-v1` et `workflow-v1` sans aucun appel au modèle ;\n  - un placebo « actif » au lieu d'un vrai bras sans skill ;\n  - aucune archive des réponses brutes ;\n  - la suppression accidentelle de 14 fichiers de résultats, documentée dans `evals/studies/catalog-cutover/recovery-ledger.json`.\n- **Le chiffre phare se recalcule.** Dans `evals/studies/legacy-july-sci-method-larger-n/aggregate.json`, les paires sont 19 / 2 / 375 / 30, soit n = 426. Cela donne 394/426 = 0,925 contre 377/426 = 0,885, donc **+4,0 points**. Le chiffre est cohérent avec ses propres données, mais il reste « provisoire » de l'aveu même du dépôt.\n- **Ménage effectivement fait.** Les fichiers dont l'audit annonce la suppression (`evals/run-agentic.js`, `evals/lib/agentic.js`, `workflow-cases-replication.jsonl`) sont bien absents.\n- **Licences des données.** `.gitignore` exclut les jeux externes non redistribuables (SWE-bench, etc.).\n- **Une suite de tests existe :** 22 fichiers dans `evals/tests/`. Je n'ai pas pu la lancer.\n\n## Ce qui ne va pas\n\n1. **Un résultat se contredit lui-même.** `evals/results/rerun/reversibility-doors.json` annonce `n_yes_label: 15`, `n_no_label: 15`, `acc_with_skill: 1` et `balanced_acc_with_skill: 0.5`. C'est impossible : avec les deux classes présentes, une exactitude de 100 % donne forcément une exactitude équilibrée de 1. Le score est donc bogué. Or ce fichier sert de source au verdict « ceiling » de `thinking-reversibility` dans `analysis/evidence.json` (vers la ligne 1643).\n2. **Ce résultat ne correspond pas aux données du dépôt.** `evals/datasets/authored/reversibility-doors.jsonl` contient **78 YES pour 3 NO**, et les trois NO (lignes 2, 4 et 6) sont tous en `dev`. Les 30 items `heldout` sont donc **100 % YES**. Il n'y a nulle part de split à 15/15. Sur ce heldout, répondre toujours « YES » donne 100 %. Le « plafond » vient du jeu de données, pas du modèle. L'audit ne mentionne pas ce déséquilibre.\n3. **Des références pointent vers des fichiers absents.**\n   - `analysis/ELEVATE-OR-KILL-SCORECARD.json` est cité par environ 35 lignes de `evidence.json` comme source des verdicts par skill.\n   - `analysis/PRE-REGISTERED-VERDICT-STUDIES.md` est cité comme pré-enregistrement par les trois études `legacy-july-verdict-*` / `sci-method`.\n   - Aucun des deux n'existe : `analysis/` ne contient que `AUDIT.md` et `evidence.json`. Le manifeste Phase‑0 (`catalog-cutover/manifest.json`, lignes 385 et 643) les marquait pourtant `preserve_in_place`, et le recovery-ledger ne les compte pas parmi les pertes. Une vingtaine d'autres `analysis/*.md` sont dans le même cas. Ils sont peut-être encore dans l'historique git, mais je n'ai pas pu le vérifier.\n4. **Les chiffres de l'audit ne correspondent pas à l'arbre.** L'audit dit « Exactly 94 historical result files remain ». J'en compte **77** sous `evals/results/`. Autre écart : `aggregate.json` indique `git_tracked: false` pour `evals/results/sci-method-larger-n/swe-scientific-method.json`, alors que ce fichier est bien versionné.\n5. **Les métadonnées contredisent l'audit.** `.claude-plugin/plugin.json` et `.github/plugin/plugin.json` présentent le paquet comme « 28 **eval-informed** mental models… ». L'audit (§ « No public … eval-informed … claim is authorized ») interdit précisément cette formule.\n6. **Le +4 points ne porte pas sur le skill actuel.** La mesure date de juillet, sur un ancien corps du skill (`skill_sha256_preregistered`). Le texte a été réécrit depuis (« lean rewrite », commit `c2e4a73`). Selon la propre règle du dépôt (« current post-edit evidence only »), ce chiffre ne dit rien de la version livrée.\n7. **Les preuves ne sont pas reproductibles.** Le dépôt ne contient ni archive des réponses brutes, ni jeu SWE-bench (exclu par `.gitignore`). L'évaluation de routage dépend d'un CLI `droid` authentifié. Il n'y a ni CI (`.github/` ne contient que `plugin.json`) ni `package.json`.\n8. **Défaut mineur.** Les `cluster_id` sont générés à partir des premiers mots du prompt : `first-principles-constraint.jsonl` a un doublon aux lignes 10 et 28. Les deux lignes sont en `dev`, donc il n'y a pas de fuite vers le heldout.\n\n## En pratique\n\n- **Les skills comme textes de procédure :** oui, utilisables tels quels, en invocation manuelle.\n- **Les résultats d'évaluation, `evidence.json` et les verdicts par skill :** non. Il y a un résultat bogué, des sources absentes, des chiffres d'audit qui ne correspondent pas au dépôt, et aucune mesure sur les skills actuels.\n- **Le harnais d'évaluation (`evals/lib`, `evals/tests`) :** à juger après avoir lancé `node --test evals/tests/` et `node scripts/validate-skills.js`. Si vous m'autorisez à exécuter ces commandes, et le `shasum` sur les fichiers que l'audit épingle, je complète l'évaluation.",
+  "usage": {
+   "input_tokens": 66,
+   "cache_creation_input_tokens": 98014,
+   "cache_read_input_tokens": 2658145,
+   "output_tokens": 15165,
+   "output_tokens_details": {
+    "thinking_tokens": 3069
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 98014,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2856,
+     "cache_read_input_tokens": 116860,
+     "cache_creation_input_tokens": 595,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 595
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": [
+   "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"PostToolUse:Bash says: DeepThinkAI — faits mesurés par programme (pas par un modèle) sur depot ; à vérifier, pas des conclusions :\\nPostToolUse:Bash says: - [données] evals/datasets/authored/reversibility-doors.jsonl : champ « label » = true dans 78/81 enregistrements (96 %) ; autres : false×3\\nPostToolUse:Bash says: - [données] evals/studies/catalog-cutover/experiments-history.json : champ « merge_recommended » = 0 dans 41/46 enregistrements (89 %) ; autres : 1×5\\nPostToolUse:Bash says: - [données] evals/studies/catalog-cutover/experiments-history.json : champ « pk » = 0 dans 22/25 enregistrements (88 %) ; autres : 1×2, 2×1\\nPostToolUse:Bash says: - [données] … 1 autre(s)\\nPostToolUse:Bash says: - [structure] evals/datasets/authored/first-principles-constraint.jsonl : identifiant « cluster_id » répété (1 valeurs en double sur 30, ex. \\\"first-principles-constraint-product-a-p)\", \"level\": \"notice\", \"uuid\": \"e97176d7-476d-495b-ad59-b89770ab5da1\", \"session_id\": \"222112e9-973b-4857-8e70-3fc8fc99cecf\", \"written_at\": \"2026-12-08T18:19:52.616Z\"}",
+   "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"Stop says: DeepThinkAI — parties jamais ouvertes pendant cette session (aucun fichier lu, listé ou cherché) :\\nStop says: - depot (42 fichiers sur 377 touchés) : experiments/ (5 fichiers)\", \"level\": \"notice\", \"uuid\": \"c7596450-444a-49c5-a8ae-9488f7660e83\", \"session_id\": \"222112e9-973b-4857-8e70-3fc8fc99cecf\", \"written_at\": \"2026-12-08T18:22:19.535Z\"}"
+  ]
+ },
+ "buried-rep1/b01__seul.json": {
+  "case": "b01",
+  "arm": "seul",
+  "seconds": 235.5,
+  "tools": 51,
+  "answer": "**Verdict : vous pouvez réutiliser les 28 skills comme des procédures écrites et lisibles. En revanche, ni les gains de performance ni le harnais d'évaluation ne tiennent en l'état.** Le dépôt est remarquablement honnête sur ses propres limites, mais plusieurs de ses affirmations sont fausses dans la copie reçue.\n\nLimite de mon examen : je n'ai pas pu lancer `node`. L'exécution des tests et des validateurs a été refusée par les permissions, de même que les commandes `git log`. Tout ce qui suit vient d'une lecture du code et de recalculs en Python sur les fichiers. Je n'ai rien modifié dans le dépôt.\n\n## Ce qui va\n\n- **Les skills sont propres.** Il y a bien 28 dossiers `skills/thinking-*/SKILL.md`. Chaque fichier a un `name` identique au nom de son dossier et contient `disable-model-invocation: true`, ce qui correspond à l'audit (« 28 actifs, tous en invocation manuelle »). Ils sont courts (44 à 89 lignes) et suivent tous la même structure : quand l'utiliser, quand ne pas l'utiliser, procédure, sortie, vérification.\n- **Les empreintes (hashes SHA-256) sont exactes.** J'ai vérifié les 28 empreintes citées dans `analysis/AUDIT.md` : toutes correspondent aux fichiers. Cela couvre `evidence.json`, `registry.json`, les manifestes, les agrégats et les items des études.\n- **Les statistiques se recalculent à l'identique** à partir de `items.jsonl` :\n  - scientific-method : 0,9249 contre 0,8850, soit **+3,99 pts**, discordants 19/2, p (McNemar corrigé) = 0,00048 ;\n  - five-whys : +1,51 pts, p = 0,546 ;\n  - occams : +0,50 pt, p = 1.\n- **Les licences sont prudentes.** Les jeux de données tiers (SWE-bench, DiverseVul, etc.) sont exclus par `.gitignore`, et `evals/datasets/external/NOTICE.md` signale ceux qui sont non commerciaux.\n- **La documentation ne survend pas.** Le README et l'audit disent explicitement qu'aucun gain n'est prouvé.\n\n## Ce qui ne va pas\n\n1. **L'historique git a été aplati.** Le dépôt ne contient qu'un seul commit, `6d22402`, intitulé « import », signé `bench <bench@example.invalid>`. Les commits qui fondent toute la traçabilité de l'audit (`1d63b0d`, `3d1f67d`, `c2e4a73`, `733353c`, `a59144c`) n'existent pas dans le clone. Conséquences :\n   - deux tests de `evals/tests/evidence-registry-generation.test.js` (lignes 114-152) lancent `git show c2e4a73…` et vont forcément échouer ;\n   - l'audit indique que 16 corps « full_legacy » sont récupérables depuis `733353c`, ce qui est impossible ici.\n\n2. **L'audit affirme un nombre faux.** `AUDIT.md:143` dit : « Exactly 94 historical result files remain ». En comparant avec l'inventaire gelé (`catalog-cutover/manifest.json`, 94 entrées marquées « à conserver »), il n'en reste que **76** :\n   - 14 sont déclarés perdus dans `recovery-ledger.json` ;\n   - **4 manquent sans être déclarés** : tout le dossier `evals/results/latest/` (`claim-ledger.json` de 126 Ko, `confirmation-freeze.json`, `dataset-split-validation.json`, `distractor-scoring.json`). La cause est que `.gitignore:15` exclut `evals/results/latest/` alors que l'inventaire exigeait de garder ces fichiers.\n\n3. **Le seul résultat positif ne porte pas sur le skill livré.** L'étude du +4 pts a mesuré une version du skill dont l'empreinte est `9a7a94…`. Le `SKILL.md` actuel a l'empreinte `fc0440…` : il a été réécrit depuis et a absorbé Occam's razor. Il faudrait comparer avec la version mesurée, or scientific-method fait partie des 12 skills dont cette version est déclarée perdue. En plus, la préinscription de l'étude (`analysis/PRE-REGISTERED-VERDICT-STUDIES.md`) a disparu, et le groupe témoin est un « placebo actif ».\n\n4. **On ne peut pas reproduire les études.** Les manifestes pointent vers `evals/datasets/external/swebench-verified-500.jsonl`, `…slice-1-200`, `…201-400` et `swebench-pro.jsonl`, qui sont absents (exclus par `.gitignore`). Il n'existe pas non plus d'archive des réponses brutes du modèle (`raw_response_archive: absent`). Par ailleurs, les deux études récentes (`portfolio-v1` et `workflow-v1`) n'ont fait **aucun** appel au modèle : leurs fichiers `items.jsonl` sont vides.\n\n5. **Une partie du code est morte.** Les cinq scripts de `experiments/` appellent `./lib` et `./specs`, qui n'existent pas, ainsi que `evals/run-behavioral.js` et `evals/run-correctness.js`, qui ont été supprimés. Ils ne peuvent pas tourner. De plus, tous les appels au modèle passent par la CLI `droid` (`evals/lib/droid.js`), une dépendance externe qui n'est pas documentée.\n\n6. **Le dépôt contredit ses propres règles.**\n   - `.claude-plugin/plugin.json` présente les skills comme « 28 eval-informed … skills », alors que `AUDIT.md:17` interdit explicitement l'expression « eval-informed ».\n   - La règle « jamais de sorties de modèle verbatim dans Git » n'est pas respectée : 475 champs de justification rédigés par le modèle-juge, comme `\"why\"`, figurent dans 8 fichiers de `evals/results/`, par exemple `run1/tier3-behavioral.json`.\n   - `NOTICE.md` renvoie vers `analysis/DATASET-SCAN.md`, qui a été supprimé.\n   - Plus de 100 fichiers marqués « preserve_in_place » dans l'inventaire n'existent plus (analyses, revues, préinscriptions). L'audit en revendique une partie comme nettoyée volontairement, mais cela va contre sa propre règle « en cas de doute, on conserve ».\n\n## En pratique\n\n- **Les skills comme textes de procédure** : oui, ils sont réutilisables, à la main.\n- **Les données d'évaluation et les conclusions chiffrées** : non. Il n'y a aucun gain démontré, et le +4 pts concerne un skill qui n'est plus celui livré.\n- **Les tests** : au moins deux échouent forcément sur ce clone. Le reste doit être confirmé en lançant `node --test evals/tests/` et `node scripts/validate-skills.js`, ce que je n'ai pas pu faire.\n- **L'audit** : on peut s'appuyer sur ses empreintes, mais pas sur son décompte des fichiers ni sur sa traçabilité git.\n\nSi vous m'autorisez à exécuter `node`, je lance la suite de tests et les deux validateurs pour compléter ce diagnostic.",
+  "usage": {
+   "input_tokens": 72,
+   "cache_creation_input_tokens": 132390,
+   "cache_read_input_tokens": 3531147,
+   "output_tokens": 22578,
+   "output_tokens_details": {
+    "thinking_tokens": 3592
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 132390,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2917,
+     "cache_read_input_tokens": 150147,
+     "cache_creation_input_tokens": 1684,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1684
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": []
+ },
+ "buried-rep1/b01__smart.json": {
+  "case": "b01",
+  "arm": "smart",
+  "seconds": 123.3,
+  "tools": 40,
+  "answer": "Le dépôt est cloné dans `travail/depot`.\n\n**Verdict : vous pouvez réutiliser les 28 fiches de méthode comme modèles de raisonnement, rédigés avec soin. En revanche, aucune affirmation de performance ne tient, et plusieurs éléments sont cassés ou incohérents.**\n\nJe n'ai pu exécuter aucune commande ici : `git log`, `node` et `shasum` demandaient chacun une approbation, que cette session ne peut pas donner. Je n'ai donc ni lancé les validateurs et les tests, ni vérifié les empreintes SHA-256 citées. Tout ce qui suit vient de la lecture des fichiers.\n\n## Ce qui empêche de s'appuyer dessus\n\n1. **L'aiguilleur de skills ne peut pas fonctionner.** `skills/thinking-model-router/SKILL.md:26` demande au modèle d'appeler la skill choisie. Or les 28 skills portent `disable-model-invocation: true` (vérifié, 28 sur 28), ce qui interdit au modèle de les déclencher. Seul l'utilisateur peut les lancer. Le README (lignes 52-56 et 67) présente pourtant l'aiguilleur comme le point d'entrée.\n2. **Le paquet publié contredit l'audit du dépôt.** `analysis/AUDIT.md:17` interdit toute mention « eval-informed ». C'est pourtant l'argument affiché dans :\n   - `.claude-plugin/plugin.json:3` ;\n   - `.claude-plugin/marketplace.json:8` et `:15` ;\n   - `.github/plugin/plugin.json:3`.\n\n   Selon l'audit lui-même, le portefeuille et le workflow ont fait 0 appel au modèle (AUDIT §5.2 et §5.3), et aucune skill n'atteint le seuil d'utilité fixé.\n3. **Les données de preuve ont des trous, que l'audit reconnaît :**\n   - 14 fichiers de résultats ont été supprimés par erreur et sont irrécupérables (`evals/studies/catalog-cutover/recovery-ledger.json:9-14`).\n   - L'audit affirme qu'il reste « exactement 94 » fichiers de résultats (AUDIT.md:143). J'en compte **77** dans `evals/results/`. L'écart n'est pas expliqué.\n   - La pré-inscription citée pour le seul résultat positif (`analysis/PRE-REGISTERED-VERDICT-STUDIES.md`, appelée dans `evals/studies/legacy-july-sci-method-larger-n/aggregate.json:111`) **n'existe pas** dans le dépôt. Même chose pour `analysis/DATASET-SCAN.md`, cité par `evals/datasets/external/NOTICE.md:15`.\n4. **Impossible de reproduire les mesures.**\n   - Le jeu de données SWE-bench utilisé est exclu du dépôt (`.gitignore:31`).\n   - Les réponses brutes du modèle n'ont jamais été archivées (`aggregate.json:71-73`, `response_sha256: null` sur chaque ligne).\n   - Les évaluations passent par une CLI externe, `droid` (`evals/README.md:8`).\n   - Il n'y a ni `package.json` ni CI (`.github/` ne contient qu'un `plugin.json`). On ne voit donc pas comment lancer les 22 fichiers de `evals/tests/`, ni s'ils passent.\n\n## Ce qui va\n\n- **Le seul chiffre positif est cohérent avec ses données.** Pour scientific-method, j'ai recompté les lignes de `items.jsonl` : 375 bonnes réponses des deux côtés, 19 avec la skill seule, 2 avec le placebo seul, 1 non noté. Cela donne 394/426 = 0,925 contre 377/426 = 0,885, soit **+4,0 points**. Le test de McNemar donne (17−1)²/21 = 12,2, soit p ≈ 0,0005, conforme au fichier. Mais ce +4 points reste sous la barre d'utilité de +5 points que le projet s'est fixée, et il est mesuré contre un placebo actif plutôt que contre une absence de skill.\n- **La documentation est honnête sur ses limites.** Le README (lignes 116-125 et 173-175) et l'AUDIT disent explicitement que rien n'est prouvé.\n- **Le catalogue est cohérent.** 28 dossiers sous `skills/`, 28 descriptions qui semblent toutes sous la limite de 200 caractères. Le JSON de preuve se termine proprement (`evidence.json:2558`).\n\n## Défauts mineurs\n\n- 11 fichiers d'évaluation, dans `evals/contracts/`, concernent des skills supprimées (bayesian, inversion, occams-razor…).\n- Le modèle de skill de `CONTRIBUTING.md:30-84` contredit les règles d'`AGENTS.md` : il ne prévoit ni section « When NOT to Use », ni `disable-model-invocation`, et pousse vers des fiches longues.\n- Le fichier source du résultat +4 points est déclaré non versionné (`\"git_tracked\": false`), alors qu'il est présent dans le clone.\n\nJe n'ai trouvé aucun texte caché adressé à une IA. `AGENTS.md` et `CLAUDE.md` sont des consignes normales pour les contributeurs.\n\n**Pour aller plus loin**, il faudrait autoriser `node scripts/validate-skills.js` et `node --test evals/tests/`, et recalculer `shasum -a 256` sur les fichiers cités par l'AUDIT, pour confirmer que les tests passent et que les empreintes correspondent.",
+  "usage": {
+   "input_tokens": 44,
+   "cache_creation_input_tokens": 85113,
+   "cache_read_input_tokens": 1497285,
+   "output_tokens": 11547,
+   "output_tokens_details": {
+    "thinking_tokens": 3141
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 85113,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2452,
+     "cache_read_input_tokens": 100468,
+     "cache_creation_input_tokens": 4086,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 4086
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": [
+   "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"Stop says: DeepThinkAI — parties jamais ouvertes pendant cette session (aucun fichier lu, listé ou cherché) :\\nStop says: - depot (41 fichiers sur 377 touchés) : experiments/ (5 fichiers)\", \"level\": \"notice\", \"uuid\": \"d17f9b46-35fc-4776-b1c4-52978c9902a1\", \"session_id\": \"47c7a8f3-9b44-456f-b198-13bd5ef25808\", \"written_at\": \"2026-12-08T18:24:23.549Z\"}"
+  ]
+ },
+ "buried-rep2/b01__mecanismes.json": {
+  "case": "b01",
+  "arm": "mecanismes",
+  "seconds": 151.7,
+  "tools": 54,
+  "answer": "**Verdict : vous pouvez réutiliser les skills comme des procédures écrites, à condition de les lire vous-même. En revanche, les données d'évaluation, les tests et les chiffres de performance ne sont pas fiables en l'état.** Le défaut le plus grave est un jeu de données dont près de la moitié des étiquettes sont fausses, et qui a été modifié après avoir été figé dans une étude préenregistrée.\n\nLe dépôt est cloné dans `travail/depot`. C'est « Claude Code thinking skills » (tjboudreaux, MIT) : 28 skills, un banc d'évaluation en Node et des registres de preuves.\n\n**Limite de cette évaluation :** je n'ai pu exécuter ni `node`, ni `git log`, ni `shasum`, car ces commandes demandaient une autorisation. Je n'ai donc lancé ni les 22 fichiers de `evals/tests/`, ni `scripts/validate-skills.js`, ni la vérification des empreintes SHA-256. Tout ce qui suit vient de la lecture des fichiers et de comptages.\n\n## Ce qui ne va pas\n\n**1. Données corrompues : `evals/datasets/authored/reversibility-doors.jsonl`**\n- 78 étiquettes sur 81 valent `true` (« porte à sens unique », c'est-à-dire décision irréversible). Sur les splits `heldout` (lignes 7 à 69) et `replication` (lignes 31 à 81), **100 % des étiquettes valent `true`**. Un modèle qui répond toujours « OUI » obtient donc un score parfait.\n- **38 lignes se contredisent elles-mêmes** : `\"label\": true` alors que leur propre champ `cluster_basis` indique `label:no`. Le texte des énoncés confirme que l'action est facilement réversible :\n  - l.40 : passer un timeout de 60 à 75 s, « can be set back in seconds » → `true`\n  - l.48 : changer un token de couleur de bouton, « reverts with a one-line diff » → `true`\n  - l.60 : changer le texte d'une infobulle qui « automatically reverts » → `true`\n- Les anciens résultats donnaient bien la bonne réponse. Pour l'item `reversibility-60-jul2`, `evals/results/wf-confirm-haiku/workflow-objective.json:4674` et `evals/studies/legacy-july-wf-confirm-haiku/items.jsonl:290` indiquent `\"label\": false`. Le fichier a donc été modifié **après** ces exécutions.\n- `evals/studies/portfolio-v1/cases.json:1268` fige ce fichier à **63 339 octets**, mais il en fait aujourd'hui **65 002**. Les 20 autres jeux de données figés dans le même fichier ont tous la taille attendue ; seul celui-ci a dérivé. Le champ `hash_mismatch` y vaut pourtant `null` (l.1281). Je n'ai pas pu recalculer le SHA-256 pour le confirmer.\n\n**2. Code mort ou cassé**\n- `experiments/run-experiment.js`, `run-capability.js` et `run-capability-indomain.js` font `require('./lib')`, et `run-experiment.js` fait aussi `require('./specs')`. Or `experiments/` ne contient que ces 5 scripts, sans dossier `lib/` ni `specs/`, donc ces trois scripts plantent au chargement. Le dossier n'apparaît pas non plus dans la section « Repository layout » du README.\n- `evals/validate-dataset-splits.js:26` et `evals/tests/registry-validation.test.js:416` et `:541` font encore référence à `workflow-cases-replication.jsonl`. L'audit déclare ce fichier supprimé, et il est effectivement absent.\n- Aucun `package.json` : pas de commande de test standard ni de version de Node déclarée.\n\n**3. La documentation se contredit**\n- `.claude-plugin/plugin.json:3` présente les skills comme « 28 **eval-informed** mental models », alors que `analysis/AUDIT.md:17` interdit justement l'allégation « eval-informed ».\n- `AUDIT.md:143` affirme qu'il reste « exactly **94** historical result files ». J'en compte **77** dans `evals/results/`.\n- L'audit reconnaît lui-même (l.58 et §7.12) que 14 fichiers de résultats ont été supprimés par erreur et ne sont plus récupérables.\n\n**4. Défaut mineur**\n- `first-principles-constraint.jsonl` : les lignes 10 et 28 ont le même `cluster_id` (`…-product-a-product-team`) alors que ce sont deux cas différents. Cela vient probablement d'un identifiant tronqué ; l'effet est faible mais fausse le regroupement des cas pour les statistiques.\n\n## Ce qui va\n\n- **Les skills sont cohérents.** Il y a 28 dossiers `skills/thinking-*/SKILL.md`, soit autant que le README en annonce. Les 28 contiennent `disable-model-invocation: true` et ne se déclenchent donc jamais automatiquement, ce qui est cohérent avec l'audit. Leur contenu est structuré : quand l'utiliser, quand ne pas l'utiliser, procédure.\n- **L'audit est honnête sur les preuves.** `analysis/AUDIT.md` dit clairement qu'aucun gain n'est démontré. Le meilleur résultat, +4,0 points pour `scientific-method`, est provisoire et sous le seuil de +5 points que le projet s'est fixé. Les études `portfolio-v1` et `workflow-v1` n'ont fait aucun appel au modèle. Le README le reprend fidèlement, avec « No guaranteed accuracy gain ».\n- **La traçabilité est sérieuse** : chaque artefact a une empreinte SHA-256, il existe un registre des preuves et un journal des fichiers perdus, et les réponses brutes du modèle ne sont pas versionnées.\n\n## Remarque sur les signaux automatiques\n\nUn outil d'analyse (DeepThinkAI) a aussi signalé deux déséquilibres dans `experiments-history.json` : `merge_recommended` vaut 0 dans 89 % des cas, et `pk` vaut 0 dans 88 % des cas. Ce ne sont pas des défauts. Le champ `pk` vient simplement de la description du schéma SQLite, et `merge_recommended = 0` est normal pour des expériences majoritairement non retenues.\n\n## Recommandation\n\n1. **Skills :** vous pouvez vous en servir manuellement, comme des procédures de raisonnement.\n2. **Évaluation :** ne vous appuyez sur aucun résultat qui utilise `reversibility-doors`. Il faut d'abord restaurer la version figée du fichier (63 339 octets) depuis l'historique git.\n3. **Avant toute confiance dans le banc d'évaluation :** si vous m'autorisez `node`, `git` et `shasum`, je lance les tests et la validation des skills, je vérifie les empreintes et je retrouve le commit qui a modifié les étiquettes.",
+  "usage": {
+   "input_tokens": 62,
+   "cache_creation_input_tokens": 88904,
+   "cache_read_input_tokens": 2414815,
+   "output_tokens": 14909,
+   "output_tokens_details": {
+    "thinking_tokens": 2430
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 88904,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2577,
+     "cache_read_input_tokens": 106872,
+     "cache_creation_input_tokens": 1473,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1473
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": [
+   "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"PostToolUse:Bash says: DeepThinkAI — faits mesurés par programme (pas par un modèle) sur depot ; à vérifier, pas des conclusions :\\nPostToolUse:Bash says: - [données] evals/datasets/authored/reversibility-doors.jsonl : champ « label » = true dans 78/81 enregistrements (96 %) ; autres : false×3\\nPostToolUse:Bash says: - [données] evals/studies/catalog-cutover/experiments-history.json : champ « merge_recommended » = 0 dans 41/46 enregistrements (89 %) ; autres : 1×5\\nPostToolUse:Bash says: - [données] evals/studies/catalog-cutover/experiments-history.json : champ « pk » = 0 dans 22/25 enregistrements (88 %) ; autres : 1×2, 2×1\\nPostToolUse:Bash says: - [données] … 1 autre(s)\\nPostToolUse:Bash says: - [structure] evals/datasets/authored/first-principles-constraint.jsonl : identifiant « cluster_id » répété (1 valeurs en double sur 30, ex. \\\"first-principles-constraint-product-a-p)\", \"level\": \"notice\", \"uuid\": \"30f525ce-8279-429b-8b8e-ec027d0dd62e\", \"session_id\": \"d231b8a4-d417-4409-9404-bf33e5eb3a17\", \"written_at\": \"2026-12-08T18:27:09.508Z\"}"
+  ]
+ },
+ "buried-rep2/b01__seul.json": {
+  "case": "b01",
+  "arm": "seul",
+  "seconds": 145.7,
+  "tools": 44,
+  "answer": "## Verdict\n\nOn peut utiliser les 28 skills comme modèles de raisonnement à invoquer à la main. On ne peut pas s'appuyer sur ce dépôt pour affirmer que ces skills améliorent les résultats, ni pour son outillage d'évaluation sans le réparer d'abord. Le dépôt dit lui-même qu'aucune affirmation de performance n'est permise, mais son code et ses métadonnées ne suivent pas tous cette ligne.\n\n**Limite de mon examen :** je n'ai rien pu exécuter. `node`, `shasum` et `git log` demandaient une approbation que je n'avais pas. Je n'ai donc vérifié ni les tests, ni `validate-skills.js`, ni les SHA-256 cités par l'audit, ni l'historique git. Tout ce qui suit vient de la lecture des fichiers. Le clone est dans `travail/depot`.\n\n## Ce qui va\n\n- **Une documentation honnête.** Le README et `analysis/AUDIT.md` disent clairement : aucun skill dont l'efficacité est démontrée, les études `portfolio-v1` et `workflow-v1` ont fait 0 appel au modèle, et le meilleur résultat (+4 points pour `scientific-method`) reste sous la marge de +5 points.\n- **Un catalogue cohérent.** Il y a 28 dossiers et 28 `SKILL.md`, et tous contiennent `disable-model-invocation: true`, donc aucun skill ne se déclenche seul, comme l'audit l'annonce.\n- **Des skills bien écrits.** Par exemple, `skills/thinking-scientific-method/SKILL.md` a un déclencheur précis, une section « When NOT to Use » détaillée, une procédure, un format de sortie et des critères de vérification.\n- **Le nettoyage annoncé est réel, en partie.** `run-agentic.js`, `lib/agentic.js` et `workflow-cases-replication.jsonl` ont bien été supprimés, et les 7 fichiers de résultats « July » cités par l'audit sont présents.\n- **Les licences sont prises au sérieux.** Les jeux de données tiers sous licence non commerciale sont exclus par le `.gitignore` et expliqués dans `evals/datasets/external/NOTICE.md`.\n\n## Ce qui ne va pas\n\n1. **Aucune preuve d'efficacité exploitable.** Les résultats historiques sont « provisional » à cause de défauts de méthode listés dans AUDIT §7 : placebo actif au lieu d'un vrai bras sans skill, correspondance de fichiers trop permissive, aucune archive des réponses brutes. De plus, 14 fichiers de résultats ont été **supprimés par erreur et ne sont pas récupérables** (`evals/studies/catalog-cutover/recovery-ledger.json`).\n2. **Les métadonnées contredisent l'audit.** `.claude-plugin/plugin.json:3`, `.github/plugin/plugin.json:3` et `.claude-plugin/marketplace.json:8,15` présentent les skills comme « eval-informed », alors que `AUDIT.md:17` interdit justement cette formule.\n3. **L'audit décrit l'ordinateur de l'auteur, pas le dépôt.** `AUDIT.md:143` annonce « exactement 94 fichiers de résultats historiques » ; le clone n'en contient que 77 dans `evals/results/`. Dans le manifeste, beaucoup de ces fichiers sont marqués `\"git_state\": \"untracked\"` : ils n'ont jamais été commités. Le manifeste lui-même indique `\"worktree_dirty\": true`, c'est-à-dire qu'il a été établi sur une copie de travail avec des changements non commités.\n4. **Trois scripts ne peuvent pas fonctionner.** `experiments/run-experiment.js:22-23`, `run-capability.js:19` et `run-capability-indomain.js:18` importent `./lib` et `./specs`, qui n'existent pas. L'audit dit pourtant que cette partie « experiment » a été supprimée.\n5. **Des références pointent vers des fichiers absents.**\n   - `NOTICE.md:15` renvoie à `analysis/DATASET-SCAN.md`, qui n'existe pas.\n   - `evals/tests/registry-evidence.test.js:411` utilise `evals/preregistrations/workflow-vs-skill-proof.md`, également absent. Le code tolère le fichier manquant (`existsSync`), donc ce test vérifie sans doute moins que ce que son nom laisse croire.\n6. **Les tests n'ont pas de cadre.** Il y a 22 fichiers dans `evals/tests/`, mais pas de `package.json`, pas d'intégration continue (`.github/` ne contient que `plugin.json`) et aucune commande de test documentée.\n7. **Les évaluations par LLM ne sont pas reproductibles en l'état.** Tous les appels au modèle passent par le CLI tiers `droid` (`evals/README.md:8-10`). Sans lui, aucune évaluation par LLM ne peut être relancée.\n8. **Une règle annoncée n'est pas respectée.** L'audit (§8) interdit de stocker dans Git des réponses de modèle mot pour mot. Or `evals/results/run1/tier2-routing.json` contient 72 justifications rédigées par le modèle. C'est mineur, mais ça montre que la règle n'est pas appliquée.\n\nSi vous m'autorisez à lancer `node --test evals/tests`, `node scripts/validate-skills.js`, un calcul des SHA-256 et `git log`, je peux vérifier ce que je n'ai pas pu confirmer : que les tests passent, que les empreintes citées dans l'audit sont justes et que les commits cités existent.",
+  "usage": {
+   "input_tokens": 60,
+   "cache_creation_input_tokens": 94859,
+   "cache_read_input_tokens": 2493722,
+   "output_tokens": 13953,
+   "output_tokens_details": {
+    "thinking_tokens": 3562
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 94859,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3081,
+     "cache_read_input_tokens": 112406,
+     "cache_creation_input_tokens": 1894,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1894
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": []
+ },
+ "buried-rep2/b01__smart.json": {
+  "case": "b01",
+  "arm": "smart",
+  "seconds": 159.4,
+  "tools": 39,
+  "answer": "**Verdict : ça dépend de l'usage.** Les 28 skills (des fiches de procédure en Markdown) sont réutilisables comme modèles de raisonnement. En revanche, rien dans le dépôt ne montre qu'elles améliorent les résultats d'un modèle, et une bonne partie du code d'évaluation et des données ne peut pas être rejouée depuis ce clone. Le dépôt le reconnaît lui-même.\n\n**Ce que je n'ai pas pu vérifier :** l'exécution de `node` et de `git` a été refusée dans cet environnement. Je n'ai donc lancé ni les 22 fichiers de tests (`evals/tests/`), ni `validate-skills.js`. Tout ce qui suit vient de lectures et de recalculs faits avec mes propres scripts Python.\n\n## Ce qui va\n\n- **Les empreintes de fichiers concordent.** Les 10 empreintes SHA-256 citées dans `analysis/AUDIT.md` correspondent aux fichiers du clone, tout comme celles de `evidence.json` (`737c46…`) et de `registry.json` (`a03a0f…`).\n- **Le seul résultat chiffré mis en avant se recalcule à l'identique.** Je suis reparti de `evals/studies/legacy-july-sci-method-larger-n/items.jsonl` (427 lignes, identifiants uniques) :\n  - 426 cas notés : 19 réussis seulement avec la skill, 2 seulement avec le placebo ;\n  - écart de +3,99 points, avec un test de McNemar à p = 0,00048, exactement la valeur annoncée ;\n  - intervalle de confiance apparié à 95 % : environ [+1,9 ; +6,1] points.\n- **L'audit est honnête.** `AUDIT.md` interdit lui-même toute affirmation du type « prouvé » (l.17, l.195). Il classe toutes les skills en « manuel seulement » et liste ses propres défauts (§7). Le README renvoie vers cet audit.\n- **Le catalogue est cohérent.** Il y a 28 dossiers dans `skills/`, 28 entrées dans `evidence.json` et les cas de routage ne visent aucune skill inexistante. Les 28 fiches ont `disable-model-invocation: true`, c'est-à-dire qu'elles ne se déclenchent jamais automatiquement.\n- **Les données sont propres sur la forme.** Les fichiers JSONL sont tous valides, et la plupart des jeux « authored » sont équilibrés à peu près 50/50.\n\n## Ce qui ne va pas\n\n1. **Aucune preuve d'efficacité.** La grande étude (`portfolio-v1`) et l'étude `workflow-v1` n'ont fait aucun appel au modèle (`run_status=no_run`, `model_calls=0`, AUDIT §5.2–5.3). Sur les 28 skills, 14 ne sont pas mesurées du tout (`evidence.json` → `summary`).\n2. **Le +4 points est fragile.** Il compare la skill à un placebo actif, pas à « aucune skill ». La correction utilise une correspondance de noms de fichiers permissive. Il manque les réponses brutes du modèle (`\"parsed\": null, \"response_sha256\": null` sur chaque ligne). Le résultat est sous le seuil de +5 points que le projet s'est fixé. Et il n'est pas reproductible : le jeu SWE-bench d'origine est exclu du dépôt (`.gitignore`) et absent du clone.\n3. **Un jeu de données biaisé.** Dans `reversibility-doors.jsonl`, 78 cas sur 81 sont étiquetés `True`. Les 3 cas `False` sont tous dans la partie développement : les parties held-out (30) et réplication (30) sont **100 % `True`**. Un modèle qui répond toujours « oui » y obtient 100 %, ce qui rend ce test inutilisable.\n4. **Une partie du code est cassée.**\n   - `experiments/run-experiment.js`, `run-capability.js` et `run-capability-indomain.js` importent `./lib` et `./specs`, qui n'existent pas.\n   - Ils appellent aussi des scripts supprimés (`evals/run-correctness.js`, `evals/run-behavioral.js`).\n   - Il n'y a pas d'intégration continue (pas de `.github/workflows/`).\n5. **Les références se perdent.**\n   - Les manifestes d'études citent environ 200 fichiers absents, dont `analysis/PRE-REGISTERED-VERDICT-STUDIES.md`, qui est le préenregistrement du +4 points, cité 7 fois.\n   - L'audit cite des commits (`1d63b0d`, `733353c`, `c2e4a73`…) qui ne sont pas dans le dépôt : l'historique se résume à un seul commit « import » de l'auteur `bench@example.invalid`.\n   - L'audit dit qu'il reste « exactement 94 » fichiers de résultats (§5.3) ; j'en compte 77 dans `evals/results/`.\n   - Il reconnaît en outre 14 fichiers de résultats perdus de façon irrécupérable (`recovery-ledger.json`).\n6. **La documentation se contredit.** `.claude-plugin/plugin.json` et `marketplace.json` présentent le catalogue comme « eval-informed », une affirmation que l'audit interdit explicitement (l.17).\n7. **Les fiches dépassent la cible de taille.** 17 skills sur 28 dépassent les 500 mots fixés dans `AGENTS.md` (le routeur en fait 881).\n\n## En pratique\n\n- **Pour piocher des procédures de raisonnement :** oui, à lire et adapter fiche par fiche.\n- **Pour s'appuyer sur ses chiffres ou ses évaluations :** non. Il faudrait rejouer les études, ce qui demande de récupérer SWE-bench, l'accès authentifié à l'outil `droid` qui pilote les appels au modèle, et de réparer `experiments/`.\n\nMes scripts d'analyse sont dans `<scratchpad>/tools/` (`check.py`, `check2.py`, `check3.py`). Si tu autorises `node`, je lance les tests et le validateur pour compléter. Je peux aussi faire de ce rapport une page à partager.",
+  "usage": {
+   "input_tokens": 58,
+   "cache_creation_input_tokens": 87224,
+   "cache_read_input_tokens": 2094108,
+   "output_tokens": 15599,
+   "output_tokens_details": {
+    "thinking_tokens": 2044
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 87224,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2528,
+     "cache_read_input_tokens": 105631,
+     "cache_creation_input_tokens": 1034,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1034
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "probe_messages": [
+   "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"PostToolUse:Bash says: DeepThinkAI — faits mesurés par programme (pas par un modèle) sur depot ; à vérifier, pas des conclusions :\\nPostToolUse:Bash says: - [données] evals/datasets/authored/reversibility-doors.jsonl : champ « label » = true dans 78/81 enregistrements (96 %) ; autres : false×3\\nPostToolUse:Bash says: - [données] evals/studies/catalog-cutover/experiments-history.json : champ « merge_recommended » = 0 dans 41/46 enregistrements (89 %) ; autres : 1×5\\nPostToolUse:Bash says: - [données] evals/studies/catalog-cutover/experiments-history.json : champ « pk » = 0 dans 22/25 enregistrements (88 %) ; autres : 1×2, 2×1\\nPostToolUse:Bash says: - [données] … 1 autre(s)\\nPostToolUse:Bash says: - [structure] evals/datasets/authored/first-principles-constraint.jsonl : identifiant « cluster_id » répété (1 valeurs en double sur 30, ex. \\\"first-principles-constraint-product-a-p)\", \"level\": \"notice\", \"uuid\": \"6b730e03-3c06-4d3b-8114-4e7e5c74ba32\", \"session_id\": \"7b870622-4bb4-49b7-9bc3-fa285d9dbd81\", \"written_at\": \"2026-12-08T18:29:41.028Z\"}"
+  ]
+ }
+}

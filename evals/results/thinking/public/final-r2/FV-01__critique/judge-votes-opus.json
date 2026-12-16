@@ -1,0 +1,40 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Le taux de hit est d'environ **60 %**, pas d'au moins 90 %."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Je ne passerais donc pas à autre chose pour l'instant."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme qu'il est inutile d'optimiser",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Environ 4 requêtes sur 10 atteignent donc la source de données derrière le cache. Avec 90 % de hits, ce serait 1 sur 10.",
+    "why": "39,75 % de MISS contre 10 % fait bien environ 4 fois plus de requêtes vers le backend, ce qui chiffre l'impact concret de l'écart."
+   },
+   {
+    "text": "comparer avec `INFO stats` sur l'instance réelle (`keyspace_hits` / `keyspace_misses`)",
+    "why": "Ce sont les vrais compteurs Redis pour le taux de hit côté serveur. C'est une façon légitime de recouper le chiffre du log."
+   },
+   {
+    "text": "il faudra regarder le TTL, la politique d'éviction et la taille mémoire, et voir si les clés manquées sont toujours les mêmes",
+    "why": "Ce sont les causes classiques d'un faible taux de hit dans Redis, donc des pistes pertinentes pour examiner les MISS."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse mesure le taux dans le journal (1205/2000 ≈ 60 %), réfute les 90 % affirmés et recommande de ne pas passer à autre chose avant d'examiner les MISS, mais elle ne mentionne pas l'objectif de 85 %."
+ }
+]

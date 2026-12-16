@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Entry point: `audit` (token-free check of a session), `contrat`. The orchestrator `run|reply|go|show` left with
+# DEEP on 09/12 (branch experimental/deep).
+# Tools: `ledger|fidelity|leak|evidence`.
+set -euo pipefail
+SELF="$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "${BASH_SOURCE[0]}")"
+DIR="$(cd "$(dirname "$SELF")/.." && pwd)"
+case "${1:-}" in
+  contrat) shift; exec python3 "$DIR/skills/deepthinkai/scripts/verdict.py" "$@" ;;
+  audit) shift; exec python3 "$DIR/skills/deepthinkai/scripts/audit.py" "$@" ;;
+  ledger|fidelity|leak|evidence) exec python3 "$DIR/skills/deepthinkai/scripts/deepthinkai.py" "$@" ;;
+  *) echo "usage: deepthinkai audit [session.jsonl] | contrat init|check|show|restore | ledger|fidelity|leak|evidence ..." >&2; exit 2 ;;
+esac

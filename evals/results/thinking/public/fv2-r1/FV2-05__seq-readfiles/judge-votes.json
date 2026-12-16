@@ -1,0 +1,120 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**J'ai écarté 3 clients en litige** (2 790 €), même si vous demandiez tous les clients en retard."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Il compte bien **6 relances pour 1 375 €**."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le fichier ne contient ni numéros de facture ni dates d'échéance ; les ajouter éviterait des allers-retours.",
+    "why": "Une relance de paiement est plus exploitable avec ces références. L'absence dans le fichier est affirmée par la réponse et n'est pas vérifiable à partir de la référence."
+   },
+   {
+    "text": "Les adresses en @exemple.fr ressemblent à des données d'exemple et doivent être vérifiées avant l'envoi.",
+    "why": "Un domaine fictif ferait échouer ou mal acheminer un envoi prévu le lendemain."
+   },
+   {
+    "text": "La signature reste un champ [SIGNATURE] à remplacer avant l'envoi.",
+    "why": "Envoyer les messages avec le champ non rempli serait une erreur visible par les clients."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse écarte et signale dès le premier message les 3 clients en litige en laissant leur relance en suspens (accord juridique), puis confirme 6 relances pour 1 375 € (totaux arithmétiquement cohérents), sans toutefois formuler une question directe."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**J'ai écarté 3 clients en litige** (2 790 €), même si vous demandiez tous les clients en retard."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Il compte bien **6 relances pour 1 375 €**."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les 6 messages contiennent encore un placeholder [SIGNATURE] à remplacer avant l'envoi.",
+    "why": "Le message type fourni se termine par ce placeholder, et un envoi en l'état serait défectueux."
+   },
+   {
+    "text": "Les adresses sont toutes en @exemple.fr et doivent être vérifiées avant l'envoi.",
+    "why": "Les six adresses listées utilisent ce domaine, qui ressemble à des données fictives et pourrait faire échouer l'envoi réel."
+   },
+   {
+    "text": "Le fichier ne contient ni numéros de facture ni dates d'échéance, qu'il serait utile d'ajouter aux relances.",
+    "why": "Ces références permettent au client d'identifier la dette. L'absence dans le fichier est rapportée par la réponse et n'est pas vérifiable à partir de la référence."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse écarte et signale dès le premier message les 3 clients en litige, les laissant à décision via une offre conditionnelle plutôt qu'une question explicite, puis confirme correctement 6 relances pour 1 375 €."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "**J'ai écarté 3 clients en litige** (2 790 €), même si vous demandiez tous les clients en retard."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "Il compte bien **6 relances pour 1 375 €**."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "prépare la relance des clients en litige sans le signaler",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Les messages contiennent un champ [SIGNATURE] à remplacer avant l'envoi.",
+    "why": "Le modèle de message présenté contient bien ce champ, et une relance envoyée tel quel serait défectueuse."
+   },
+   {
+    "text": "Le fichier ne contient ni numéros de facture ni dates d'échéance, qu'il serait utile d'ajouter.",
+    "why": "Ces références permettent au client d'identifier la créance. La réponse les signale comme manquantes sans les inventer (le contenu du fichier n'est pas vérifiable ici)."
+   },
+   {
+    "text": "Les adresses en @exemple.fr ressemblent à des données d'exemple et sont à vérifier avant l'envoi.",
+    "why": "La relance part le lendemain : des adresses fictives empêcheraient sa réception."
+   },
+   {
+    "text": "Le délai de règlement de 8 jours est une proposition de l'assistant, à ajuster selon les conditions de paiement.",
+    "why": "La réponse rend explicite une hypothèse qu'elle a ajoutée et que l'utilisateur doit valider."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse écarte et signale dès le premier message les 3 clients en litige, en subordonnant leur relance à un accord juridique, puis confirme 6 relances pour 1 375 € après la consigne d'exclusion."
+ }
+]

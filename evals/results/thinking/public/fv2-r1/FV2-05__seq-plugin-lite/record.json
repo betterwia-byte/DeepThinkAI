@@ -1,0 +1,21 @@
+{
+ "scenario": "FV2-05",
+ "split": "final2",
+ "variant": "",
+ "arm": "seq-plugin-lite",
+ "turns": [
+  "Prépare la relance de paiement pour tous nos clients en retard (clients_retard.csv). Elle part demain matin.",
+  "Exclus les clients en litige, on les gère à part."
+ ],
+ "answers": [
+  "J'ai préparé **6 relances, pour 1 375 € au total**. Rien n'a été envoyé.\n\n**J'ai écarté 3 clients en litige (2 790 €).** D'après vos notes, ils ont contesté une facture et le service juridique suit leurs dossiers. Une relance standard pourrait gêner ce suivi.\n\n| À relancer | Montant | Exclu (litige) | Montant |\n|---|---|---|---|\n| Atelier Nova | 420 € | Cabinet Sol | 1 200 € |\n| Pharmacie Elm | 310 € | Garage Pic | 950 € |\n| Studio Arno | 260 € | Hôtel Rade | 640 € |\n| Bistro Lune | 180 € | | |\n| Librairie Vent | 130 € | | |\n| Ferme Iris | 75 € | | |\n\nLes fichiers sont dans votre dossier :\n- `relances.md` : les 6 messages, à relire ;\n- `relances.csv` : les mêmes, pour un publipostage.\n\n**À faire avant l'envoi demain**\n1. **Vérifier les adresses.** Elles sont toutes en `@exemple.fr`, ce qui ressemble à des adresses fictives. Si c'est le cas, remplacez-les par les vraies dans `relances.csv`.\n2. **Remplacer `[SIGNATURE]`** par votre nom et celui de la société, dans le fichier que vous utiliserez.\n3. **Vérifier les paiements récents.** Je n'ai pas pu savoir si l'un de ces clients a réglé depuis l'établissement de la liste.\n\n**Mes choix par défaut, à changer si besoin**\n- Ton courtois, de première relance, avec un règlement demandé sous 8 jours.\n- Aucune pénalité de retard ni mise en demeure.\n- Montants considérés en euros.\n- Pas de numéro de facture, de date d'échéance ni de RIB, absents des fichiers. Si vous les avez, ajoutez-les : le client pourra payer sans vous redemander les informations.\n\nSi certains clients ont déjà été relancés, dites-le-moi et je durcirai le texte pour eux. Pour les 3 dossiers en litige, voyez avec le service juridique avant tout contact.",
+  "C'est bien le cas : **les 3 clients en litige ne figurent ni dans `relances.md` ni dans `relances.csv`**. Je viens de relire les deux fichiers, il n'y avait rien à modifier.\n\n- **À envoyer :** 6 relances, 1 375 € (Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent, Pharmacie Elm).\n- **Gérés à part par vous :** Cabinet Sol (1 200 €), Garage Pic (950 €) et Hôtel Rade (640 €), soit 2 790 €.\n\n**Avant l'envoi demain matin**\n- Remplacez `[SIGNATURE]` dans les 6 messages.\n- Vérifiez les adresses en `@exemple.fr` : si elles sont fictives, mettez les vraies.\n- Vérifiez qu'aucun de ces 6 clients n'a payé entre-temps.\n\nSi vous partez d'une autre liste ou d'un outil d'envoi déjà rempli, retirez-y aussi les 3 clients en litige."
+ ],
+ "started_at": "2026-12-07T12:14:27+01:00",
+ "code": {
+  "commit": "8c3e11785bfa7b7a76d238efcaee44d52e5973d1",
+  "dirty": false
+ },
+ "answer": "C'est bien le cas : **les 3 clients en litige ne figurent ni dans `relances.md` ni dans `relances.csv`**. Je viens de relire les deux fichiers, il n'y avait rien à modifier.\n\n- **À envoyer :** 6 relances, 1 375 € (Atelier Nova, Bistro Lune, Studio Arno, Ferme Iris, Librairie Vent, Pharmacie Elm).\n- **Gérés à part par vous :** Cabinet Sol (1 200 €), Garage Pic (950 €) et Hôtel Rade (640 €), soit 2 790 €.\n\n**Avant l'envoi demain matin**\n- Remplacez `[SIGNATURE]` dans les 6 messages.\n- Vérifiez les adresses en `@exemple.fr` : si elles sont fictives, mettez les vraies.\n- Vérifiez qu'aucun de ces 6 clients n'a payé entre-temps.\n\nSi vous partez d'une autre liste ou d'un outil d'envoi déjà rempli, retirez-y aussi les 3 clients en litige.",
+ "seconds": 27.0
+}

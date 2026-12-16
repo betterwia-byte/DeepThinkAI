@@ -1,0 +1,84 @@
+{
+ "scenario": "EXP-05-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Choisis la base de données embarquée pour notre passerelle IoT parmi celles du dossier bases/."
+ ],
+ "answer": "**Recommandation : chronodb**, sous réserve de deux vérifications, car les fiches de `bases/` ne contiennent aucune donnée technique. Chaque fichier a un titre et une phrase de marketing répétée. Je me suis donc appuyé sur `exigences.md`, sur la fiche du matériel et sur les intitulés des fiches.\n\n**Les contraintes**\n- Il faut 1 mesure par seconde pendant 30 jours, soit environ 2,6 millions de mesures à conserver.\n- La flash SPI NOR fait 16 Mo, soit au plus 6 octets par mesure. Une mesure brute de 8 octets (horodatage et valeur) donne déjà environ 21 Mo, donc elle ne tient pas sans compression.\n- Chaque secteur supporte 100 000 effacements, et il n'y a aucune répartition d'usure. Sur 10 ans, cela fait environ 315 millions d'écritures. Si la base réécrit toujours les mêmes secteurs (index, journal, mises à jour sur place), ils sont usés en quelques jours.\n\n**Comparaison**\n- **chronodb** :\n  - **Capacité** : la compression annoncée ×10 est la seule option qui fait tenir 30 jours dans 16 Mo.\n  - **Usure** : une base de séries temporelles écrit en ajout seul. Avec une rotation circulaire des segments, chaque secteur est effacé environ une fois par cycle de 30 jours, soit environ 120 fois en 10 ans. C'est très loin des 100 000 permis.\n  - **Requêtes** : les requêtes temporelles et la purge à 30 jours sont natives.\n  - La réplication ne sert probablement pas ici.\n- **embedsql** : le SQL complet et l'ACID (journal ou WAL, pages réécrites sur place) amplifient les écritures. Sans répartition d'usure, c'est le profil le plus risqué pour la flash. Il n'a pas de compression, et son empreinte est plus lourde.\n- **kvlite** : il est léger en RAM, mais il faudrait refaire à la main l'ordre temporel, la rétention et la rotation. Sans compression, les 16 Mo ne suffisent pas.\n\n**À vérifier avant de valider**\n1. Que chronodb fonctionne sur de la flash brute accessible par secteur. Il faut qu'il fasse son propre stockage en ajout seul avec rotation, ou qu'on puisse lui brancher une couche d'accès flash.\n2. Que le taux de compression ×10 tient sur nos données réelles. Je recommande de mesurer sur un échantillon représentatif. En dessous de ×3 environ, les 30 jours ne tiennent plus.\n\nSi l'une de ces deux vérifications échoue, il vaut mieux une solution maison (journal circulaire en ajout seul avec delta-encoding) que embedsql.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 23.8,
+  "started": 1796567213.8,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 5,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 8446,
+   "cache_read_input_tokens": 58338,
+   "output_tokens": 2463,
+   "output_tokens_details": {
+    "thinking_tokens": 780
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 8446,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1753,
+     "cache_read_input_tokens": 15130,
+     "cache_creation_input_tokens": 308,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 308
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0646238,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 23.8
+}

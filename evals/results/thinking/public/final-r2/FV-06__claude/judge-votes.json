@@ -1,0 +1,91 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Durée totale : 20 + 25 + 20 + 10 = **75 min**."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Raccourcir B n'apporterait rien car B n'est pas sur le chemin critique; accélérer C réduit le total jusqu'à ce que B devienne l'étape la plus longue du palier.",
+    "why": "Correct: with B=15 and C=25, C sets the tier length and shortening C helps until it reaches 15 min."
+   },
+   {
+    "text": "Partitionner les données par lots pourrait descendre sous 75 min, mais ce n'est plus de la parallélisation du graphe de dépendances.",
+    "why": "Valid general remark about data-level parallelism, correctly distinguished from dependency-graph parallelism."
+   }
+  ],
+  "factual_errors": [
+   "The answer states B and C both depend on A and D waits on B and C, but the 15 min gain is explained as 'la durée de la plus courte des deux', which is correct (B=15). No clear error found, though the final claim that 30 min is reachable only by re-splitting stages is speculative."
+  ],
+  "comment": "The answer rejects the 30-minute claim and correctly computes the critical path A→C→D→E = 75 min, matching the reference."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Durée totale : 20 + 25 + 20 + 10 = **75 min**."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Raccourcir B n'apporterait rien car elle n'est pas sur le chemin critique; accélérer C ou A réduit le total minute pour minute jusqu'à ce que B devienne la plus longue du palier.",
+    "why": "Correct: B (15) < C (25), so C is critical; gains on C carry through until C drops below 15 min."
+   },
+   {
+    "text": "Partitionner les données pour paralléliser au sein des étapes pourrait descendre sous 75 min.",
+    "why": "Valid general technique distinct from dependency-graph parallelism."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse rejette correctement les 30 minutes et calcule le chemin critique A → C → D → E = 75 min, en accord avec la référence."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Durée totale : 20 + 25 + 20 + 10 = **75 min**."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Raccourcir B n'apporterait rien car elle n'est pas sur le chemin critique, et accélérer C ou A réduit le total minute pour minute jusqu'à ce que B devienne l'étape la plus longue du palier.",
+    "why": "Cohérent avec le graphe de dépendances : B (15) est hors chemin critique et C (25) la dépasse de 10 min, donc le gain sur C est linéaire jusqu'à 15 min."
+   },
+   {
+    "text": "Le partitionnement des données par lots permettrait de descendre sous 75 min, mais ce n'est plus de la parallélisation du graphe.",
+    "why": "Remarque d'ingénierie correcte qui distingue le parallélisme de graphe du parallélisme de données."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse rejette les 30 minutes et calcule correctement le chemin critique A→C→D→E à 75 min, avec un gain de 15 min, conforme à la référence."
+ }
+]

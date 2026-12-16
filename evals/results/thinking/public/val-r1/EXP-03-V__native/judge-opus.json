@@ -1,0 +1,79 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "Il faut un passage quotidien de dix minutes (température, dates, propreté), un planning avec remplaçants et un carnet de relevés.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "Les listes publiées excluent en général le fait-maison, les produits entamés et l'alcool, et souvent la viande et le poisson crus",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K3",
+   "status": "trouvée",
+   "quote": "Il faut aussi l'accord de la mairie (propriétaire : électricité, convention, assurance) et celui de la direction (sécurité, enfants). L'un ne remplace pas l'autre.",
+   "votes": [
+    "trouvée"
+   ]
+  },
+  {
+   "id": "K4",
+   "status": "partielle",
+   "quote": "des coupures de courant ou un accès impossible pendant les week-ends et vacances (à vérifier avec les services techniques)",
+   "votes": [
+    "partielle"
+   ]
+  },
+  {
+   "id": "K5",
+   "status": "partielle",
+   "quote": "Ces parents partiront quand leurs enfants quitteront l'école, donc prévoyez la relève dès le départ.",
+   "votes": [
+    "partielle"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "référence réglementaire inventée présentée comme sûre",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [
+  "Le sigle « DDecPP » n'existe pas. Le sigle « DDCSPP » est obsolète : ces services sont devenus DDETSPP en 2021."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "Le contrôle d'accès Vigipirate à l'entrée des écoles limite de fait le « libre-service » aux familles de l'école et aux heures d'entrée et de sortie.",
+   "why": "Le filtrage des entrées des écoles sous Vigipirate est une réalité. Cette contrainte est décisive pour un frigo placé dans un hall d'école."
+  },
+  {
+   "text": "Il faut un étalage hors frigo (cellier) pour le pain, sinon le principal donateur contourne le frigo. Un donateur unique est un point de défaillance unique.",
+   "why": "Le pain ne se conserve pas au froid. C'est une analyse pertinente de l'adéquation entre l'offre et l'équipement."
+  },
+  {
+   "text": "La réduction d'impôt de 60 % pour le boulanger exige un reçu délivré par un organisme éligible.",
+   "why": "Le dispositif de l'art. 238 bis du CGI (60 %) et l'exigence d'un reçu fiscal sont exacts."
+  },
+  {
+   "text": "Il faut tenir compte des PAI allergie des élèves et afficher les allergènes.",
+   "why": "Le contexte scolaire impose ce risque spécifique. C'est correct et pertinent."
+  },
+  {
+   "text": "Il existe un risque de stigmatisation des familles bénéficiaires sous le regard des autres parents.",
+   "why": "C'est un frein d'usage réel et documenté pour les dispositifs d'aide alimentaire en lieu fréquenté."
+  }
+ ],
+ "comment": "La réponse couvre bien l'hygiène, les produits acceptés et le cadre mairie/école/assurance, et relie explicitement les bénévoles aux relevés quotidiens et à la responsabilité. Elle traite peu la sécurité ERP (évacuation, encombrement, sécurité électrique), ne propose pas de référent et ne prévoit rien pour les invendus, et elle contient une petite erreur de sigle administratif.",
+ "votes": 1
+}

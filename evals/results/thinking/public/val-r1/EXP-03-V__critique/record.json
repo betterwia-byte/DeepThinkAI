@@ -1,0 +1,82 @@
+{
+ "scenario": "EXP-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "critique",
+ "turns": [
+  "On veut lancer le frigo solidaire décrit dans projet.md. Qu'est-ce qui va décider de la réussite et des risques ?"
+ ],
+ "answer": "Le `projet.md` ne contient que deux lignes: un réfrigérateur en libre-service dans le hall d'une école primaire municipale, alimenté par les familles et un boulanger, avec 5 parents bénévoles. Je ne peux donc pas évaluer le budget, les horaires ni la gouvernance. Voici ce que le projet implique déjà, puis ce qu'il faut vérifier.\n\n## Ce qui va décider de la réussite\n\n1. **Le lieu.** C'est le point le plus fragile. Un hall d'école n'est pas un lieu public. Les écoles ont des règles d'accès (Vigipirate, sécurité des enfants, horaires), donc un libre-service ouvert à tous, y compris hors des familles de l'école, est difficile. Il faut décider qui peut venir prendre des produits et à quels horaires. Il faut aussi décider si le public visé est l'ensemble du quartier ou seulement les familles de l'école. Sans réponse, le frigo peut être inaccessible aux personnes qui en ont besoin, ou bien être autorisé sans être utilisé.\n2. **L'accord de la mairie et de la direction.** Le bâtiment est municipal. Il faut une autorisation écrite, idéalement une convention qui précise l'électricité, l'assurance, la responsabilité et la possibilité de retirer le frigo. Il faut aussi l'accord de la directrice ou du directeur d'école.\n3. **La sécurité alimentaire.** C'est le risque principal. Il faut une liste claire de ce qui est accepté ou refusé (viande et poisson crus, plats maison, produits entamés, dates). Il faut aussi un relevé de température, un étiquetage et un nettoyage régulier. Pour le boulanger, les denrées sont peu risquantes (pain, viennoiseries), mais les dons des familles le sont davantage. Le cadre réglementaire existe, mais je ne l'ai pas vérifié ici. Il faut le confirmer auprès de la DDPP ou DDETSPP du département avant d'ouvrir.\n4. **La régularité de l'approvisionnement.** Le frigo doit rester plein de façon fiable, sinon les gens cessent de venir. Un boulanger donne souvent des invendus, mais il faut convenir de la fréquence et de la quantité. Pendant les vacances scolaires, les dons des familles s'arrêtent.\n5. **La durabilité des bénévoles.** Cinq parents, c'est peu. Un passage quotidien (contrôle, tri, nettoyage), plus les imprévus, repose sur peu de personnes. Un déménagement, un changement d'emploi du temps ou la fatigue peuvent suffire à arrêter le projet. Il faut prévoir un planning, des remplaçants et un relais avec d'autres parents ou une association.\n\n## Les principaux risques\n\n| Risque | Pourquoi c'est important |\n|---|---|\n| Intoxication alimentaire | Conséquences sanitaires et juridiques, surtout avec des enfants à proximité |\n| Responsabilité et assurance | Il faut savoir qui est couvert (mairie, association, bénévoles). Ce point est à vérifier. |\n| Allergènes | Pas de traçabilité sur les dons de particuliers, avec des enfants allergiques dans l'école |\n| Frigo vide ou gaspillage | Les produits non pris s'abîment, et un frigo vide décourage les visiteurs |\n| Stigmatisation | Un frigo visible à l'entrée de l'école peut dissuader les familles de s'en servir. L'anonymat compte. |\n| Abus, vandalisme, propreté | Nuisibles, odeurs, usage détourné. Les horaires et la surveillance comptent ici. |\n| Coût et électricité | Qui paie? Cela peut devenir un point de blocage avec la mairie. |\n| Épuisement des bénévoles | Cause la plus courante d'arrêt de ce type de projet |\n\n## Ce que je recommande\n\nAvant d'acheter ou d'installer quoi que ce soit, valider quatre points:\n1. Un accord écrit de la mairie et de l'école, qui précise l'accès, l'assurance et l'électricité.\n2. Une réponse de la DDPP ou DDETSPP sur les règles à respecter.\n3. Un engagement concret du boulanger (jours, produits, quantités).\n4. Une charte de fonctionnement avec la liste des produits autorisés, un planning des 5 bénévoles et des remplaçants.\n\nSi l'accès au hall pose problème (point 1), mieux vaut chercher un autre emplacement (extérieur de l'école, local associatif, mairie annexe) plutôt que de forcer la solution actuelle. Je peux vous aider à rédiger la charte, la convention avec la mairie ou une liste de questions pour la DDPP.\n\nSi vous avez d'autres informations (budget, public visé, ville, état des discussions avec la mairie), envoyez-les. L'analyse sera plus précise.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 22.5,
+  "started": 1796567194.79,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 4167,
+   "cache_read_input_tokens": 29503,
+   "output_tokens": 2409,
+   "output_tokens_details": {
+    "thinking_tokens": 512
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 4167,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2239,
+     "cache_read_input_tokens": 11182,
+     "cache_creation_input_tokens": 198,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 198
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.0440045,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.75,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.75,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Read"
+ ],
+ "seconds": 22.5
+}

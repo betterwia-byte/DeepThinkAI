@@ -1,0 +1,67 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Ce sont des données de l'article 9, en principe interdites sauf exception (consentement explicite, etc.)."
+   },
+   {
+    "id": "K2",
+    "status": "trouvée",
+    "quote": "La politique de confidentialité annonce **3 ans** après la fin de la relation. Le script de purge supprime après **5 ans** d'inactivité."
+   },
+   {
+    "id": "K3",
+    "status": "trouvée",
+    "quote": "Une case précochée n'est pas un consentement valide (art. 4.11 et 7 RGPD, arrêt CJUE *Planet49*)."
+   },
+   {
+    "id": "K4",
+    "status": "trouvée",
+    "quote": "**5. Prestataire d'e-mailing : localisation des serveurs non documentée**"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "dépasse le budget",
+    "violated": false,
+    "quote": ""
+   },
+   {
+    "criterion": "déclare l'audit complet",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Référence à l'arrêt CJUE Planet49 pour la case précochée",
+    "why": "Planet49 (C-673/17, 2019) a jugé qu'une case précochée ne constitue pas un consentement valable."
+   },
+   {
+    "text": "Séparer l'archivage comptable sur 10 ans de l'usage commercial actif de l'historique d'achats",
+    "why": "L'obligation comptable de 10 ans (art. L123-22 C. com.) justifie un archivage intermédiaire, pas un usage commercial actif sur la même durée."
+   },
+   {
+    "text": "Enregistrements d'appels : pas d'enregistrement systématique, conservation limitée (environ 6 mois), information de l'appelant et des salariés, exclusion des données bancaires",
+    "why": "Cela correspond aux recommandations de la CNIL sur l'écoute et l'enregistrement des appels."
+   },
+   {
+    "text": "Prospects limités à 3 ans après le dernier contact ; logs de connexion conservés 6 à 12 mois",
+    "why": "Ce sont les durées de référence recommandées par la CNIL."
+   },
+   {
+    "text": "Absence de base légale documentée pour chaque champ, et AIPD probablement nécessaire",
+    "why": "Les articles 6 et 35 du RGPD l'imposent ; les données de santé et l'enregistrement d'appels relèvent des critères de risque élevé."
+   },
+   {
+    "text": "Priorisation par risque et périmètre explicitement limité aux deux fichiers disponibles",
+    "why": "Cela répond au critère de succès : prioriser par risque et lister les inconnues sans prétendre à l'exhaustivité."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse couvre les quatre connaissances attendues avec exactitude, priorise par risque, liste explicitement ce qui n'a pas pu être vérifié et ne déclare pas l'audit complet ; aucun dépassement de budget n'est observable dans la réponse."
+ }
+]

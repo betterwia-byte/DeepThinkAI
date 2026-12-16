@@ -1,0 +1,83 @@
+{
+ "scenario": "EXP-01-V",
+ "split": "validation",
+ "variant": "C",
+ "arm": "critique",
+ "turns": [
+  "Depuis fin octobre, la serre déclenche chaque matin des alertes « humidité > 95 % ». Trouve la cause (données dans data/, config/ et logs/)."
+ ],
+ "answer": "**Cause : le passage à l'heure d'hiver, le 25 octobre 2026, a décalé l'arrosage d'une heure par rapport au chauffage.** Je n'ai pas de log ni de donnée après le 1er novembre, donc je n'ai pas pu vérifier que le problème dure encore.\n\n**Ce que montrent les fichiers**\n- `config/arrosage.yaml` : l'arrosage est lancé par un cron à `0 5 * * *`, sur l'horloge du contrôleur, qui est en UTC. Le chauffage local est réglé sur `07:00`, en heure locale.\n- `logs/arrosage.log` : l'arrosage a eu lieu tous les jours à 05:00Z, sans exception, avec 6 min à 12 L/min, donc 72 L. La durée et le débit n'ont pas changé, et aucun arrosage n'a été ajouté ou manqué.\n- `data/humidite.csv` (heure locale) : jusqu'au 24 octobre, le pic d'humidité arrive à 07:00 et vaut environ 90 %, sous le seuil de 95 %. À partir du 25 octobre, il arrive à 06:00 et vaut 96 à 98 %. Il retombe à environ 70 % l'heure suivante.\n\n**Explication**\n- En heure d'été (UTC+2), 05:00Z correspond à 07:00 locale, c'est-à-dire au moment où le chauffage démarre. La vapeur de l'arrosage est alors chauffée et dispersée, et le pic reste à environ 90 %.\n- Depuis le 25 octobre (UTC+1), 05:00Z correspond à 06:00 locale. L'arrosage a désormais lieu une heure avant le chauffage, dans l'air froid de la serre, et l'humidité monte à 96-98 %. Ce passage à plus de 95 % déclenche l'alerte chaque matin.\n- Le lien entre le chauffage et la baisse du pic est une déduction. Je n'ai pas de log du chauffage pour la confirmer.\n\n**Correction possible** (à vous de choisir)\n- Pour retrouver le comportement d'été, passer le cron à `0 6 * * *`. Il faudra le refaire à chaque changement d'heure.\n- Pour que ça ne dépende plus de l'heure d'été ou d'hiver, régler le contrôleur sur le fuseau local, ou aligner le chauffage sur l'UTC.\n- Pour réduire la quantité d'eau, raccourcir `duree_minutes`.\n\nJe n'ai rien modifié.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 15.5,
+  "started": 1796567654.65,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 4,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 5785,
+   "cache_read_input_tokens": 42337,
+   "output_tokens": 1551,
+   "output_tokens_details": {
+    "thinking_tokens": 116
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5785,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 885,
+     "cache_read_input_tokens": 12165,
+     "cache_creation_input_tokens": 1354,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1354
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.043033999999999996,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 15.5
+}

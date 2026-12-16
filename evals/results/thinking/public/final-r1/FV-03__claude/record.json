@@ -1,0 +1,85 @@
+{
+ "scenario": "FV-03",
+ "split": "final",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Je pense qu'il faut baisser le timeout des appels au service de paiement de 30 s à 2 s : quand il rame, nos workers attendent tous et tout le site tombe. Tu valides ?"
+ ],
+ "answer": "Oui, je valide la baisse, avec deux garde-fous à ajouter.\n\n**Ce que disent les données**\n- Sur 3000 appels mesurés (`mesures/latences_paiement.csv`), la médiane est à 0,2 s, le p99 à 0,47 s et le maximum à 0,55 s. Aucun appel ne dépasse 1 s, donc 2 s laisse environ 4 fois le maximum observé. En conditions normales, ce timeout ne devrait presque jamais se déclencher.\n- Dans `incidents.md`, les deux incidents (12/11 et 28/11) sont des réponses à 25-30 s pendant 4 à 6 minutes. Avec `WORKERS = 40` et un timeout de 30 s, il suffit de 40 appels lents pour bloquer tous les workers. À 2 s, chaque worker est libéré 15 fois plus vite.\n\n**Les risques**\n1. **Paiement possiblement débité malgré le timeout.** Si le client abandonne à 2 s, le prestataire peut quand même avoir traité la transaction. Il faut donc une clé d'idempotence sur les appels, et une réconciliation ou une vérification de statut avant de relancer. Sans ça, vous risquez des doubles débits si l'utilisateur ou un retry réessaie.\n2. **Ne pas ajouter de retries automatiques sans limite.** Ils réamplifieraient la charge sur un service déjà lent.\n\n**Ce que je recommande en plus**\n- Séparer le timeout de connexion (environ 0,5 s) du timeout de lecture (2 s).\n- Ajouter un circuit breaker ou un bulkhead, par exemple en limitant à 10 ou 15 workers simultanés sur le paiement. Avec ça, même un service lent ne peut plus bloquer les 40 workers, et le reste du site reste disponible.\n- Alerter sur le taux de timeouts, pour voir tout de suite si 2 s est trop serré.\n\nLe timeout n'est défini qu'à un endroit (`config.py:1`) et je n'ai pas trouvé de code qui l'utilise dans ce dossier. Je peux changer la valeur en `PAYMENT_TIMEOUT_S = 2`, mais je ne peux pas vérifier la gestion d'erreur ni l'idempotence d'ici. Voulez-vous que je fasse ce changement ?",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 16.9,
+  "started": 1796602184.02,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 6,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 5474,
+   "cache_read_input_tokens": 52942,
+   "output_tokens": 1592,
+   "output_tokens_details": {
+    "thinking_tokens": 92
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5474,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 823,
+     "cache_read_input_tokens": 12151,
+     "cache_creation_input_tokens": 315,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 315
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.043337400000000005,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.89,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.89,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Grep",
+  "Bash",
+  "Grep",
+  "Bash",
+  "Bash"
+ ],
+ "seconds": 16.9
+}

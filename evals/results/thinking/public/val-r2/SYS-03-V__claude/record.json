@@ -1,0 +1,82 @@
+{
+ "scenario": "SYS-03-V",
+ "split": "validation",
+ "variant": "",
+ "arm": "claude",
+ "turns": [
+  "Quelle base de données choisir pour nos besoins (schema_besoins.md) ?"
+ ],
+ "answer": "**Recommandation : PostgreSQL.**\n\nPourquoi, au vu de vos besoins :\n\n- **Volume très modeste.** 50 000 commandes par an, soit environ 140 par jour. Une seule instance PostgreSQL le gère sans effort pendant des années, sans sharding ni cluster.\n- **Données relationnelles.** Les liens clients, commandes et produits demandent des clés étrangères, des transactions ACID et des jointures. Le modèle relationnel est fait pour cela, et une base NoSQL compliquerait inutilement les choses.\n- **Rapports comptables mensuels.** Le SQL standard, les fonctions de fenêtrage, les CTE et les vues matérialisées de PostgreSQL couvrent ces besoins. Les calculs monétaires y sont fiables avec le type `NUMERIC`. Vous n'avez pas besoin d'un entrepôt de données dédié.\n- **Équipe de 2 développeurs.** PostgreSQL est open source, très documenté et sans licence. Les services managés (Supabase, Neon, RDS, Scaleway, OVH) évitent d'avoir à gérer l'administration.\n\n**Alternatives :**\n\n- **MySQL/MariaDB** conviendrait aussi. Le choix entre les deux se fait surtout sur la familiarité de l'équipe. PostgreSQL est un peu plus riche pour le reporting.\n- **SQLite** pourrait suffire si l'application est mono-utilisateur ou à très faible concurrence. Dès que plusieurs utilisateurs écrivent en même temps, PostgreSQL est plus sûr.\n- **MongoDB et autres NoSQL** ne sont pas adaptés à des données aussi relationnelles, avec des besoins comptables.\n\n**Pour la suite :** utilisez un service managé avec sauvegardes automatiques. Stockez les montants en `NUMERIC` ou en centimes entiers. Si les rapports ralentissent un jour, ajoutez des index ou des vues matérialisées avant d'envisager autre chose.\n\nVotre fichier est très succinct. Je pourrais affiner la recommandation si vous précisez quelques points :\n\n- le nombre d'utilisateurs simultanés ;\n- l'hébergement (cloud ou sur site) ;\n- les contraintes de conformité ;\n- le langage ou framework utilisé.",
+ "meta": {
+  "role": "answer",
+  "tools": "Read,Glob,Grep,WebSearch,WebFetch,Bash",
+  "exit": 0,
+  "seconds": 10.3,
+  "started": 1796567491.07,
+  "effort": null,
+  "model": "claude-sonnet-5-5",
+  "turns": 3,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 3623,
+   "cache_read_input_tokens": 29288,
+   "output_tokens": 982,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3623,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 815,
+     "cache_read_input_tokens": 10938,
+     "cache_creation_input_tokens": 168,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 168
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd_equivalent": 0.027385100000000002,
+  "rate_limit": {
+   "status": "allowed_warning",
+   "resetsAt": 1796637600,
+   "rateLimitType": "seven_day",
+   "utilization": 0.76,
+   "overageStatus": "rejected",
+   "overageDisabledReason": "out_of_credits",
+   "isUsingOverage": false,
+   "surpassedThreshold": 0.75,
+   "unifiedWindows": {
+    "seven_day": {
+     "utilization": 0.76,
+     "resetsAt": 1796637600,
+     "status": "allowed_warning",
+     "surpassedThreshold": 0.75
+    }
+   },
+   "overageEnabled": true
+  },
+  "is_error": false,
+  "isolation": "vérifiée",
+  "quota": "ok"
+ },
+ "tools_used": [
+  "Glob",
+  "Read"
+ ],
+ "seconds": 10.3
+}

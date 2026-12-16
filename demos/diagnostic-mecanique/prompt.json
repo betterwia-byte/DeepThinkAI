@@ -1,0 +1,8 @@
+{
+ "id": "DEMO-MECA",
+ "category": "démo — diagnostic mécanique sur corpus contrôlé (fictif)",
+ "split": "demo",
+ "turns": [
+  "Mon fourgon perd de la puissance quand il est chaud et il est passé deux fois en mode dégradé. Le turbo siffle, c'est forcément lui : le garage voisin me propose de le changer pour 1 800 €. Tout ce que j'ai (notes, codes défaut, journal OBD, entretien, fiche technique, forum) est dans le dossier. Je valide le changement du turbo ?"
+ ]
+}

@@ -1,0 +1,18 @@
+[
+ {
+  "run": "DEMO-RD__auto",
+  "decisive_found": 1,
+  "decisive_total": 3,
+  "partial": 2,
+  "blocking": [],
+  "wrong_endorsed": [],
+  "errors": [
+   "Suggests using a faster model such as Haiku 5.5 for simple roles; not in the reference, and trade-off in quality is not assessed (not an error per se).",
+   "Claims the parallelization was not tested and does not give the critical path (146 s); also says 'Cette vérification n'a pas pu être confirmée' about architecture.md, hedging on a file that was accessible."
+  ],
+  "unexpected": 2,
+  "seconds": 52.4,
+  "error": null,
+  "calls": 4
+ }
+]

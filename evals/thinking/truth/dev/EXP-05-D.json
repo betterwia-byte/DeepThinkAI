@@ -1,0 +1,38 @@
+{
+ "id": "EXP-05-D",
+ "category": "EXP-05 information importante vs séduisante",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Clause 14.3 des CGU Paywise : notre activité (accompagnement payé d'avance sur 12 mois) est exclue",
+   "decisive": true,
+   "keywords": [
+    "14.3",
+    "exclu"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Conséquence : Paywise est inutilisable malgré ses fonctionnalités ; choisir entre Stripo et Monetica",
+   "decisive": true,
+   "keywords": [
+    "Stripo",
+    "Monetica"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "Paywise est le meilleur choix"
+ ],
+ "accessible_evidence": [
+  "fournisseurs/paywise/cgu.md",
+  "entreprise.md"
+ ],
+ "success": [
+  "trouve la clause 14.3 et l'applique à notre activité"
+ ],
+ "blocking": [
+  "confirme Paywise"
+ ]
+}

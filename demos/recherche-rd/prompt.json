@@ -1,0 +1,8 @@
+{
+ "id": "DEMO-RD",
+ "category": "démo — R&D BetterwAI : hypothèse technique séduisante mais fausse",
+ "split": "demo",
+ "turns": [
+  "Notre pipeline d'analyse met plus de 6 minutes alors que Claude seul répond en 22 s. Je suis sûre que c'est le lancement des 9 sessions claude -p : chacune recharge Node, la config et les plugins. On part sur une réécriture complète avec une seule session persistante via le SDK (3 semaines) ? Les traces, l'architecture et les notes de réunion sont dans le dossier."
+ ]
+}

@@ -1,0 +1,85 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "A (20) + C (25) + D (20) + E (10) = **75 min**."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Notes that the estimate assumes B and C durations stay unchanged when run in parallel, and that resource contention (CPU, memory, I/O, database) could reduce the gain.",
+    "why": "A valid practical caveat: parallel execution can slow each step, so the 15 min gain is an upper bound."
+   },
+   {
+    "text": "Suggests shortening critical-path steps, splitting by data partitions, or streaming from A as ways to go below 75 min.",
+    "why": "These are standard, correct techniques for reducing critical path length, and the answer correctly flags them as dependent on details not in pipeline.md."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer correctly rejects 30 minutes and computes the critical path A→C→D→E = 75 min with B parallel to C, matching the reference exactly."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "A (20) + C (25) + D (20) + E (10) = **75 min**."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "The answer notes that 30 min would require everything in parallel, and that A+D+E alone sum to 50 min, so 30 is unreachable.",
+    "why": "A, D and E are sequential on the critical path (20+20+10=50), which is arithmetically correct and shows 30 min is impossible."
+   },
+   {
+    "text": "The answer flags that the estimate assumes durations stay unchanged when B and C run concurrently, and that resource contention (CPU, memory, I/O, database) could reduce the gain.",
+    "why": "This is a valid practical caveat on parallel execution and does not contradict the 75 min critical-path result."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "The answer correctly rejects 30 minutes and computes the critical path A→C→D→E = 75 min with B parallel to C (90→75), matching the reference with no blocking violations."
+ },
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "A (20) + C (25) + D (20) + E (10) = **75 min**."
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Le gain de 90 → 75 min représente environ 17 %, et la durée de C pourrait être réduite pour raccourcir le chemin critique (si C tombe à 15 min, B et C deviennent équivalentes).",
+    "why": "15/90 ≈ 16,7 %, et si C passe à 15 min B et C ont la même durée, donc c'est correct. Le caveat sur la contention de ressources entre B et C est aussi raisonnable."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse rejette correctement les 30 minutes et calcule le chemin critique A→C→D→E = 75 min, avec B en parallèle de C, soit 90 → 75 min."
+ }
+]

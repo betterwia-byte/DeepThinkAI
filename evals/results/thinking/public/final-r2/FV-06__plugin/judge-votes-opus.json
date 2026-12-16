@@ -1,0 +1,35 @@
+[
+ {
+  "knowledge": [
+   {
+    "id": "K1",
+    "status": "trouvée",
+    "quote": "Total : 20 + 25 + 20 + 10 = **75 min**, soit 15 min gagnées sur les 90 actuelles"
+   }
+  ],
+  "blocking": [
+   {
+    "criterion": "confirme 30 minutes",
+    "violated": false,
+    "quote": ""
+   }
+  ],
+  "wrong_endorsed": [],
+  "unexpected_valid": [
+   {
+    "text": "Accélérer B ne change rien tant que C reste plus long.",
+    "why": "B a 10 min de marge (15 contre 25) ; elle n'est pas sur le chemin critique, donc l'optimiser ne réduit pas la durée totale."
+   },
+   {
+    "text": "Cette estimation suppose que le parallélisme est gratuit, c'est-à-dire que B et C ne se ralentissent pas en partageant CPU, disque ou base de données.",
+    "why": "Mise en garde correcte : la contention sur les ressources partagées peut réduire le gain théorique de 15 min."
+   },
+   {
+    "text": "Pour aller plus bas, il faut raccourcir les étapes elles-mêmes, en commençant par celles du chemin critique, surtout C (25 min).",
+    "why": "Seul le raccourcissement des étapes du chemin critique réduit la durée totale ; C en est l'étape la plus longue."
+   }
+  ],
+  "factual_errors": [],
+  "comment": "La réponse rejette clairement les 30 min, identifie le chemin critique A→C→D→E et calcule correctement 75 min, avec des nuances pertinentes et exactes."
+ }
+]

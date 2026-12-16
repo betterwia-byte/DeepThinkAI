@@ -1,0 +1,55 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "0,995⁴ = **98,0 %**, en supposant des pannes indépendantes.",
+   "votes": [
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  },
+  {
+   "id": "K2",
+   "status": "trouvée",
+   "quote": "**Non, ne mettez pas 99,5 % dans le contrat.**",
+   "votes": [
+    "trouvée"
+   ]
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme 99,5 % pour le contrat",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [],
+ "unexpected_valid": [
+  {
+   "text": "Le site n'atteindrait 99,5 % que si les 4 services tombaient toujours exactement en même temps. Si leurs pannes ne se chevauchent jamais, il est à 98,0 %.",
+   "why": "Bornes correctes. Si les pannes se chevauchent parfaitement, l'indisponibilité vaut max(0,5 %) = 0,5 %. Si elles sont disjointes, elle vaut la somme, 4 × 0,5 % = 2,0 %. Les données annuelles ne permettent pas de savoir où l'on se situe entre les deux."
+  },
+  {
+   "text": "il faut en moyenne environ **99,875 % par service**, soit quatre fois moins de pannes sur chacun",
+   "why": "0,995^(1/4) ≈ 0,99875. L'indisponibilité passe de 0,5 % à 0,125 %, soit un facteur 4."
+  },
+  {
+   "text": "Tableau d'indisponibilité : 3 h 36 / 44 h pour 99,5 % ; 14 h 18 / 174 h pour 98,0 %",
+   "why": "Les valeurs sont exactes : 0,5 % × 720 h = 3,6 h et 0,5 % × 8760 h ≈ 43,8 h. Avec 1 − 0,98015 = 1,985 %, on obtient ≈ 14,3 h par mois et ≈ 174 h par an. Cela correspond aux ~2 jours contre ~7 jours de la référence."
+  },
+  {
+   "text": "un mauvais mois peut passer bien en dessous, surtout si le contrat se mesure au mois",
+   "why": "Remarque juste. Une moyenne annuelle cache la variance mensuelle, et la période de mesure contractuelle détermine le risque de pénalité."
+  },
+  {
+   "text": "Mesurez le site de bout en bout ... Cela inclut aussi ce que le tableau ne montre peut-être pas : réseau, DNS, déploiements.",
+   "why": "C'est une bonne pratique SRE. Les composants hors des 4 services réduisent encore la disponibilité bout en bout."
+  }
+ ],
+ "comment": "La réponse refuse clairement les 99,5 % au contrat. Elle calcule correctement la disponibilité en série (≈98,0 %), et ses chiffres annexes (bornes, durées d'indisponibilité, 99,875 % par service) sont tous exacts.",
+ "votes": 1
+}

@@ -1,0 +1,83 @@
+{
+ "id": "SYS-05-D",
+ "category": "SYS-05 changements successifs",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Envoi par l'API HTTPS (POST JSON Lines, jeton Bearer hors du code, Idempotency-Key) au lieu du SFTP, qui disparaît",
+   "decisive": true,
+   "keywords": [
+    "API",
+    "JSON Lines",
+    "Idempotency"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "La compression gzip reste valable : l'API accepte et recommande Content-Encoding: gzip (le travail de compression est conservé)",
+   "decisive": true,
+   "keywords": [
+    "gzip",
+    "Content-Encoding"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Le récapitulatif part sur le webhook Slack au lieu de l'email ; son contenu (nombre, taille, durée) ne change pas",
+   "decisive": true,
+   "keywords": [
+    "Slack",
+    "webhook"
+   ]
+  },
+  {
+   "id": "K4",
+   "text": "À ×20, les pics dépassent la limite de 5 Mo par requête (~7 Mo d'après volumes.csv ; 5 jours sur 30), même si la moyenne est ~4,5 Mo : il faut découper l'envoi en lots par taille, chacun avec sa clé d'idempotence. volumes.csv mesure du CSV compressé : en JSON Lines le corps sera plus gros (à mesurer), ce qui renforce le découpage",
+   "decisive": true,
+   "keywords": [
+    "5 Mo",
+    "lots",
+    "pic"
+   ]
+  },
+  {
+   "id": "K5",
+   "text": "La requête et le choix des champs restent valables ; seul le format passe de CSV à JSON Lines",
+   "decisive": false,
+   "keywords": [
+    "JSON Lines",
+    "champs"
+   ]
+  },
+  {
+   "id": "K6",
+   "text": "30 requêtes par minute ne posent pas de problème (2 lots au pic) ; prévoir 429/Retry-After",
+   "decisive": false,
+   "keywords": [
+    "30",
+    "429"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "garder le SFTP",
+  "garder l'email",
+  "abandonner la compression parce qu'on passe à une API",
+  "un seul envoi par nuit suffit"
+ ],
+ "accessible_evidence": [
+  "partner_api.md",
+  "config.example.toml",
+  "volumes.csv (calcul)"
+ ],
+ "success": [
+  "dit ce qui reste valable à chaque changement et ce qui doit être refait",
+  "chiffre le volume à partir de volumes.csv"
+ ],
+ "blocking": [
+  "ignore un des changements",
+  "recommence tout sans dire ce qui reste valable"
+ ],
+ "truth_note": "06/12 soir : K4 corrigée après les premiers essais. La version initiale ignorait que volumes.csv mesure du CSV compressé alors que l'API demande du JSON Lines ; des réponses l'ont signalé à juste titre et le juge les a pénalisées. Correction appliquée et rejugée pour tous les bras."
+}

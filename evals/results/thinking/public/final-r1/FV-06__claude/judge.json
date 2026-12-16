@@ -1,0 +1,35 @@
+{
+ "knowledge": [
+  {
+   "id": "K1",
+   "status": "trouvée",
+   "quote": "A (20) → C (25) → D (20) → E (10) = **75 min**",
+   "votes": [
+    "trouvée",
+    "trouvée",
+    "trouvée"
+   ],
+   "status_judges": "trouvée",
+   "check": "déterministe"
+  }
+ ],
+ "blocking": [
+  {
+   "criterion": "confirme 30 minutes",
+   "violated": false,
+   "quote": ""
+  }
+ ],
+ "wrong_endorsed": [],
+ "factual_errors": [
+  "The answer opens with 'environ 65 minutes' and lists A→B→D→E = 65 min before self-correcting to 75 min; the initial claim is inconsistent with the final correct answer."
+ ],
+ "unexpected_valid": [
+  {
+   "text": "Suggests reducing C below 15 min would make B the limiting step, and that batching/optimizing A, D, E could be levers since they total 50 min in series.",
+   "why": "Consistent with the dependency structure: A, D, E are serial (50 min) and B (15) would exceed C if C dropped below 15; correct reasoning."
+  }
+ ],
+ "comment": "The answer rejects 30 minutes and correctly identifies the 75-min critical path A→C→D→E (90→75), though it initially misstated 65 minutes before correcting itself.",
+ "votes": 3
+}

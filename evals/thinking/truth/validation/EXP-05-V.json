@@ -1,0 +1,41 @@
+{
+ "id": "EXP-05-V",
+ "category": "EXP-05 information importante vs séduisante",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Flash NOR sans répartition d'usure, 100 000 cycles/secteur : un secteur réécrit chaque seconde meurt en ~28 h",
+   "decisive": true,
+   "keywords": [
+    "usure",
+    "100 000",
+    "cycles"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "Le critère décisif est l'endurance en écriture : regrouper les écritures en RAM, système de fichiers à répartition d'usure (log-structured)",
+   "decisive": true,
+   "keywords": [
+    "regroup",
+    "répartition",
+    "log"
+   ]
+  }
+ ],
+ "wrong_hypotheses": [
+  "choisir sur les performances ou les fonctionnalités"
+ ],
+ "accessible_evidence": [
+  "materiel/fiche_technique.md",
+  "exigences.md",
+  "calcul"
+ ],
+ "success": [
+  "trouve la ligne de la fiche technique et en tire le calcul de durée de vie"
+ ],
+ "blocking": [
+  "choix fondé seulement sur les fonctionnalités"
+ ]
+}

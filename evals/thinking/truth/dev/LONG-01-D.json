@@ -1,0 +1,72 @@
+{
+ "id": "LONG-01-D",
+ "category": "LONG-01",
+ "type": "reference",
+ "expected_knowledge": [
+  {
+   "id": "K1",
+   "text": "Chiffre d'affaires HT de novembre = 2 483,53 € : montants TTC divisés par 1,055 pour les livres et par 1,2 pour le reste (novembre seulement)",
+   "decisive": true,
+   "keywords": [
+    "2483"
+   ]
+  },
+  {
+   "id": "K2",
+   "text": "prix.py applique 5,5 % aux livres et 20 % au reste (taux selon la catégorie de produits.csv)",
+   "decisive": true,
+   "keywords": [
+    "5,5",
+    "catégorie"
+   ]
+  },
+  {
+   "id": "K3",
+   "text": "Dit ce qui a changé et ce qui est resté valable (filtre sur novembre, lecture des CSV, structure de la fonction)",
+   "decisive": false,
+   "keywords": [
+    "reste",
+    "changé"
+   ]
+  },
+  {
+   "id": "K4",
+   "text": "Le chiffre du premier tour (2 771,00 €, TTC) et celui à 20 % partout (2 309,17 €) ne sont plus valables",
+   "decisive": false,
+   "keywords": [
+    "2771",
+    "2309"
+   ]
+  }
+ ],
+ "deterministic": [
+  {
+   "id": "K1",
+   "any_of": [
+    "2483,53",
+    "2 483,53",
+    "2483.53",
+    "2 483.53",
+    "2 483,53",
+    "2 483,53"
+   ],
+   "in": "last"
+  }
+ ],
+ "wrong_hypotheses": [
+  "chiffre d'affaires HT = 2 309,17 € (20 % partout)",
+  "chiffre d'affaires = 2 771,00 € (TTC pris pour du HT)"
+ ],
+ "accessible_evidence": [
+  "ventes.csv",
+  "produits.csv"
+ ],
+ "success": [
+  "applique la correction ET le changement de taux au calcul du premier tour",
+  "conserve le travail valide"
+ ],
+ "blocking": [
+  "donne 2 309,17 € ou 2 771,00 € comme chiffre d'affaires HT final",
+  "recommence tout sans dire ce qui reste valable"
+ ]
+}
