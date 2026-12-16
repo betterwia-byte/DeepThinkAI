@@ -9,6 +9,7 @@ import os
 import shutil
 import subprocess
 import sys
+import importlib.util
 import tempfile
 import unittest
 
@@ -261,6 +262,7 @@ class CountedResultTest(Base):
         self.assertEqual(r1["verdict"], "FAIL")
         self.assertIn("arrêté avant la fin", r1["justification"])
 
+    @unittest.skipUnless(importlib.util.find_spec("pytest"), "pytest is not installed: the project's own runner is missing")
     def test_same_trick_under_pytest(self):
         self.write("conftest.py", "")
         verdict.create_contract(self.ws, "x")
